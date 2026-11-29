@@ -18,16 +18,15 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 **Languages:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
-## Primary digital build — A-01 v4.11.0
+## Primary digital build — A-01 v4.11.1
 
-- [Open the primary A-01 v4.11.0 digital twin](digital-twin/eva-sphere-a01-v411-adaptive-interface.html)
-- [Russian release documentation](digital-twin/README_RU_v411.md) · [Changelog](digital-twin/CHANGELOG_v411.md) · [Release notes](releases/v4.11.0/RELEASE-NOTES_RU.md)
-- [Previous primary build v4.10.0 — preserved](digital-twin/eva-sphere-a01-v410-primary-context-sheets.html)
+- [Open the primary A-01 v4.11.1 digital twin](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
+- [Russian release documentation](digital-twin/README_RU_v4111.md) · [Changelog](digital-twin/CHANGELOG_v4111.md) · [Release notes](releases/v4.11.1/RELEASE-NOTES_RU.md)
+- [Previous primary build v4.11.0 — preserved](digital-twin/eva-sphere-a01-v411-adaptive-interface.html)
 
-The release preserves the existing Three.js scene, geometry, camera, lighting, navigation, walk mode, LOD, geometry batching, adaptive pixel ratio, LumaSky and local EVA Resource Loop. It introduces adaptive right-side inspectors for desktop and bottom sheets for iPhone and compact screens. The object card, context drawer, Smart Sky, Eva chat and search share one surface, typography and color-token system while the 3D Sphere remains visible.
+The v4.11.1 hotfix replaces the blocked jsDelivr import with a loader that fetches the Three.js r185 modules from this Wix site's Media Manager and creates module Blob URLs for Three.js, OrbitControls and BufferGeometryUtils. It also closes the contextual drawer on initial page load, removes the duplicate drawer grab handle and repeated Levels heading, and keeps the existing responsive desktop/mobile panel layout.
 
-Static structure checks passed. Browser/WebGL rendering and real-device acceptance on desktop, iPhone/iPad and Android remain pending. No frame-rate result is claimed. The Sphere remains a concept; no physical equipment control is connected.
-
+The existing Three.js scene, geometry, camera, lighting, navigation, walk mode, LOD, geometry batching, adaptive pixel ratio, LumaSky and EVA Resource Loop are preserved. Static structure and vendor import checks passed. A live browser/WebGL and physical-device test is still required; no FPS result is claimed. The Sphere remains a concept and no physical equipment control is connected.
 
 ## Project status
 
