@@ -18,14 +18,16 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 **Languages:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
-## Primary digital build — A-01 v4.10.0
+## Primary digital build — A-01 v4.11.0
 
-- [Open the primary A-01 v4.10.0 digital twin](digital-twin/eva-sphere-a01-v410-primary-context-sheets.html)
-- [Russian release documentation](digital-twin/README_RU_v410.md) · [Changelog](digital-twin/CHANGELOG_v410.md) · [Release notes](releases/v4.10.0/RELEASE-NOTES_RU.md)
+- [Open the primary A-01 v4.11.0 digital twin](digital-twin/eva-sphere-a01-v411-adaptive-interface.html)
+- [Russian release documentation](digital-twin/README_RU_v411.md) · [Changelog](digital-twin/CHANGELOG_v411.md) · [Release notes](releases/v4.11.0/RELEASE-NOTES_RU.md)
+- [Previous primary build v4.10.0 — preserved](digital-twin/eva-sphere-a01-v410-primary-context-sheets.html)
 
-The release retains the existing Three.js scene, levels, walk mode, LOD, geometry batching, adaptive pixel ratio and local EVA Resource Loop. It introduces one consistent contextual bottom-sheet interaction for object details, the context drawer, Smart Sky controls, Eva chat and project search. Secondary content now opens from the bottom while keeping the 3D Sphere visible; sheets support compact and expanded states, keyboard access and touch gestures.
+The release preserves the existing Three.js scene, geometry, camera, lighting, navigation, walk mode, LOD, geometry batching, adaptive pixel ratio, LumaSky and local EVA Resource Loop. It introduces adaptive right-side inspectors for desktop and bottom sheets for iPhone and compact screens. The object card, context drawer, Smart Sky, Eva chat and search share one surface, typography and color-token system while the 3D Sphere remains visible.
 
-Static HTML/CSS/JavaScript validation passed. Runtime WebGL, responsive browser rendering and real-device acceptance on desktop, iPhone and Android are still pending. No frame-rate result is claimed. The Sphere remains a concept and the digital twin does not control physical building equipment.
+Static structure checks passed. Browser/WebGL rendering and real-device acceptance on desktop, iPhone/iPad and Android remain pending. No frame-rate result is claimed. The Sphere remains a concept; no physical equipment control is connected.
+
 
 ## Project status
 
