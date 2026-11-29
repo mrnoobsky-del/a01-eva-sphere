@@ -18,6 +18,15 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 **Languages:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
+## Primary digital build — A-01 v4.10.0
+
+- [Open the primary A-01 v4.10.0 digital twin](digital-twin/eva-sphere-a01-v410-primary-context-sheets.html)
+- [Russian release documentation](digital-twin/README_RU_v410.md) · [Changelog](digital-twin/CHANGELOG_v410.md) · [Release notes](releases/v4.10.0/RELEASE-NOTES_RU.md)
+
+The release retains the existing Three.js scene, levels, walk mode, LOD, geometry batching, adaptive pixel ratio and local EVA Resource Loop. It introduces one consistent contextual bottom-sheet interaction for object details, the context drawer, Smart Sky controls, Eva chat and project search. Secondary content now opens from the bottom while keeping the 3D Sphere visible; sheets support compact and expanded states, keyboard access and touch gestures.
+
+Static HTML/CSS/JavaScript validation passed. Runtime WebGL, responsive browser rendering and real-device acceptance on desktop, iPhone and Android are still pending. No frame-rate result is claimed. The Sphere remains a concept and the digital twin does not control physical building equipment.
+
 ## Project status
 
 A-01 is a developing concept and digital-twin project. Some interface elements and documentation prototypes exist as software; the physical complex and its infrastructure are not represented as built or operational.

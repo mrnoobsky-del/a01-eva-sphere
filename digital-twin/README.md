@@ -2,7 +2,16 @@
 
 This directory contains the evolving A-01 digital workspace and software prototypes. A digital model is not evidence that physical systems have been built, commissioned or validated.
 
-## Current primary build — A-01 v4.9.4
+## Current primary build — A-01 v4.10.0
+
+A-01 v4.10.0 is the current primary build in GitHub `main`. It preserves the existing Three.js scene, levels, walk mode, LOD, geometry batching, adaptive pixel ratio, engineering modules and local EVA Resource Loop. It introduces a unified contextual bottom-sheet system for object inspection, the context drawer, Smart Sky controls, Eva chat and project search. Secondary panels open from the bottom so the 3D Sphere remains the main content.
+
+- [Primary HTML build v4.10.0](eva-sphere-a01-v410-primary-context-sheets.html)
+- [Russian documentation](README_RU_v410.md) · [Changelog](CHANGELOG_v410.md) · [Release notes](../releases/v4.10.0/RELEASE-NOTES_RU.md)
+- [Preserved previous primary build v4.9.4](eva-sphere-a01-v494-resource-loop.html)
+
+Static HTML/CSS/JavaScript validation passed. Browser/WebGL rendering, touch behavior and desktop/iPhone/Android acceptance remain pending. No frame-rate result is claimed. LumaSky is a local visual simulation; no real sensors, telemetry or equipment control are connected. The physical Sphere remains a concept.
+
 
 A-01 v4.9.4 is the current primary build in GitHub `main`. It preserves the v4.9.3 Three.js scene, requestAnimationFrame cadence, no-auto-rotation behavior, object-inspection layout, LOD, geometry batching and adaptive pixel ratio. It adds EVA Resource Loop, a local scenario model for water, food, electricity and reserve comparisons. Inputs are illustrative assumptions, not measurements. 120 Hz remains a hardware-dependent target, not a measured result.
 
