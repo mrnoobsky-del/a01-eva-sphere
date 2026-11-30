@@ -13,6 +13,14 @@ A-01 是一个长期愿景的公开项目记录：探索以人为中心的韧性
 
 **语言：** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
+## A-01 数字孪生 — v4.11.2
+
+- [打开 v4.11.2 数字孪生](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
+- [俄文技术说明](digital-twin/README_RU_v4112.md) · [变更记录](digital-twin/CHANGELOG_v4112.md)
+- [保留的上一稳定版本 v4.11.1](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
+
+v4.11.2 保留 Three.js r185 自托管加载器，并整合独立的鼠标悬停状态、轮廓高亮和自适应桌面/移动端面板。静态检查已通过；浏览器 WebGL 与实体设备验收仍待完成。
+
 ## 项目状态
 
 A-01 正在作为概念和数字孪生项目持续开发。部分界面和文档已有软件原型；实体建筑及其基础设施尚未建成或投入运行。

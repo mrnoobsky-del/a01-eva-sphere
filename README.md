@@ -18,16 +18,15 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 **Languages:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
-## Primary digital build — A-01 v4.11.1
+## Primary digital build — A-01 v4.11.2
 
-- [Open the primary A-01 v4.11.1 digital twin](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
-- [Russian release documentation](digital-twin/README_RU_v4111.md) · [Changelog](digital-twin/CHANGELOG_v4111.md) · [Release notes](releases/v4.11.1/RELEASE-NOTES_RU.md)
-- [Previous primary build v4.11.0 — preserved](digital-twin/eva-sphere-a01-v411-adaptive-interface.html)
+- [Open the primary A-01 v4.11.2 digital twin](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
+- [Russian release documentation](digital-twin/README_RU_v4112.md) · [Changelog](digital-twin/CHANGELOG_v4112.md) · [Release notes](releases/v4.11.2/RELEASE-NOTES_RU.md)
+- [Previous stable build v4.11.1 — preserved](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
 
-The v4.11.1 hotfix replaces the blocked jsDelivr import with a loader that fetches the Three.js r185 modules from this Wix site's Media Manager and creates module Blob URLs for Three.js, OrbitControls and BufferGeometryUtils. It also closes the contextual drawer on initial page load, removes the duplicate drawer grab handle and repeated Levels heading, and keeps the existing responsive desktop/mobile panel layout.
+The v4.11.2 release combines the self-hosted Three.js r185 loader and startup fixes from v4.11.1 with independent cursor hover and walk-gaze state, separate Pointer Lock, contour-based object highlighting, and a right-side desktop inspector with a mobile bottom sheet.
 
-The existing Three.js scene, geometry, camera, lighting, navigation, walk mode, LOD, geometry batching, adaptive pixel ratio, LumaSky and EVA Resource Loop are preserved. Static structure and vendor import checks passed. A live browser/WebGL and physical-device test is still required; no FPS result is claimed. The Sphere remains a concept and no physical equipment control is connected.
-
+Static metadata, loader, interaction-marker and JavaScript syntax checks passed. Browser/WebGL and physical-device acceptance tests remain outstanding; no FPS result is claimed. The Sphere remains a digital concept, not a deployed physical facility.
 ## Project status
 
 A-01 is a developing concept and digital-twin project. Some interface elements and documentation prototypes exist as software; the physical complex and its infrastructure are not represented as built or operational.
