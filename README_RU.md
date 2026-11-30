@@ -21,7 +21,7 @@ A-01 — открытая история развития долгосрочно
 ## Актуальная цифровая сборка — A-01 v4.11.2
 
 - [Открыть цифровой двойник v4.11.2](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
-- [Техническое описание](digital-twin/README_RU_v4112.md) · [История изменений](digital-twin/CHANGELOG_v4112.md) · [Release notes](releases/v4.11.2/RELEASE-NOTES_RU.md)
+- [Техническое описание](digital-twin/README_RU_v4112.md) · [История изменений](digital-twin/CHANGELOG_v4112.md) · [Release notes](releases/v4.11.2/RELEASE-NOTES_RU.md) · [Архитектура и план приёмки](docs/A01-DIGITAL-TWIN-v4.11.2-TECHNICAL-ARCHITECTURE_RU.md)
 - [Предыдущая стабильная сборка v4.11.1 — сохранена](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
 
 v4.11.2 объединяет автономный загрузчик Three.js r185 из v4.11.1 с исправлениями курсорного наведения, Pointer Lock, контурной подсветки и адаптивного размещения панелей. Статические проверки выполнены; браузерный WebGL и физические устройства ещё требуют приёмки.
@@ -85,16 +85,17 @@ SnowFlow — предпроектная концепция. Она не озна
 
 ## Основная цифровая сборка
 
-- [A-01 v4.11.1 — основная версия цифрового двойника](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
-- [Описание v4.11.1](digital-twin/README_RU_v4111.md) · [История изменений](digital-twin/CHANGELOG_v4111.md) · [Заметки к выпуску](releases/v4.11.1/RELEASE-NOTES_RU.md)
-- [Предыдущая основная версия v4.11.0 — архив](digital-twin/eva-sphere-a01-v411-adaptive-interface.html)
+- [A-01 v4.11.2 — основная версия цифрового двойника](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
+- [Техническое описание](digital-twin/README_RU_v4112.md) · [История изменений](digital-twin/CHANGELOG_v4112.md) · [Заметки к выпуску](releases/v4.11.2/RELEASE-NOTES_RU.md)
+- [Техническая архитектура и план браузерной приёмки](docs/A01-DIGITAL-TWIN-v4.11.2-TECHNICAL-ARCHITECTURE_RU.md)
+- [Предыдущая стабильная сборка v4.11.1 — архив](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
 - [EVA Resource Loop — сценарная модель ресурсов](docs/A01-RESOURCE-LOOP-DIGITAL-TWIN-v0.1_RU.md)
 - [Обзор GitHub-аналогов и лицензий](docs/OPEN-SOURCE-ANALOGUES-REVIEW-v0.1_RU.md)
-- [Описание и статус цифровой сборки](digital-twin/README.md)
+- [Общее описание и статус цифровой сборки](digital-twin/README.md)
 
-v4.11.1 устраняет причину ошибки загрузки 3D-сцены: Three.js r185, OrbitControls и BufferGeometryUtils загружаются из Wix Media Manager, после чего связываются локальными Blob URL. Прямая зависимость от jsDelivr удалена. При первом открытии контекстная панель закрыта; у неё остаётся одна ручка раскрытия, а повторный заголовок «Уровни купола» убран. Адаптивное поведение ПК/iPhone и три цветовые темы сохраняются.
+v4.11.2 — текущая основная версия цифрового двойника в ветке main. Она сохраняет загрузчик Three.js r185 из v4.11.1 и добавляет независимые состояния курсорного наведения и центрального взгляда, отдельное включение Pointer Lock, контурную подсветку объектов, а также инспектор справа на ПК и нижние панели на телефоне. Предусмотрен возврат камеры к предыдущему обзору после закрытия карточки объекта.
 
-Существующая геометрия и логика Three.js, камера, освещение, навигация, прогулочный режим, LOD, batching, адаптивный pixel ratio, LumaSky и EVA Resource Loop сохранены. Структурные проверки пройдены; реальный браузерный WebGL и приёмка на iPhone/Android/ПК ещё обязательны. FPS не заявляется. Физическая Сфера остаётся концепцией; управление реальным оборудованием не подключено.
+Статические проверки загруженного HTML прошли: синтаксис 18 встроенных JavaScript-блоков проверен через node --check, повторяющихся ID среди 437 ID не найдено. Браузерный WebGL и приёмка на физических ПК/iPhone/iPad/Android остаются обязательными. 120 Гц — целевая частота совместимого оборудования, а не измеренный результат. Физическая Сфера остаётся концепцией; телеметрия и управление реальным оборудованием не подключены.
 
 ### Лаборатория 3D-ассетов A-01
 
@@ -214,17 +215,17 @@ MODNET разделяет четыре актива: дольку, док-мес
 
 Подготовлена модель будущего контура: паспорт каждого пространства, отдельные права на помещение и мобильную дольку, версии тарифов, прозрачный расчёт покупки/аренды, запросы, календарь, защита от двойного резервирования и интеграция с 3D-каталогом. Movin’ In изучен как образец аренды, но его модель не переносится напрямую. Числовых тарифов и реальных предложений пока нет: для них нужны подтверждённые площади, участок, эксплуатационные расходы и правовая модель.
 
-## Текущая основная версия цифрового двойника
+## Архивная история цифрового двойника
 
 **Направление производительности:** [A-01 Performance — 60 FPS без потери качества](performance/README_RU.md) · [Аудит исходного кода P0](performance/P0-STATIC-SOURCE-REVIEW-v4.0.0_RU.md) · [Рекордер baseline](performance/baseline-recorder.js) · [Шаблон отчёта](performance/BENCHMARK-REPORT-TEMPLATE_RU.md)
 
-- **A-01 v4.9.0 — текущая основная сборка:** [Wix preview](digital-twin/eva-sphere-a01-v490-wix-preview.html) · [VibeShorts original](digital-twin/eva-sphere-a01-v490-vibeshorts-original.html) · [EvaSphere original](digital-twin/eva-sphere-a01-v490-evasphere-original.html)
+- **A-01 v4.9.0 — сохранённая историческая сборка (не основная):** [Wix preview](digital-twin/eva-sphere-a01-v490-wix-preview.html) · [VibeShorts original](digital-twin/eva-sphere-a01-v490-vibeshorts-original.html) · [EvaSphere original](digital-twin/eva-sphere-a01-v490-evasphere-original.html)
 - [Документация v4.9.0](digital-twin/README_RU_v490.md) · [История изменений](digital-twin/CHANGELOG_v490.md) · [Заметки к выпуску](releases/v4.9.0/RELEASE-NOTES_RU.md)
 - **Сохранённый предыдущий выпуск:** [A-01 v4.1.4](digital-twin/eva-sphere-a01-v414-wix-preview.html) · [Документация](digital-twin/README_RU_v414.md) · [История изменений](digital-twin/CHANGELOG_v414.md)
 - **Сохранённая предыдущая сцена, загрузка которой подтверждалась:** [A-01 v4.1.3](digital-twin/eva-sphere-a01-v413-primary-digital-twin.html) · [Документация](digital-twin/README_RU_v413.md) · [История изменений](digital-twin/CHANGELOG_v413.md)
 - **Сохранённая архитектурная база:** [A-01 v4.0.0](digital-twin/eva-sphere-a01-v400-primary-architecture-baseline.html) · [Документация](digital-twin/README_RU_v400.md) · [История изменений](digital-twin/CHANGELOG_v400.md)
 
-v4.9.0 развивает интерфейс и сцену v4.1.4, не перезаписывая предыдущие снимки. Статические проверки JavaScript/JSON/HTML и канонических метаданных пройдены. Проверка Lottie, восстановления WebGL и самой 3D-сцены в браузерах и на устройствах ещё ожидается; ограничитель 60 Гц не доказывает достижение 60 FPS. Физическая Сфера остаётся концепцией. Публикация в GitHub не обновляет uCoz или VibeShorts автоматически.
+Архивная v4.9.0 развивает интерфейс и сцену v4.1.4, не перезаписывая предыдущие снимки; текущей основной версией репозитория является v4.11.2. Статические проверки JavaScript/JSON/HTML и канонических метаданных пройдены. Проверка Lottie, восстановления WebGL и самой 3D-сцены в браузерах и на устройствах ещё ожидается; ограничитель 60 Гц не доказывает достижение 60 FPS. Физическая Сфера остаётся концепцией. Публикация в GitHub не обновляет uCoz или VibeShorts автоматически.
 
 
 

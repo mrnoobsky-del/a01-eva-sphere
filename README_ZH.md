@@ -16,10 +16,10 @@ A-01 是一个长期愿景的公开项目记录：探索以人为中心的韧性
 ## A-01 数字孪生 — v4.11.2
 
 - [打开 v4.11.2 数字孪生](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
-- [俄文技术说明](digital-twin/README_RU_v4112.md) · [变更记录](digital-twin/CHANGELOG_v4112.md)
+- [俄文技术说明](digital-twin/README_RU_v4112.md) · [变更记录](digital-twin/CHANGELOG_v4112.md) · [俄文架构与验收计划](docs/A01-DIGITAL-TWIN-v4.11.2-TECHNICAL-ARCHITECTURE_RU.md)
 - [保留的上一稳定版本 v4.11.1](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
 
-v4.11.2 保留 Three.js r185 自托管加载器，并整合独立的鼠标悬停状态、轮廓高亮和自适应桌面/移动端面板。静态检查已通过；浏览器 WebGL 与实体设备验收仍待完成。
+v4.11.2 是 GitHub main 分支中的当前主要数字孪生版本。它保留 Three.js r185 加载器，修复鼠标悬停与视线目标状态、独立 Pointer Lock、对象轮廓高亮，并在桌面端使用右侧检查面板、在手机端使用底部抽屉。关闭对象详情后会恢复先前的相机视角。静态 JavaScript 与 HTML ID 检查已通过；浏览器 WebGL 和实体设备验收仍待完成。120 Hz 是兼容设备的目标，不是实测结果。
 
 ## 项目状态
 

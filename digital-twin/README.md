@@ -2,18 +2,22 @@
 
 This directory contains the evolving A-01 digital workspace and software prototypes. A digital model is not evidence that physical systems have been built, commissioned or validated.
 
-## Current primary build — A-01 v4.11.1
+## Current primary build — A-01 v4.11.2
 
-A-01 v4.11.1 is the current primary build in GitHub main and Wix hosting. It preserves the existing digital twin and loads Three.js r185, OrbitControls and BufferGeometryUtils from this site's Wix Media Manager. A small loader rewrites the module dependencies to Blob URLs, avoiding the blocked jsDelivr import. It closes the contextual drawer on startup, removes the duplicate grab handle and repeated Levels heading, and retains responsive right-side desktop inspectors and mobile bottom sheets.
+A-01 v4.11.2 is the primary repository build in the main branch. It preserves the Three.js r185 module loader and scene foundation from v4.11.1, while separating pointer hover from walk-gaze state, keeping Pointer Lock as an explicit action, using contour-based object highlighting, and placing the inspector on the right on desktop and in a bottom sheet on mobile.
 
-- [Primary HTML build v4.11.1](eva-sphere-a01-v4111-stable-interface.html)
-- [Russian documentation](README_RU_v4111.md) · [Changelog](CHANGELOG_v4111.md) · [Release notes](../releases/v4.11.1/RELEASE-NOTES_RU.md)
-- [Preserved previous primary build v4.11.0](eva-sphere-a01-v411-adaptive-interface.html)
+- [Primary HTML build v4.11.2](eva-sphere-a01-v4112-interaction-hotfix.html)
+- [Russian technical overview](README_RU_v4112.md) · [Changelog](CHANGELOG_v4112.md) · [Release notes](../releases/v4.11.2/RELEASE-NOTES_RU.md)
+- [Technical architecture and browser acceptance plan (RU)](../docs/A01-DIGITAL-TWIN-v4.11.2-TECHNICAL-ARCHITECTURE_RU.md)
+- [Preserved previous build v4.11.1](eva-sphere-a01-v4111-stable-interface.html)
 
-The Three.js r185 source files are included in the GitHub repository under `vendor/three/`; their MIT license is preserved. Static structure and module-import wiring checks passed. Browser/WebGL rendering and acceptance on desktop, iPhone/iPad and Android remain pending; no frame-rate result is claimed. The physical Sphere remains a concept and no equipment control is connected.
-A-01 v4.9.4 is preserved as a historical primary build and is no longer current. It preserves the v4.9.3 Three.js scene, requestAnimationFrame cadence, no-auto-rotation behavior, object-inspection layout, LOD, geometry batching and adaptive pixel ratio. It adds EVA Resource Loop, a local scenario model for water, food, electricity and reserve comparisons. Inputs are illustrative assumptions, not measurements. 120 Hz remains a hardware-dependent target, not a measured result.
+The HTML source passed static checks: 18 inline JavaScript blocks passed Node.js syntax checking and no duplicate IDs were found among 437 IDs. Browser/WebGL rendering and physical-device acceptance remain pending. The 120 Hz value is a target for compatible hardware, not a measured result. The Sphere remains a digital concept; no building telemetry or physical equipment control is connected.
 
-- [Primary HTML build v4.9.4](eva-sphere-a01-v494-resource-loop.html)
+The Three.js r185 source files are also preserved in the repository under vendor/three, with their MIT license. The runtime loader for this published snapshot loads the required modules from the project's Wix Media Manager and rewrites imports to Blob URLs. GitHub and Wix hosting are separate update targets.
+
+A-01 v4.9.4 is preserved as a historical build and is not the current primary version. It preserves the v4.9.3 Three.js scene, requestAnimationFrame cadence, no-auto-rotation behavior, object-inspection layout, LOD, geometry batching and adaptive pixel ratio. It adds EVA Resource Loop, a local scenario model for water, food, electricity and reserve comparisons. Inputs are illustrative assumptions, not measurements. 120 Hz remains a hardware-dependent target, not a measured result.
+
+- [Archived HTML snapshot v4.9.4](eva-sphere-a01-v494-resource-loop.html)
 - [Russian documentation](README_RU_v494.md) · [Changelog](CHANGELOG_v494.md) · [Release notes](../releases/v4.9.4/RELEASE-NOTES_RU.md)
 - [EVA Resource Loop technical note](../docs/A01-RESOURCE-LOOP-DIGITAL-TWIN-v0.1_RU.md)
 - [GitHub analogue and license review](../docs/OPEN-SOURCE-ANALOGUES-REVIEW-v0.1_RU.md)
@@ -29,7 +33,7 @@ The resource model runs locally in the browser. No sensors, live telemetry, buil
 - [Russian documentation](README_RU_v495.md) · [Changelog](CHANGELOG_v495.md) · [Release notes](../releases/v4.9.5/RELEASE-NOTES_RU.md)
 - [PBR / image-based lighting engineering note](../docs/A01-PBR-REFLECTION-RENDERING-v0.1_RU.md)
 
-This parallel preview adds a procedural interior environment prefiltered once with PMREM, tunes environment response on existing PBR materials, and adds an opt-in Bloom pass. It preserves the existing scene and single requestAnimationFrame loop. SSR, SSAO, dynamic cube-camera reflections and extra dynamic shadows are deliberately excluded. Browser/device validation and frame-time measurements are still pending. The v4.9.4 primary build remains unchanged.
+This parallel preview adds a procedural interior environment prefiltered once with PMREM, tunes environment response on existing PBR materials, and adds an opt-in Bloom pass. It preserves the existing scene and single requestAnimationFrame loop. SSR, SSAO, dynamic cube-camera reflections and extra dynamic shadows are deliberately excluded. Browser/device validation and frame-time measurements are still pending. The historical v4.9.4 snapshot remains unchanged; v4.11.2 is the current primary build.
 
 
 

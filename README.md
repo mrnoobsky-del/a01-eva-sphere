@@ -22,6 +22,7 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 - [Open the primary A-01 v4.11.2 digital twin](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
 - [Russian release documentation](digital-twin/README_RU_v4112.md) · [Changelog](digital-twin/CHANGELOG_v4112.md) · [Release notes](releases/v4.11.2/RELEASE-NOTES_RU.md)
+- [Technical architecture and acceptance plan (RU)](docs/A01-DIGITAL-TWIN-v4.11.2-TECHNICAL-ARCHITECTURE_RU.md)
 - [Previous stable build v4.11.1 — preserved](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
 
 The v4.11.2 release combines the self-hosted Three.js r185 loader and startup fixes from v4.11.1 with independent cursor hover and walk-gaze state, separate Pointer Lock, contour-based object highlighting, and a right-side desktop inspector with a mobile bottom sheet.
@@ -111,18 +112,18 @@ MODNET separates four assets: the module, the dock slot, the transport carrier a
 
 SnowFlow is a pre-design concept. No physical pavement system is claimed to be built, calculated, commissioned or tested.
 
-## Current primary digital twin build
+## Archived digital-twin and performance resources
 
 **Performance programme:** [A-01 performance notes](performance/README.md) · [Browser baseline recorder](performance/baseline-recorder.js) · [Benchmark report template](performance/BENCHMARK-REPORT-TEMPLATE_RU.md)
 
-- **A-01 v4.9.4 — current primary digital twin:** [Open the primary HTML build](digital-twin/eva-sphere-a01-v494-resource-loop.html)
+- **Archived A-01 v4.9.4 snapshot (not primary):** [Open the historical HTML build](digital-twin/eva-sphere-a01-v494-resource-loop.html)
 - [v4.9.4 Russian documentation](digital-twin/README_RU_v494.md) · [Changelog](digital-twin/CHANGELOG_v494.md) · [Release notes](releases/v4.9.4/RELEASE-NOTES_RU.md)
 - [EVA Resource Loop — scenario resource-balance model](docs/A01-RESOURCE-LOOP-DIGITAL-TWIN-v0.1_RU.md)
 - [GitHub analogue and license review](docs/OPEN-SOURCE-ANALOGUES-REVIEW-v0.1_RU.md)
-- [Preserved v4.9.3 primary snapshot](digital-twin/eva-sphere-a01-v493-120hz-unobstructed-study.html)
+- [Preserved v4.9.3 scene snapshot](digital-twin/eva-sphere-a01-v493-120hz-unobstructed-study.html)
 - [Preserved earlier v4.9.0 build](digital-twin/eva-sphere-a01-v490-wix-preview.html)
 
-v4.9.4 retains the existing Three.js scene and adds EVA Resource Loop, a local illustrative scenario model for water, food, electricity and reserve comparisons. It is not connected to sensors, telemetry or building controls. Scenario inputs are not measured or calibrated. 120 Hz remains a target for compatible hardware, not a verified frame-rate result. The physical Sphere remains a concept, not a built facility. GitHub publication does not automatically deploy to Wix or uCoz; each destination is updated separately.
+The historical v4.9.4 snapshot retains the earlier Three.js scene and adds EVA Resource Loop, a local illustrative scenario model for water, food, electricity and reserve comparisons. It is not the current primary build. It is not connected to sensors, telemetry or building controls. Scenario inputs are not measured or calibrated. 120 Hz remains a target for compatible hardware, not a verified frame-rate result. The physical Sphere remains a concept, not a built facility. GitHub publication does not automatically deploy to Wix or uCoz; each destination is updated separately.
 
 
 ## Founder
