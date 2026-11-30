@@ -18,11 +18,12 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 **Languages:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
-## Primary digital build — A-01 v4.11.2
+## Primary digital build — A-01 v4.11.3
 
-- [Open the primary A-01 v4.11.2 digital twin](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
-- [Russian release documentation](digital-twin/README_RU_v4112.md) · [Changelog](digital-twin/CHANGELOG_v4112.md) · [Release notes](releases/v4.11.2/RELEASE-NOTES_RU.md)
-- [Technical architecture and acceptance plan (RU)](docs/A01-DIGITAL-TWIN-v4.11.2-TECHNICAL-ARCHITECTURE_RU.md)
+- [Primary A-01 v4.11.3 digital twin](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
+- [Russian release overview](digital-twin/README_RU_v4113.md) · [Changelog](digital-twin/CHANGELOG_v4113.md) · [Release notes](releases/v4.11.3/RELEASE-NOTES_RU.md)
+- [Eva Welcome specification](docs/A01-WELCOME-GUIDED-EXPERIENCE-v0.1_RU.md)
+- [Previous v4.11.2 — preserved](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
 - [Previous stable build v4.11.1 — preserved](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
 
 The v4.11.2 release combines the self-hosted Three.js r185 loader and startup fixes from v4.11.1 with independent cursor hover and walk-gaze state, separate Pointer Lock, contour-based object highlighting, and a right-side desktop inspector with a mobile bottom sheet.

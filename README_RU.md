@@ -18,10 +18,12 @@ A-01 — открытая история развития долгосрочно
 
 **Языки:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
-## Актуальная цифровая сборка — A-01 v4.11.2
+## Актуальная цифровая сборка — A-01 v4.11.3
 
-- [Открыть цифровой двойник v4.11.2](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
-- [Техническое описание](digital-twin/README_RU_v4112.md) · [История изменений](digital-twin/CHANGELOG_v4112.md) · [Release notes](releases/v4.11.2/RELEASE-NOTES_RU.md) · [Архитектура и план приёмки](docs/A01-DIGITAL-TWIN-v4.11.2-TECHNICAL-ARCHITECTURE_RU.md)
+- [Открыть цифровой двойник v4.11.3](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
+- [Описание выпуска](digital-twin/README_RU_v4113.md) · [Changelog](digital-twin/CHANGELOG_v4113.md) · [Release notes](releases/v4.11.3/RELEASE-NOTES_RU.md)
+- [Спецификация Eva Welcome](docs/A01-WELCOME-GUIDED-EXPERIENCE-v0.1_RU.md)
+- [Предыдущая v4.11.2 — сохранена](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
 - [Предыдущая стабильная сборка v4.11.1 — сохранена](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
 
 v4.11.2 объединяет автономный загрузчик Three.js r185 из v4.11.1 с исправлениями курсорного наведения, Pointer Lock, контурной подсветки и адаптивного размещения панелей. Статические проверки выполнены; браузерный WebGL и физические устройства ещё требуют приёмки.

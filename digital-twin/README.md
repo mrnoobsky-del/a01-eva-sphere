@@ -2,16 +2,17 @@
 
 This directory contains the evolving A-01 digital workspace and software prototypes. A digital model is not evidence that physical systems have been built, commissioned or validated.
 
-## Current primary build — A-01 v4.11.2
+## Current primary build — A-01 v4.11.3
 
 A-01 v4.11.2 is the primary repository build in the main branch. It preserves the Three.js r185 module loader and scene foundation from v4.11.1, while separating pointer hover from walk-gaze state, keeping Pointer Lock as an explicit action, using contour-based object highlighting, and placing the inspector on the right on desktop and in a bottom sheet on mobile.
 
-- [Primary HTML build v4.11.2](eva-sphere-a01-v4112-interaction-hotfix.html)
-- [Russian technical overview](README_RU_v4112.md) · [Changelog](CHANGELOG_v4112.md) · [Release notes](../releases/v4.11.2/RELEASE-NOTES_RU.md)
-- [Technical architecture and browser acceptance plan (RU)](../docs/A01-DIGITAL-TWIN-v4.11.2-TECHNICAL-ARCHITECTURE_RU.md)
+- [Primary HTML build v4.11.3](eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
+- [Russian release overview](README_RU_v4113.md) · [Changelog](CHANGELOG_v4113.md) · [Release notes](../releases/v4.11.3/RELEASE-NOTES_RU.md)
+- [Eva Welcome specification and acceptance plan (RU)](../docs/A01-WELCOME-GUIDED-EXPERIENCE-v0.1_RU.md)
+- [Previous v4.11.2 — preserved](eva-sphere-a01-v4112-interaction-hotfix.html)
 - [Preserved previous build v4.11.1](eva-sphere-a01-v4111-stable-interface.html)
 
-The HTML source passed static checks: 18 inline JavaScript blocks passed Node.js syntax checking and no duplicate IDs were found among 437 IDs. Browser/WebGL rendering and physical-device acceptance remain pending. The 120 Hz value is a target for compatible hardware, not a measured result. The Sphere remains a digital concept; no building telemetry or physical equipment control is connected.
+The HTML source passed static checks: 19 inline JavaScript blocks passed Node.js syntax checking and no duplicate IDs were found among 450 IDs. Browser/WebGL rendering and physical-device acceptance remain pending. The 120 Hz value is a target for compatible hardware, not a measured result. The Sphere remains a digital concept; no building telemetry or physical equipment control is connected.
 
 The Three.js r185 source files are also preserved in the repository under vendor/three, with their MIT license. The runtime loader for this published snapshot loads the required modules from the project's Wix Media Manager and rewrites imports to Blob URLs. GitHub and Wix hosting are separate update targets.
 
