@@ -26,9 +26,9 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 - [Previous v4.11.2 — preserved](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
 - [Previous stable build v4.11.1 — preserved](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
 
-The v4.11.2 release combines the self-hosted Three.js r185 loader and startup fixes from v4.11.1 with independent cursor hover and walk-gaze state, separate Pointer Lock, contour-based object highlighting, and a right-side desktop inspector with a mobile bottom sheet.
+A-01 v4.11.3 is the current primary digital twin. It preserves the v4.11.2 Three.js r185 scene and interaction improvements and adds an optional five-step Eva welcome after the existing cinematic intro. Visitors can skip it at any time or choose an initial destination on L01–L04. The latest source correction keeps the cinematic intro above the welcome overlay (intro z-index 56; welcome z-index 50) and bounds the scene-bridge readiness wait to 100 retries at 180 ms intervals.
 
-Static metadata, loader, interaction-marker and JavaScript syntax checks passed. Browser/WebGL and physical-device acceptance tests remain outstanding; no FPS result is claimed. The Sphere remains a digital concept, not a deployed physical facility.
+Static checks: 19 inline JavaScript blocks passed Node.js syntax checking; 450 HTML IDs contain no duplicates. Browser/WebGL and physical-device acceptance remain outstanding; no FPS result is claimed. The Sphere remains a digital concept, not a deployed physical facility.
 ## Project status
 
 A-01 is a developing concept and digital-twin project. Some interface elements and documentation prototypes exist as software; the physical complex and its infrastructure are not represented as built or operational.

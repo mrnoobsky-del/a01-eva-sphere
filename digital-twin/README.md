@@ -4,7 +4,7 @@ This directory contains the evolving A-01 digital workspace and software prototy
 
 ## Current primary build — A-01 v4.11.3
 
-A-01 v4.11.2 is the primary repository build in the main branch. It preserves the Three.js r185 module loader and scene foundation from v4.11.1, while separating pointer hover from walk-gaze state, keeping Pointer Lock as an explicit action, using contour-based object highlighting, and placing the inspector on the right on desktop and in a bottom sheet on mobile.
+A-01 v4.11.3 is the primary repository build in the main branch. It preserves the v4.11.2 Three.js r185 scene, independent cursor-hover and walk-gaze state, explicit Pointer Lock, contour-based highlighting, desktop right-side inspector and mobile bottom sheet. It adds an optional five-step Eva welcome after the existing cinematic intro, with skip/Escape, progress, and destination selection for L01–L04. The latest correction sets the welcome layer to z-index 50 and the cinematic intro to z-index 56; destination selection waits for the scene bridge for at most 100 retries at 180 ms intervals.
 
 - [Primary HTML build v4.11.3](eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
 - [Russian release overview](README_RU_v4113.md) · [Changelog](CHANGELOG_v4113.md) · [Release notes](../releases/v4.11.3/RELEASE-NOTES_RU.md)

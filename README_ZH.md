@@ -13,13 +13,16 @@ A-01 是一个长期愿景的公开项目记录：探索以人为中心的韧性
 
 **语言：** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
-## A-01 数字孪生 — v4.11.2
+## A-01 数字孪生 — v4.11.3
 
-- [打开 v4.11.2 数字孪生](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
-- [俄文技术说明](digital-twin/README_RU_v4112.md) · [变更记录](digital-twin/CHANGELOG_v4112.md) · [俄文架构与验收计划](docs/A01-DIGITAL-TWIN-v4.11.2-TECHNICAL-ARCHITECTURE_RU.md)
-- [保留的上一稳定版本 v4.11.1](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
+- [打开 v4.11.3 数字孪生](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
+- [俄文版本说明](digital-twin/README_RU_v4113.md) · [变更记录](digital-twin/CHANGELOG_v4113.md) · [发布说明](releases/v4.11.3/RELEASE-NOTES_RU.md)
+- [Eva Welcome 功能规格与验收计划](docs/A01-WELCOME-GUIDED-EXPERIENCE-v0.1_RU.md)
+- [保留的上一版本 v4.11.2](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
 
-v4.11.2 是 GitHub main 分支中的当前主要数字孪生版本。它保留 Three.js r185 加载器，修复鼠标悬停与视线目标状态、独立 Pointer Lock、对象轮廓高亮，并在桌面端使用右侧检查面板、在手机端使用底部抽屉。关闭对象详情后会恢复先前的相机视角。静态 JavaScript 与 HTML ID 检查已通过；浏览器 WebGL 和实体设备验收仍待完成。120 Hz 是兼容设备的目标，不是实测结果。
+v4.11.3 保留 v4.11.2 的 Three.js r185 场景、交互修复和自适应面板，并加入五步 Eva Welcome 引导流程。它在原有电影式开场之后显示，可随时跳过，并允许访客选择 L01–L04 的初始探索楼层。最新修正确保电影式开场位于欢迎层之上（z-index 56 对 50），并将 3D 桥接就绪等待限制为最多 100 次、每次间隔 180 毫秒。
+
+静态检查：19 个内嵌 JavaScript 代码块通过 Node.js 语法检查；450 个 HTML ID 无重复。浏览器 WebGL 与真实设备验收仍待完成。120 Hz 是目标，不是实测结果。
 
 ## 项目状态
 

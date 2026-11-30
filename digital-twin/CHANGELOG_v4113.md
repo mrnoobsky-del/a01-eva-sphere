@@ -15,3 +15,9 @@
 - 19 встроенных JavaScript-блоков прошли node --check.
 - 450 HTML ID без дубликатов.
 - Проверка WebGL и физических устройств остаётся обязательной.
+
+### Fixed — technical correction
+- Уточнён порядок слоёв: cinematic intro z-index 56, Eva Welcome z-index 50.
+- Ожидание готовности `EVA_SPHERE.setLevel(level)` ограничено 100 повторами по 180 мс; бесконечный retry устранён.
+- Синхронизированы title и `a01-interface-version` с v4.11.3.
+- Исправление опубликовано в [коммите d256ef8](https://github.com/mrnoobsky-del/a01-eva-sphere/commit/d256ef8ad29da34bfd9f06d6189bbc5bce290c23).
