@@ -38,17 +38,18 @@ button:hover{transform:translateY(-1px);background:#fff}button.active{background
 </head>
 <body>
 <div id="scene"></div>
-<div id="loading"><div class="loadcard"><b>EVA SPHERE · RETAIL CAMPUS</b><span>Подготовка цифрового макета…</span></div></div>
+<div id="loading"><div class="loadcard"><b>EVA SPHERE · URBAN FUTURE</b><span>Подготовка цифрового макета…</span></div></div>
 <div class="topbar">
- <div class="brand"><div class="mark">E</div><div><strong>EVA SPHERE</strong><small>URBAN COMFORT · DIGITAL TWIN 0.2</small></div></div>
+ <div class="brand"><div class="mark">E</div><div><strong>EVA SPHERE</strong><small>URBAN FUTURE · DIGITAL TWIN 0.3</small></div></div>
  <div class="top-actions">
+  <button class="mode active" id="campusMode">Кампус</button><button class="mode" id="yardMode">Двор</button><button class="mode" id="arenaMode">Стадион</button>
   <button id="simBtn" class="active">Симуляция</button>
   <button id="dayBtn">День / ночь</button>
   <button id="resetBtn" data-hide-mobile="1">Обзор</button>
  </div>
 </div>
 <aside class="panel">
- <div class="eyebrow">Campus operations · live scenario</div>
+ <div class="eyebrow" id="panelEyebrow">Urban Future · live scenario</div>
  <h2 id="selectedTitle">Рабочий кампус</h2>
  <p id="selectedDesc">Нажмите на объект, чтобы открыть его карточку. Перетаскивайте сцену для обзора, колесо мыши — масштаб.</p>
  <div class="metrics">
