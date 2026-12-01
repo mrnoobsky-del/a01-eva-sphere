@@ -97,6 +97,20 @@ SnowFlow — предпроектная концепция. Она не озна
 
 EVA Sphere Park — концепция модульной крытой и частично закрытой парковки. Первый вариант для сравнения — Park Shelter с защитой от ветрового заноса без постоянного отопления всего объёма. Физический пилот, расчёты, разрешения и коммерческая эффективность не подтверждены.
 
+### EVA Sphere Retail Campus — расширение v0.2
+
+Теперь рассматривается не только парковка, но и вся территория гипермаркета: защищённые парковочные секции, главная пешеходная галерея, центральная площадь Retail Commons, лавочки, столы, озеленение, кафе/сезонные активности, Smart Sky и эксплуатация.
+
+- [PARK-00 — Product Brief v0.2](docs/A01-PARK-00-EVA-SPHERE-PARK-PRODUCT-BRIEF-v0.2_RU.md)
+- [PARK-01 — Design Basis v0.2](docs/A01-PARK-01-DESIGN-BASIS-v0.2_RU.md)
+- [PARK-02 — Requirements v0.2](docs/A01-PARK-02-REQUIREMENTS-v0.2_RU.csv)
+- [PARK-03 — Risk Register v0.2](docs/A01-PARK-03-RISK-REGISTER-v0.2_RU.csv)
+- [PARK-04 — Validation Plan v0.2](docs/A01-PARK-04-VALIDATION-PLAN-v0.2_RU.md)
+- [PARK-05 — Retail Campus Masterplan](docs/A01-PARK-05-RETAIL-CAMPUS-MASTERPLAN-v0.2_RU.md)
+- [PARK-06 — Retail Commons Experience](docs/A01-PARK-06-RETAIL-COMMONS-EXPERIENCE-v0.2_RU.md)
+
+Retail Commons предусматривает места отдыха и прогулки без обязательной покупки; юридический режим и часы доступа на частной территории определяет собственник и оператор.
+
 ## Основная цифровая сборка
 
 - [A-01 v4.11.2 — основная версия цифрового двойника](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
