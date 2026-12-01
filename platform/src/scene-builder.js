@@ -26,6 +26,32 @@ function vector3(value, fallback, label) {
   return result;
 }
 
+function validateGeometry(geometry, id = "object") {
+  const args = geometry.args ?? [];
+  if (!Array.isArray(args) || args.some(value => !Number.isFinite(value))) {
+    throw new TypeError("Geometry args for " + id + " must be finite numbers");
+  }
+  const limits = {
+    box: { count: 3, min: 0.001, max: 10000 },
+    sphere: { count: 3, min: 0.001, max: 10000 },
+    cylinder: { count: 4, min: 0.001, max: 10000 },
+    cone: { count: 3, min: 0.001, max: 10000 },
+    torus: { count: 4, min: 0.001, max: 10000 }
+  }[geometry.type];
+  if (args.length > limits.count) throw new RangeError("Too many geometry args for " + id);
+  if (args.some(value => value < limits.min || value > limits.max)) {
+    throw new RangeError("Geometry args for " + id + " are outside supported bounds");
+  }
+  const segmentIndexes = geometry.type === "sphere" ? [1, 2]
+    : geometry.type === "cylinder" || geometry.type === "cone" ? [3]
+    : geometry.type === "torus" ? [2, 3] : [];
+  for (const index of segmentIndexes) {
+    if (args[index] !== undefined && (!Number.isInteger(args[index]) || args[index] < 3 || args[index] > 128)) {
+      throw new RangeError("Geometry segment counts must be integers between 3 and 128");
+    }
+  }
+}
+
 function validateMaterial(material = {}) {
   const result = { ...DEFAULT_MATERIAL, ...material };
   if (typeof result.color !== "string" && typeof result.color !== "number") {
@@ -57,6 +83,7 @@ export function validateSceneConfig(config) {
     if (!Object.hasOwn(GEOMETRIES, item.geometry?.type)) {
       throw new RangeError("Unsupported geometry type for " + item.id);
     }
+    validateGeometry(item.geometry, item.id);
     vector3(item.transform?.position, [0, 0, 0], "transform.position");
     vector3(item.transform?.rotation, [0, 0, 0], "transform.rotation");
     vector3(item.transform?.scale, [1, 1, 1], "transform.scale");
@@ -81,6 +108,7 @@ export class SceneBuilder {
     if (typeof item.id !== "string" || !item.id.trim()) throw new TypeError("Object id is required");
     if (this.objects.has(item.id)) throw new Error("Object id already exists: " + item.id);
     if (!Object.hasOwn(GEOMETRIES, item.geometry?.type)) throw new RangeError("Unsupported geometry type");
+    validateGeometry(item.geometry, item.id);
     const position = vector3(item.transform?.position, [0, 0, 0], "transform.position");
     const rotation = vector3(item.transform?.rotation, [0, 0, 0], "transform.rotation");
     const scale = vector3(item.transform?.scale, [1, 1, 1], "transform.scale");
@@ -104,6 +132,9 @@ export class SceneBuilder {
     this._assertActive();
     const entry = this.objects.get(id);
     if (!entry) throw new Error("Unknown scene object: " + id);
+    if (patch.geometry && JSON.stringify(patch.geometry) !== JSON.stringify(entry.config.geometry)) {
+      throw new Error("Geometry changes require removeObject() followed by addObject()");
+    }
     const next = { ...entry.config, ...patch, id };
     next.transform = { ...entry.config.transform, ...(patch.transform || {}) };
     next.material = { ...entry.config.material, ...(patch.material || {}) };
