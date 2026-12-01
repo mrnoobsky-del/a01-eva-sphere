@@ -32,6 +32,8 @@ A-01 — открытая история развития долгосрочно
 
 ## Универсальная 3D-платформа A-01
 
+- [Детальная 3D-сцена Eva Mobility](platform/mobility.html) — пассажирский салон, пространство для ног, посадка и системы.
+- [Документация Eva Mobility v1.0](docs/EVA-MOBILITY-v1.0_RU.md)
 - [Визуальный Scene Builder](platform/builder.html) — отдельный редактор сцен.
 - [Eva Infrastructure — интерактивный 3D-кампус](platform/infrastructure.html) — пять концептуальных объектов в общей среде.
 - [Философия Eva Infrastructure](docs/EVA-INFRASTRUCTURE-PHILOSOPHY-v1.0_RU.md) — принципы и системная архитектура.
