@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf1f4">
+  <meta name="description" content="Eva Infrastructure — интерактивный 3D-макет автономной инфраструктуры Сферы Евы.">
+  <title>Eva Infrastructure — A-01 Engineering Lab</title>
+</head>
+<body>
+  <main class="infra-shell">
+    <header class="infra-topbar">
+      <a class="infra-brand" href="./" aria-label="A-01 Engineering Lab">
+        <span class="infra-mark">A</span>
+        <span><strong>A-01</strong><small>EVA INFRASTRUCTURE</small></span>
+      </a>
+      <div class="infra-status"><i></i> CONCEPT / DIGITAL PROTOTYPE</div>
+      <div class="infra-actions">
+        <a href="./builder.html">Scene Builder</a>
+        <button id="infra-reset" type="button" aria-label="Сбросить камеру">↺</button>
+      </div>
+    </header>
+    <section class="infra-workspace">
+      <div id="infra-viewport" class="infra-viewport">
+        <div class="infra-caption"><span>SCENE 002 · CAMPUS</span><strong>Инфраструктура, которая подстраивается под человека</strong></div>
+        <div class="infra-hint" id="infra-hint">Выберите объект на территории или в панели ниже</div>
+        <aside class="infra-panel" id="infra-panel" aria-live="polite">
+          <button id="infra-close" type="button" aria-label="Закрыть панель">×</button>
+          <span class="infra-eyebrow" id="infra-type">EVA INFRASTRUCTURE</span>
+          <h1 id="infra-title">Единая инфраструктура</h1>
+          <p id="infra-description">Транспорт, энергетика, сервисные станции и жилые модули объединены в одну систему.</p>
+          <div class="infra-meta"><span>MATURITY</span><strong id="infra-maturity">DIGITAL PROTOTYPE</strong></div>
+        </aside>
+        <div class="infra-footer"><span>THREE.JS R185</span><span>ORBIT · SELECT · INSPECT</span></div>
+      </div>
+      <nav class="infra-nav" aria-label="Объекты инфраструктуры">
+        <button class="infra-chip active" data-id="campus" type="button">Обзор</button>
+        <button class="infra-chip" data-id="mobility" type="button">01 · Mobility</button>
+        <button class="infra-chip" data-id="shuttle" type="button">02 · Shuttle</button>
+        <button class="infra-chip" data-id="hub" type="button">03 · Hub</button>
+        <button class="infra-chip" data-id="energy" type="button">04 · Energy</button>
+        <button class="infra-chip" data-id="habitat" type="button">05 · Habitat</button>
+      </nav>
+    </section>
+    <footer class="infra-bottom"><span>EVA INFRASTRUCTURE v1.0</span><span>CONCEPTUAL DIGITAL TWIN · NOT AN ENGINEERING MODEL</span></footer>
+  </main>
+  <script type="module" src="/demo/infrastructure.js"></script>
+</body>
+</html>
