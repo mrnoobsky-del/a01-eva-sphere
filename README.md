@@ -113,6 +113,16 @@ MODNET separates four assets: the module, the dock slot, the transport carrier a
 
 SnowFlow is a pre-design concept. No physical pavement system is claimed to be built, calculated, commissioned or tested.
 
+## EVA Sphere Retail Campus — v0.2 concept
+
+The retail-site concept now includes protected parking, a pedestrian promenade, a central resting square, landscape, seasonal services and the climate-responsive Smart Sky system.
+
+- [Russian product brief v0.2](docs/A01-PARK-00-EVA-SPHERE-PARK-PRODUCT-BRIEF-v0.2_RU.md)
+- [Retail Campus masterplan](docs/A01-PARK-05-RETAIL-CAMPUS-MASTERPLAN-v0.2_RU.md)
+- [Retail Commons visitor experience](docs/A01-PARK-06-RETAIL-COMMONS-EXPERIENCE-v0.2_RU.md)
+
+The concept is a pre-design study. It does not claim a built, approved or validated project.
+
 ## Archived digital-twin and performance resources
 
 **Performance programme:** [A-01 performance notes](performance/README.md) · [Browser baseline recorder](performance/baseline-recorder.js) · [Benchmark report template](performance/BENCHMARK-REPORT-TEMPLATE_RU.md)
