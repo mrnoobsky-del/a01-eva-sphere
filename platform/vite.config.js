@@ -7,6 +7,14 @@ export default defineConfig({
   build: {
     target: "es2022",
     outDir: "dist",
-    emptyOutDir: true
+    emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "three-core": ["three"],
+          "three-controls": ["three/addons/controls/OrbitControls.js"]
+        }
+      }
+    }
   }
 });
