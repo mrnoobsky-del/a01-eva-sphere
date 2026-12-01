@@ -19,7 +19,7 @@ const platform = new A01Platform({
 });
 
 // If Controls is supplied, it is constructed with (camera, renderer.domElement, controlsOptions).
-// The platform calls controls.update() on each animation frame and controls.dispose() on teardown.
+// The platform applies controlsOptions to the created controls object, calls controls.update() on each animation frame and controls.dispose() on teardown.
 
 platform.start();
 ```
