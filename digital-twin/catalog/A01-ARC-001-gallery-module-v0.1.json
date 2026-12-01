@@ -1,0 +1,134 @@
+{
+  "product_code": "A01-ARC-001",
+  "name": "EVA Walk / Gallery Module",
+  "revision": "0.1",
+  "maturity": "CONCEPT",
+  "units": "m",
+  "illustrative_only": true,
+  "geometry": {
+    "clear_width_m": null,
+    "frame_spacing_m": null,
+    "clear_height_m": null,
+    "module_length_m": null,
+    "roof_slope_percent": null,
+    "roof_overhang_m": null,
+    "support_grid": null
+  },
+  "variants": [
+    {
+      "id": "G0",
+      "name": "Open gallery",
+      "components": [
+        "primary_frame",
+        "roof_cassettes",
+        "rainwater_drainage",
+        "lighting"
+      ],
+      "side_screens": false
+    },
+    {
+      "id": "G1",
+      "name": "Locally wind-protected gallery",
+      "components": [
+        "primary_frame",
+        "roof_cassettes",
+        "rainwater_drainage",
+        "lighting",
+        "selective_wind_screens"
+      ],
+      "side_screens": true
+    },
+    {
+      "id": "G2",
+      "name": "Partially enclosed climate gallery",
+      "components": [
+        "primary_frame",
+        "roof_cassettes",
+        "drainage",
+        "lighting",
+        "enclosure",
+        "ventilation"
+      ],
+      "requires_separate_engineering": true
+    },
+    {
+      "id": "G3",
+      "name": "Gallery-to-building or dome connection",
+      "components": [
+        "primary_frame",
+        "transition_joint",
+        "weather_seals",
+        "drainage",
+        "lighting"
+      ],
+      "requires_interface_design": true
+    }
+  ],
+  "subassemblies": [
+    {
+      "code": "A01-STR-001",
+      "name": "Опорная колонна",
+      "quantity": null,
+      "design_status": "TBD"
+    },
+    {
+      "code": "A01-STR-002",
+      "name": "Балка/ферма пролёта",
+      "quantity": null,
+      "design_status": "TBD"
+    },
+    {
+      "code": "A01-ENV-001",
+      "name": "Кровельная кассета",
+      "quantity": null,
+      "design_status": "TBD"
+    },
+    {
+      "code": "A01-ENV-002",
+      "name": "Фасадная/ветрозащитная панель",
+      "quantity": null,
+      "optional": true,
+      "design_status": "TBD"
+    },
+    {
+      "code": "A01-ARC-DRAIN-001",
+      "name": "Водоотводящий узел",
+      "quantity": null,
+      "design_status": "TBD"
+    },
+    {
+      "code": "A01-SKY-LIGHT-001",
+      "name": "Модуль освещения Smart Sky",
+      "quantity": null,
+      "design_status": "TBD"
+    }
+  ],
+  "engineering_inputs_required": [
+    "site_survey",
+    "geotechnical_report",
+    "local_climate_design_actions",
+    "utility_survey",
+    "pedestrian_flow_study",
+    "fire_access_and_egress",
+    "accessibility_requirements",
+    "snow_and_ice_maintenance_plan",
+    "owner_approval",
+    "capex_opex_constraints"
+  ],
+  "rfq_gate": [
+    "site_confirmed",
+    "geometry_and_drawings_approved",
+    "structural_calculations_complete",
+    "materials_and_tolerances_defined",
+    "BOM_BOQ_complete",
+    "acceptance_criteria_defined",
+    "logistics_and_installation_reviewed",
+    "funding_confirmed"
+  ],
+  "warnings": [
+    "Not construction documentation",
+    "No structural sizing or load values supplied",
+    "No prices or approved suppliers supplied",
+    "Do not issue for procurement before engineering and project approval"
+  ]
+}
