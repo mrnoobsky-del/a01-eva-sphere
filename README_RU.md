@@ -33,8 +33,20 @@ A-01 — открытая история развития долгосрочно
 ## Универсальная 3D-платформа A-01
 
 - [Визуальный Scene Builder](platform/builder.html) — отдельный редактор сцен.
+- [Eva Infrastructure — интерактивный 3D-кампус](platform/infrastructure.html) — пять концептуальных объектов в общей среде.
+- [Философия Eva Infrastructure](docs/EVA-INFRASTRUCTURE-PHILOSOPHY-v1.0_RU.md) — принципы и системная архитектура.
 - [Исходный код платформы и документация](platform/README_RU.md)
 - [Формат сцен и API](platform/docs/SCENE_BUILDER_RU.md)
+
+
+## Eva Infrastructure — философия и 3D-сцена v1.0
+
+- [Философия автономной инфраструктуры](docs/EVA-INFRASTRUCTURE-PHILOSOPHY-v1.0_RU.md)
+- [Спецификация 3D-выпуска](docs/SCENES-EVA-INFRASTRUCTURE-v1.0_RU.md)
+- [Открыть 3D-сцену кампуса](platform/infrastructure.html)
+- [Платформа и инструкции по запуску](platform/README_RU.md)
+
+В цифровом кампусе представлены концептуальные макеты Eva Mobility, Eva Shuttle, Eva Hub, Eva Energy и Eva Habitat. Это процедурные 3D-прототипы, а не инженерные CAD-модели или физически построенные объекты.
 
 ## Актуальная цифровая сборка — A-01 v4.11.3
 
