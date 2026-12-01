@@ -210,3 +210,4 @@ v0.2 expands Park from a protected car park into a complete retail territory: mo
 - [A01-PARK-04 — план моделирования и испытаний](A01-PARK-04-VALIDATION-PLAN-v0.1_RU.md)
 
 EVA Sphere Park — отдельное прикладное семейство A-01: защита частного и коммерческого транспорта от осадков с модульной архитектурой A/B/C. Оно дополняет SnowFlow, но не заменяет его.
+- [PARK-07 — App Orders & Queue-Free Visit Experience](A01-PARK-07-ORDER-AND-QUEUE-FREE-EXPERIENCE-v0.1_RU.md)
