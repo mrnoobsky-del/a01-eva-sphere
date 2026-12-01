@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf1f4">
+  <meta name="description" content="A-01 3D Platform — независимая демонстрационная сцена универсального 3D-ядра.">
+  <title>A-01 3D Platform — Demo Lab</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="A-01 3D Platform">
+        <span class="brand-mark">A</span>
+        <span><strong>A-01</strong><small>3D PLATFORM</small></span>
+      </a>
+      <div class="topbar-status"><span class="status-dot"></span> DEMO ENVIRONMENT</div>
+      <button class="icon-button" id="reset-view" type="button" aria-label="Сбросить камеру" title="Сбросить камеру">↺</button>
+    </header>
+    <section class="workspace" aria-label="Интерактивная 3D-сцена">
+      <div id="viewport" class="viewport">
+        <div class="scene-caption"><span>SCENE 001</span><strong>Engineering Lab</strong></div>
+        <div class="hint" id="hint">Выберите объект, чтобы изучить его</div>
+        <aside class="object-panel" id="object-panel" aria-live="polite">
+          <button class="panel-close" id="close-panel" type="button" aria-label="Закрыть панель">×</button>
+          <span class="eyebrow" id="object-type">PLATFORM MODULE</span>
+          <h1 id="object-title">Инженерная лаборатория</h1>
+          <p id="object-description">Самостоятельная тестовая сцена. Выберите один из модулей в пространстве.</p>
+          <div class="panel-meta"><span>INTERACTION</span><strong id="object-state">READY</strong></div>
+        </aside>
+        <div class="scene-footer"><span>THREE.JS R185</span><span>ORBIT · SELECT · INSPECT</span></div>
+      </div>
+      <nav class="module-strip" aria-label="Быстрый выбор модулей">
+        <button class="module-chip active" data-target="all" type="button"><span class="chip-dot"></span>Обзор</button>
+        <button class="module-chip" data-target="sphere" type="button">01 <span>Архитектура</span></button>
+        <button class="module-chip" data-target="vtol" type="button">02 <span>Транспорт</span></button>
+        <button class="module-chip" data-target="energy" type="button">03 <span>Энергетика</span></button>
+      </nav>
+    </section>
+    <footer class="app-footer"><span>A-01 3D PLATFORM · v0.1.0</span><span>INDEPENDENT SCENE PROTOTYPE</span></footer>
+  </main>
+  <script type="module" src="/demo/main.js"></script>
+</body>
+</html>
