@@ -30,6 +30,12 @@ A-01 — открытая история развития долгосрочно
 
 **Языки:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
+## Универсальная 3D-платформа A-01
+
+- [Визуальный Scene Builder](platform/builder.html) — отдельный редактор сцен.
+- [Исходный код платформы и документация](platform/README_RU.md)
+- [Формат сцен и API](platform/docs/SCENE_BUILDER_RU.md)
+
 ## Актуальная цифровая сборка — A-01 v4.11.3
 
 - [Открыть цифровой двойник v4.11.3](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
