@@ -1,6 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-:root{font-family:Manrope,Arial,sans-serif;color:#17212b;background:#edf1f4;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#17212b;background:#edf1f4;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;overflow:hidden}
 button{font:inherit}
@@ -10,7 +8,7 @@ button{font:inherit}
 .brand-mark{width:35px;height:35px;border:1px solid #263744;border-radius:11px;display:grid;place-items:center;font-size:20px;font-weight:800}
 .brand strong,.brand small{display:block;line-height:1.15}
 .brand strong{font-size:13px;letter-spacing:.12em}
-.brand small,.topbar-status,.app-footer,.scene-caption span,.scene-footer,.eyebrow,.panel-meta{font-family:"DM Mono",monospace;letter-spacing:.1em}
+.brand small,.topbar-status,.app-footer,.scene-caption span,.scene-footer,.eyebrow,.panel-meta{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em}
 .brand small{font-size:9px;color:#75828d;margin-top:4px}
 .topbar-status{font-size:10px;color:#687680;display:flex;align-items:center;gap:9px}
 .status-dot{width:7px;height:7px;background:#50a98b;border-radius:50%;box-shadow:0 0 0 4px rgba(80,169,139,.12)}
