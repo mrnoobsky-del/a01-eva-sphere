@@ -242,3 +242,10 @@ EVA Sphere Park — отдельное прикладное семейство A
 - [Интерактивный цифровой двойник](../digital-twin/campus/index.html)
 - [Конфигурация типологий JSON](../digital-twin/campus/urban-comfort-typologies.json)
 
+
+## Industrial Catalog — Gallery Module
+
+- [CAT-01 — EVA Walk Gallery Module A01-ARC-001](A01-CAT-01-EVA-WALK-GALLERY-MODULE-v0.1_RU.md)
+- [Параметрическая конфигурация JSON](../digital-twin/catalog/A01-ARC-001-gallery-module-v0.1.json)
+
+Все геометрические значения и количества пока TBD. Документ — концептуальный brief, не рабочая документация и не RFQ.
