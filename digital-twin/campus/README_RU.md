@@ -66,3 +66,12 @@ Three.js r185 используется из локального каталог�
 - [DEV-03 — партнёрская программа](../../docs/A01-DEV-03-PARTNERSHIP-PROGRAM-v0.1_RU.md)
 - [DEV-04 — первая физическая Сфера](../../docs/A01-DEV-04-FIRST-PHYSICAL-EVA-SPHERE-v0.1_RU.md)
 - [DEV-05 — публичная кампания](../../docs/A01-DEV-05-PUBLIC-CAMPAIGN-AND-REPORTING-v0.1_RU.md)
+
+
+## EVA Walk Gallery Module A01-ARC-001
+
+Создан отдельный продуктовый brief и параметрическая запись изделия:
+- [CAT-01 — EVA Walk Gallery Module](../../docs/A01-CAT-01-EVA-WALK-GALLERY-MODULE-v0.1_RU.md)
+- [JSON — параметры и варианты G0–G3](../catalog/A01-ARC-001-gallery-module-v0.1.json)
+
+Геометрия пока не назначена: все размеры и количества TBD. Следующий этап — выбор площадки, исходных данных, конфигурации G0/G1 и инженерная проработка.
