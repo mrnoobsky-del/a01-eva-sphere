@@ -463,3 +463,15 @@ Retail Campus предусматривает заказ через сущест�
 - [JSON — параметрическая конфигурация A01-ARC-001](digital-twin/catalog/A01-ARC-001-gallery-module-v0.1.json)
 
 HTML product page: [A01-ARC-001 — EVA Walk Gallery Module](digital-twin/catalog/A01-ARC-001-gallery-module.html)
+
+
+## Универсальная 3D-платформа — A-01 3D Platform v0.1
+
+Параллельно основной цифровой сцене A-01 создан изолированный каркас повторно используемого 3D-runtime для будущих архитектурных и инженерных сцен. Он не заменяет текущую сборку Сферы Евы.
+
+- [Обзор платформы](platform/README_RU.md)
+- [Архитектура](platform/docs/ARCHITECTURE_RU.md)
+- [API](platform/docs/API_RU.md)
+- [Дорожная карта](platform/docs/ROADMAP_RU.md)
+
+Текущая версия — начальный каркас, а не полностью извлечённый production-движок. Браузерная/WebGL-проверка и приёмка на устройствах ещё впереди.
