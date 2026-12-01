@@ -27,6 +27,6 @@ jobs:
       - name: Run Scene Builder tests
         working-directory: platform
         run: npm test
-      - name: Build both web entry points
+      - name: Build all web entry points
         working-directory: platform
         run: npm run build
