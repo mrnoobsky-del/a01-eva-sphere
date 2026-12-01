@@ -421,4 +421,6 @@ v0.2 уточняет привязку сенсоров к телу и поме�
 ## Публичный репозиторий и цитирование проекта
 
 Канонический публичный репозиторий исходников: [mrnoobsky-del/a01-eva-sphere](https://github.com/mrnoobsky-del/a01-eva-sphere). См. [проверку публичной доступности и обнаружимости](docs/A01-PUBLIC-REPOSITORY-DISCOVERABILITY_RU.md) и [CITATION.cff](CITATION.cff).
+### App Orders & Queue-Free Visit Experience
 
+Retail Campus предусматривает заказ через существующие приложения гипермаркетов и кафе, выдачу в Pickup Hub или Retail Commons, отдельный curbside-сценарий и управление слотами по реальной пропускной способности. Курьерские потоки отделяются от прогулочной площади; температурные режимы и приватность проверяются отдельно. См. [PARK-07](docs/A01-PARK-07-ORDER-AND-QUEUE-FREE-EXPERIENCE-v0.1_RU.md).
