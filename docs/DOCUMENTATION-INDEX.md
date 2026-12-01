@@ -221,3 +221,13 @@ v0.2 expands Park from a protected car park into a complete retail territory: mo
 
 EVA Sphere Park — отдельное прикладное семейство A-01: защита частного и коммерческого транспорта от осадков с модульной архитектурой A/B/C. Оно дополняет SnowFlow, но не заменяет его.
 - [PARK-07 — App Orders & Queue-Free Visit Experience](A01-PARK-07-ORDER-AND-QUEUE-FREE-EXPERIENCE-v0.1_RU.md)
+
+
+## EVA Sphere Urban Comfort — городская инфраструктура комфорта
+
+- [URBAN-00 — концепция направления](A01-URBAN-00-EVA-SPHERE-URBAN-COMFORT-v0.1_RU.md)
+- [URBAN-01 — типологии EVA Yard / Arena / Park / Walk / Commons](A01-URBAN-01-SPACE-TYPOLOGIES-v0.1_RU.md)
+- [URBAN-02 — инженерные и эксплуатационные требования](A01-URBAN-02-ENGINEERING-AND-OPERATIONS-REQUIREMENTS-v0.1_RU.md)
+- [Интерактивный цифровой двойник](../digital-twin/campus/index.html)
+- [Конфигурация типологий JSON](../digital-twin/campus/urban-comfort-typologies.json)
+
