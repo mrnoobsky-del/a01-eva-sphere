@@ -1,0 +1,41 @@
+{
+  "schema": "a01-retail-campus-layout",
+  "version": "0.1.0",
+  "status": "conceptual-study",
+  "units": "metres",
+  "coordinate_system": "right-handed-y-up",
+  "site": {
+    "width": 190,
+    "depth": 150,
+    "surveyed": false,
+    "note": "Illustrative local coordinates only; not tied to a real property boundary."
+  },
+  "zones": [
+    {"id":"HYPERMARKET","label":"Гипермаркет","type":"anchor-store","center":[-48,0,-39],"footprint":[42,28],"height":10},
+    {"id":"SERVICE","label":"Сервисный блок","type":"operations","center":[-48,0,55],"footprint":[19,12],"height":6},
+    {"id":"PICKUP","label":"Pickup Hub","type":"pickup","center":[49,0,-42],"footprint":[18,12],"height":6},
+    {"id":"FOOD","label":"Food & Rest","type":"food","center":[49,0,47],"footprint":[16,11],"height":5},
+    {"id":"FAMILY","label":"Family Pocket","type":"family","center":[72,0,5],"footprint":[13,12],"height":5},
+    {"id":"RETAIL_WALK","label":"Retail Walk","type":"pedestrian-gallery","center":[0,0,0],"footprint":[12,88],"height":5},
+    {"id":"RETAIL_COMMONS","label":"Retail Commons","type":"public-square","center":[0,0,24],"footprint":[37,22],"height":0}
+  ],
+  "parking": {
+    "module": "double-loaded-bay-study",
+    "aisle_width": 13,
+    "stall_pitch": 2.5,
+    "stall_depth": 5,
+    "rows": 4,
+    "status": "illustrative-not-validated"
+  },
+  "mobility": {
+    "vehicle_routes": ["ARRIVAL_LOOP_A","ARRIVAL_LOOP_B","PICKUP_APPROACH"],
+    "pedestrian_priority": true,
+    "conflict_analysis": "not-implemented"
+  },
+  "systems": {
+    "smart_sky": "conceptual-canopies-and-gallery",
+    "snowflow": "winter-visual-toggle-only",
+    "energy": "not-simulated",
+    "water": "decorative-water-feature-only"
+  }
+}
