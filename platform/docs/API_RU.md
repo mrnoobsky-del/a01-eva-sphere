@@ -18,6 +18,9 @@ const platform = new A01Platform({
   pixelRatioLimit: 2
 });
 
+// If Controls is supplied, it is constructed with (camera, renderer.domElement, controlsOptions).
+// The platform calls controls.update() on each animation frame and controls.dispose() on teardown.
+
 platform.start();
 ```
 
