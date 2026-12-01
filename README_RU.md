@@ -8,6 +8,7 @@
 - [DEV-03 — партнёрская программа](docs/A01-DEV-03-PARTNERSHIP-PROGRAM-v0.1_RU.md)
 - [DEV-04 — первая физическая Сфера Евы](docs/A01-DEV-04-FIRST-PHYSICAL-EVA-SPHERE-v0.1_RU.md)
 - [DEV-05 — публичная кампания и отчётность](docs/A01-DEV-05-PUBLIC-CAMPAIGN-AND-REPORTING-v0.1_RU.md)
+- [DEV-06 — промышленная кооперация и локальное производство](docs/A01-DEV-06-INDUSTRIAL-ECOSYSTEM-AND-LOCAL-PRODUCTION-v0.1_RU.md)
 
 
 **Энергия · Интеллект · Жизнь**
