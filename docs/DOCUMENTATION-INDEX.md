@@ -189,3 +189,13 @@ The reference cassette remains a concept. Its construction details and verificat
 - [Концептуальная схема SnowFlow (SVG)](figures/A01-SNOWFLOW-CONCEPT-v0.1.svg)
 
 Комплект описывает концепцию и план инженерной проверки. Расчётные параметры, физический макет и эксплуатационная безопасность не подтверждены.
+
+## EVA Sphere Park — защищённая транспортная инфраструктура
+
+- [A01-PARK-00 — продуктовая концепция и бизнес-сценарии](A01-PARK-00-EVA-SPHERE-PARK-PRODUCT-BRIEF-v0.1_RU.md)
+- [A01-PARK-01 — Design Basis и инженерная архитектура](A01-PARK-01-DESIGN-BASIS-v0.1_RU.md)
+- [A01-PARK-02 — реестр требований](A01-PARK-02-REQUIREMENTS-v0.1_RU.csv)
+- [A01-PARK-03 — реестр рисков](A01-PARK-03-RISK-REGISTER-v0.1_RU.csv)
+- [A01-PARK-04 — план моделирования и испытаний](A01-PARK-04-VALIDATION-PLAN-v0.1_RU.md)
+
+EVA Sphere Park — отдельное прикладное семейство A-01: защита частного и коммерческого транспорта от осадков с модульной архитектурой A/B/C. Оно дополняет SnowFlow, но не заменяет его.
