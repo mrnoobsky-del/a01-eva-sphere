@@ -1,0 +1,23 @@
+name: A-01 3D Platform checks
+
+on:
+  push:
+    paths:
+      - "platform/**"
+      - ".github/workflows/a01-platform-check.yml"
+  pull_request:
+    paths:
+      - "platform/**"
+      - ".github/workflows/a01-platform-check.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        working-directory: platform
+        run: npm run check
