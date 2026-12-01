@@ -325,3 +325,15 @@ A-01 uses a fragrance-free default in shared spaces. Mood-led exploration may ch
 
 The canonical public source repository is [mrnoobsky-del/a01-eva-sphere](https://github.com/mrnoobsky-del/a01-eva-sphere). See [repository discoverability and indexing notes](docs/A01-PUBLIC-REPOSITORY-DISCOVERABILITY_RU.md) and [CITATION.cff](CITATION.cff).
 
+
+
+## Reusable 3D platform — A-01 3D Platform v0.1
+
+A reusable runtime scaffold is being developed alongside the primary A-01 digital twin. It is intended to support future architectural and engineering scenes without replacing the existing Sphere build.
+
+- [Platform overview (RU)](platform/README_RU.md)
+- [Architecture (RU)](platform/docs/ARCHITECTURE_RU.md)
+- [API (RU)](platform/docs/API_RU.md)
+- [Roadmap (RU)](platform/docs/ROADMAP_RU.md)
+
+The current release is an initial scaffold, not yet the extracted production engine. Browser/WebGL and device acceptance remain pending.
