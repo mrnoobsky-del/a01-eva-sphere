@@ -1,0 +1,40 @@
+{
+  "schema": "a01-urban-comfort-typologies",
+  "version": "0.1.0",
+  "status": "conceptual-study",
+  "units": "metres",
+  "coordinate_system": "right-handed-y-up",
+  "typologies": [
+    {
+      "id": "EVA_YARD",
+      "label": "EVA Yard — жилой двор",
+      "model_mode": "yard",
+      "status": "illustrative-not-surveyed",
+      "features": ["residential-blocks", "covered-walk", "play-pocket", "rest-canopies", "trees", "accessible-routes"],
+      "not_yet_modelled": ["underground-utilities", "fire-access", "sunlight-study", "wind-study", "snow-loads"]
+    },
+    {
+      "id": "EVA_ARENA",
+      "label": "EVA Arena — школьный стадион",
+      "model_mode": "arena",
+      "status": "illustrative-not-surveyed",
+      "features": ["open-field", "running-track-concept", "covered-stands", "service-blocks", "trees"],
+      "not_yet_modelled": ["sports-standard-dimensions", "lighting-calculation", "acoustics", "evacuation", "snow-loads"]
+    },
+    {
+      "id": "EVA_PARK",
+      "label": "EVA Park — парковка и торговый кампус",
+      "model_mode": "campus",
+      "status": "illustrative-not-surveyed",
+      "features": ["hypermarket", "parking", "retail-walk", "commons", "pickup-hub", "food-rest"],
+      "not_yet_modelled": ["surveyed-boundary", "traffic-capacity", "conflict-analysis", "drainage-design"]
+    }
+  ],
+  "design_principles": {
+    "single_dome_required": false,
+    "modular_protection": true,
+    "preserve_open_space": true,
+    "preserve_ventilation_and_daylight": true,
+    "snowflow_required_for_snow_regions": true
+  }
+}
