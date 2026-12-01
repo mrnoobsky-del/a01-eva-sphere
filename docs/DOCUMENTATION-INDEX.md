@@ -9,6 +9,15 @@
 - [DEV-06 — промышленная кооперация и локальное производство](docs/A01-DEV-06-INDUSTRIAL-ECOSYSTEM-AND-LOCAL-PRODUCTION-v0.1_RU.md)
 - [CAT-00 — промышленный каталог изделий A-01](docs/A01-CAT-00-EVA-SPHERE-INDUSTRIAL-CATALOG-v0.1_RU.md)
 
+## Eva Infrastructure — философия и 3D-сцена v1.0
+
+- [Философия автономной инфраструктуры](EVA-INFRASTRUCTURE-PHILOSOPHY-v1.0_RU.md)
+- [Спецификация 3D-выпуска](SCENES-EVA-INFRASTRUCTURE-v1.0_RU.md)
+- [Интерактивная 3D-сцена кампуса](../platform/infrastructure.html)
+- [Документация A-01 3D Platform](../platform/README_RU.md)
+
+Цифровая сцена включает концептуальные модели Eva Mobility, Eva Shuttle, Eva Hub, Eva Energy и Eva Habitat. Модели не являются инженерными CAD-данными и не подтверждают расчётную или эксплуатационную готовность объектов.
+
 # A-01 Master Project Package
 
 - [Единый комплект проекта A-01 v0.1 (RU)](A01-MASTER-PROJECT-PACKAGE-v0.1_RU.md)
