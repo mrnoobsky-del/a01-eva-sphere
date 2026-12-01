@@ -272,3 +272,6 @@ document.querySelector("#infra-reset").addEventListener("click", () => {
   chips.forEach(chip => chip.classList.toggle("active", chip.dataset.id === "campus"));
 });
 selectOverview();
+
+platform.start();
+window.addEventListener("pagehide", () => platform.dispose(), { once: true });
