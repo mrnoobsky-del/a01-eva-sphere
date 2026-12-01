@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#edf1f4">
-<title>EVA Sphere Retail Campus — Digital Twin</title>
+<title>EVA Sphere Urban Comfort — Digital Twin</title>
 <style>
 :root{color-scheme:light;--ink:#17212b;--muted:#687582;--line:rgba(35,52,66,.12);--glass:rgba(250,252,253,.84);--accent:#287f80;--gold:#c69b56}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#e8eef0}
@@ -14,7 +14,7 @@
 .brand{display:flex;align-items:center;gap:12px;padding:11px 15px;border:1px solid var(--line);border-radius:16px;background:var(--glass);backdrop-filter:blur(18px);box-shadow:0 8px 30px #24374312}
 .mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#193d45,#438e89);display:grid;place-items:center;color:white;font-weight:700}
 .brand strong{display:block;font-size:13px;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px;letter-spacing:.08em}
-.top-actions{display:flex;gap:8px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.top-actions button.mode{font-size:11px;padding:9px 11px}
 button{font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:var(--ink);padding:10px 13px;cursor:pointer;backdrop-filter:blur(16px);box-shadow:0 6px 20px #2437430c;transition:transform .18s,background .18s}
 button:hover{transform:translateY(-1px);background:#fff}button.active{background:#1d5558;color:#fff;border-color:#1d5558}
 .panel{position:fixed;z-index:4;right:20px;top:88px;width:260px;padding:17px;border:1px solid var(--line);border-radius:19px;background:var(--glass);backdrop-filter:blur(20px);box-shadow:0 14px 40px #24374316}
@@ -40,7 +40,7 @@ button:hover{transform:translateY(-1px);background:#fff}button.active{background
 <div id="scene"></div>
 <div id="loading"><div class="loadcard"><b>EVA SPHERE · RETAIL CAMPUS</b><span>Подготовка цифрового макета…</span></div></div>
 <div class="topbar">
- <div class="brand"><div class="mark">E</div><div><strong>RETAIL CAMPUS</strong><small>DIGITAL TWIN · CONCEPT 0.1</small></div></div>
+ <div class="brand"><div class="mark">E</div><div><strong>EVA SPHERE</strong><small>URBAN COMFORT · DIGITAL TWIN 0.2</small></div></div>
  <div class="top-actions">
   <button id="simBtn" class="active">Симуляция</button>
   <button id="dayBtn">День / ночь</button>
@@ -93,6 +93,8 @@ const sun=new THREE.DirectionalLight(0xfff1d8,3.1);sun.position.set(-45,85,35);s
 const mat=(color,roughness=.82,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 const M={ground:mat(0xdce4df),asphalt:mat(0x68757a),line:mat(0xf4f1e8),white:mat(0xf8f8f4),glass:mat(0x8eb8b9,.28,.15),roof:mat(0xe9eeeb,.48,.12),dark:mat(0x24363a),wood:mat(0xb58c61),green:mat(0x72947b),water:mat(0x75b6bd,.22,.2),gold:mat(0xc5a16a),carBlue:mat(0x376a82,.28,.35),carWhite:mat(0xf1f3ee,.26,.28),carDark:mat(0x39434a,.3,.25),carRed:mat(0x9a5147,.28,.3)};
 const world=new THREE.Group();scene.add(world);
+const yardWorld=new THREE.Group();scene.add(yardWorld);yardWorld.visible=false;
+const arenaWorld=new THREE.Group();scene.add(arenaWorld);arenaWorld.visible=false;
 const clickable=[];
 function box(parent,x,y,z,w,h,d,material,opts={}){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y+h/2,z);mesh.castShadow=opts.shadow!==false;mesh.receiveShadow=true;parent.add(mesh);if(opts.name){mesh.userData.name=opts.name;mesh.userData.description=opts.description||'';clickable.push(mesh)}return mesh}
 function groundRect(x,z,w,d,material,y=.04){const m=new THREE.Mesh(new THREE.BoxGeometry(w,.08,d),material);m.position.set(x,y,z);m.receiveShadow=true;world.add(m);return m}
@@ -168,6 +170,28 @@ document.getElementById('resetBtn').onclick=()=>{radius=145;azimuth=.72;polar=.9
 document.getElementById('arrivalBtn').onclick=()=>{running=true;document.getElementById('simBtn').classList.add('active');document.getElementById('simBtn').textContent='Симуляция';const incoming=[new THREE.Vector3(-4,0,78),new THREE.Vector3(-4,0,57),new THREE.Vector3(-10,0,42),new THREE.Vector3(-22,0,30),new THREE.Vector3(-33,0,22),new THREE.Vector3(-42,0,18)];const outgoing=incoming.slice().reverse();cars[0].demo={stage:'in',t:0,wait:0,inPath:new THREE.CatmullRomCurve3(incoming),outPath:new THREE.CatmullRomCurve3(outgoing)};toast('Автомобиль въезжает, паркуется и затем выезжает');document.getElementById('scenario').textContent='въезд → парковка → выезд'};
 document.getElementById('pickupBtn').onclick=()=>{running=true;cars[1].path=pickPath;cars[1].t=0;cars[1].speed=.026;toast('Автомобиль направляется к Pickup Hub');document.getElementById('scenario').textContent='Click & Collect'};
 document.getElementById('snowBtn').onclick=()=>{winter=!winter;document.getElementById('snowBtn').textContent='Зимний режим: '+(winter?'включён':'выключен');scene.background.set(winter?0xdce6eb:(night?0x17252d:0xe8eef0));scene.fog.color.copy(scene.background);M.ground.color.set(winter?0xe7edef:0xdce4df);toast(winter?'Зимняя визуализация включена':'Обычный сезон')};
+function flat(parent,x,z,w,d,material,y=.08){const m=new THREE.Mesh(new THREE.BoxGeometry(w,.12,d),material);m.position.set(x,y,z);m.receiveShadow=true;parent.add(m)}
+function canopyIn(parent,x,z,w,d,h=5.5){const roof=new THREE.Mesh(new THREE.BoxGeometry(w,.3,d),M.roof);roof.position.set(x,h,z);roof.castShadow=true;parent.add(roof);for(const xx of [-w/2+.35,w/2-.35])for(const zz of [-d/2+.35,d/2-.35]){const col=new THREE.Mesh(new THREE.BoxGeometry(.28,h,.28),M.dark);col.position.set(x+xx,h/2,z+zz);parent.add(col)}}
+function treeIn(parent,x,z,scale=1){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,2,7),M.wood);trunk.position.y=1;g.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.35,9,7),M.green);crown.position.y=2.8;crown.scale.set(scale,1,scale);g.add(crown);g.position.set(x,0,z);parent.add(g)}
+function urbanBuilding(parent,x,z,w,d,h,color=0xf4f3ec){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));body.position.set(x,h/2,z);body.castShadow=true;body.receiveShadow=true;g.add(body);const roof=new THREE.Mesh(new THREE.BoxGeometry(w+.4,.35,d+.4),M.roof);roof.position.set(x,h+.17,z);g.add(roof);for(let xx=x-w/2+1.5;xx<x+w/2-1;xx+=3){const win=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.5,.08),M.glass);win.position.set(xx,2.2,z-d/2-.05);g.add(win)}parent.add(g)}
+flat(yardWorld,0,0,126,104,M.ground,0);flat(yardWorld,0,0,10,98,M.white,.14);flat(yardWorld,0,0,7,94,M.roof,.23);
+canopyIn(yardWorld,0,0,8,72,5.2);
+urbanBuilding(yardWorld,-43,-27,24,42,17,0xf0eee6);urbanBuilding(yardWorld,43,-27,24,42,17,0xf0eee6);urbanBuilding(yardWorld,-43,29,24,32,17,0xf4f1e9);urbanBuilding(yardWorld,43,29,24,32,17,0xf4f1e9);
+flat(yardWorld,-20,0,24,26,M.green,.16);flat(yardWorld,20,0,24,26,M.green,.16);flat(yardWorld,0,-2,18,16,M.gold,.2);
+const playFrame=new THREE.Mesh(new THREE.BoxGeometry(12,.35,7),M.dark);playFrame.position.set(0,1.2,-2);yardWorld.add(playFrame);
+for(let x=-24;x<=24;x+=12){treeIn(yardWorld,x,-39,.9);treeIn(yardWorld,x,40,.85)}
+for(let x=-25;x<=25;x+=12){const bench=new THREE.Mesh(new THREE.BoxGeometry(4,.35,1),M.wood);bench.position.set(x,.55,18);yardWorld.add(bench)}
+canopyIn(yardWorld,-20,16,12,9,3.8);canopyIn(yardWorld,20,16,12,9,3.8);label('EVA YARD · RESIDENTIAL COURTYARD',0,23,-47,1.7);label('PLAY & REST',0,7,-2,1.5);
+flat(arenaWorld,0,0,142,112,M.green,0);
+const track=new THREE.Mesh(new THREE.RingGeometry(25,34,64),mat(0xb66f5e));track.rotation.x=-Math.PI/2;track.position.y=.18;track.scale.set(1.65,1,1);arenaWorld.add(track);
+flat(arenaWorld,0,0,68,36,mat(0x5e9b76),.2);
+for(let z=-13;z<=13;z+=13){const stripe=new THREE.Mesh(new THREE.BoxGeometry(62,.04,.16),M.line);stripe.position.set(0,.31,z);arenaWorld.add(stripe)}for(let x=-24;x<=24;x+=12){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.16,.04,28),M.line);stripe.position.set(x,.31,0);arenaWorld.add(stripe)}
+flat(arenaWorld,0,46,68,14,M.asphalt,.12);
+for(let i=0;i<5;i++){const step=new THREE.Mesh(new THREE.BoxGeometry(48,.7,2.2),M.white);step.position.set(0,.45+i*.7,39-i*1.8);arenaWorld.add(step)}canopyIn(arenaWorld,0,39,52,13,8);
+urbanBuilding(arenaWorld,-58,-36,13,22,7,0xecece6);urbanBuilding(arenaWorld,58,-36,13,22,7,0xecece6);for(let x=-57;x<=57;x+=19)treeIn(arenaWorld,x,52,.85);
+label('EVA ARENA · SCHOOL SPORTS CAMPUS',0,17,-49,1.8);label('OPEN-AIR FIELD',0,4,0,1.5);
+function setMode(mode){world.visible=mode==='campus';yardWorld.visible=mode==='yard';arenaWorld.visible=mode==='arena';document.querySelectorAll('button.mode').forEach(b=>b.classList.toggle('active',b.id===({campus:'campusMode',yard:'yardMode',arena:'arenaMode'}[mode])));const info={campus:['Торговый кампус','Гипермаркет, парковка, галерея, площадь, кафе и Pickup Hub.'],yard:['EVA Yard — жилой двор','Типовой двор с прогулочной осью, локальными навесами, игровой зоной, местами отдыха и озеленением.'],arena:['EVA Arena — школьный стадион','Спортивное поле, беговая дорожка, трибуны и частично защищённая зона. Геометрия концептуальная.']}[mode];document.getElementById('selectedTitle').textContent=info[0];document.getElementById('selectedDesc').textContent=info[1];document.getElementById('panelEyebrow').textContent='EVA Sphere Urban Comfort · '+mode.toUpperCase();target.set(0,0,0);radius=mode==='campus'?145:mode==='yard'?112:135;azimuth=.72;polar=.92;updateCamera();document.getElementById('scenario').textContent=mode==='campus'?'торговый кампус':mode==='yard'?'жилой двор':'школьный стадион';toast('Открыт сценарий: '+info[0])}
+document.getElementById('campusMode').onclick=()=>setMode('campus');document.getElementById('yardMode').onclick=()=>setMode('yard');document.getElementById('arenaMode').onclick=()=>setMode('arena');
 const clock=document.getElementById('clock');
 let lastFrame=performance.now();
 function animate(){requestAnimationFrame(animate);const now=performance.now();const dt=Math.min((now-lastFrame)/1000,0.05);lastFrame=now;if(running){clockMinutes=(clockMinutes+dt*1.7)%1440;for(const c of cars){if(c.demo){const d=c.demo;if(d.stage==='in'){d.t=Math.min(1,d.t+dt*.085);const p=d.inPath.getPointAt(d.t),tan=d.inPath.getTangentAt(d.t);c.mesh.position.set(p.x,.08,p.z);c.mesh.rotation.y=Math.atan2(tan.x,tan.z);if(d.t>=1){d.stage='park';d.wait=0}}else if(d.stage==='park'){d.wait+=dt;c.mesh.rotation.y=Math.PI/2;if(d.wait>=3){d.stage='out';d.t=0}}else if(d.stage==='out'){d.t=Math.min(1,d.t+dt*.085);const p=d.outPath.getPointAt(d.t),tan=d.outPath.getTangentAt(d.t);c.mesh.position.set(p.x,.08,p.z);c.mesh.rotation.y=Math.atan2(tan.x,tan.z);if(d.t>=1){c.demo=null;c.path=new THREE.CatmullRomCurve3(routeA.map(v=>v.clone()));c.t=0}}}else{c.t=(c.t+c.speed*dt)%1;const p=c.path.getPointAt(c.t),tan=c.path.getTangentAt(c.t);c.mesh.position.set(p.x,.08,p.z);c.mesh.rotation.y=Math.atan2(tan.x,tan.z)}}for(const p of people){p.phase+=dt*.7;p.mesh.position.x=p.origin.x+Math.sin(p.phase)*.9;p.mesh.position.z=p.origin.z+Math.cos(p.phase*.8)*.6}}const hh=String(Math.floor(clockMinutes/60)).padStart(2,'0'),mm=String(Math.floor(clockMinutes%60)).padStart(2,'0');clock.textContent=hh+':'+mm;renderer.render(scene,camera)}
