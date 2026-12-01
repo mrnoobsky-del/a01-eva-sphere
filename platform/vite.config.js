@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { resolve } from "node:path";
 
 export default defineConfig({
   base: "./",
@@ -10,6 +11,10 @@ export default defineConfig({
     emptyOutDir: true,
     chunkSizeWarningLimit: 800,
     rollupOptions: {
+      input: {
+        index: resolve(import.meta.dirname, "index.html"),
+        builder: resolve(import.meta.dirname, "builder.html")
+      },
       output: {
         manualChunks: {
           "three-core": ["three"],
