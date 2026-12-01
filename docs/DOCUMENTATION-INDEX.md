@@ -40,6 +40,16 @@ W-01 remains M0 / proposed / not calculated. Fixture quantities, flows, pressure
 
 # Documentation index
 
+## EVA Sphere Retail Campus — цифровой двойник
+
+- [CAMPUS-00 — мастер-план цифрового двойника](A01-CAMPUS-00-MASTERPLAN-v0.1_RU.md)
+- [CAMPUS-01 — спецификация 3D-модели](A01-CAMPUS-01-3D-MODEL-SPEC-v0.1_RU.md)
+- [CAMPUS-02 — обзор открытых инструментов](A01-CAMPUS-02-OPEN-SOURCE-RESEARCH-v0.1_RU.md)
+- [Интерактивная 3D-модель](../digital-twin/campus/index.html)
+- [Руководство и схема площадки](../digital-twin/campus/README_RU.md)
+
+Первая версия — концептуальный прототип на локальном Three.js r185. Размеры и транспортные сценарии не подтверждены обследованием реальной площадки.
+
 ## Energy, grid and wireless infrastructure
 - [EV-POWER-INJECTION-01 — Активная подпитка электрического потока и усилительные узлы (RU)](EV-POWER-INJECTION-01-active-power-injection-nodes-v0.1_RU.md)
 - [EV-CRYSTAL-OPTICS-01 — Фасеточный алмазный ИК-узел и управление светом (RU)](EV-CRYSTAL-OPTICS-01-faceted-diamond-infrared-light-engine-v0.1_RU.md)
