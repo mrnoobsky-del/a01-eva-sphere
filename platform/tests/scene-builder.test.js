@@ -42,3 +42,21 @@ test("rejects material values outside supported range", () => {
   config.objects[0].material.opacity = 2;
   assert.throws(() => validateSceneConfig(config), /between 0 and 1/);
 });
+
+import * as THREE from "three";
+import { SceneBuilder } from "../src/scene-builder.js";
+
+test("builds, updates, serializes and removes scene objects", () => {
+  const builder = new SceneBuilder(THREE, { name: "Test Builder" });
+  builder.load(valid);
+  assert.equal(builder.objects.size, 1);
+  const mesh = builder.getObject("box-1");
+  assert.ok(mesh.isMesh);
+  builder.updateObject("box-1", { name: "Updated box", transform: { position: [2, 1, 0] }, material: { color: "#55b89a" } });
+  assert.deepEqual(mesh.position.toArray(), [2, 1, 0]);
+  assert.equal(builder.serialize().objects[0].name, "Updated box");
+  assert.equal(builder.removeObject("box-1"), true);
+  assert.equal(builder.objects.size, 0);
+  builder.dispose();
+  assert.throws(() => builder.addObject({ id: "after-dispose", geometry: { type: "box" } }), /disposed/);
+});
