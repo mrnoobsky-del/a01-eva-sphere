@@ -13,7 +13,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(import.meta.dirname, "index.html"),
-        builder: resolve(import.meta.dirname, "builder.html")
+        builder: resolve(import.meta.dirname, "builder.html"),
+        infrastructure: resolve(import.meta.dirname, "infrastructure.html")
       },
       output: {
         manualChunks: {
