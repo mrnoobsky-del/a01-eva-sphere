@@ -6,6 +6,8 @@ export class A01Platform {
     mount,
     background = 0xf3f5f7,
     camera = {},
+    Controls = null,
+    controlsOptions = {},
     pixelRatioLimit = 2,
     rendererOptions = {}
   }) {
@@ -53,6 +55,8 @@ export class A01Platform {
     this.renderer.domElement.style.height = "100%";
     this.mount.appendChild(this.renderer.domElement);
 
+    this.controls = Controls ? new Controls(this.camera, this.renderer.domElement, controlsOptions) : null;
+
     this.interactions = new InteractionRegistry(
       THREE,
       this.camera,
@@ -94,6 +98,7 @@ export class A01Platform {
     const delta = this.lastFrame ? Math.min((timestamp - this.lastFrame) / 1000, 0.1) : 0;
     this.lastFrame = timestamp;
     this.elapsed += delta;
+    this.controls?.update?.();
     if (this.updateCallback) this.updateCallback(delta, this.elapsed);
     this.renderer.render(this.scene, this.camera);
   }
@@ -113,6 +118,7 @@ export class A01Platform {
     this.stop();
     this.disposed = true;
     this.interactions.dispose();
+    this.controls?.dispose?.();
     this.resizeObserver?.disconnect();
     if (!this.resizeObserver) window.removeEventListener("resize", this._onResize);
     this.renderer.dispose();
