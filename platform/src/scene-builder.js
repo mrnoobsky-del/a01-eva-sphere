@@ -1,5 +1,5 @@
 const GEOMETRIES = {
-  box: (THREE, size = [1, 1, 1]) => new THREE.BoxGeometry(...size),
+  box: (THREE, ...args) => new THREE.BoxGeometry(...(args.length ? args : [1, 1, 1])),
   sphere: (THREE, radius = 0.75, widthSegments = 32, heightSegments = 20) =>
     new THREE.SphereGeometry(radius, widthSegments, heightSegments),
   cylinder: (THREE, radiusTop = 0.6, radiusBottom = 0.6, height = 1.2, radialSegments = 32) =>
