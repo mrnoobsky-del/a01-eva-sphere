@@ -3,8 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Reusable runtime scaffold for A-01 interactive 3D scenes",
+  "description": "Reusable runtime and independent demo scenes for A-01 interactive 3D projects",
   "scripts": {
-    "check": "node --check src/platform.js && node --check src/interaction-registry.js && node --check src/index.js && node --check examples/minimal-scene.js"
+    "check": "node --check src/platform.js && node --check src/interaction-registry.js && node --check src/index.js && node --check examples/minimal-scene.js && node --check demo/main.js",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "three": "0.185.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2"
   }
 }
