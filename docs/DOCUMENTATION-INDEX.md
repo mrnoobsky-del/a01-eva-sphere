@@ -259,3 +259,12 @@ HTML-интерфейс каталога: [A01-ARC-001 Gallery Module](../digita
 - [Архитектура платформы](../platform/docs/ARCHITECTURE_RU.md)
 - [API платформы](../platform/docs/API_RU.md)
 - [Дорожная карта платформы](../platform/docs/ROADMAP_RU.md)
+
+
+## A-01 3D Platform
+
+- [Визуальный Scene Builder](../platform/builder.html)
+- [Обзор платформы](../platform/README_RU.md)
+- [Формат сцен и API](../platform/docs/SCENE_BUILDER_RU.md)
+- [Архитектура](../platform/docs/ARCHITECTURE_RU.md)
+- [Дорожная карта](../platform/docs/ROADMAP_RU.md)
