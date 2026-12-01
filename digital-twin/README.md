@@ -38,6 +38,15 @@ This parallel preview adds a procedural interior environment prefiltered once wi
 
 
 
+## EVA Sphere Retail Campus — standalone digital twin v0.1
+
+- [Open the interactive campus model](campus/index.html)
+- [Russian setup and scope](campus/README_RU.md)
+- [Initial layout data](campus/campus-layout.json)
+- [Campus masterplan and model specification](../docs/A01-CAMPUS-00-MASTERPLAN-v0.1_RU.md) · [3D specification](../docs/A01-CAMPUS-01-3D-MODEL-SPEC-v0.1_RU.md) · [Open-source research](../docs/A01-CAMPUS-02-OPEN-SOURCE-RESEARCH-v0.1_RU.md)
+
+This is a separate Three.js r185 scene. It does not modify the primary A-01 Sphere build. The current campus geometry and traffic are conceptual; no site survey, transport capacity analysis, collision validation or engineering design is claimed.
+
 ## External GLB assets — isolated test v0.1 (not primary)
 
 - [A-01 Asset Test Scene v0.1](a01-asset-test-scene-v0.1.html)
