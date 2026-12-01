@@ -14,6 +14,7 @@
 - [Философия автономной инфраструктуры](EVA-INFRASTRUCTURE-PHILOSOPHY-v1.0_RU.md)
 - [Спецификация 3D-выпуска](SCENES-EVA-INFRASTRUCTURE-v1.0_RU.md)
 - [Интерактивная 3D-сцена кампуса](../platform/infrastructure.html)
+- [Release Notes Eva Infrastructure v1.0](../releases/eva-infrastructure-v1.0/RELEASE-NOTES_RU.md)
 - [Документация A-01 3D Platform](../platform/README_RU.md)
 
 Цифровая сцена включает концептуальные модели Eva Mobility, Eva Shuttle, Eva Hub, Eva Energy и Eva Habitat. Модели не являются инженерными CAD-данными и не подтверждают расчётную или эксплуатационную готовность объектов.
