@@ -44,6 +44,7 @@ A-01 — открытая история развития долгосрочно
 - [Философия автономной инфраструктуры](docs/EVA-INFRASTRUCTURE-PHILOSOPHY-v1.0_RU.md)
 - [Спецификация 3D-выпуска](docs/SCENES-EVA-INFRASTRUCTURE-v1.0_RU.md)
 - [Открыть 3D-сцену кампуса](platform/infrastructure.html)
+- [Release Notes Eva Infrastructure v1.0](releases/eva-infrastructure-v1.0/RELEASE-NOTES_RU.md)
 - [Платформа и инструкции по запуску](platform/README_RU.md)
 
 В цифровом кампусе представлены концептуальные макеты Eva Mobility, Eva Shuttle, Eva Hub, Eva Energy и Eva Habitat. Это процедурные 3D-прототипы, а не инженерные CAD-модели или физически построенные объекты.
