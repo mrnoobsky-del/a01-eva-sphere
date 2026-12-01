@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf1f4">
+<meta name="description" content="Eva Mobility — детальная концептуальная 3D-сцена персонального пассажирского модуля.">
+<title>Eva Mobility — A-01 Engineering Lab</title>
+</head>
+<body>
+<main class="mob-shell">
+<header class="mob-topbar">
+<a class="mob-brand" href="./infrastructure.html"><span class="mob-mark">A</span><span><strong>A-01</strong><small>EVA MOBILITY · STUDY 001</small></span></a>
+<div class="mob-status"><i></i> CONCEPT / DIGITAL PROTOTYPE</div>
+<div class="mob-actions"><a href="./infrastructure.html">Campus</a><button id="mob-reset" type="button" aria-label="Сбросить камеру">↺</button></div>
+</header>
+<section class="mob-workspace">
+<div id="mob-viewport" class="mob-viewport">
+<div class="mob-caption"><span>OBJECT 001 · PASSENGER EXPERIENCE</span><strong id="mob-caption-title">Пространство, созданное вокруг человека</strong></div>
+<div class="mob-hint" id="mob-hint">Выберите режим изучения</div>
+<aside class="mob-panel" id="mob-panel" aria-live="polite">
+<button id="mob-close" type="button" aria-label="Закрыть панель">×</button>
+<span class="mob-eyebrow" id="mob-type">EVA MOBILITY / HUMAN-CENTRED TRANSPORT</span>
+<h1 id="mob-title">Eva Mobility</h1>
+<p id="mob-description">Персональный пассажирский модуль, в котором поездка становится личным комфортным пространством.</p>
+<div class="mob-meta"><span>STUDY STATUS</span><strong id="mob-maturity">CONCEPT / DIGITAL PROTOTYPE</strong></div>
+</aside>
+<div class="mob-footer"><span>THREE.JS R185</span><span>ORBIT · SELECT · INSPECT</span></div>
+</div>
+<nav class="mob-nav" aria-label="Режимы изучения">
+<button class="mob-chip active" data-mode="overview" type="button">01 · Обзор</button>
+<button class="mob-chip" data-mode="interior" type="button">02 · Салон</button>
+<button class="mob-chip" data-mode="access" type="button">03 · Посадка</button>
+<button class="mob-chip" data-mode="systems" type="button">04 · Системы</button>
+</nav>
+</section>
+<footer class="mob-bottom"><span>EVA MOBILITY v1.0</span><span>CONCEPTUAL STUDY · NOT A ROAD-LEGAL VEHICLE</span></footer>
+</main>
+<script type="module" src="/demo/mobility.js"></script>
+</body>
+</html>
