@@ -55,7 +55,8 @@ export class A01Platform {
     this.renderer.domElement.style.height = "100%";
     this.mount.appendChild(this.renderer.domElement);
 
-    this.controls = Controls ? new Controls(this.camera, this.renderer.domElement, controlsOptions) : null;
+    this.controls = Controls ? new Controls(this.camera, this.renderer.domElement) : null;
+    if (this.controls && controlsOptions) Object.assign(this.controls, controlsOptions);
 
     this.interactions = new InteractionRegistry(
       THREE,
