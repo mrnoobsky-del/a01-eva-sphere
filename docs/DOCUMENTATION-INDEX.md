@@ -191,6 +191,17 @@ The reference cassette remains a concept. Its construction details and verificat
 Комплект описывает концепцию и план инженерной проверки. Расчётные параметры, физический макет и эксплуатационная безопасность не подтверждены.
 
 ## EVA Sphere Park — защищённая транспортная инфраструктура
+### Retail Campus expansion — v0.2
+
+- [PARK-00 — EVA Sphere Retail Campus: product brief](A01-PARK-00-EVA-SPHERE-PARK-PRODUCT-BRIEF-v0.2_RU.md)
+- [PARK-01 — Design Basis](A01-PARK-01-DESIGN-BASIS-v0.2_RU.md)
+- [PARK-02 — requirements register](A01-PARK-02-REQUIREMENTS-v0.2_RU.csv)
+- [PARK-03 — risk register](A01-PARK-03-RISK-REGISTER-v0.2_RU.csv)
+- [PARK-04 — validation plan](A01-PARK-04-VALIDATION-PLAN-v0.2_RU.md)
+- [PARK-05 — Retail Campus masterplan](A01-PARK-05-RETAIL-CAMPUS-MASTERPLAN-v0.2_RU.md)
+- [PARK-06 — Retail Commons visitor experience](A01-PARK-06-RETAIL-COMMONS-EXPERIENCE-v0.2_RU.md)
+
+v0.2 expands Park from a protected car park into a complete retail territory: modular parking + pedestrian promenade + resting square + landscape + Smart Sky + operations. The original v0.1 files are retained as the first research baseline.
 
 - [A01-PARK-00 — продуктовая концепция и бизнес-сценарии](A01-PARK-00-EVA-SPHERE-PARK-PRODUCT-BRIEF-v0.1_RU.md)
 - [A01-PARK-01 — Design Basis и инженерная архитектура](A01-PARK-01-DESIGN-BASIS-v0.1_RU.md)
