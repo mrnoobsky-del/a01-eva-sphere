@@ -249,3 +249,5 @@ EVA Sphere Park — отдельное прикладное семейство A
 - [Параметрическая конфигурация JSON](../digital-twin/catalog/A01-ARC-001-gallery-module-v0.1.json)
 
 Все геометрические значения и количества пока TBD. Документ — концептуальный brief, не рабочая документация и не RFQ.
+
+HTML-интерфейс каталога: [A01-ARC-001 Gallery Module](../digital-twin/catalog/A01-ARC-001-gallery-module.html)
