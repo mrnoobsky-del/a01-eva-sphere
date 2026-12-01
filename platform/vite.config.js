@@ -14,7 +14,8 @@ export default defineConfig({
       input: {
         index: resolve(import.meta.dirname, "index.html"),
         builder: resolve(import.meta.dirname, "builder.html"),
-        infrastructure: resolve(import.meta.dirname, "infrastructure.html")
+        infrastructure: resolve(import.meta.dirname, "infrastructure.html"),
+        mobility: resolve(import.meta.dirname, "mobility.html")
       },
       output: {
         manualChunks: {
