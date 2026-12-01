@@ -455,3 +455,9 @@ v0.2 уточняет привязку сенсоров к телу и поме�
 ### App Orders & Queue-Free Visit Experience
 
 Retail Campus предусматривает заказ через существующие приложения гипермаркетов и кафе, выдачу в Pickup Hub или Retail Commons, отдельный curbside-сценарий и управление слотами по реальной пропускной способности. Курьерские потоки отделяются от прогулочной площади; температурные режимы и приватность проверяются отдельно. См. [PARK-07](docs/A01-PARK-07-ORDER-AND-QUEUE-FREE-EXPERIENCE-v0.1_RU.md).
+
+## EVA Walk Gallery Module A01-ARC-001
+
+Подготовлен продуктовый brief галереи и параметрическая запись для цифрового двойника. Геометрические значения пока TBD; документ не является строительной документацией.
+- [CAT-01 — EVA Walk Gallery Module](docs/A01-CAT-01-EVA-WALK-GALLERY-MODULE-v0.1_RU.md)
+- [JSON — параметрическая конфигурация A01-ARC-001](digital-twin/catalog/A01-ARC-001-gallery-module-v0.1.json)
