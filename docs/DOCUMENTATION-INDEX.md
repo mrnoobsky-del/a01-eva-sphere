@@ -251,3 +251,11 @@ EVA Sphere Park — отдельное прикладное семейство A
 Все геометрические значения и количества пока TBD. Документ — концептуальный brief, не рабочая документация и не RFQ.
 
 HTML-интерфейс каталога: [A01-ARC-001 Gallery Module](../digital-twin/catalog/A01-ARC-001-gallery-module.html)
+
+
+## A-01 3D Platform
+
+- [Обзор платформы](../platform/README_RU.md)
+- [Архитектура платформы](../platform/docs/ARCHITECTURE_RU.md)
+- [API платформы](../platform/docs/API_RU.md)
+- [Дорожная карта платформы](../platform/docs/ROADMAP_RU.md)
