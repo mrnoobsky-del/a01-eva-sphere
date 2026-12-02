@@ -50,6 +50,13 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0b1114;--panel:rgba(18,27,31,.9)
  </aside>
 </main>
 </div>
+<script>
+if(location.protocol==='file:'){
+ const notice='Запуск через file:// не поддерживается. Закройте эту вкладку, скачайте и распакуйте весь репозиторий A-01, затем запустите digital-twin/platform/OPEN-LOCAL.bat. Откроется локальный адрес http://localhost:8000/digital-twin/platform/.';
+ const loading=document.getElementById('loadingText');
+ if(loading)loading.textContent=notice;
+}
+</script>
 <script type="module">
 
 import * as THREE from '../../vendor/three/build/three.module.min.js';
