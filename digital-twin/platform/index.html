@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3f5f3">
-<title>EVA Sphere A-01 · 3D Platform v0.1</title>
+<title>EVA Sphere A-01 · 3D Platform v0.2</title>
 <style>
 :root{color-scheme:light;--bg:#f3f5f3;--panel:rgba(255,255,255,.88);--solid:#fff;--ink:#152327;--muted:#64747a;--line:rgba(24,43,48,.13);--accent:#317e67;--accent2:#c58b48;--shadow:0 16px 48px rgba(25,42,45,.13);--glass:rgba(255,255,255,.66)}
 html[data-theme="dark"]{color-scheme:dark;--bg:#0b1114;--panel:rgba(18,27,31,.9);--solid:#141e22;--ink:#eaf1f1;--muted:#9aaeb2;--line:rgba(255,255,255,.13);--accent:#6cc9a7;--accent2:#e4a75d;--shadow:0 16px 48px rgba(0,0,0,.36);--glass:rgba(15,24,29,.7)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--bg);color:var(--ink);font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}.brand{display:flex;align-items:center;gap:11px;min-width:0}.mark{height:42px;width:42px;border-radius:50%;display:grid;place-items:center;background:var(--solid);border:1px solid var(--line);box-shadow:var(--shadow);font-size:20px;color:var(--accent)}.brand strong{display:block;font-size:15px;letter-spacing:.02em}.brand small{display:block;font-size:11px;color:var(--muted)}.actions{display:flex;gap:8px}.actions #panelToggle{display:none}.btn{border:1px solid var(--line);background:var(--solid);border-radius:999px;padding:9px 14px;min-height:38px;font-weight:650;font-size:12px;transition:.16s}.btn:hover{border-color:var(--accent)}.btn[aria-pressed="true"],.btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .layout{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px}.stage{position:relative;min-width:0;min-height:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(145deg,#e4ecec,#f4f5f1);touch-action:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.overlay{position:absolute;inset:0;pointer-events:none}.hud{position:absolute;left:14px;top:14px;display:flex;flex-wrap:wrap;gap:7px;max-width:calc(100% - 28px)}.chip{border:1px solid var(--line);border-radius:12px;padding:8px 11px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 5px 20px rgba(20,40,45,.08);font-size:11px;color:var(--muted)}.chip b{display:block;color:var(--ink);font-size:13px}.scene-switch{position:absolute;left:14px;bottom:14px;display:flex;gap:7px;pointer-events:auto;padding:7px;border:1px solid var(--line);border-radius:16px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:var(--shadow);max-width:calc(100% - 28px)}.scene-switch .btn{min-height:34px;padding:7px 12px}.hint{position:absolute;right:14px;bottom:20px;color:var(--muted);font-size:11px;padding:7px 10px;background:var(--glass);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(12px)}
-.panel{min-height:0;overflow:auto;border-radius:24px;padding:16px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:750}.panel h1{font-size:21px;line-height:1.15;margin:4px 0 7px}.panel p{margin:0;color:var(--muted);font-size:13px}.status{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 9px;background:rgba(49,126,103,.1);color:var(--accent);font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.detail{background:var(--solid);border:1px solid var(--line);border-radius:16px;padding:13px}.detail h2{font-size:15px;margin:3px 0 7px}.facts{display:grid;gap:0;margin:10px 0 0}.fact{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12px}.fact span{color:var(--muted)}.fact b{text-align:right;font-weight:650}.section{display:grid;gap:8px}.section h3{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}.tool-row{display:flex;flex-wrap:wrap;gap:7px}.tool-row .btn{flex:1}.module-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}.module{background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:9px;text-align:left;font-size:11px;line-height:1.25}.module b{display:block;color:var(--accent);font-size:10px;margin-bottom:3px}.module[aria-pressed="true"]{border-color:var(--accent);background:rgba(49,126,103,.08)}.foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.loading{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:var(--bg);padding:24px;text-align:center}.loading.hidden{display:none}.loading strong{display:block;font-size:18px;margin-bottom:7px}.loading span{display:block;color:var(--muted);font-size:12px}.spinner{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:0 auto 14px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.error .spinner{display:none}
+.panel{min-height:0;overflow:auto;border-radius:24px;padding:16px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:750}.panel h1{font-size:21px;line-height:1.15;margin:4px 0 7px}.panel p{margin:0;color:var(--muted);font-size:13px}.status{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 9px;background:rgba(49,126,103,.1);color:var(--accent);font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.detail{background:var(--solid);border:1px solid var(--line);border-radius:16px;padding:13px}.detail h2{font-size:15px;margin:3px 0 7px}.facts{display:grid;gap:0;margin:10px 0 0}.fact{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12px}.fact span{color:var(--muted)}.fact b{text-align:right;font-weight:650}.section{display:grid;gap:8px}.section h3{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}.tool-row{display:flex;flex-wrap:wrap;gap:7px}.tool-row .btn{flex:1}.module-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}.module{background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:9px;text-align:left;font-size:11px;line-height:1.25}.module b{display:block;color:var(--accent);font-size:10px;margin-bottom:3px}.module[aria-pressed="true"]{border-color:var(--accent);background:rgba(49,126,103,.08)}.section[hidden]{display:none}.campus-tools input[type=range]{width:100%;accent-color:var(--accent)}.campus-tools .roof-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.campus-tools .roof-row .btn{padding:8px 5px}.campus-step{font-size:11px;color:var(--muted);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--solid)}.foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.loading{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:var(--bg);padding:24px;text-align:center}.loading.hidden{display:none}.loading strong{display:block;font-size:18px;margin-bottom:7px}.loading span{display:block;color:var(--muted);font-size:12px}.spinner{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:0 auto 14px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.error .spinner{display:none}
 @media(max-width:900px){.app{gap:8px;padding:8px}.layout{display:block;position:relative}.stage{height:100%;border-radius:20px}.panel{position:absolute;left:8px;right:8px;bottom:8px;max-height:min(54dvh,480px);transform:translateY(calc(100% + 20px));transition:transform .24s ease;z-index:5;border-radius:20px;padding:14px}.panel.open{transform:translateY(0)}.top{min-height:44px}.actions #panelToggle{display:inline-block}.brand small{display:none}.mark{width:36px;height:36px}.actions .btn{padding:8px 10px;min-height:34px}.hint{display:none}.scene-switch{left:8px;bottom:8px;gap:4px;padding:5px}.scene-switch .btn{font-size:10px;padding:7px 9px}.hud{left:8px;top:8px;gap:5px}.chip{padding:6px 8px;font-size:10px}.chip b{font-size:12px}}
 @media(max-width:520px){.brand strong{font-size:13px}.actions{gap:5px}.actions .btn{font-size:10px}.scene-switch{max-width:calc(100% - 16px);overflow:auto}.scene-switch .btn{white-space:nowrap}.hud .chip:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -20,7 +20,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0b1114;--panel:rgba(18,27,31,.9)
 <body>
 <div class="app">
 <header class="top">
- <div class="brand"><div class="mark">✧</div><div><strong>EVA SPHERE A-01</strong><small>Shared 3D Platform · Concept build 0.1</small></div></div>
+ <div class="brand"><div class="mark">✧</div><div><strong>EVA SPHERE A-01</strong><small>Shared 3D Platform · Concept build 0.2</small></div></div>
  <div class="actions"><button class="btn" id="panelToggle" type="button" aria-expanded="false">Панель</button><button class="btn" id="resetView" type="button">Общий вид</button><button class="btn" id="themeToggle" type="button" aria-label="Переключить тему">Тема</button></div>
 </header>
 <main class="layout">
@@ -34,15 +34,26 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0b1114;--panel:rgba(18,27,31,.9)
  </section>
  <aside class="panel" id="panel">
   <section><div class="eyebrow">Общая платформа</div><h1 id="sceneTitle">EVA Dome</h1><p id="sceneIntro">Главная пространственная модель Сферы Евы. Выберите уровень или отдельную дольку, чтобы изучить её назначение.</p></section>
-  <div class="detail" id="objectCard"><span class="status">Concept · Demo</span><h2 id="objectTitle">Общий вид Сферы Евы</h2><p id="objectText">Пять концептуальных уровней и центральный атриум. Геометрия предназначена для визуального исследования.</p><div class="facts" id="objectFacts"><div class="fact"><span>Уровни</span><b>5</b></div><div class="fact"><span>Модули</span><b>60</b></div></div></div>
+  <div class="detail" id="objectCard"><span class="status">Concept · Demo</span><h2 id="objectTitle">Общий вид пространства</h2><p id="objectText">Пять концептуальных уровней и центральный атриум. Геометрия предназначена для визуального исследования.</p><div class="facts" id="objectFacts"><div class="fact"><span>Уровни</span><b>5</b></div><div class="fact"><span>Модули</span><b>60</b></div></div></div>
   <section class="section"><h3>Быстрый переход</h3><div class="module-list" id="objectList"></div></section>
   <section class="section"><h3>Инструменты сцены</h3><div class="tool-row"><button class="btn" id="explodeBtn" type="button" aria-pressed="false">Разнести уровни</button><button class="btn" id="labelsBtn" type="button" aria-pressed="true">Подписи зон</button></div></section>
+  <section class="section campus-tools" id="campusTools" hidden>
+   <h3>Retail Campus · сценарии</h3>
+   <div class="tool-row"><button class="btn" id="campusSimBtn" type="button" aria-pressed="true">Пауза</button><button class="btn" id="campusWinterBtn" type="button" aria-pressed="false">Зимний режим</button></div>
+   <div class="tool-row"><button class="btn" id="campusPickupBtn" type="button">Click &amp; Collect</button><button class="btn" id="campusLabelsBtn" type="button" aria-pressed="true">Подписи зон</button></div>
+   <div class="section"><h3>Кровля парковочных секций</h3><div class="roof-row"><button class="btn active" type="button" data-campus-roof="canopy" aria-pressed="true">Навес</button><button class="btn" type="button" data-campus-roof="shelter" aria-pressed="false">Шелтер</button><button class="btn" type="button" data-campus-roof="dome" aria-pressed="false">Купол</button></div><p id="campusRoofNote" class="campus-step">Открытый навес: базовый модульный вариант. Сравнение качественное, Concept.</p></div>
+   <div class="section"><h3>Время суток</h3><input id="campusTime" type="range" min="0" max="24" step="0.25" value="13" aria-label="Время суток кампуса"></div>
+   <div class="campus-step" id="campusStep">Сценарий Click &amp; Collect не запущен.</div>
+   <div class="section"><h3>Слои кампуса</h3><div class="tool-row"><button class="btn" type="button" data-campus-layer="flow" aria-pressed="false">Потоки</button><button class="btn" type="button" data-campus-layer="systems" aria-pressed="true">Системы</button><button class="btn" type="button" data-campus-layer="mobility" aria-pressed="true">Транспорт</button></div></div>
+  </section>
   <div class="foot">Статус модели: Concept / Demo. Визуализация не является BIM, строительной документацией, инженерным расчётом, планом эвакуации или подтверждением существования объекта. Все размеры условны до получения исходных данных и проверки специалистами.</div>
  </aside>
 </main>
 </div>
 <script type="module">
+
 import * as THREE from '../../vendor/three/build/three.module.min.js';
+import { createCampusScene } from './scenes/campus.js';
 
 const $=id=>document.getElementById(id);
 let platformManifest={schema:'eva-sphere-a01-platform',version:'0.1.0',scenes:[]};
@@ -70,6 +81,8 @@ const root=new THREE.Group();scene.add(root);
 const registry=new Map();
 let currentScene='dome',selectedId=null,hoveredId=null,labelsVisible=true,exploded=false;
 let activeSceneData=null;
+let activeAdapter=null;
+let renderFrameId=0,lastFrameTime=performance.now();
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 const shared={
  register(id,obj,meta={}){obj.userData.registryId=id;obj.userData.sceneId=currentScene;registry.set(id,{id,object:obj,meta:{status:'Concept',...meta}});},
@@ -88,7 +101,7 @@ function addModuleInstances(level,y){const geo=new THREE.RingGeometry(11.2,18.5,
 function addZoneBox(id,name,desc,pos,size,color,facts=[],parent=root){const o=addBox(size[0],size[1],size[2],color,pos,parent);return registerMesh(id,o,name,desc,facts,'Зона');}
 function createLabel(text,pos,parent=root){const c=document.createElement('canvas');c.width=512;c.height=96;const g=c.getContext('2d');g.fillStyle='rgba(18,32,36,.82)';g.beginPath();g.roundRect(8,8,496,80,22);g.fill();g.fillStyle='#fff';g.font='600 34px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,48);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(9,1.7),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide}));m.position.set(...pos);m.userData.isLabel=true;parent.add(m);return m;}
 function addTree(x,z,s=1,parent=root){const trunk=addMesh(new THREE.CylinderGeometry(.22*s,.3*s,2.2*s,7),M.wood,[x,1.1*s,z],parent);const crown=addMesh(new THREE.ConeGeometry(1.35*s,3.4*s,8),M.green2,[x,3.25*s,z],parent);trunk.userData.decorative=true;crown.userData.decorative=true;}
-function disposeRoot(){while(root.children.length){const o=root.children[root.children.length-1];root.remove(o);o.traverse?.(n=>{if(n.geometry)n.geometry.dispose();if(n.material){if(Array.isArray(n.material))n.material.forEach(m=>m.dispose());else n.material.dispose();}});}shared.clear();}
+function disposeRoot(){while(root.children.length){const o=root.children[root.children.length-1];root.remove(o);o.traverse?.(n=>{if(n.geometry)n.geometry.dispose();if(n.material){const materials=Array.isArray(n.material)?n.material:[n.material];materials.forEach(m=>{if(m.map)m.map.dispose();m.dispose();});}});}shared.clear();}
 function buildDome(){
  const floor=addPlane(120,120,M.ground,-.15);floor.userData.decorative=true;
  const plinth=addMesh(new THREE.CylinderGeometry(24,25,1.1,96),M.graphite,[0,.4,0]);registerMesh('A01-BASE',plinth,'Основание','Центральная платформа концептуальной модели Сферы Евы. Размеры и конструкция условны.',[['Назначение','Базовая платформа'],['Статус','Concept']]);
@@ -107,28 +120,13 @@ function buildDome(){
  return {title:'EVA Dome',intro:'Главная пространственная модель Сферы Евы. Пять концептуальных уровней, 60 модулей и центральный атриум.',home:{target:[0,9,0],az:.78,pol:1.08,rad:62},list:[['A01-CORE','Центральное ядро'],['A01-SKY','Smart Sky'],['A01-ATRIUM','Атриум'],['A01-L00-01','Долька L00-01'],['A01-L03-05','Долька L03-05']]};
 }
 function buildCampus(){
- addPlane(210,180,M.ground,-.18);
- addPlane(190,150,M.asphalt,-.04);
- const bounds=addMesh(new THREE.BoxGeometry(190,.4,150),M.pearl,[0,.1,0]);bounds.visible=false;bounds.userData.decorative=true;
- const store=addZoneBox('CAMPUS-ANCHOR','Гипермаркет','Якорный магазин кампуса. Главный вход соединяется с защищённой пешеходной осью.',[0,0,-53],[54,11,22],M.white,[['Тип','Anchor store'],['Размер модели','54 × 22'],['Площадь','TBD']]);
- addBox(54,.6,1,M.green,[0,10.8,-41.5]);createLabel('HYPERMARKET',[0,13,-52]);
- addZoneBox('CAMPUS-PARK','Park Fields','Парковочные секции, проезды и островки. Вместимость модели не подтверждает реальную вместимость площадки.',[-49,0,28],[70,.3,54],M.asphalt,[['Секций','4'],['Вместимость','TBD'],['Потоки','Требуют моделирования']]);
- for(let x=-78;x<=-18;x+=5)for(let z=7;z<=49;z+=8){const line=addBox(.1,.03,5,M.white,[x,.18,z]);line.userData.decorative=true;}
- for(let i=0;i<12;i++){const x=-73+(i%6)*10,z=12+Math.floor(i/6)*29;const car=addBox(2.1,1,4.2,[M.white,M.blue,M.graphite,M.red][i%4],[x,.25,z]);car.userData.decorative=true;const glass=addBox(1.75,.55,2,M.blue,[x,.9,z-.1]);glass.userData.decorative=true;}
- addZoneBox('CAMPUS-WALK','Retail Walk','Непрерывная пешеходная галерея к главным общественным и торговым пространствам.',[0,0,8],[13,.35,86],M.white,[['Ширина','Условно 13'],['Маршрут','Приоритет пешеходов']]);
- for(let z=-30;z<=44;z+=9){const arch=addMesh(new THREE.TorusGeometry(6,.16,8,28,Math.PI),M.graphite,[0,5.3,z]);arch.rotation.z=Math.PI;arch.userData.decorative=true;}
- const commons=addZoneBox('CAMPUS-COMMONS','Retail Commons','Центральная площадь для встреч, отдыха и общественных функций.',[0,0,-22],[48,.4,27],M.pearl,[['Тип','Общественная площадь'],['Вода','Декоративный элемент']]);
- const pool=addMesh(new THREE.CylinderGeometry(4,4,.5,32),M.blue,[0,.35,-22]);pool.userData.decorative=true;
- addZoneBox('CAMPUS-FOOD','Food & Rest','Кафе, террасы, посадочные места и питьевая вода.',[-43,0,-21],[18,5,12],M.wood,[['Функция','Кафе и отдых'],['Посадка','TBD']]);
- addZoneBox('CAMPUS-PICKUP','Pickup & Returns','Выдача заказов и возвраты с выделенной полосой подъезда.',[58,0,-45],[21,6,12],M.gold,[['Сценарий','Click & Collect'],['Постов выдачи','4 в исходном концепте']]);
- addPlane(46,5,M.asphalt,.05,62,-34);
- addZoneBox('CAMPUS-FAMILY','Family Pocket','Семейная зона ожидания вдали от основных транспортных траекторий.',[49,0,-18],[22,.35,18],M.green2,[['Тип','Семейная зона'],['Проверка безопасности','Требуется']]);
- addZoneBox('CAMPUS-EV','EV & Mobility','Зарядка электромобилей, велопарковка и микромобильность.',[18,0,61],[26,.35,12],M.blue,[['Электрозарядки','Показаны условно'],['Мощность сети','TBD']]);
- addZoneBox('CAMPUS-LOGISTICS','Logistics','Разгрузка, сервисный транспорт, отходы и техническое обслуживание.',[0,0,-73],[60,5,10],M.graphite,[['Сервисный доступ','Отдельный'],['Грузовые места','TBD']]);
- addZoneBox('CAMPUS-EMERGENCY','Emergency Loop','Зона пожарного и аварийного доступа. Геометрия требует проверки радиусов, ширины и нормативов.',[0,0,77],[170,.2,4],M.red,[['Статус','Concept'],['Проезд','Не проверен']]);
- addInstancedTrees([[-70,-45,.85],[-70,-10,.85],[-68,60,.85],[70,-65,.85],[75,10,.85],[70,55,.85],[-15,-68,.85],[18,68,.85]]);
- for(let i=0;i<16;i++){const x=-8+(i%4)*5,z=55+Math.floor(i/4)*3;const rack=addMesh(new THREE.TorusGeometry(.7,.08,6,12,Math.PI),M.graphite,[x,.8,z]);rack.rotation.z=Math.PI/2;rack.userData.decorative=true;}
- return {title:'Retail Campus',intro:'Кампус услуг и торговли: парковка, пешеходная галерея, площадь Commons, кафе, выдача заказов, EV и сервисные зоны.',home:{target:[0,2,0],az:.85,pol:1.12,rad:210},list:[['CAMPUS-ANCHOR','Гипермаркет'],['CAMPUS-PARK','Park Fields'],['CAMPUS-WALK','Retail Walk'],['CAMPUS-COMMONS','Retail Commons'],['CAMPUS-PICKUP','Pickup & Returns'],['CAMPUS-EV','EV & Mobility'],['CAMPUS-EMERGENCY','Emergency Loop']]};
+ return createCampusScene({
+  THREE,scene,root,renderer,registry,invalidate:requestRender,
+  onPickupStep:(step,steps)=>{const el=$('campusStep');if(el)el.textContent=step>=0?(steps[step]||'Сценарий выполняется'):'Сценарий Click & Collect не запущен.';},
+  onPickupState:active=>{const el=$('campusPickupBtn');if(el)el.textContent=active?'Остановить выдачу':'Click & Collect';},
+  onOrderComplete:orders=>{const el=$('campusStep');if(el)el.textContent='Заказ выдан. Модельный счётчик: '+orders;},
+  onRoofChange:(type,note)=>{const el=$('campusRoofNote');if(el)el.textContent=note+' Сравнение качественное, Concept: выбор требует обследования и расчётов.';}
+ });
 }
 function buildYard(){
  addPlane(160,140,M.ground,-.15);
@@ -143,12 +141,62 @@ function buildYard(){
 const sceneBuilders={dome:buildDome,campus:buildCampus,yard:buildYard};
 function moveCamera(){const s=Math.sin(polar);camera.position.set(target.x+radius*s*Math.sin(azimuth),target.y+radius*Math.cos(polar),target.z+radius*s*Math.cos(azimuth));camera.lookAt(target);}
 function setHome(data){target.set(...data.home.target);azimuth=data.home.az;polar=data.home.pol;radius=data.home.rad;moveCamera();}
-function switchScene(id){if(!sceneBuilders[id])return;if(id!=='dome')exploded=false;currentScene=id;disposeRoot();activeSceneData=sceneBuilders[id]();const manifestScene=platformManifest.scenes.find(item=>item.id===id);if(manifestScene){activeSceneData.title=manifestScene.title||activeSceneData.title;activeSceneData.intro=manifestScene.description||activeSceneData.intro;}root.traverse(o=>{if(o.userData.isLabel)o.visible=labelsVisible;});setHome(activeSceneData);$('sceneTitle').textContent=activeSceneData.title;$('sceneIntro').textContent=activeSceneData.intro;$('hudScene').textContent=activeSceneData.title;$('hudObjects').textContent=registry.size;document.querySelectorAll('[data-scene]').forEach(b=>{const on=b.dataset.scene===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});renderList();renderCard(null);$('explodeBtn').style.display=id==='dome'?'':'none';$('explodeBtn').setAttribute('aria-pressed','false');exploded=false;requestRender();}
+function normalizeSceneAdapter(id,built){
+ if(built&&built.apiVersion==='a01-scene-v1')return built;
+ return Object.assign({apiVersion:'a01-scene-v1',id,update(){},isRunning(){return false;},actions:{},dispose(){}},built||{});
+}
+function syncCampusControls(){
+ const visible=currentScene==='campus';
+ $('campusTools').hidden=!visible;
+ if(!visible||!activeAdapter?.getState)return;
+ const s=activeAdapter.getState();
+ $('campusSimBtn').textContent=s.playing?'Пауза':'Запустить движение';
+ $('campusSimBtn').setAttribute('aria-pressed',String(s.playing));
+ $('campusWinterBtn').setAttribute('aria-pressed',String(s.winter));
+ $('campusWinterBtn').textContent=s.winter?'Зима: включена':'Зимний режим';
+ $('campusPickupBtn').textContent=s.pickup?'Остановить выдачу':'Click & Collect';
+ $('campusTime').value=String(s.hour);
+ document.querySelectorAll('[data-campus-roof]').forEach(b=>{const on=b.dataset.campusRoof===s.roof;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+}
+
+function switchScene(id){
+ if(!sceneBuilders[id])return;
+ activeAdapter?.dispose?.();
+ if(id!=='dome')exploded=false;
+ currentScene=id;
+ disposeRoot();
+ activeSceneData=normalizeSceneAdapter(id,sceneBuilders[id]());
+ activeAdapter=activeSceneData;
+ const manifestScene=platformManifest.scenes.find(item=>item.id===id);
+ if(manifestScene){activeSceneData.title=manifestScene.title||activeSceneData.title;activeSceneData.intro=manifestScene.description||activeSceneData.intro;}
+ root.traverse(o=>{if(o.userData.isLabel)o.visible=labelsVisible;});
+ if(id!=='campus'){scene.background.set(document.documentElement.dataset.theme==='dark'?0x0b1419:0xe8efed);if(scene.fog)scene.fog.color.copy(scene.background);}
+ setHome(activeSceneData);
+ $('sceneTitle').textContent=activeSceneData.title;
+ $('sceneIntro').textContent=activeSceneData.intro;
+ $('hudScene').textContent=activeSceneData.title;
+ $('hudObjects').textContent=registry.size;
+ document.querySelectorAll('[data-scene]').forEach(b=>{const on=b.dataset.scene===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+ renderList();renderCard(null);
+ $('explodeBtn').style.display=id==='dome'?'':'none';
+ $('explodeBtn').setAttribute('aria-pressed','false');
+ exploded=false;
+ syncCampusControls();
+ requestRender();
+}
 function renderCard(id){const item=id?shared.get(id):null;$('objectFacts').innerHTML='';if(!item){$('objectTitle').textContent=activeSceneData?.title||'Обзор';$('objectText').textContent=activeSceneData?.intro||'';const facts=currentScene==='dome'?[['Уровни','5'],['Модули','60'],['Статус','Concept']]:currentScene==='campus'?[['Функциональные зоны',String(registry.size)],['Сценарии','Визуальные']]:[['Типология','Urban Comfort'],['Статус','Concept']];facts.forEach(([k,v])=>fact(k,v));return;}$('objectTitle').textContent=item.meta.name||item.id;$('objectText').textContent=item.meta.description||'Интерактивный объект сцены.';const st=document.createElement('span');st.className='status';st.textContent=item.meta.status||'Concept';$('objectCard').querySelector('.status').replaceWith(st);(item.meta.facts||[]).forEach(([k,v])=>fact(k,v));}
 function fact(k,v){const row=document.createElement('div');row.className='fact';const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=v;row.append(a,b);$('objectFacts').append(row);}
 function renderList(){const list=$('objectList');list.innerHTML='';(activeSceneData?.list||[]).forEach(([id,label])=>{const b=document.createElement('button');b.className='module';b.type='button';b.setAttribute('aria-pressed',String(id===selectedId));const strong=document.createElement('b');strong.textContent=id;b.append(strong,document.createTextNode(label));b.addEventListener('click',()=>selectObject(id,true));list.append(b);});}
-function selectObject(id,focus=false){const item=shared.get(id);if(!item)return;shared.select(id);if(focus){if(item.meta.position)target.set(...item.meta.position);else{const p=new THREE.Vector3();item.object.getWorldPosition(p);target.copy(p);}radius=Math.min(radius,currentScene==='campus'?95:45);moveCamera();}requestRender();if(window.matchMedia('(max-width:900px)').matches){panel.classList.add('open');$('panelToggle').setAttribute('aria-expanded','true');}}
-function requestRender(){renderer.render(scene,camera);}
+function selectObject(id,focus=false){const item=shared.get(id);if(!item)return;if(currentScene==='campus'){const zone=activeAdapter?.getZone?.(id);if(zone)item.meta.facts=zone.facts();}shared.select(id);if(focus){if(item.meta.position)target.set(...item.meta.position);else{const p=new THREE.Vector3();item.object.getWorldPosition(p);target.copy(p);}radius=Math.min(radius,currentScene==='campus'?95:45);moveCamera();}requestRender();if(window.matchMedia('(max-width:900px)').matches){panel.classList.add('open');$('panelToggle').setAttribute('aria-expanded','true');}}
+function renderFrame(now){
+ renderFrameId=0;
+ const dt=Math.min(.05,Math.max(0,(now-lastFrameTime)/1000));
+ lastFrameTime=now;
+ activeAdapter?.update?.(dt,now);
+ renderer.render(scene,camera);
+ if(activeAdapter?.isRunning?.())renderFrameId=requestAnimationFrame(renderFrame);
+}
+function requestRender(){if(renderFrameId)return;lastFrameTime=performance.now();renderFrameId=requestAnimationFrame(renderFrame);}
 let pointerDown=null;const pointers=new Map();let pinchStart=0;
 renderer.domElement.addEventListener('pointerdown',e=>{renderer.domElement.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const a=[...pointers.values()];pinchStart=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}else pointerDown={x:e.clientX,y:e.clientY,az:azimuth,pol:polar,moved:false};});
 renderer.domElement.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const a=[...pointers.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinchStart>0)radius=THREE.MathUtils.clamp(radius*pinchStart/d, currentScene==='campus'?75:28, currentScene==='campus'?360:125);pinchStart=d;moveCamera();requestRender();return;}if(!pointerDown)return;const dx=e.clientX-pointerDown.x,dy=e.clientY-pointerDown.y;if(Math.abs(dx)+Math.abs(dy)>4)pointerDown.moved=true;azimuth=pointerDown.az-dx*.006;polar=THREE.MathUtils.clamp(pointerDown.pol+dy*.005,.18,Math.PI*.49);moveCamera();requestRender();});
@@ -161,10 +209,20 @@ $('panelToggle').addEventListener('click',e=>{const open=panel.classList.toggle(
 document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>switchScene(b.dataset.scene)));
 $('explodeBtn').addEventListener('click',e=>{exploded=!exploded;e.currentTarget.setAttribute('aria-pressed',String(exploded));e.currentTarget.classList.toggle('active',exploded);switchScene('dome');});
 $('labelsBtn').addEventListener('click',e=>{labelsVisible=!labelsVisible;e.currentTarget.setAttribute('aria-pressed',String(labelsVisible));root.traverse(o=>{if(o.userData.isLabel)o.visible=labelsVisible;});requestRender();});
+
+$('campusSimBtn').addEventListener('click',()=>{if(currentScene!=='campus')return;activeAdapter.actions.togglePlaying();syncCampusControls();requestRender();});
+$('campusWinterBtn').addEventListener('click',()=>{if(currentScene!=='campus')return;activeAdapter.actions.toggleWinter();syncCampusControls();requestRender();});
+$('campusPickupBtn').addEventListener('click',()=>{if(currentScene!=='campus')return;activeAdapter.actions.startPickup();syncCampusControls();requestRender();});
+$('campusTime').addEventListener('input',e=>{if(currentScene!=='campus')return;activeAdapter.actions.setTime(e.target.value);requestRender();});
+document.querySelectorAll('[data-campus-roof]').forEach(b=>b.addEventListener('click',()=>{if(currentScene!=='campus')return;activeAdapter.actions.setRoof(b.dataset.campusRoof);syncCampusControls();requestRender();}));
+document.querySelectorAll('[data-campus-layer]').forEach(b=>b.addEventListener('click',()=>{if(currentScene!=='campus')return;const name=b.dataset.campusLayer;const next=b.getAttribute('aria-pressed')!=='true';activeAdapter.actions.setLayer(name,next);b.setAttribute('aria-pressed',String(next));requestRender();}));
+$('campusLabelsBtn').addEventListener('click',e=>{if(currentScene!=='campus')return;const next=e.currentTarget.getAttribute('aria-pressed')!=='true';activeAdapter.actions.setLabels(next);e.currentTarget.setAttribute('aria-pressed',String(next));});
+
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.matchMedia('(max-width:900px)').matches?1.35:1.8));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();requestRender();}
 new ResizeObserver(resize).observe(stage);window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestRender();});
-window.EVA_A01_PLATFORM={THREE,scene,camera,renderer,registry,scenes:sceneBuilders,switchScene,selectObject,get currentScene(){return currentScene;}};
+window.EVA_A01_PLATFORM={THREE,scene,camera,renderer,registry,scenes:sceneBuilders,switchScene,selectObject,get currentScene(){return currentScene;},get activeScene(){return activeAdapter;}};
 await loadPlatformManifest();switchScene('dome');resize();loading.classList.add('hidden');
+
 </script>
 </body>
 </html>
