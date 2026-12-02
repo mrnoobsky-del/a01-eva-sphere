@@ -68,6 +68,16 @@ W-01 remains M0 / proposed / not calculated. Fixture quantities, flows, pressure
 
 # Documentation index
 
+## A-01 Shared 3D Platform — v0.2
+
+- [A01-PLATFORM-00 — спецификация общей 3D-платформы v0.2](A01-PLATFORM-00-SHARED-3D-FOUNDATION-v0.2_RU.md)
+- [README и запуск платформы](../digital-twin/platform/README_RU.md)
+- [Интерактивная общая 3D-платформа](../digital-twin/platform/index.html)
+- [Scene adapter — Retail Campus](../digital-twin/platform/scenes/campus.js)
+- [Манифест сцен](../digital-twin/platform/platform-manifest.json)
+
+В v0.2 подробная геометрия Retail Campus подключена к общему Three.js r185 runtime. Полная production-сцена купола A-01 v4.11.x ещё не перенесена; текущий Dome остаётся демонстрационной сценой.
+
 ## EVA Sphere Retail Campus — цифровой двойник
 
 - [CAMPUS-00 — мастер-план цифрового двойника](A01-CAMPUS-00-MASTERPLAN-v0.1_RU.md)
