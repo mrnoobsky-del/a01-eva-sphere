@@ -1,0 +1,64 @@
+{
+  "schema": "eva-sphere-a01-platform",
+  "version": "0.1.0",
+  "status": "prototype",
+  "engine": {
+    "name": "Three.js",
+    "revision": "r185",
+    "module": "../../vendor/three/build/three.module.min.js",
+    "loading": "local-vendored-module",
+    "externalCdnRequired": false
+  },
+  "runtime": {
+    "renderer": "single-shared-webgl-renderer",
+    "camera": "single-shared-perspective-camera",
+    "sceneRoot": "replaceable-scene-group",
+    "registry": "Map<string, SceneObject>",
+    "picking": "Raycaster with instanceId-to-objectId mapping",
+    "geometrySource": "prototype-scene-adapters-in-index-html",
+    "configurationStatus": "scene metadata is JSON-driven; detailed geometry parameters are still in JavaScript"
+  },
+  "scenes": [
+    {
+      "id": "dome",
+      "title": "EVA Dome",
+      "description": "Главная пространственная модель Сферы Евы: пять концептуальных уровней, 60 модулей и центральный атриум.",
+      "status": "concept",
+      "adapter": "buildDome",
+      "geometrySource": "prototype-js",
+      "objectIdPattern": "A01-L{level}-{sector}"
+    },
+    {
+      "id": "campus",
+      "title": "Retail Campus",
+      "description": "Кампус услуг и торговли: парковка, пешеходная галерея, площадь Commons, кафе, выдача заказов, EV и сервисные зоны.",
+      "status": "concept",
+      "adapter": "buildCampus",
+      "geometrySource": "prototype-js",
+      "sourceReference": "digital-twin/campus"
+    },
+    {
+      "id": "yard",
+      "title": "Urban Yard",
+      "description": "Типовой городской двор: защищённые маршруты, озеленение, сервисный павильон и общественное пространство.",
+      "status": "concept",
+      "adapter": "buildYard",
+      "geometrySource": "prototype-js",
+      "sourceReference": "digital-twin/campus/urban-comfort-typologies.json"
+    }
+  ],
+  "objectStatusVocabulary": [
+    "concept",
+    "planned",
+    "designed",
+    "verified",
+    "physical",
+    "retired"
+  ],
+  "rules": [
+    "Prototype values must not be shown as real telemetry or confirmed engineering values.",
+    "Each selectable object must have a persistent ID and metadata.",
+    "A scene adapter must not create a second WebGL renderer.",
+    "Production A-01 v4.11.x remains unchanged by this prototype."
+  ]
+}
