@@ -29,6 +29,14 @@ This is a public companion interface for the existing A-01 digital twin. It adds
 
 AI coding-agent guide: [AGENTS.md](AGENTS.md).
 
+## EVA Public Experience v4.13.0 — Expressive update
+
+- [Open the Eva workspace](digital-twin/eva-sphere-public-experience-v0.1.html)
+- [English design notes](docs/EVA-PUBLIC-EXPERIENCE-v0.2.md) · [Русская документация](docs/EVA-PUBLIC-EXPERIENCE-v0.2_RU.md) · [简体中文文档](docs/EVA-PUBLIC-EXPERIENCE-v0.2_ZH.md)
+- [Release notes](releases/v4.13.0/RELEASE-NOTES.md)
+
+Adds expressive emoji accents, quick reactions, micro-interactions and task-completion feedback. The existing A-01 3D Explorer is preserved. This companion UI still uses demo tasks/activity and is not connected to the Cloudflare Worker.
+
 ## Primary digital build — A-01 v4.11.3
 
 - [Primary A-01 v4.11.3 digital twin](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
