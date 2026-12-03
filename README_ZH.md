@@ -24,6 +24,14 @@ A-01 是一个长期愿景的公开项目记录：探索以人为中心的韧性
 
 AI 编程代理指南：[AGENTS.md](AGENTS.md)。
 
+## EVA Public Experience v4.13.0 — 动态体验更新
+
+- [打开 Eva 工作空间](digital-twin/eva-sphere-public-experience-v0.1.html)
+- [English 文档](docs/EVA-PUBLIC-EXPERIENCE-v0.2.md) · [俄文文档](docs/EVA-PUBLIC-EXPERIENCE-v0.2_RU.md) · [简体中文文档](docs/EVA-PUBLIC-EXPERIENCE-v0.2_ZH.md)
+- [发布说明](releases/v4.13.0/RELEASE-NOTES.md)
+
+新增表情符号点缀、快捷回应、微动画和任务完成反馈。保留现有 A-01 主 3D Explorer。任务和活动仍是演示数据，尚未连接 Cloudflare Worker。
+
 ## A-01 数字孪生 — v4.11.3
 
 - [打开 v4.11.3 数字孪生](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
