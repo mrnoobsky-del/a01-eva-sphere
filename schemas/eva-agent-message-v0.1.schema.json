@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mrnoobsky-del/a01-eva-sphere/blob/main/schemas/eva-agent-message-v0.1.schema.json",
+  "title": "EVA Agent Protocol v0.1",
+  "description": "Language-independent JSON envelope for messages between EVA SPHERE clients and an Eva-compatible agent Worker. This schema does not imply that the current Cloudflare Worker already implements this contract.",
+  "oneOf": [
+    {
+      "title": "Client request",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "source",
+        "locale",
+        "message"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "eva-agent/0.1"
+        },
+        "source": {
+          "type": "string",
+          "const": "eva-sphere-public"
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "ru",
+            "en",
+            "zh"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "conversation_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "context": {
+          "type": "object",
+          "description": "Optional non-sensitive, task-scoped context supplied by the client.",
+          "additionalProperties": true
+        }
+      }
+    },
+    {
+      "title": "Agent response",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "status",
+        "reply"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "eva-agent/0.1"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "accepted",
+            "error"
+          ]
+        },
+        "reply": {
+          "type": "string",
+          "maxLength": 30000
+        },
+        "conversation_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "request_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "ru",
+            "en",
+            "zh"
+          ]
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "maxItems": 100
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "event": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "timestamp"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "task.created",
+            "task.updated",
+            "task.completed",
+            "activity.created",
+            "approval.required",
+            "approval.resolved",
+            "memory.updated"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "working",
+            "waiting_approval",
+            "done",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "progress": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "requires_user_approval": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
