@@ -13,6 +13,25 @@ A-01 是一个长期愿景的公开项目记录：探索以人为中心的韧性
 
 **语言：** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
+## EVA Public Experience — v4.12.0 配套版本
+
+- [打开多语言 Eva 工作空间](digital-twin/eva-sphere-public-experience-v0.1.html)
+- [English specification](docs/EVA-PUBLIC-EXPERIENCE-v0.1.md) · [俄文规范](docs/EVA-PUBLIC-EXPERIENCE-v0.1_RU.md) · [简体中文规范](docs/EVA-PUBLIC-EXPERIENCE-v0.1_ZH.md)
+- [机器可读 Eva Agent Protocol v0.1（JSON Schema）](schemas/eva-agent-message-v0.1.schema.json) · [发布说明](releases/v4.12.0/RELEASE-NOTES_RU.md)
+
+这是现有 A-01 数字孪生的公共配套界面，新增 RU/EN/ZH 本地化、Dots 风格工作区和用于未来智能体集成的版本化 JSON 契约。Three.js r185 主场景仍为 v4.11.3，并保持不变。在核实已部署 Worker 源码和真实 API 路由之前，不启用 Cloudflare Worker 连接、真实任务状态或持久化记忆。
+
+
+AI 编程代理指南：[AGENTS.md](AGENTS.md)。
+
+## EVA Public Experience v4.13.0 — 动态体验更新
+
+- [打开 Eva 工作空间](digital-twin/eva-sphere-public-experience-v0.1.html)
+- [English 文档](docs/EVA-PUBLIC-EXPERIENCE-v0.2.md) · [俄文文档](docs/EVA-PUBLIC-EXPERIENCE-v0.2_RU.md) · [简体中文文档](docs/EVA-PUBLIC-EXPERIENCE-v0.2_ZH.md)
+- [发布说明](releases/v4.13.0/RELEASE-NOTES.md)
+
+新增表情符号点缀、快捷回应、微动画和任务完成反馈。保留现有 A-01 主 3D Explorer。任务和活动仍是演示数据，尚未连接 Cloudflare Worker。
+
 ## A-01 数字孪生 — v4.11.3
 
 - [打开 v4.11.3 数字孪生](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)

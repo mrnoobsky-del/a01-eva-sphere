@@ -1,0 +1,23 @@
+{
+  "request": {
+    "protocol": "eva-agent/0.1",
+    "source": "eva-sphere-public",
+    "locale": "ru",
+    "message": "Расскажи о проекте A-01"
+  },
+  "response": {
+    "protocol": "eva-agent/0.1",
+    "status": "ok",
+    "reply": "A-01 — проект человекоориентированной инфраструктуры, объединяющий архитектуру, энергетику и цифровые сервисы."
+  },
+  "taskEvent": {
+    "type": "task.updated",
+    "id": "task-example-001",
+    "timestamp": "2026-12-03T12:00:00Z",
+    "title": "Подготовить обзор A-01",
+    "detail": "Собраны подтверждённые материалы проекта",
+    "status": "working",
+    "progress": 60,
+    "requires_user_approval": false
+  }
+}

@@ -51,6 +51,25 @@ A-01 — открытая история развития долгосрочно
 
 В цифровом кампусе представлены концептуальные макеты Eva Mobility, Eva Shuttle, Eva Hub, Eva Energy и Eva Habitat. Это процедурные 3D-прототипы, а не инженерные CAD-модели или физически построенные объекты.
 
+## EVA Public Experience — companion-релиз v4.12.0
+
+- [Открыть мультиязычное пространство Евы](digital-twin/eva-sphere-public-experience-v0.1.html)
+- [Спецификация на русском](docs/EVA-PUBLIC-EXPERIENCE-v0.1_RU.md) · [English specification](docs/EVA-PUBLIC-EXPERIENCE-v0.1.md) · [简体中文规范](docs/EVA-PUBLIC-EXPERIENCE-v0.1_ZH.md)
+- [Машинный протокол Eva Agent v0.1 (JSON Schema)](schemas/eva-agent-message-v0.1.schema.json) · [Release notes](releases/v4.12.0/RELEASE-NOTES_RU.md)
+
+Это публичный интерфейс-компаньон для существующего цифрового двойника A-01. Добавлены локализация RU/EN/ZH, рабочее пространство в духе Dots и версионируемый JSON-контракт для будущей интеграции агента. Основная сцена Three.js r185 остаётся на v4.11.3 и сохранена без замены. Подключение Cloudflare Worker, реальные состояния задач и постоянная память не включены до проверки развёрнутого кода Worker и фактического API-маршрута.
+
+
+Руководство для ИИ-агентов разработки: [AGENTS.md](AGENTS.md).
+
+## EVA Public Experience v4.13.0 — выразительное обновление
+
+- [Открыть пространство Евы](digital-twin/eva-sphere-public-experience-v0.1.html)
+- [Документация RU](docs/EVA-PUBLIC-EXPERIENCE-v0.2_RU.md) · [English](docs/EVA-PUBLIC-EXPERIENCE-v0.2.md) · [简体中文](docs/EVA-PUBLIC-EXPERIENCE-v0.2_ZH.md)
+- [Release notes](releases/v4.13.0/RELEASE-NOTES.md)
+
+Добавлены эмодзи-акценты, быстрые реакции, микроанимации и обратная связь при завершении задач. Основной 3D Explorer A-01 сохранён. Задачи и активность остаются демонстрационными; Cloudflare Worker не подключён.
+
 ## Актуальная цифровая сборка — A-01 v4.11.3
 
 - [Открыть цифровой двойник v4.11.3](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)

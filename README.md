@@ -18,6 +18,25 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 **Languages:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
+## EVA Public Experience — v4.12.0 companion release
+
+- [Open the multilingual Eva workspace](digital-twin/eva-sphere-public-experience-v0.1.html)
+- [English release specification](docs/EVA-PUBLIC-EXPERIENCE-v0.1.md) · [Русская спецификация](docs/EVA-PUBLIC-EXPERIENCE-v0.1_RU.md) · [简体中文规范](docs/EVA-PUBLIC-EXPERIENCE-v0.1_ZH.md)
+- [Machine-readable Eva Agent Protocol v0.1](schemas/eva-agent-message-v0.1.schema.json) · [Release notes](releases/v4.12.0/RELEASE-NOTES_RU.md)
+
+This is a public companion interface for the existing A-01 digital twin. It adds RU/EN/ZH interface localization, a Dots-inspired workspace layout, and a versioned JSON contract for future agent integration. The primary Three.js r185 scene remains v4.11.3 and is preserved. Cloudflare Worker connectivity, real task state, and persistent memory are not enabled until the deployed Worker source and actual API route are verified.
+
+
+AI coding-agent guide: [AGENTS.md](AGENTS.md).
+
+## EVA Public Experience v4.13.0 — Expressive update
+
+- [Open the Eva workspace](digital-twin/eva-sphere-public-experience-v0.1.html)
+- [English design notes](docs/EVA-PUBLIC-EXPERIENCE-v0.2.md) · [Русская документация](docs/EVA-PUBLIC-EXPERIENCE-v0.2_RU.md) · [简体中文文档](docs/EVA-PUBLIC-EXPERIENCE-v0.2_ZH.md)
+- [Release notes](releases/v4.13.0/RELEASE-NOTES.md)
+
+Adds expressive emoji accents, quick reactions, micro-interactions and task-completion feedback. The existing A-01 3D Explorer is preserved. This companion UI still uses demo tasks/activity and is not connected to the Cloudflare Worker.
+
 ## Primary digital build — A-01 v4.11.3
 
 - [Primary A-01 v4.11.3 digital twin](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
