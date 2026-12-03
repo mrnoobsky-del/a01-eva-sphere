@@ -26,6 +26,9 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 This is a public companion interface for the existing A-01 digital twin. It adds RU/EN/ZH interface localization, a Dots-inspired workspace layout, and a versioned JSON contract for future agent integration. The primary Three.js r185 scene remains v4.11.3 and is preserved. Cloudflare Worker connectivity, real task state, and persistent memory are not enabled until the deployed Worker source and actual API route are verified.
 
+
+AI coding-agent guide: [AGENTS.md](AGENTS.md).
+
 ## Primary digital build — A-01 v4.11.3
 
 - [Primary A-01 v4.11.3 digital twin](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
