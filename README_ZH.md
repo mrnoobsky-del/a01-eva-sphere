@@ -21,6 +21,9 @@ A-01 是一个长期愿景的公开项目记录：探索以人为中心的韧性
 
 这是现有 A-01 数字孪生的公共配套界面，新增 RU/EN/ZH 本地化、Dots 风格工作区和用于未来智能体集成的版本化 JSON 契约。Three.js r185 主场景仍为 v4.11.3，并保持不变。在核实已部署 Worker 源码和真实 API 路由之前，不启用 Cloudflare Worker 连接、真实任务状态或持久化记忆。
 
+
+AI 编程代理指南：[AGENTS.md](AGENTS.md)。
+
 ## A-01 数字孪生 — v4.11.3
 
 - [打开 v4.11.3 数字孪生](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
