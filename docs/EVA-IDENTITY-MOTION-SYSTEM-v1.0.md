@@ -142,3 +142,19 @@
 **Предложено к прототипированию:** точная геометрия главного глаза, конкретные Lottie-файлы, полный набор выражений, тайминги и способ синхронизации с голосом/чатом.
 
 **Не утверждается как готовое:** готовая библиотека Lottie, реализованный контроллер состояний и опубликованный редизайн. Это следующие этапы разработки.
+
+
+## Implementation addendum · 4 December 2026 · A-01 v4.11.5
+
+The visual identity now has a concrete cinematic entry prototype in the actual A-01 3D twin:
+
+- Black-first entry, centered “СФЕРА ЕВЫ” title, then the original Eva eye with blink/look motion, followed by an automatic reveal of the existing 3D workspace.
+- The existing Lottie runtime is used for optional orbital accents. The eye itself currently has an inline SVG/CSS fallback; a dedicated original Eva Eyes Lottie JSON pack is still pending.
+- Dark theme is the first-visit default; an already saved visitor theme remains respected.
+- Automatic locale selection supports Russian, English and Simplified Chinese, using the browser's preferred supported language and English as fallback. Manual language selection is retained.
+- The main navigation, common controls and settings have localization coverage; full translation of every engineering description and dynamic status remains a follow-up task.
+- The 3D runtime and existing A-01 scene are preserved; the intro is a presentation overlay, not a replacement renderer or a new scene.
+
+Implementation specification: [EVA A-01 v4.11.5 — Dark Cinematic & Multilingual Entry](https://github.com/mrnoobsky-del/a01-eva-sphere/blob/main/docs/EVA-A01-v4.11.5-DARK-CINEMATIC-I18N.md).
+
+The local HTML prototype has passed static inline-script syntax checks and duplicate-ID checks. WebGL/device/Wix acceptance is still pending.
