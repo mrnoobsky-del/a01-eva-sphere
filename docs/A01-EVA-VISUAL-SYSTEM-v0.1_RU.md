@@ -54,7 +54,7 @@ These are presentation modes, not claims that a physical facility currently exis
 
 The lab is the first test bench for this visual language.
 
-- Keep the current eye geometry, SVG clip path, gaze group and upper-lid mechanics from V0.3.
+- Keep the eye geometry, SVG clip path and gaze group. The accepted v0.7 direction removes the separate oversized upper curtain completely; do not reintroduce a separate upper-lid plate.
 - Keep Eva's green eye as the identity anchor.
 - Move the page from a dark developer dashboard toward a clean optical research chamber: warm white surfaces, precise panel seams, subtle technical grid, recessed light, graphite typography and small amber engineering labels.
 - The eye preview is the central instrument, presented as an optical module inside a calm architectural frame.
@@ -88,4 +88,8 @@ The lab is the first test bench for this visual language.
 
 ## 9. Current status
 
-This document records the agreed direction. The existing EVA EYES LAB V0.3 is the baseline. A visual restyle is a prototype change; it does not mean the new version has passed visual browser acceptance until it is manually tested.
+EVA EYES LAB v0.7 is published as a standalone Wix-hosted prototype. The large separate upper curtain has been removed from the SVG and CSS. The eye, iris, pupil, gaze group, highlights and laboratory controls remain. Curtain-free blinking is implemented by scaling the eye outline itself and reducing eye-content opacity during the blink state. The current published HTML is archived at [previews/eva-eyes-lab-v0.7.html](../previews/eva-eyes-lab-v0.7.html).
+
+The Wix page is the live demonstration: [EVA EYES LAB v0.7](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/eva-eyes-lab.html).
+
+Source-level checks confirm that the upper-lid SVG/CSS selectors are absent and the blink rule is present. Full browser visual acceptance across desktop and mobile remains a separate manual test; this release must not be described as having passed that test until it is performed.
