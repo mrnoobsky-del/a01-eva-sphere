@@ -456,6 +456,8 @@ function show(mode) {
   document.getElementById("explore").classList.toggle("hidden", mode !== "explore");
   document.getElementById("mode-exp").classList.toggle("on", mode === "experience");
   document.getElementById("mode-ex").classList.toggle("on", mode === "explore");
+  const chapterIndicator = document.getElementById("film-chapter");
+  if (chapterIndicator) chapterIndicator.hidden = mode !== "experience";
   window.scrollTo(0, 0);
 }
 document.getElementById("mode-exp").addEventListener("click", () => show("experience"));
