@@ -18,15 +18,16 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 **Languages:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
-## Primary digital build — A-01 v4.11.3
+## Primary digital build — A-01 v4.11.4
 
-- [Primary A-01 v4.11.3 digital twin](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
-- [Russian release overview](digital-twin/README_RU_v4113.md) · [Changelog](digital-twin/CHANGELOG_v4113.md) · [Release notes](releases/v4.11.3/RELEASE-NOTES_RU.md)
+- [Primary A-01 v4.11.4 digital twin](digital-twin/eva-sphere-a01-v4114-panel-accessibility.html)
+- [Russian release overview](digital-twin/README_RU_v4114.md) · [Changelog](digital-twin/CHANGELOG_v4114.md) · [Release notes](releases/v4.11.4/RELEASE-NOTES_RU.md)
+- [Window and panel system](docs/A01-PANELS-AND-WINDOWS-v0.2_RU.md)
+- [EVA NUTRI — L00 nutrition portion](docs/EVA-NUTRI-01-L00-NUTRITION-PORTION-v0.1_RU.md)
 - [Eva Welcome specification](docs/A01-WELCOME-GUIDED-EXPERIENCE-v0.1_RU.md)
-- [Previous v4.11.2 — preserved](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
-- [Previous stable build v4.11.1 — preserved](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
+- [Previous v4.11.3 — preserved](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
 
-A-01 v4.11.3 is the current primary digital twin. It preserves the v4.11.2 Three.js r185 scene and interaction improvements and adds an optional five-step Eva welcome after the existing cinematic intro. Visitors can skip it at any time or choose an initial destination on L01–L04. The latest source correction keeps the cinematic intro above the welcome overlay (intro z-index 56; welcome z-index 50) and bounds the scene-bridge readiness wait to 100 retries at 180 ms intervals.
+A-01 v4.11.4 is a proposed maintenance build based on v4.11.3. It keeps the Three.js r185 scene and interaction model, corrects mobile context-panel semantics and keyboard focus behavior, and updates the L00 arrival copy to distinguish permanently free drinking water from the planned EVA NUTRI nutrition portion. Browser/WebGL and physical-device acceptance remain outstanding; this GitHub branch does not automatically deploy to Wix or uCoz.
 
 Static checks: 19 inline JavaScript blocks passed Node.js syntax checking; 450 HTML IDs contain no duplicates. Browser/WebGL and physical-device acceptance remain outstanding; no FPS result is claimed. The Sphere remains a digital concept, not a deployed physical facility.
 ## Project status
@@ -158,6 +159,8 @@ No contribution should include credentials, API keys, personal data, private mes
 ## Visual system — Aperture-inspired / Eva Identity
 
 - [A-01 EVA Visual System v0.1 (RU)](docs/A01-EVA-VISUAL-SYSTEM-v0.1_RU.md)
+- [A-01 Window & Panel System v0.2 (RU)](docs/A01-PANELS-AND-WINDOWS-v0.2_RU.md)
+- [EVA NUTRI — L00 nutrition portion v0.1 (RU)](docs/EVA-NUTRI-01-L00-NUTRITION-PORTION-v0.1_RU.md)
 
 Defines the CLEAN / ENGINEERING / LIVING visual modes and EVA EYES LAB as the first implementation target. Portal 2 / Aperture is an inspiration reference only; Valve branding and protected assets are not copied.
 
