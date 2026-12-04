@@ -155,6 +155,12 @@ Ideas, corrections, research references and thoughtful discussion are welcome. B
 
 No contribution should include credentials, API keys, personal data, private messages or production secrets.
 
+## Visual system — Aperture-inspired / Eva Identity
+
+- [A-01 EVA Visual System v0.1 (RU)](docs/A01-EVA-VISUAL-SYSTEM-v0.1_RU.md)
+
+Defines the CLEAN / ENGINEERING / LIVING visual modes and EVA EYES LAB as the first implementation target. Portal 2 / Aperture is an inspiration reference only; Valve branding and protected assets are not copied.
+
 ## 3D Asset Lab and Partner Proposal
 
 - [Open Asset Lab on Wix](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/a01-asset-lab.html)
