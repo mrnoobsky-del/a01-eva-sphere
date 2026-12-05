@@ -51,16 +51,20 @@ A-01 — открытая история развития долгосрочно
 
 В цифровом кампусе представлены концептуальные макеты Eva Mobility, Eva Shuttle, Eva Hub, Eva Energy и Eva Habitat. Это процедурные 3D-прототипы, а не инженерные CAD-модели или физически построенные объекты.
 
-## Актуальная цифровая сборка — A-01 v4.11.9
+## Актуальная цифровая сборка — A-01 v4.12.0
 
-- [Открыть опубликованную версию Wix v4.11.9](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
-- [Release notes v4.11.9](releases/v4.11.9/RELEASE-NOTES_RU.md) · [Changelog](digital-twin/CHANGELOG_v4119.md)
-- [Desktop CSS hotfix](digital-twin/a01-v4119-desktop-docked-context-panel.css) · [Техническая документация](docs/A01-DESKTOP-PANEL-HOTFIX-v0.1_RU.md)
-- [Последний полный HTML-снимок, сохранённый в GitHub — v4.11.3](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
+- [Открыть опубликованную версию Wix v4.12.0](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
+- [Release notes v4.12.0](releases/v4.12.0/RELEASE-NOTES_RU.md) · [Changelog](digital-twin/CHANGELOG_v4120.md)
+- [3D-стаканчик вместо глаза в шаге предложения](docs/A01-WELCOME-CUP-HERO-v0.1_RU.md)
+- [CSS](digital-twin/a01-v4120-cup-model-welcome-hero.css) · [Controller](digital-twin/a01-v4120-cup-model-welcome-hero.js)
+- [Предыдущее исправление desktop-панели v4.11.9](docs/A01-DESKTOP-PANEL-HOTFIX-v0.1_RU.md)
+- [Последний полный HTML-снимок в GitHub — v4.11.3](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
 
-Опубликованная Wix-сборка v4.11.9 сохраняет EVA Welcome, глаз Евы, EVA POTATO CREAM с 3D-стаканчиком и текущую сцену Three.js. Исправление панели возвращает desktop-компоновку VibeShorts: справа выделяется отдельная колонка шириной 300–370 px, центральная 3D-область сужается, а панель не накладывается поверх сцены. Мобильная нижняя шторка не менялась.
+На шаге «Ваш стаканчик — за счёт Сферы» главным визуальным элементом стала существующая интерактивная 3D-модель EVA POTATO CREAM вместо глаза Евы. Используется один iframe модели; глаз остаётся на остальных шагах и в чате. Сохранены правая desktop-панель v4.11.9, мобильная нижняя шторка, текущая сцена Three.js и остальные шаги знакомства.
 
-Важно различать live-сайт и репозиторный HTML-снимок: на Wix опубликован v4.11.9; последний полный HTML-файл, который сейчас хранится в GitHub, — v4.11.3. В GitHub v4.11.9 закреплён отдельным CSS hotfix и документацией, но это не полный HTML-экспорт текущей страницы. Браузерная визуальная приёмка desktop/mobile и WebGL на физическом устройстве ещё требуется; измеренные показатели FPS не заявляются.
+Wix read-back подтвердил версию v4.12.0, новый CSS/controller, маршрут модели, условное переключение глаза и сохранность прежних панелей. Визуальная приёмка на реальных desktop/mobile браузерах ещё требуется.
+
+Важно различать live-сайт и репозиторный HTML-снимок: на Wix опубликована v4.12.0; последний полный HTML-файл, который сейчас хранится в GitHub, — v4.11.3. В GitHub добавлены отдельные исходники CSS/controller и документация v4.12.0, но это не полный HTML-экспорт текущей страницы.
 
 ## Единый комплект проекта A-01
 
