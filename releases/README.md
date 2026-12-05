@@ -20,12 +20,19 @@
 
 # Releases
 
-## A-01 v4.11.9 — Latest Published Wix Interface
+## A-01 v4.12.0 — Latest Published Wix Interface
+
+- [Live Wix site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
+- [Welcome cup hero documentation](../docs/A01-WELCOME-CUP-HERO-v0.1_RU.md)
+- [CSS](../digital-twin/a01-v4120-cup-model-welcome-hero.css) · [Controller](../digital-twin/a01-v4120-cup-model-welcome-hero.js) · [Changelog](../digital-twin/CHANGELOG_v4120.md) · [Release notes](v4.12.0/RELEASE-NOTES_RU.md)
+- Status: published and read back on Wix. The existing 3D cup model replaces the welcome eye only on the cup-offer step; the eye remains on other steps and in chat. Desktop docked panel v4.11.9 and mobile sheet are preserved. The latest full GitHub HTML snapshot remains v4.11.3; v4.12.0 sources are tracked as separate CSS/JS and docs. Visual browser acceptance remains pending.
+
+## A-01 v4.11.9 — Previous Published Wix Interface
 
 - [Live Wix site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
 - [Desktop panel CSS hotfix](../digital-twin/a01-v4119-desktop-docked-context-panel.css)
 - [Documentation](../docs/A01-DESKTOP-PANEL-HOTFIX-v0.1_RU.md) · [Changelog](../digital-twin/CHANGELOG_v4119.md) · [Release notes](v4.11.9/RELEASE-NOTES_RU.md)
-- Status: published and read back on Wix. The latest full HTML snapshot currently committed in GitHub remains v4.11.3; v4.11.9 is tracked in this repository as the CSS hotfix and release documentation. Browser/device acceptance remains pending.
+- Status: superseded by v4.12.0; its desktop docked panel remains part of the live build.
 
 
 ## A-01 v4.1.4 — Preserved Previous Release
