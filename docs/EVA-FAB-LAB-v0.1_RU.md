@@ -1,6 +1,6 @@
 # EVA FAB LAB v0.1 — цифровое проектирование и аддитивное производство
 
-**Статус:** архитектура и browser prototype plan. Полноценный CAD kernel, LLM integration, slicer bridge и физический принтер не подключены.
+**Статус:** архитектура + опубликованный browser prototype v0.1. Полноценный CAD kernel, LLM integration, slicer bridge и физический принтер не подключены.
 
 ## 1. Цель
 
@@ -148,3 +148,19 @@ Browser prototype может начать с этих двух закрытых 
 - EVA CHARACTER LAB: https://app.notion.com/p/42debc3a880e814a91addbea3872cf3e
 - EVA EYES LAB v0.7: https://app.notion.com/p/42cebc3a880e81378baffe1ed9051ff5
 - A-01 Asset Lab: https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/a01-asset-lab.html
+
+
+## 13. Published browser prototype — 2026-12-05
+
+Страница: https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/eva-fab-lab.html
+
+В EVA FAB LAB v0.1 опубликованы:
+- параметрическая монтажная площадка с четырьмя отверстиями;
+- параметрическая кольцевая втулка/проставка;
+- локальный Three.js preview с локально хранимой библиотекой Three.js;
+- простой локальный разбор размерного описания;
+- предварительные проверки габарита и базовых перемычек;
+- binary STL export и EVA Part Specification JSON export;
+- рендер по событиям без постоянного animation loop.
+
+Ограничения: это не полноценное B-rep CAD-ядро; нет STEP/3MF, LLM, структурного анализа, slicing, G-code и подключения принтера. Экспорт STL требует ручного контроля масштаба в миллиметрах и независимой проверки в slicer. Эксплуатационная безопасность и прочность не подтверждаются.
