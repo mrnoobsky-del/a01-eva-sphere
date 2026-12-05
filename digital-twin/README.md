@@ -2,20 +2,21 @@
 
 This directory contains the evolving A-01 digital workspace and software prototypes. A digital model is not evidence that physical systems have been built, commissioned or validated.
 
-## Latest published website — A-01 v4.12.0
+## Latest published website — A-01 v4.13.0
 
-The live Wix page is A-01 v4.12.0. On the welcome cup-offer step, the existing EVA POTATO CREAM 3D cup preview becomes the hero visual instead of Eva's eye. The eye remains on the other welcome steps and in the Eva chat.
+The live Wix welcome flow now renders the EVA POTATO CREAM cup directly on a native canvas. It no longer embeds the entire standalone cup page as an iframe. The welcome copy is shorter; “Ознакомиться подробнее” opens three compact tabs: Idea, Recipe and Serving.
 
-- [Open live Wix v4.12.0](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
-- [Welcome cup hero documentation](../docs/A01-WELCOME-CUP-HERO-v0.1_RU.md)
-- [Cup hero CSS](a01-v4120-cup-model-welcome-hero.css) · [Controller](a01-v4120-cup-model-welcome-hero.js) · [Changelog](CHANGELOG_v4120.md) · [Release notes](../releases/v4.12.0/RELEASE-NOTES_RU.md)
-- [Previous desktop docked panel hotfix v4.11.9](../docs/A01-DESKTOP-PANEL-HOTFIX-v0.1_RU.md)
+- [Open live Wix v4.13.0](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
+- [Welcome cup model documentation](../docs/A01-CUP-NATIVE-MODEL-v0.1_RU.md)
+- [Cup model CSS](a01-v4130-cup-native-model.css) · [WebGL renderer and detail tabs](a01-v4130-cup-inline-model.js) · [Changelog](CHANGELOG_v4130.md) · [Release notes](../releases/v4.13.0/RELEASE-NOTES_RU.md)
+- [Previous v4.11.9 desktop docked panel hotfix](../docs/A01-DESKTOP-PANEL-HOTFIX-v0.1_RU.md)
 
-The v4.11.9 desktop context panel remains docked in its own right-hand workspace column; the central 3D area narrows rather than being covered. The existing mobile bottom sheet remains unchanged.
+The cup-offer step hides Eva's welcome eye only while that step is active; the eye remains in the other welcome steps and in chat. The desktop context panel remains docked in its own right-hand workspace column; the central 3D area narrows rather than being covered. The existing mobile bottom sheet remains unchanged.
 
-**Repository source status:** the latest complete HTML snapshot currently committed in GitHub remains v4.11.3 ([HTML](eva-sphere-a01-v4113-eva-welcome-guided-experience.html)). The live v4.12.0 additions are committed as separate CSS/JS sources and documentation, not represented as a complete HTML export.
+**Repository source status:** the latest complete HTML snapshot committed in GitHub remains v4.11.3 ([HTML](eva-sphere-a01-v4113-eva-welcome-guided-experience.html)). The live v4.13.0 additions are committed as separate CSS/JS sources and documentation, not represented as a complete HTML export.
 
-Wix read-back confirmed v4.12.0, the cup hero controller and styles, the existing cup route, conditional eye behavior, preserved chat eye, desktop panel hotfix and mobile sheet rules. Browser/device visual acceptance remains pending.
+Wix read-back confirmed v4.13.0, direct canvas markup, renderer source, detail tabs, removal of the generated cup-page iframe, and preserved desktop/mobile panel rules. Browser/device visual acceptance remains pending; no FPS or performance measurement is claimed.
+
 ## Experimental rendering preview — A-01 v4.9.5 (not primary)
 
 - [PBR and reflection preview HTML](eva-sphere-a01-v495-pbr-reflection-preview.html)
