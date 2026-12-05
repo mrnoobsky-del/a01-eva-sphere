@@ -2,32 +2,18 @@
 
 This directory contains the evolving A-01 digital workspace and software prototypes. A digital model is not evidence that physical systems have been built, commissioned or validated.
 
-## Current primary build — A-01 v4.11.3
+## Latest published website — A-01 v4.11.9
 
-A-01 v4.11.3 is the primary repository build in the main branch. It preserves the v4.11.2 Three.js r185 scene, independent cursor-hover and walk-gaze state, explicit Pointer Lock, contour-based highlighting, desktop right-side inspector and mobile bottom sheet. It adds an optional five-step Eva welcome after the existing cinematic intro, with skip/Escape, progress, and destination selection for L01–L04. The latest correction sets the welcome layer to z-index 50 and the cinematic intro to z-index 56; destination selection waits for the scene bridge for at most 100 retries at 180 ms intervals.
+The live Wix page is A-01 v4.11.9. It contains the latest Eva Welcome, EVA Eye and EVA POTATO CREAM cup experience. The desktop context drawer now occupies a dedicated right-hand workspace column, following the VibeShorts reference: opening it narrows the central 3D area instead of covering it. The mobile bottom sheet is unchanged.
 
-- [Primary HTML build v4.11.3](eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
-- [Russian release overview](README_RU_v4113.md) · [Changelog](CHANGELOG_v4113.md) · [Release notes](../releases/v4.11.3/RELEASE-NOTES_RU.md)
-- [Eva Welcome specification and acceptance plan (RU)](../docs/A01-WELCOME-GUIDED-EXPERIENCE-v0.1_RU.md)
-- [Previous v4.11.2 — preserved](eva-sphere-a01-v4112-interaction-hotfix.html)
-- [Preserved previous build v4.11.1](eva-sphere-a01-v4111-stable-interface.html)
+- [Open live Wix v4.11.9](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
+- [v4.11.9 desktop CSS hotfix](a01-v4119-desktop-docked-context-panel.css)
+- [Russian release notes](../releases/v4.11.9/RELEASE-NOTES_RU.md) · [Changelog](CHANGELOG_v4119.md)
+- [Technical hotfix documentation](../docs/A01-DESKTOP-PANEL-HOTFIX-v0.1_RU.md)
 
-The HTML source passed static checks: 19 inline JavaScript blocks passed Node.js syntax checking and no duplicate IDs were found among 450 IDs. Browser/WebGL rendering and physical-device acceptance remain pending. The 120 Hz value is a target for compatible hardware, not a measured result. The Sphere remains a digital concept; no building telemetry or physical equipment control is connected.
+**Repository source status:** the latest complete HTML snapshot currently committed in GitHub remains v4.11.3 ([HTML](eva-sphere-a01-v4113-eva-welcome-guided-experience.html)). The v4.11.9 fix is committed as a separate CSS override and documentation; it is not represented as a complete v4.11.9 HTML export.
 
-The Three.js r185 source files are also preserved in the repository under vendor/three, with their MIT license. The runtime loader for this published snapshot loads the required modules from the project's Wix Media Manager and rewrites imports to Blob URLs. GitHub and Wix hosting are separate update targets.
-
-A-01 v4.9.4 is preserved as a historical build and is not the current primary version. It preserves the v4.9.3 Three.js scene, requestAnimationFrame cadence, no-auto-rotation behavior, object-inspection layout, LOD, geometry batching and adaptive pixel ratio. It adds EVA Resource Loop, a local scenario model for water, food, electricity and reserve comparisons. Inputs are illustrative assumptions, not measurements. 120 Hz remains a hardware-dependent target, not a measured result.
-
-- [Archived HTML snapshot v4.9.4](eva-sphere-a01-v494-resource-loop.html)
-- [Russian documentation](README_RU_v494.md) · [Changelog](CHANGELOG_v494.md) · [Release notes](../releases/v4.9.4/RELEASE-NOTES_RU.md)
-- [EVA Resource Loop technical note](../docs/A01-RESOURCE-LOOP-DIGITAL-TWIN-v0.1_RU.md)
-- [GitHub analogue and license review](../docs/OPEN-SOURCE-ANALOGUES-REVIEW-v0.1_RU.md)
-- [Preserved v4.9.3 snapshot](eva-sphere-a01-v493-120hz-unobstructed-study.html)
-
-The resource model runs locally in the browser. No sensors, live telemetry, building controllers or physical equipment commands are connected. It does not replace the existing Climate, Energy or Engineering modules.
-
-**Verification:** static HTML structure, unique IDs and scenario formula control values are checked for this release. Browser/device acceptance of WebGL, touch input, visual layout and frame-time percentiles remains a separate task. No 120 FPS result is claimed. The physical Sphere remains a concept, not a commissioned building.
-
+Wix read-back confirmed the v4.11.9 version metadata, final desktop grid override, relative drawer positioning, preserved mobile sheet rules, and the existing welcome/cup/eye markup. Browser/device visual acceptance and WebGL testing remain pending.
 ## Experimental rendering preview — A-01 v4.9.5 (not primary)
 
 - [PBR and reflection preview HTML](eva-sphere-a01-v495-pbr-reflection-preview.html)
