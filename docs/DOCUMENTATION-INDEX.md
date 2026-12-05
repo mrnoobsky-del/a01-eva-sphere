@@ -68,6 +68,17 @@ W-01 remains M0 / proposed / not calculated. Fixture quantities, flows, pressure
 
 # Documentation index
 
+## A-01 v4.13.0 — Welcome cup model
+
+- [Документация встроенной 3D-модели и короткого знакомства](A01-CUP-NATIVE-MODEL-v0.1_RU.md)
+- [CSS-модуль](../digital-twin/a01-v4130-cup-native-model.css)
+- [WebGL renderer и вкладки подробностей](../digital-twin/a01-v4130-cup-inline-model.js)
+- [Changelog](../digital-twin/CHANGELOG_v4130.md) · [Release notes](../releases/v4.13.0/RELEASE-NOTES_RU.md)
+
+На приветственном шаге используется отдельный canvas вместо iframe всей страницы. Дополнительная информация разбита на три компактные вкладки; состав и пищевая ценность остаются предварительными до проверки рецептуры.
+
+
+
 ## A-01 Shared 3D Platform — v0.2
 
 - [A01-PLATFORM-00 — спецификация общей 3D-платформы v0.2](A01-PLATFORM-00-SHARED-3D-FOUNDATION-v0.2_RU.md)
