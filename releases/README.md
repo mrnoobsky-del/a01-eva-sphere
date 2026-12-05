@@ -1,3 +1,10 @@
+## A-01 v4.13.0 — Latest Published Wix Interface
+
+- [Live Wix site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
+- [Native cup model documentation](../docs/A01-CUP-NATIVE-MODEL-v0.1_RU.md)
+- [CSS](../digital-twin/a01-v4130-cup-native-model.css) · [WebGL renderer](../digital-twin/a01-v4130-cup-inline-model.js) · [Changelog](../digital-twin/CHANGELOG_v4130.md) · [Release notes](v4.13.0/RELEASE-NOTES_RU.md)
+- Status: published and read back on Wix. The welcome cup step now uses a native canvas model rather than an iframe of the standalone cup page. A concise offer and three short detail tabs replace the long text. Eva's eye remains on other welcome steps and in chat. Desktop docked panel and mobile sheet are preserved. The complete GitHub HTML snapshot remains v4.11.3; browser visual acceptance of the new cup step is still pending.
+
 ## A-01 X v0.3.0 — Sphere Intelligence and Human Wellbeing (documentation release)
 
 - [Release overview — RU](a01-x-v0.3.0/README_RU.md) · [EN](a01-x-v0.3.0/README.md) · [简体中文](a01-x-v0.3.0/README_ZH.md)
@@ -20,7 +27,7 @@
 
 # Releases
 
-## A-01 v4.12.0 — Latest Published Wix Interface
+## A-01 v4.12.0 — Previous Published Wix Interface
 
 - [Live Wix site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
 - [Welcome cup hero documentation](../docs/A01-WELCOME-CUP-HERO-v0.1_RU.md)
