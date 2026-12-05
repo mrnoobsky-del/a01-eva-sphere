@@ -1,0 +1,124 @@
+/* A-01 v4.11.9 — desktop docked contextual panel.
+   This file is the final desktop-only override used by the live Wix v4.11.9 page.
+   The mobile bottom-sheet layout remains owned by the existing mobile styles. */
+@media (min-width:781px) {
+  .workspace,
+  body.drawer-open .workspace {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 0 !important;
+    gap: 0 !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    transition: grid-template-columns .26s cubic-bezier(.2,.8,.2,1), gap .26s ease !important;
+  }
+
+  body.drawer-open .workspace {
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 370px) !important;
+    gap: 14px !important;
+  }
+
+  .workspace-main,
+  body.drawer-open .workspace-main {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  .workspace-main .stage {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: calc(100svh - 112px) !important;
+    min-height: 520px !important;
+    max-height: 900px !important;
+  }
+
+  #contextDrawer.side {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 45 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: calc(100svh - 112px) !important;
+    min-height: 520px !important;
+    max-height: calc(100svh - 112px) !important;
+    align-self: stretch !important;
+    margin: 0 !important;
+    padding: 0 10px 12px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    border: 1px solid var(--a01-ui-line) !important;
+    border-radius: 22px !important;
+    background: var(--a01-ui-panel) !important;
+    color: var(--a01-ui-text) !important;
+    box-shadow: var(--a01-ui-shadow) !important;
+    transform: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity .18s ease, visibility .18s ease !important;
+  }
+
+  #contextDrawer.side:not(.open) {
+    display: none !important;
+  }
+
+  #contextDrawer.side.open {
+    display: flex !important;
+    flex-direction: column !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  #contextDrawer > .drawer-head {
+    flex: 0 0 auto !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 3 !important;
+    margin: 0 -10px 10px !important;
+    padding: 15px 13px 11px !important;
+    border-radius: 22px 22px 0 0 !important;
+    background: var(--a01-ui-panel) !important;
+  }
+
+  #contextDrawer > .card {
+    flex: 0 0 auto !important;
+    min-height: max-content;
+    max-width: 100%;
+  }
+
+  #contextDrawer > .card > * {
+    min-width: 0;
+  }
+
+  #drawerScrim.open {
+    display: none !important;
+  }
+
+  body.drawer-open .workspace-main .stage {
+    transition: width .26s ease, height .22s ease !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace,
+  .workspace-main .stage,
+  #contextDrawer.side {
+    transition: none !important;
+  }
+}
