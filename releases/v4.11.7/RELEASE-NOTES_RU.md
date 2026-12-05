@@ -32,7 +32,9 @@
 
 - Основной Three.js-движок и геометрия сцены не заменялись.
 - Не заявляется подтверждённая производительность 60/120 FPS.
-- Публикация и read-back исходника подтверждены; визуальная браузерная приёмка на реальных ПК, iOS и Android остаётся отдельным этапом.
+- Desktop browser smoke test at 1920 px: eye visible (340 × 196 px), second-step cup link present; drawer computed as fixed right layer (410 × 889 px), with no reserved empty column and no stage resize.
+- Browser test environment returned `THREE.WebGLRenderer: Error creating WebGL context`; this does not identify whether the user's device is affected. Engine was not changed. Verify on a real GPU-enabled browser.
+- Mobile viewport emulation did not provide a reliable 390 px test in this session; iOS/Android acceptance remains open.
 - Физический объект и услуги Сферы не представлены как уже построенные или действующие.
 
 ## Приёмка
@@ -42,9 +44,10 @@
 - [x] Read-back подтвердил desktop overlay и mobile sheet CSS.
 - [x] Read-back подтвердил интеграцию глаза и ссылку на 3D-стаканчик.
 - [x] Устаревшее упоминание коктейля удалено.
-- [ ] Визуальная проверка панели на широком desktop и узком laptop.
+- [x] Desktop smoke test at 1920 px: fixed right panel, eye visible, product CTA present.
+- [ ] Narrow laptop viewport acceptance.
 - [ ] Проверка нижней шторки на iOS/Android.
-- [ ] Проверка WebGL, фокуса клавиатуры, Escape и возврата фокуса на реальных браузерах.
+- [ ] WebGL check on a real GPU-enabled browser; focus, Escape and focus restoration.
 
 ## Связанные материалы
 
