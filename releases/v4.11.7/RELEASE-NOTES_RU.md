@@ -19,6 +19,7 @@
 - Глаз реагирует на положение указателя и выполняет мягкое моргание.
 - Отдельная верхняя штора не используется.
 - При включённом системном reduced motion автоматическая анимация отключается.
+- Тот же глаз встроен в аватар чата Евы: состояния слушает, размышляет, отвечает и предлагает связаны с фокусом ввода, отправкой сообщения и появлением ответа.
 
 ### 3. EVA POTATO CREAM
 
@@ -44,7 +45,8 @@
 - [x] Read-back подтвердил desktop overlay и mobile sheet CSS.
 - [x] Read-back подтвердил интеграцию глаза и ссылку на 3D-стаканчик.
 - [x] Устаревшее упоминание коктейля удалено.
-- [x] Desktop smoke test at 1920 px: fixed right panel, eye visible, product CTA present.
+- [x] Desktop smoke test at 1920 px: welcome eye visible, fixed right panel, product CTA present.
+- [ ] Chat avatar eye state transitions require a final live chat interaction check.
 - [ ] Narrow laptop viewport acceptance.
 - [ ] Проверка нижней шторки на iOS/Android.
 - [ ] WebGL check on a real GPU-enabled browser; focus, Escape and focus restoration.
