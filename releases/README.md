@@ -20,13 +20,13 @@
 
 # Releases
 
-## A-01 v4.9.0 — Current Primary Digital Twin
+## A-01 v4.11.9 — Latest Published Wix Interface
 
-- [Wix HTML build](../digital-twin/eva-sphere-a01-v490-wix-preview.html)
-- [VibeShorts canonical original](../digital-twin/eva-sphere-a01-v490-vibeshorts-original.html)
-- [EvaSphere canonical original](../digital-twin/eva-sphere-a01-v490-evasphere-original.html)
-- [Documentation](../digital-twin/README_RU_v490.md) · [Changelog](../digital-twin/CHANGELOG_v490.md) · [Release notes](v4.9.0/RELEASE-NOTES_RU.md)
-- Status: current primary integrated release in GitHub `main`. Static syntax, duplicate-ID and SEO metadata checks passed; browser/device acceptance and FPS benchmarking remain pending.
+- [Live Wix site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
+- [Desktop panel CSS hotfix](../digital-twin/a01-v4119-desktop-docked-context-panel.css)
+- [Documentation](../docs/A01-DESKTOP-PANEL-HOTFIX-v0.1_RU.md) · [Changelog](../digital-twin/CHANGELOG_v4119.md) · [Release notes](v4.11.9/RELEASE-NOTES_RU.md)
+- Status: published and read back on Wix. The latest full HTML snapshot currently committed in GitHub remains v4.11.3; v4.11.9 is tracked in this repository as the CSS hotfix and release documentation. Browser/device acceptance remains pending.
+
 
 ## A-01 v4.1.4 — Preserved Previous Release
 
