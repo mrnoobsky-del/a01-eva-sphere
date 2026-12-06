@@ -20,14 +20,14 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 ## Primary digital build — A-01 v4.14.1
 
-- [Public landing v9.3](digital-twin/eva-sphere-public-experience-9.html)
+- [Public landing v9.4](digital-twin/eva-sphere-public-experience-9.html)
 - [Direct-entry 3D twin v4.14.0](digital-twin/model.html)
 - [Russian release notes](releases/v4.14.1/RELEASE-NOTES_RU.md)
 - [OPEN NUTRITION CHALLENGE charter](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
 - [ONC public site](https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/)
 - [A-01 published site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
 
-The public landing is v9.3. Its fixed header now changes from transparent over the hero to a translucent white surface with dark controls while scrolling. The A-01 model section uses a single content grid to avoid unnecessary blank spacing. The final black participation block presents contributor areas as compact chips. The hero and all 36 concept images are served from Wix Media Manager URLs. The model uses the existing Three.js r185 engine and a local module bundle; no new performance result is claimed.
+The public landing is v9.4. It embeds the full A-01 v4.14.0 Integrated Workspace in the model section on demand, retaining its Three.js r185 scene, responsive side panels, level navigation, object inspection and Eva chat. The hero and final calls to action expand the embedded workspace instead of navigating away to a separate page. Section rendering is isolated so one failing section does not leave all later sections blank; genuinely empty sections are hidden and the footer is rendered independently. The scrolled header and compact participation footer remain. The hero and all 36 concept images are served from Wix Media Manager URLs. No new performance result is claimed.
 
 The landing includes OPEN NUTRITION CHALLENGE (ONC), with a direct link to its participant form. The ONC page accepts company and team profiles; the proposed free-distribution network and autonomous pickup points are not operating services. The current A-01 food concept is EVA POTATO CREAM in a 350–400 ml cup. The older soy-oat Nutrient Cup v0.1 is archived. Product safety, recipe and nutrition values remain unverified; the physical Sphere is not built.
 
