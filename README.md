@@ -20,14 +20,14 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 ## Primary digital build — A-01 v4.14.1
 
-- [Public landing v9.2](digital-twin/eva-sphere-public-experience-9.html)
+- [Public landing v9.3](digital-twin/eva-sphere-public-experience-9.html)
 - [Direct-entry 3D twin v4.14.0](digital-twin/model.html)
 - [Russian release notes](releases/v4.14.1/RELEASE-NOTES_RU.md)
 - [OPEN NUTRITION CHALLENGE charter](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
 - [ONC public site](https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/)
 - [A-01 published site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
 
-The public landing replaces the former five-step welcome overlay as the first visitor experience. Its hero and all 36 concept images are now served from Wix Media Manager URLs; all 36 uploads returned READY. The landing opens the direct-entry A-01 model page, whose return navigation points back to the current landing. The model uses the existing Three.js r185 engine and a local module bundle; no new performance result is claimed.
+The public landing is v9.3. Its fixed header now changes from transparent over the hero to a translucent white surface with dark controls while scrolling. The A-01 model section uses a single content grid to avoid unnecessary blank spacing. The final black participation block presents contributor areas as compact chips. The hero and all 36 concept images are served from Wix Media Manager URLs. The model uses the existing Three.js r185 engine and a local module bundle; no new performance result is claimed.
 
 The landing includes OPEN NUTRITION CHALLENGE (ONC), with a direct link to its participant form. The ONC page accepts company and team profiles; the proposed free-distribution network and autonomous pickup points are not operating services. The current A-01 food concept is EVA POTATO CREAM in a 350–400 ml cup. The older soy-oat Nutrient Cup v0.1 is archived. Product safety, recipe and nutrition values remain unverified; the physical Sphere is not built.
 
