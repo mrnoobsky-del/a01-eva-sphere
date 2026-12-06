@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.5</title>
+<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.7</title>
 <meta name="description" content="Сфера Евы A-01 — открытая концепция заботы, питания и цифровой модели. Физический объект не построен.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000'/%3E%3Cpath d='M10 32Q32 12 54 32Q32 52 10 32Z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23fff'/%3E%3C/svg%3E">
@@ -374,7 +374,7 @@ footer a { color:#000; }
 @media(max-width:520px){.onc-grid{grid-template-columns:1fr}.onc-identity{grid-template-columns:auto 1fr}.onc-identity .btn{grid-column:1/-1}}
 
 
-/* Public Experience 9.5: fixed navigation and a complete closing footer */
+/* Public Experience 9.7: fixed navigation and a complete closing footer */
 #top-bar{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%;z-index:1000;transform:none!important;will-change:background-color}
 html{scroll-padding-top:5rem}
 header:not(.over){background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
@@ -397,7 +397,7 @@ footer .footer-nav a:hover,footer .footer-resources a:hover{color:#b9b9b9;text-d
 @media(min-width:850px){.footer-top{grid-template-columns:minmax(12rem,.7fr) minmax(0,1.3fr);gap:3rem}.footer-bottom{grid-template-columns:1fr auto;align-items:center}.footer-resources{justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){#top-bar{will-change:auto}}
 
-/* Public Experience 9.6: responsive containment and centered footer mark */
+/* Public Experience 9.7: responsive containment and centered footer mark */
 html,body{max-width:100%;overflow-x:clip}
 img,svg,video,canvas,iframe{max-width:100%}
 .wrap,.bar,.footer-inner,.footer-top,.footer-bottom,.footer-brand,.onc-wrap,.onc-head,.onc-grid,.onc-identity,.food-wrap,.sys-panel,.eva-grid,.explore-grid,.viewer,.split,.card,.model-embed{min-width:0}
@@ -786,7 +786,7 @@ const FIN = {
 };
 const FOOT = {
   truth:{r:"A-01 — не обещание, что что-то уже существует. Это открытая запись работы над тем, что мы надеемся сделать реальным. Изображения не являются фотографиями построенного объекта. Все инженерные значения предварительны и не заменяют проект, экспертизу и нормы.",e:"A-01 is not a claim that anything already exists. It is an open record of work toward something we hope to make real. Images are not photographs of a built object. All engineering values are preliminary and do not replace design, expert review or codes."},
-  ver:{r:"Публичная концепция, версия 9.5 · A-01",e:"Public concept, version 9.4 · A-01"},
+  ver:{r:"Публичная концепция, версия 9.7 · A-01",e:"Public concept, version 9.7 · A-01"},
   links:[[GH,{r:"Проект на GitHub",e:"Project on GitHub"}],[GH+"/tree/main/digital-twin",{r:"Цифровой двойник",e:"Digital twin"}],[GH+"/tree/main/docs",{r:"Документация",e:"Documentation"}],[link(REPO.brand),{r:"Брендбук",e:"Brand book"}]]
 };
 const EX = {
@@ -863,7 +863,7 @@ function renderDay() {
 
 let mview = -1, ttIndex = 0, ttTimer = null, ttPlaying = true;
 function renderModel() {
-  let html = "<div class='head'><h2>" + t(MODEL.h) + "</h2><p class='mut'>" + t(MODEL.p) + "</p></div><div class='viewer'><div><div class='stage' id='stage'><img id='stage-img' alt='" + esc(t(MODEL.h)) + "' src='" + TT[0] + "'><span class='tag'>" + t(MODEL.tag) + "</span><div class='stage-ctl' id='stage-ctl'><button type='button' id='tt-play' aria-label='" + esc(t(MODEL.play)) + "'>||</button><input type='range' id='tt-range' min='0' max='" + (TT.length - 1) + "' value='0' aria-label='" + esc(t(MODEL.rot)) + "'></div></div><p class='note' style='margin-top:.9rem'>" + t(MODEL.cap) + "</p></div><div class='viewer-text'><div class='seg' id='seg' role='group'></div><div class='counts'>" + MODEL.counts.map(c => "<div><b>" + c[0] + "</b><span>" + t(c[1]) + "</span></div>").join("") + "</div><div class='actions' style='margin:0'><button class='btn solid' type='button' id='m-open'>" + t(MODEL.open) + "</button></div><p class='links'><a href='" + GH + "/tree/main/digital-twin' target='_blank' rel='noopener'>" + t(MODEL.twin) + "</a></p></div></div><div class='model-embed' id='model-embed' hidden><div class='model-embed-head'><strong>A-01 · v4.14.0 · " + (LANG === 'ru' ? "полный цифровой двойник" : "full digital twin") + "</strong><button type='button' id='model-close'>" + (LANG === 'ru' ? "Свернуть" : "Collapse") + "</button></div><iframe id='model-frame' title='A-01 full interactive digital twin with panels' src='about:blank' loading='lazy' allow='fullscreen; pointer-lock' allowfullscreen></iframe></div>";
+  let html = "<div class='head'><h2>" + t(MODEL.h) + "</h2><p class='mut'>" + t(MODEL.p) + "</p></div><div class='viewer'><div><div class='stage' id='stage'><img id='stage-img' alt='" + esc(t(MODEL.h)) + "' src='" + TT[0] + "'><span class='tag'>" + t(MODEL.tag) + "</span><div class='stage-ctl' id='stage-ctl'><button type='button' id='tt-play' aria-label='" + esc(t(MODEL.play)) + "'>||</button><input type='range' id='tt-range' min='0' max='" + (TT.length - 1) + "' value='0' aria-label='" + esc(t(MODEL.rot)) + "'></div></div><p class='note' style='margin-top:.9rem'>" + t(MODEL.cap) + "</p></div><div class='viewer-text'><div class='seg' id='seg' role='group'></div><div class='counts'>" + MODEL.counts.map(c => "<div><b>" + c[0] + "</b><span>" + t(c[1]) + "</span></div>").join("") + "</div><div class='actions' style='margin:0'><button class='btn solid' type='button' id='m-open'>" + t(MODEL.open) + "</button></div><p class='links'><a href='" + GH + "/tree/main/digital-twin' target='_blank' rel='noopener'>" + t(MODEL.twin) + "</a></p></div></div><div class='model-embed' id='model-embed' hidden><div class='model-embed-head'><strong>A-01 · v4.14.2 · " + (LANG === 'ru' ? "полный цифровой двойник" : "full digital twin") + "</strong><button type='button' id='model-close'>" + (LANG === 'ru' ? "Свернуть" : "Collapse") + "</button></div><iframe id='model-frame' title='A-01 full interactive digital twin with panels' src='about:blank' loading='lazy' allow='fullscreen; pointer-lock' allowfullscreen></iframe></div>";
   $("x-model").innerHTML = html;
   const seg = $("seg");
   const names = [{code:"",name:t(MODEL.all)}].concat(LEVELS.map(l => ({code:l.code,name:t(l.name)})));
@@ -893,7 +893,7 @@ function syncPlay() { const b = $("tt-play"); if (!b) return; b.textContent = tt
 function openDigitalTwin() {
   const panel = $("model-embed"), frame = $("model-frame");
   if (!panel || !frame) return;
-  if (frame.getAttribute("src") === "about:blank") frame.src = "/model.html";
+  if (frame.getAttribute("src") === "about:blank") frame.src = "/model.html?embed=1";
   panel.hidden = false;
   panel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
