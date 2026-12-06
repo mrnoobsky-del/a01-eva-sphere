@@ -18,20 +18,20 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 **Languages:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
-## Primary digital build — A-01 v4.14.1
+## Primary digital build — A-01 v4.14.2
 
-- [Public landing v9.4](digital-twin/eva-sphere-public-experience-9.html)
-- [Direct-entry 3D twin v4.14.0](digital-twin/model.html)
-- [Russian release notes](releases/v4.14.1/RELEASE-NOTES_RU.md)
+- [Public landing v9.7](digital-twin/eva-sphere-public-experience-9.html)
+- [Direct-entry 3D twin v4.14.2](digital-twin/model.html)
+- [Russian release notes](releases/v4.14.2/RELEASE-NOTES_RU.md)
 - [OPEN NUTRITION CHALLENGE charter](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
 - [ONC public site](https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/)
 - [A-01 published site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
 
-The public landing is v9.4. It embeds the full A-01 v4.14.0 Integrated Workspace in the model section on demand, retaining its Three.js r185 scene, responsive side panels, level navigation, object inspection and Eva chat. The hero and final calls to action expand the embedded workspace instead of navigating away to a separate page. Section rendering is isolated so one failing section does not leave all later sections blank; genuinely empty sections are hidden and the footer is rendered independently. The scrolled header and compact participation footer remain. The hero and all 36 concept images are served from Wix Media Manager URLs. No new performance result is claimed.
+The public landing is the first experience and contains the project story, first-visit journey, nutrition challenge, systems, status and documentation. Its central model section expands the complete A-01 v4.14.2 workspace only when requested. The full Three.js r185 application is loaded in a same-site iframe with `loading="lazy"`; the embed-specific `?embed=1` flag suppresses the duplicate cinematic welcome overlay and opens directly into the interactive workspace. Direct visits to `/model.html` retain the cinematic arrival, and the replay control remains available in settings.
 
-The landing includes OPEN NUTRITION CHALLENGE (ONC), with a direct link to its participant form. The ONC page accepts company and team profiles; the proposed free-distribution network and autonomous pickup points are not operating services. The current A-01 food concept is EVA POTATO CREAM in a 350–400 ml cup. The older soy-oat Nutrient Cup v0.1 is archived. Product safety, recipe and nutrition values remain unverified; the physical Sphere is not built.
+The landing and model are separate, cacheable HTML documents within one published Wix site. The 3D scene, responsive navigation rail, desktop right-hand context panel, mobile sheet, level navigation, object inspection, appearance controls and Eva chat remain in the model application. The landing's hero and final calls to action open the model section without navigating away. The embed is initialized on demand to avoid starting WebGL before the visitor chooses to explore.
 
-The published model page returned HTTP 200. A fresh DOM inspection found a Three.js r185 canvas and the loading overlay hidden, while the four local module assets returned HTTP 200. A full live pointer/rotation test could not be completed because the browser automation wallet was unavailable; visual interaction and mobile performance still require manual acceptance. The uCoz page at https://vibeshorts.ru/evasphere/ remains on an earlier build and still needs separate synchronization.
+The landing and model were published to Wix as A-01 v4.14.2 / Public Experience 9.7. Static source checks confirm the embed flag, conditional welcome behavior and preserved direct-entry intro. Manual pointer/touch and device-performance acceptance remains required; no FPS result is claimed. The uCoz page at https://vibeshorts.ru/evasphere/ remains on an earlier build and needs separate synchronization.
 
 ## Project status
 
