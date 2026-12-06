@@ -3,22 +3,23 @@
 **Date:** 6 December 2026  
 **Status:** Published to GitHub and the A-01 Wix site.
 
-## Public Experience v9.3
+## Public Experience v9.4
 
-- Fixed the fixed-header state: transparent over the dark hero, then translucent white with dark navigation controls and a soft shadow after scrolling.
-- Corrected the model section layout by removing a redundant nested grid around the model controls and GitHub digital-twin link.
-- Reworked the final black participation block: contributor areas now use a compact responsive grid, followed by clearly grouped contributor-guide and rights links.
-- Preserved the RU/EN toggle, section navigation, image gallery, OPEN NUTRITION CHALLENGE and the existing 3D entry flow.
-- The hero and all 36 landing images remain on Wix Media Manager URLs; all 36 media uploads returned `READY`.
+- The public landing embeds the complete A-01 v4.14.0 Integrated Workspace in the digital-twin section, on demand.
+- The embedded workspace is the existing full Three.js r185 application, not the lightweight six-frame concept preview. It includes responsive side panels, level navigation, object inspection, appearance controls and Eva chat.
+- The hero and final calls to action expand the embedded workspace without navigating away from the public landing.
+- Section rendering is isolated so one renderer error does not prevent later sections and the footer from rendering. Genuinely empty sections are hidden.
+- The footer version is corrected to v9.4.
+- The scrolled header, compact participation footer and Wix-hosted landing images are retained.
 
 ## Verification and remaining checks
 
-- Wix upload confirmed the updated landing file was published.
-- Live landing URL returned HTTP 200 and the expected page title.
-- The live content extraction service did not expose the page's inline CSS and JavaScript, so it could not independently confirm the visual state of the new header or footer.
-- Manual browser acceptance is still required for header contrast while scrolling, mobile navigation, spacing around the GitHub link, and the bottom participation section.
-- The separate model page returned HTTP 200; prior DOM inspection found a Three.js canvas and a hidden loading overlay. Full pointer/rotation and mobile interaction tests remain outstanding.
-- The uCoz page at `https://vibeshorts.ru/evasphere/` remains on an earlier build and requires a separate update.
+- Wix upload confirmed the v9.4 landing file was published.
+- Landing page returned HTTP 200.
+- The live `/model.html` page returned HTTP 200 and its live DOM confirmed the `A-01 v4.14.0` integrated workspace, Three.js r185 canvas, collapsible navigation rail, level panels and Eva chat panel.
+- The embed uses the same-site `/model.html` route and is loaded only when requested.
+- Manual acceptance is still required to verify the embedded model's pointer/touch interactions, panel behavior, and responsive height inside the landing on desktop and mobile.
+- The uCoz page at `https://vibeshorts.ru/evasphere/` remains on an earlier build and requires a separate synchronization.
 
 ## Product status
 
