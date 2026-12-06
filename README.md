@@ -20,6 +20,8 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 ## Primary digital build — A-01 v4.14.2
 
+- [Project changelog](CHANGELOG.md) · [Russian changelog](CHANGELOG_RU.md) · [Release notes (EN)](releases/v4.14.2/RELEASE-NOTES.md) · [Заметки о выпуске (RU)](releases/v4.14.2/RELEASE-NOTES_RU.md)
+
 - [Public landing v9.7](digital-twin/eva-sphere-public-experience-9.html)
 - [Direct-entry 3D twin v4.14.2](digital-twin/model.html)
 - [Russian release notes](releases/v4.14.2/RELEASE-NOTES_RU.md)
