@@ -68,6 +68,16 @@ W-01 remains M0 / proposed / not calculated. Fixture quantities, flows, pressure
 
 # Documentation index
 
+## OPEN NUTRITION CHALLENGE (ONC) — питание как доступная инфраструктура
+
+- [Хартия ONC v0.1](ONC-CHALLENGE-CHARTER-v0.1_RU.md)
+- [EVA POTATO CREAM — продуктовая концепция стаканчика](A01-POTATO-CREAM-SOUP-v0.1_RU.md)
+- [Публичный лендинг A-01 v9.0](../digital-twin/eva-sphere-public-experience-9.html)
+- [Сайт OPEN NUTRITION CHALLENGE](https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/)
+
+ONC — открытая инициатива на стадии разработки. Участие предполагает бесплатную выдачу продукта, открытые рецептуры, свободное размещение эмблемы на продуктах участников, рекламу на упаковке для компенсации расходов и перспективу автономных пунктов выдачи. Эмблема не является сертификацией. EVA POTATO CREAM не произведён и не допущен к выдаче.
+
+
 ## A-01 v4.13.0 — Welcome cup model
 
 - [Документация встроенной 3D-модели и короткого знакомства](A01-CUP-NATIVE-MODEL-v0.1_RU.md)
