@@ -6,7 +6,7 @@ This directory contains the evolving A-01 digital workspace and software prototy
 
 - [Open the single-document integration candidate](eva-sphere-a01-unified-v4150.html)
 - [Russian integration and QA notes](README_UNIFIED_v4150_RU.md)
-- [Release notes](../releases/v4.15.0/RELEASE-NOTES.md)
+- [Заметки RU](../releases/v4.15.0/RELEASE-NOTES_RU.md) · [Release notes EN](../releases/v4.15.0/RELEASE-NOTES.md)
 
 This is a review candidate on the `integration/a01-v4.15.0-unified` branch, not the production default. Static source checks passed; browser interaction, WebGL, mobile and performance acceptance remain open.
 
