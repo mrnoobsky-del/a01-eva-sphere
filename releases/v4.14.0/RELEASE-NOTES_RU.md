@@ -1,7 +1,7 @@
 # A-01 v4.14.0 — public landing replaces the welcome flow
 
 **Дата:** 6 декабря 2026  
-**Статус:** подготовлено к публикации.
+**Статус:** опубликовано на GitHub и Wix 6 декабря 2026 года.
 
 ## Что изменено
 
@@ -20,11 +20,18 @@
 - Существующие уровни, объекты и инженерные интерфейсы.
 - Отдельный сайт OPEN NUTRITION CHALLENGE.
 
+## Публикация
+
+- Wix: https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/
+- 3D-модель: https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/model.html
+- ONC: https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/
+- GitHub: https://github.com/mrnoobsky-del/a01-eva-sphere
+
 ## Проверки
 
-- [ ] Статическая проверка HTML/JavaScript.
-- [ ] Публикация на GitHub.
-- [ ] Публикация на Wix.
-- [ ] Визуальная проверка desktop/mobile в браузере.
+- [x] Статическая проверка JavaScript: синтаксис inline-скриптов проверен.
+- [x] Публикация исходников и документации на GitHub.
+- [x] Публикация лендинга, `index.html`, `model.html` и 36 изображений в Wix Media.
+- [ ] Визуальная приёмка desktop/mobile на реальных устройствах.
 
 Физическая Сфера не построена. Страница и 3D-сцена являются цифровой концепцией.
