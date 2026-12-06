@@ -2,20 +2,16 @@
 
 This directory contains the evolving A-01 digital workspace and software prototypes. A digital model is not evidence that physical systems have been built, commissioned or validated.
 
-## Latest published website — A-01 v4.13.0
+## Latest published website — A-01 v4.14.2
 
-The live Wix welcome flow now renders the EVA POTATO CREAM cup directly on a native canvas. It no longer embeds the entire standalone cup page as an iframe. The welcome copy is shorter; “Ознакомиться подробнее” opens three compact tabs: Idea, Recipe and Serving.
+- [Open live Wix landing](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
+- [Public Experience v9.7 source](eva-sphere-public-experience-9.html)
+- [Full interactive 3D workspace v4.14.2](model.html)
+- [Russian release notes](../releases/v4.14.2/RELEASE-NOTES_RU.md)
 
-- [Open live Wix v4.13.0](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
-- [Welcome cup model documentation](../docs/A01-CUP-NATIVE-MODEL-v0.1_RU.md)
-- [Cup model CSS](a01-v4130-cup-native-model.css) · [WebGL renderer and detail tabs](a01-v4130-cup-inline-model.js) · [Changelog](CHANGELOG_v4130.md) · [Release notes](../releases/v4.13.0/RELEASE-NOTES_RU.md)
-- [Previous v4.11.9 desktop docked panel hotfix](../docs/A01-DESKTOP-PANEL-HOTFIX-v0.1_RU.md)
+The landing is the default public entry. Its central 3D section lazily loads `/model.html?embed=1` after the visitor chooses to explore. The embed flag hides only the duplicate cinematic welcome overlay; the full 3D workspace, responsive navigation and context panels, level and object controls, themes and Eva chat remain available. A direct visit to `/model.html` still shows the cinematic arrival, and the replay action remains available from settings.
 
-The cup-offer step hides Eva's welcome eye only while that step is active; the eye remains in the other welcome steps and in chat. The desktop context panel remains docked in its own right-hand workspace column; the central 3D area narrows rather than being covered. The existing mobile bottom sheet remains unchanged.
-
-**Repository source status:** the latest complete HTML snapshot committed in GitHub remains v4.11.3 ([HTML](eva-sphere-a01-v4113-eva-welcome-guided-experience.html)). The live v4.13.0 additions are committed as separate CSS/JS sources and documentation, not represented as a complete HTML export.
-
-Wix read-back confirmed v4.13.0, direct canvas markup, renderer source, detail tabs, removal of the generated cup-page iframe, and preserved desktop/mobile panel rules. Browser/device visual acceptance remains pending; no FPS or performance measurement is claimed.
+The landing and model are separate HTML documents on the same Wix site, not a second site or a static preview. The 3D application remains an independent, directly addressable page and is embedded on demand. The existing Three.js r185 scene and renderer are preserved; this change does not replace the engine or claim a performance improvement. Static source checks passed. Manual desktop/mobile interaction and performance acceptance remain open.
 
 ## Experimental rendering preview — A-01 v4.9.5 (not primary)
 
