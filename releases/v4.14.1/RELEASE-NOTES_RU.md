@@ -3,23 +3,21 @@
 **Date:** 6 December 2026  
 **Status:** Published to GitHub and the A-01 Wix site.
 
-## Scope
+## Public Experience v9.3
 
-- Public Experience updated to v9.2.
-- The hero image and all 36 landing images were uploaded to Wix Media Manager. Every upload returned `READY`.
-- All landing image references now use the returned Wix CDN URLs rather than missing relative `assets/landing/` paths.
-- OPEN NUTRITION CHALLENGE remains part of the main landing page; its primary action opens the participant form directly at `/#join`.
-- The active A-01 food concept remains **EVA POTATO CREAM**, a warm potato cream soup in a 350–400 ml portion cup. The earlier soy-and-oat Nutrient Cup v0.1 is archived.
-- The Wix `model.html` entry now uses the direct-entry A-01 model source with the existing Three.js r185 engine and local module bundle. The model's return navigation points to the current public landing.
+- Fixed the fixed-header state: transparent over the dark hero, then translucent white with dark navigation controls and a soft shadow after scrolling.
+- Corrected the model section layout by removing a redundant nested grid around the model controls and GitHub digital-twin link.
+- Reworked the final black participation block: contributor areas now use a compact responsive grid, followed by clearly grouped contributor-guide and rights links.
+- Preserved the RU/EN toggle, section navigation, image gallery, OPEN NUTRITION CHALLENGE and the existing 3D entry flow.
+- The hero and all 36 landing images remain on Wix Media Manager URLs; all 36 media uploads returned `READY`.
 
-## Verification
+## Verification and remaining checks
 
-- Landing page: HTTP 200; live HTML references the uploaded Wix CDN hero image; no relative landing image paths remain.
-- Hero CDN image: HTTP 200.
-- All 36 media uploads: `READY`.
-- Model page: HTTP 200; live DOM inspection found a Three.js r185 canvas and a hidden loading overlay.
-- Four local Three.js module assets used by the model returned HTTP 200.
-- Full pointer/rotation and mobile interaction tests were not completed because the browser automation wallet was unavailable. Manual browser acceptance is still required.
+- Wix upload confirmed the updated landing file was published.
+- Live landing URL returned HTTP 200 and the expected page title.
+- The live content extraction service did not expose the page's inline CSS and JavaScript, so it could not independently confirm the visual state of the new header or footer.
+- Manual browser acceptance is still required for header contrast while scrolling, mobile navigation, spacing around the GitHub link, and the bottom participation section.
+- The separate model page returned HTTP 200; prior DOM inspection found a Three.js canvas and a hidden loading overlay. Full pointer/rotation and mobile interaction tests remain outstanding.
 - The uCoz page at `https://vibeshorts.ru/evasphere/` remains on an earlier build and requires a separate update.
 
 ## Product status
