@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.3</title>
+<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.4</title>
 <meta name="description" content="Сфера Евы A-01 — открытая концепция заботы, питания и цифровой модели. Физический объект не построен.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000'/%3E%3Cpath d='M10 32Q32 12 54 32Q32 52 10 32Z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23fff'/%3E%3C/svg%3E">
@@ -253,6 +253,13 @@ h4 { font-size:1rem; line-height:1.35; }
 .finale .participation { margin-top:2.5rem; max-width:48rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,.18); }
 .finale .participation .mut { margin-top:.65rem; }
 .finale .participation .actions { margin-top:1.1rem !important; }
+.model-embed { margin-top:2rem; border:1px solid rgba(255,255,255,.18); border-radius:1.25rem; overflow:hidden; background:#eef1f0; }
+.model-embed[hidden] { display:none !important; }
+.model-embed-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.85rem 1rem; color:#111a1f; background:#f7f9f8; }
+.model-embed-head strong { font-size:.85rem; letter-spacing:.04em; }
+.model-embed-head button { border:1px solid rgba(0,0,0,.18); border-radius:999px; background:#fff; color:#111; padding:.5rem .85rem; cursor:pointer; }
+.model-embed iframe { display:block; width:100%; height:min(94vh,1040px); min-height:760px; border:0; background:#eef1f0; }
+@media(max-width:600px){.model-embed iframe{height:84vh;min-height:760px}.model-embed-head{padding:.7rem .8rem}}
 @media(max-width:520px){.finale .join{grid-template-columns:1fr;gap:.4rem}.finale .participation{margin-top:2rem}}
 footer { background:#fff; color:#000; border-top:1px solid #e6e6e6; padding:2.5rem 0; font-size:.9rem; }
 footer .wrap { display:grid; gap:1.5rem; }
@@ -398,7 +405,7 @@ footer a { color:#000; }
         <p class="lede" id="h-lede"></p>
         <div class="actions">
           <a class="btn solid" href="#idea" id="h-a"></a>
-          <a class="btn line" href="model.html" id="h-b"></a>
+          <a class="btn line" href="#model" id="h-b" data-open-model="true"></a>
         </div>
         <p class="note" id="h-note"></p><p class="note model-entry-note">3D-модель открывается после знакомства с концепцией.</p>
       </div>
@@ -720,7 +727,7 @@ const FIN = {
 };
 const FOOT = {
   truth:{r:"A-01 — не обещание, что что-то уже существует. Это открытая запись работы над тем, что мы надеемся сделать реальным. Изображения не являются фотографиями построенного объекта. Все инженерные значения предварительны и не заменяют проект, экспертизу и нормы.",e:"A-01 is not a claim that anything already exists. It is an open record of work toward something we hope to make real. Images are not photographs of a built object. All engineering values are preliminary and do not replace design, expert review or codes."},
-  ver:{r:"Публичная концепция, версия 9.3 · A-01",e:"Public concept, version 9.2 · A-01"},
+  ver:{r:"Публичная концепция, версия 9.4 · A-01",e:"Public concept, version 9.4 · A-01"},
   links:[[GH,{r:"Проект на GitHub",e:"Project on GitHub"}],[GH+"/tree/main/digital-twin",{r:"Цифровой двойник",e:"Digital twin"}],[GH+"/tree/main/docs",{r:"Документация",e:"Documentation"}],[link(REPO.brand),{r:"Брендбук",e:"Brand book"}]]
 };
 const EX = {
@@ -774,6 +781,7 @@ function renderStatic() {
   $("h-a").textContent = t(S.hA); $("h-b").textContent = t(S.hB); $("h-note").textContent = t(S.hNote);
   $("hero-img").alt = t(S.heroAlt);
   bindNav();
+  $("h-b").addEventListener("click", e => { e.preventDefault(); openDigitalTwin(); $("model").scrollIntoView({ behavior: "smooth", block: "start" }); });
 }
 
 function renderFacts() {
@@ -796,7 +804,7 @@ function renderDay() {
 
 let mview = -1, ttIndex = 0, ttTimer = null, ttPlaying = true;
 function renderModel() {
-  let html = "<div class='head'><h2>" + t(MODEL.h) + "</h2><p class='mut'>" + t(MODEL.p) + "</p></div><div class='viewer'><div><div class='stage' id='stage'><img id='stage-img' alt='" + esc(t(MODEL.h)) + "' src='" + TT[0] + "'><span class='tag'>" + t(MODEL.tag) + "</span><div class='stage-ctl' id='stage-ctl'><button type='button' id='tt-play' aria-label='" + esc(t(MODEL.play)) + "'>||</button><input type='range' id='tt-range' min='0' max='" + (TT.length - 1) + "' value='0' aria-label='" + esc(t(MODEL.rot)) + "'></div></div><p class='note' style='margin-top:.9rem'>" + t(MODEL.cap) + "</p></div><div class='viewer-text'><div class='seg' id='seg' role='group'></div><div class='counts'>" + MODEL.counts.map(c => "<div><b>" + c[0] + "</b><span>" + t(c[1]) + "</span></div>").join("") + "</div><div class='actions' style='margin:0'><button class='btn solid' type='button' id='m-open'>" + t(MODEL.open) + "</button></div><p class='links'><a href='" + GH + "/tree/main/digital-twin' target='_blank' rel='noopener'>" + t(MODEL.twin) + "</a></p></div></div>";
+  let html = "<div class='head'><h2>" + t(MODEL.h) + "</h2><p class='mut'>" + t(MODEL.p) + "</p></div><div class='viewer'><div><div class='stage' id='stage'><img id='stage-img' alt='" + esc(t(MODEL.h)) + "' src='" + TT[0] + "'><span class='tag'>" + t(MODEL.tag) + "</span><div class='stage-ctl' id='stage-ctl'><button type='button' id='tt-play' aria-label='" + esc(t(MODEL.play)) + "'>||</button><input type='range' id='tt-range' min='0' max='" + (TT.length - 1) + "' value='0' aria-label='" + esc(t(MODEL.rot)) + "'></div></div><p class='note' style='margin-top:.9rem'>" + t(MODEL.cap) + "</p></div><div class='viewer-text'><div class='seg' id='seg' role='group'></div><div class='counts'>" + MODEL.counts.map(c => "<div><b>" + c[0] + "</b><span>" + t(c[1]) + "</span></div>").join("") + "</div><div class='actions' style='margin:0'><button class='btn solid' type='button' id='m-open'>" + t(MODEL.open) + "</button></div><p class='links'><a href='" + GH + "/tree/main/digital-twin' target='_blank' rel='noopener'>" + t(MODEL.twin) + "</a></p></div></div><div class='model-embed' id='model-embed' hidden><div class='model-embed-head'><strong>A-01 · v4.14.0 · " + (LANG === 'ru' ? "полный цифровой двойник" : "full digital twin") + "</strong><button type='button' id='model-close'>" + (LANG === 'ru' ? "Свернуть" : "Collapse") + "</button></div><iframe id='model-frame' title='A-01 full interactive digital twin with panels' src='about:blank' loading='lazy' allow='fullscreen; pointer-lock' allowfullscreen></iframe></div>";
   $("x-model").innerHTML = html;
   const seg = $("seg");
   const names = [{code:"",name:t(MODEL.all)}].concat(LEVELS.map(l => ({code:l.code,name:t(l.name)})));
@@ -810,7 +818,8 @@ function renderModel() {
   stage.addEventListener("pointermove", e => { if (dragX === null) return; const d = Math.round((e.clientX - dragX) / (stage.clientWidth / TT.length) * 1.4); setTT(((startI - d) % TT.length + TT.length) % TT.length); });
   const end = () => { dragX = null; };
   stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
-  $("m-open").addEventListener("click", () => openLevel(mview < 0 ? 0 : mview));
+  $("m-open").addEventListener("click", openDigitalTwin);
+  $("model-close").addEventListener("click", closeDigitalTwin);
   updateStage(); syncPlay();
 }
 function renderSeg() { $("seg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === mview ? "true" : "false")); }
@@ -822,6 +831,14 @@ function updateStage() {
   $("m-open").textContent = mview === -1 ? t(MODEL.open) : t(MODEL.open) + " " + LEVELS[mview].code;
 }
 function syncPlay() { const b = $("tt-play"); if (!b) return; b.textContent = ttPlaying ? "||" : "▶"; b.setAttribute("aria-label", ttPlaying ? t(MODEL.play) : t(MODEL.play2)); }
+function openDigitalTwin() {
+  const panel = $("model-embed"), frame = $("model-frame");
+  if (!panel || !frame) return;
+  if (frame.getAttribute("src") === "about:blank") frame.src = "/model.html";
+  panel.hidden = false;
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function closeDigitalTwin() { const panel = $("model-embed"); if (panel) panel.hidden = true; }
 function ttTick() {
   if (!ttPlaying || mview !== -1 || document.hidden) return;
   const st = $("stage"); if (!st) return;
@@ -901,8 +918,9 @@ function showAnswer() {
   a.innerHTML = "<p class='q'>" + t(p[0]) + "</p><div class='a'>" + eyeSvg + "<p>" + t(p[1]) + "</p></div>";
 }
 function renderJoin() {
-  $("x-finale").innerHTML = "<p class='display'>" + t(S.hTitle) + "</p><p class='slogan'>" + t(S.hSlogan) + "</p><p class='mut'>" + t(FIN.p) + "</p><div class='actions'><a class='btn solid' href='model.html'>" + t(FIN.a) + "</a><a class='btn line' href='#idea'>" + t(FIN.b) + "</a></div><div class='participation'><h3>" + t(JOIN.h) + "</h3><p class='mut'>" + t(JOIN.p) + "</p><ul class='join'>" + t(JOIN.roles).map(r => "<li>" + r + "</li>").join("") + "</ul><div class='actions'><a class='btn line' href='" + link(REPO.contrib) + "' target='_blank' rel='noopener'>" + t(JOIN.guide) + "</a><a class='btn line' href='" + link(REPO.rights) + "' target='_blank' rel='noopener'>" + t(JOIN.rights) + "</a></div><p class='note' style='margin-top:1.1rem;color:#a8a8a8'>" + t(JOIN.lic) + "</p></div>";
+  $("x-finale").innerHTML = "<p class='display'>" + t(S.hTitle) + "</p><p class='slogan'>" + t(S.hSlogan) + "</p><p class='mut'>" + t(FIN.p) + "</p><div class='actions'><a class='btn solid' href='#model' data-open-model='true'>" + t(FIN.a) + "</a><a class='btn line' href='#idea'>" + t(FIN.b) + "</a></div><div class='participation'><h3>" + t(JOIN.h) + "</h3><p class='mut'>" + t(JOIN.p) + "</p><ul class='join'>" + t(JOIN.roles).map(r => "<li>" + r + "</li>").join("") + "</ul><div class='actions'><a class='btn line' href='" + link(REPO.contrib) + "' target='_blank' rel='noopener'>" + t(JOIN.guide) + "</a><a class='btn line' href='" + link(REPO.rights) + "' target='_blank' rel='noopener'>" + t(JOIN.rights) + "</a></div><p class='note' style='margin-top:1.1rem;color:#a8a8a8'>" + t(JOIN.lic) + "</p></div>";
   document.querySelectorAll("#x-finale [data-go]").forEach(el => el.addEventListener("click", () => show(el.dataset.go)));
+  document.querySelectorAll("#x-finale [data-open-model]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); openDigitalTwin(); $("model").scrollIntoView({ behavior: "smooth", block: "start" }); }));
 }
 function footerHtml() {
   return "<div><p class='truth'>" + t(FOOT.truth) + "</p><p style='margin-top:.75rem'>" + t(FOOT.ver) + "</p></div><ul>" + FOOT.links.map(l => "<li><a href='" + l[0] + "' target='_blank' rel='noopener'>" + t(l[1]) + "</a></li>").join("") + "</ul>";
@@ -989,9 +1007,26 @@ function initFilm() {
 }
 
 function renderAll() {
-  renderStatic(); renderFacts(); renderIdea(); renderLife(); renderDay(); renderModel(); renderFood(); renderOnc(); renderSystems(); renderStatus(); renderDocs(); renderEva(); renderJoin();
-  $("x-footer").innerHTML = footerHtml(); $("x-footer2").innerHTML = footerHtml();
-  renderExplore();
+  renderStatic();
+  const tasks = [
+    ["facts", renderFacts], ["x-idea", renderIdea], ["x-life", renderLife], ["x-day", renderDay],
+    ["x-model", renderModel], ["x-food", renderFood], ["x-onc", renderOnc], ["x-systems", renderSystems],
+    ["x-status", renderStatus], ["x-docs", renderDocs], ["x-eva", renderEva], ["x-finale", renderJoin]
+  ];
+  tasks.forEach(([id, render]) => {
+    const node = $(id), section = node && node.closest("section");
+    if (section) section.hidden = false;
+    try {
+      render();
+      if (section && !node.textContent.trim() && !node.querySelector("img,svg,iframe,canvas,button,table")) section.hidden = true;
+    } catch (error) {
+      if (section && !node.textContent.trim() && !node.querySelector("img,svg,iframe,canvas,button,table")) section.hidden = true;
+      if (window.console && console.error) console.error("A-01 section render failed:", id, error);
+    }
+  });
+  $("x-footer").innerHTML = footerHtml();
+  $("x-footer2").innerHTML = footerHtml();
+  try { renderExplore(); } catch (error) { if (window.console && console.error) console.error("A-01 explore render failed", error); }
   onScroll();
 }
 
