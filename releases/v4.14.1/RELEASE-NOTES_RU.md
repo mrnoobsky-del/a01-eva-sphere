@@ -5,19 +5,22 @@
 
 ## Scope
 
-- Public Experience is updated from v9.0 to v9.1.
-- OPEN NUTRITION CHALLENGE remains part of the main landing page.
-- The primary ONC action now opens the participant form directly: `/#join`.
-- The landing copy distinguishes participant intake from distribution infrastructure. Company and team profiles can be submitted on the ONC site; free pickup and autonomous vending points are not yet operating.
-- The active A-01 food concept remains **EVA POTATO CREAM**, a warm potato cream soup in a 350–400 ml portion cup. The earlier soy-and-oat Nutrient Cup v0.1 is archived and is not presented as the current A-01 formula.
-- The direct-entry 3D model page and the existing Three.js r185 engine were not changed.
+- Public Experience updated to v9.2.
+- The hero image and all 36 landing images were uploaded to Wix Media Manager. Every upload returned `READY`.
+- All landing image references now use the returned Wix CDN URLs rather than missing relative `assets/landing/` paths.
+- OPEN NUTRITION CHALLENGE remains part of the main landing page; its primary action opens the participant form directly at `/#join`.
+- The active A-01 food concept remains **EVA POTATO CREAM**, a warm potato cream soup in a 350–400 ml portion cup. The earlier soy-and-oat Nutrient Cup v0.1 is archived.
+- The Wix `model.html` entry now uses the direct-entry A-01 model source with the existing Three.js r185 engine and local module bundle. The model's return navigation points to the current public landing.
 
-## Verification and known limits
+## Verification
 
-- The landing source was checked for the new title, footer version, ONC participant link and corrected participation-status copy.
-- The updated landing was published to the existing A-01 Wix site URL.
-- The published 3D page continues to show a temporary scene-unavailable notice. Its exact browser runtime exception was not independently captured in this release, so no claim is made that the 3D issue is fixed.
-- The uCoz page at `https://vibeshorts.ru/evasphere/` still displays the earlier v4.9.x workspace and was not changed by this Wix release. It needs a separate uCoz-side content update.
+- Landing page: HTTP 200; live HTML references the uploaded Wix CDN hero image; no relative landing image paths remain.
+- Hero CDN image: HTTP 200.
+- All 36 media uploads: `READY`.
+- Model page: HTTP 200; live DOM inspection found a Three.js r185 canvas and a hidden loading overlay.
+- Four local Three.js module assets used by the model returned HTTP 200.
+- Full pointer/rotation and mobile interaction tests were not completed because the browser automation wallet was unavailable. Manual browser acceptance is still required.
+- The uCoz page at `https://vibeshorts.ru/evasphere/` remains on an earlier build and requires a separate update.
 
 ## Product status
 
