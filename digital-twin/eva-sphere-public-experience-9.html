@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.4</title>
+<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.5</title>
 <meta name="description" content="Сфера Евы A-01 — открытая концепция заботы, питания и цифровой модели. Физический объект не построен.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000'/%3E%3Cpath d='M10 32Q32 12 54 32Q32 52 10 32Z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23fff'/%3E%3C/svg%3E">
@@ -373,6 +373,29 @@ footer a { color:#000; }
 @media(min-width:900px){.onc-head{grid-template-columns:1fr 1fr;gap:4rem}.onc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}.onc-grid article{border-bottom:0}.onc-identity{grid-template-columns:auto 1fr auto}.onc-links{grid-column:auto}}
 @media(max-width:520px){.onc-grid{grid-template-columns:1fr}.onc-identity{grid-template-columns:auto 1fr}.onc-identity .btn{grid-column:1/-1}}
 
+
+/* Public Experience 9.5: fixed navigation and a complete closing footer */
+#top-bar{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%;z-index:1000;transform:none!important;will-change:background-color}
+html{scroll-padding-top:5rem}
+header:not(.over){background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+footer{background:#080808;color:#fff;border-top:1px solid #292929;padding:clamp(2.5rem,6vw,4.5rem) 0;font-size:.9rem}
+footer .wrap{display:block}
+.footer-inner{display:grid;gap:2rem}
+.footer-top{display:grid;gap:1.5rem;align-items:start}
+.footer-brand{display:flex;align-items:center;gap:.9rem;letter-spacing:.08em}
+.footer-mark{width:3.2rem;height:3.2rem;border:1px solid #777;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:600}
+.footer-brand strong,.footer-brand span{display:block}
+.footer-brand strong{font-size:.88rem}
+.footer-brand div span{margin-top:.2rem;color:#aaa;font-size:.8rem;letter-spacing:0}
+footer .truth{color:#aaa;max-width:52rem;line-height:1.65}
+.footer-nav,.footer-resources{display:flex;flex-wrap:wrap;gap:.7rem 1.3rem}
+.footer-nav{padding:1.2rem 0;border-top:1px solid #292929;border-bottom:1px solid #292929}
+footer .footer-nav a,footer .footer-resources a{color:#f3f3f3;text-decoration:none}
+footer .footer-nav a:hover,footer .footer-resources a:hover{color:#b9b9b9;text-decoration:underline;text-underline-offset:4px}
+.footer-bottom{display:grid;gap:1rem;color:#929292;font-size:.82rem}
+.footer-resources{gap:.6rem 1.2rem}
+@media(min-width:850px){.footer-top{grid-template-columns:minmax(12rem,.7fr) minmax(0,1.3fr);gap:3rem}.footer-bottom{grid-template-columns:1fr auto;align-items:center}.footer-resources{justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){#top-bar{will-change:auto}}
 </style>
 </head>
 <body>
@@ -544,7 +567,7 @@ const MODEL = {
   all:{r:"Вся Сфера",e:"Whole Sphere"},
   tag:{r:"Цифровой прототип",e:"Digital prototype"},
   rot:{r:"Поворот",e:"Rotation"}, play:{r:"Пауза",e:"Pause"}, play2:{r:"Играть",e:"Play"},
-  cap:{r:"Кадры собраны из основной сборки цифрового двойника v4.11.3 (Three.js r185). Единицы сцены не откалиброваны в метрах: размеры и площади из картинки не выводятся.",e:"Frames are rendered from the primary digital twin build v4.11.3 (Three.js r185). Scene units are not calibrated to metres: do not read sizes or areas off the picture."},
+  cap:{r:"Кадры собраны из основной сборки цифрового двойника A-01 v4.14.0 (Three.js r185). Единицы сцены не откалиброваны в метрах: размеры и площади из картинки не выводятся.",e:"Frames are rendered from the primary digital twin build A-01 v4.14.0 (Three.js r185). Scene units are not calibrated to metres: do not read sizes or areas off the picture."},
   counts:[["5",{r:"уровней L00–L04",e:"levels L00–L04"}],["60",{r:"модулей (5 × 12)",e:"modules (5 × 12)"}],["24",{r:"смотровых ниши в атриуме L01–L04",e:"viewing bays around the atrium L01–L04"}],["40",{r:"акустических узлов, 5 звуковых зон",e:"speaker nodes, 5 sound zones"}]],
   open:{r:"Открыть уровень в исследовании",e:"Open this level in Explore"},
   twin:{r:"Открыть цифровой двойник на GitHub",e:"Open the digital twin on GitHub"}
@@ -588,6 +611,7 @@ const FOOD = {
     [{r:"Клетчатка",e:"Fibre"},"Не рассчитана"]
   ],
   nutNote:{r:"Граммовки и пищевая ценность не утверждены. Расчёт будет выполнен по фактической рецептуре и подтверждён лабораторным анализом. Никакие цифры не выдаются за проверенные.",e:"Ingredient weights and nutrition are not approved. Calculations will use the actual recipe and be confirmed by laboratory analysis. No figures are presented as verified."},
+  status:{r:"Статус продукта: концепция и план лабораторных проб. Не произведён, не испытан, не сертифицирован и не доступен для выдачи.",e:"Product status: concept and laboratory-trial plan. Not manufactured, tested, certified or available for distribution."},
   ratH:{r:"Статус выдачи",e:"Distribution status"},
   ratP:{r:"Сейчас продукт не производится и не выдаётся. Бесплатная порция — целевой принцип Сферы и ONC, который потребует устойчивого финансирования, пищевого производства, санитарного режима и контроля партий.",e:"The product is not currently manufactured or distributed. A free portion is a target principle of the Sphere and ONC; it requires sustainable funding, food production, sanitation procedures and batch control."},
   alH:{r:"Аллергены и маркировка",e:"Allergens and labelling"},
@@ -727,7 +751,7 @@ const FIN = {
 };
 const FOOT = {
   truth:{r:"A-01 — не обещание, что что-то уже существует. Это открытая запись работы над тем, что мы надеемся сделать реальным. Изображения не являются фотографиями построенного объекта. Все инженерные значения предварительны и не заменяют проект, экспертизу и нормы.",e:"A-01 is not a claim that anything already exists. It is an open record of work toward something we hope to make real. Images are not photographs of a built object. All engineering values are preliminary and do not replace design, expert review or codes."},
-  ver:{r:"Публичная концепция, версия 9.4 · A-01",e:"Public concept, version 9.4 · A-01"},
+  ver:{r:"Публичная концепция, версия 9.5 · A-01",e:"Public concept, version 9.4 · A-01"},
   links:[[GH,{r:"Проект на GitHub",e:"Project on GitHub"}],[GH+"/tree/main/digital-twin",{r:"Цифровой двойник",e:"Digital twin"}],[GH+"/tree/main/docs",{r:"Документация",e:"Documentation"}],[link(REPO.brand),{r:"Брендбук",e:"Brand book"}]]
 };
 const EX = {
@@ -923,7 +947,9 @@ function renderJoin() {
   document.querySelectorAll("#x-finale [data-open-model]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); openDigitalTwin(); $("model").scrollIntoView({ behavior: "smooth", block: "start" }); }));
 }
 function footerHtml() {
-  return "<div><p class='truth'>" + t(FOOT.truth) + "</p><p style='margin-top:.75rem'>" + t(FOOT.ver) + "</p></div><ul>" + FOOT.links.map(l => "<li><a href='" + l[0] + "' target='_blank' rel='noopener'>" + t(l[1]) + "</a></li>").join("") + "</ul>";
+  const sectionLinks = NAV.map(n => "<a href='#" + n[0] + "'>" + t(n[1]) + "</a>").join("");
+  const resourceLinks = FOOT.links.map(l => "<a href='" + l[0] + "' target='_blank' rel='noopener'>" + t(l[1]) + "</a>").join("");
+  return "<div class='footer-inner'><div class='footer-top'><div class='footer-brand'><span class='footer-mark'>A-01</span><div><strong>СФЕРА ЕВЫ</strong><span>Время принадлежит тебе</span></div></div><p class='truth'>" + t(FOOT.truth) + "</p></div><div class='footer-nav'>" + sectionLinks + "</div><div class='footer-bottom'><span>" + t(FOOT.ver) + "</span><div class='footer-resources'>" + resourceLinks + "</div></div></div>";
 }
 
 function sectionSVG(uid, live) {
