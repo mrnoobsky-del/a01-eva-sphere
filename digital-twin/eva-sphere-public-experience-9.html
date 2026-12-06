@@ -353,7 +353,7 @@ footer a { color:#000; }
 .onc-identity strong{display:block;margin-bottom:.35rem}
 .onc-links{grid-column:2;display:flex;flex-wrap:wrap;gap:.5rem}.onc-identity .btn.solid{justify-self:start;background:#D71920;color:#fff}.onc-identity .btn.line{justify-self:start;border-color:#bdbdbd;color:#171717;background:transparent}
 .onc-note{margin-top:1rem;max-width:55rem}
-@media(min-width:900px){.onc-head{grid-template-columns:1fr 1fr;gap:4rem}.onc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}.onc-grid article{border-bottom:0}.onc-identity{grid-template-columns:auto 1fr auto}.onc-links{grid-column:auto}}
+@media(min-width:900px){.onc-head{grid-template-columns:1fr 1fr;gap:4rem}.onc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}.onc-grid article{border-bottom:0}.onc-identity{grid-template-columns:auto 1fr auto}.onc-links{grid-column:auto}}
 @media(max-width:520px){.onc-grid{grid-template-columns:1fr}.onc-identity{grid-template-columns:auto 1fr}.onc-identity .btn{grid-column:1/-1}}
 
 </style>
@@ -669,7 +669,8 @@ const ONC = {
     [{r:"Открытая рецептура",e:"Open formulation"},{r:"Производители, исследователи и сообщества могут предлагать свои варианты, публиковать улучшения и делиться результатами проверок.",e:"Manufacturers, researchers and communities can propose their own versions, publish improvements and share test results."}],
     [{r:"Бесплатный продукт",e:"Free product"},{r:"Принцип участия — продукт распространяется бесплатно для получателя. Питьевая вода остаётся отдельной бесплатной базовой услугой.",e:"The participation principle is that the product is distributed free to recipients. Drinking water remains a separate free basic service."}],
     [{r:"Поддержка упаковкой",e:"Packaging-supported funding"},{r:"Участники могут размещать собственную рекламу на упаковке, чтобы компенсировать производство и логистику, не перекладывая цену на получателя.",e:"Participants may place their own advertising on packaging to offset production and logistics without charging recipients."}],
-    [{r:"Автономная выдача",e:"Autonomous distribution"},{r:"Цель — пункты самообслуживания по принципу вендинга: понятная выдача, контроль хранения, пополнение и безопасная эксплуатация.",e:"The goal is self-service points inspired by vending machines, with clear dispensing, storage controls, replenishment and safe operation."}]
+    [{r:"Автономная выдача",e:"Autonomous distribution"},{r:"Цель — пункты самообслуживания по принципу вендинга: понятная выдача, контроль хранения, пополнение и безопасная эксплуатация.",e:"The goal is self-service points inspired by vending machines, with clear dispensing, storage controls, replenishment and safe operation."}],
+    [{r:"Открытое участие",e:"Open participation"},{r:"Карточки компаний и команд публикуются без предварительной модерации. Информация остаётся заявлением участника; эмблема ONC не заменяет независимую проверку продукта.",e:"Company and team profiles are published without prior moderation. Information remains participant-declared; the ONC emblem does not replace independent product checks."}]
   ],
   mark:{r:"Эмблема ONC — для участников",e:"The ONC emblem is available to participants"},
   markP:{r:"Компании могут свободно размещать эмблему на своих бесплатных продуктах в рамках принципов челленджа. Собственная марка производителя сохраняется; логотип ONC не означает сертификацию или одобрение качества.",e:"Companies may freely place the emblem on their free products under the challenge principles. The manufacturer's own brand remains; the ONC logo does not mean certification or quality approval."},
@@ -997,4 +998,3 @@ function show(mode) {
   $("mode-ex").setAttribute("aria-pressed", mode === "explore" ? "true" : "false");
   closeMenu();
   window.scrollTo({ top: 0, behavior: "instant" });
-  onScroll();
