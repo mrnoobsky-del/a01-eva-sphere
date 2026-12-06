@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.0</title>
+<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.1</title>
 <meta name="description" content="Сфера Евы A-01 — открытая концепция заботы, питания и цифровой модели. Физический объект не построен.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000'/%3E%3Cpath d='M10 32Q32 12 54 32Q32 52 10 32Z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23fff'/%3E%3C/svg%3E">
@@ -674,8 +674,8 @@ const ONC = {
   ],
   mark:{r:"Эмблема ONC — для участников",e:"The ONC emblem is available to participants"},
   markP:{r:"Компании могут свободно размещать эмблему на своих бесплатных продуктах в рамках принципов челленджа. Собственная марка производителя сохраняется; логотип ONC не означает сертификацию или одобрение качества.",e:"Companies may freely place the emblem on their free products under the challenge principles. The manufacturer's own brand remains; the ONC logo does not mean certification or quality approval."},
-  cta:{r:"Открыть ONC",e:"Open ONC"}, rules:{r:"Правила челленджа",e:"Challenge principles"},
-  note:{r:"ONC и EVA POTATO CREAM находятся на стадии разработки. Продукты нельзя выдавать до проверки рецептуры, аллергенов, производства, упаковки и пищевой безопасности. Регистрация участников и автоматическая выдача пока не подключены.",e:"ONC and EVA POTATO CREAM are under development. Products must not be distributed before formulation, allergen, production, packaging and food-safety checks. Participant registration and automated dispensing are not connected yet."}
+  cta:{r:"Стать участником",e:"Become a participant"}, rules:{r:"Правила челленджа",e:"Challenge principles"},
+  note:{r:"На отдельной площадке ONC предусмотрены форма участия и подача карточки компании или команды. Сведения в карточках исходят от самих участников и не означают независимую проверку продукта. Сеть бесплатной выдачи и автономные пункты пока остаются концепцией. EVA POTATO CREAM нельзя выдавать до проверки рецептуры, аллергенов, производства, упаковки и пищевой безопасности.",e:"The separate ONC site provides a participant form for companies and teams. Profile information is participant-declared and does not mean the product has been independently verified. A free-distribution network and autonomous pickup points remain concepts. EVA POTATO CREAM must not be distributed before recipe, allergen, production, packaging and food-safety checks."}
 };
 
 const PROMPTS = [
@@ -710,7 +710,7 @@ const FIN = {
 };
 const FOOT = {
   truth:{r:"A-01 — не обещание, что что-то уже существует. Это открытая запись работы над тем, что мы надеемся сделать реальным. Изображения не являются фотографиями построенного объекта. Все инженерные значения предварительны и не заменяют проект, экспертизу и нормы.",e:"A-01 is not a claim that anything already exists. It is an open record of work toward something we hope to make real. Images are not photographs of a built object. All engineering values are preliminary and do not replace design, expert review or codes."},
-  ver:{r:"Публичная концепция, версия 9.0 · A-01",e:"Public concept, version 9.0 · A-01"},
+  ver:{r:"Публичная концепция, версия 9.1 · A-01",e:"Public concept, version 9.1 · A-01"},
   links:[[GH,{r:"Проект на GitHub",e:"Project on GitHub"}],[GH+"/tree/main/digital-twin",{r:"Цифровой двойник",e:"Digital twin"}],[GH+"/tree/main/docs",{r:"Документация",e:"Documentation"}],[link(REPO.brand),{r:"Брендбук",e:"Brand book"}]]
 };
 const EX = {
@@ -871,7 +871,7 @@ function renderDocs() {
 let evaPicked = -1;
 function renderOnc() {
   const cards = ONC.cards.map((c,i) => "<article><span class='onc-no'>" + String(i+1).padStart(2,"0") + "</span><h3>" + t(c[0]) + "</h3><p>" + t(c[1]) + "</p></article>").join("");
-  $("x-onc").innerHTML = "<div class='onc-head'><div><span class='onc-kicker'>OPEN NUTRITION CHALLENGE</span><h2>" + t(ONC.h) + "</h2></div><p>" + t(ONC.p) + "</p></div><div class='onc-grid'>" + cards + "</div><div class='onc-identity'><div class='onc-mark'>ONC</div><div><strong>" + t(ONC.mark) + "</strong><p>" + t(ONC.markP) + "</p></div><div class='onc-links'><a class='btn solid' href='https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/' target='_blank' rel='noopener'>" + t(ONC.cta) + "</a><a class='btn line' href='https://github.com/mrnoobsky-del/a01-eva-sphere/blob/main/docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md' target='_blank' rel='noopener'>" + t(ONC.rules) + "</a></div></div><p class='note onc-note'>" + t(ONC.note) + "</p>";
+  $("x-onc").innerHTML = "<div class='onc-head'><div><span class='onc-kicker'>OPEN NUTRITION CHALLENGE</span><h2>" + t(ONC.h) + "</h2></div><p>" + t(ONC.p) + "</p></div><div class='onc-grid'>" + cards + "</div><div class='onc-identity'><div class='onc-mark'>ONC</div><div><strong>" + t(ONC.mark) + "</strong><p>" + t(ONC.markP) + "</p></div><div class='onc-links'><a class='btn solid' href='https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/#join' target='_blank' rel='noopener'>" + t(ONC.cta) + "</a><a class='btn line' href='https://github.com/mrnoobsky-del/a01-eva-sphere/blob/main/docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md' target='_blank' rel='noopener'>" + t(ONC.rules) + "</a></div></div><p class='note onc-note'>" + t(ONC.note) + "</p>";
 }
 
 function renderEva() {
