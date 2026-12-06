@@ -53,6 +53,8 @@ A-01 — открытая история развития долгосрочно
 
 ## Актуальная цифровая сборка — A-01 v4.14.2
 
+- [История изменений (RU)](CHANGELOG_RU.md) · [Changelog (EN)](CHANGELOG.md) · [Заметки к выпуску (RU)](releases/v4.14.2/RELEASE-NOTES_RU.md) · [Release notes (EN)](releases/v4.14.2/RELEASE-NOTES.md)
+
 - [Открыть публичный лендинг v9.7](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
 - [Открыть полную 3D-модель A-01 v4.14.2](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/model.html)
 - [Исходник лендинга v9.7](digital-twin/eva-sphere-public-experience-9.html)
