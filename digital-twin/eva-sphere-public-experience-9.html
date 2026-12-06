@@ -998,3 +998,56 @@ function show(mode) {
   $("mode-ex").setAttribute("aria-pressed", mode === "explore" ? "true" : "false");
   closeMenu();
   window.scrollTo({ top: 0, behavior: "instant" });
+  onScroll();
+  if (mode === "experience") updateFilm();
+}
+
+function bindNav() {
+  const navLinks = [...$("nav").querySelectorAll("a")];
+  navLinks.forEach(a => a.addEventListener("click", e => {
+    closeMenu();
+    if (!$("experience").classList.contains("hidden")) return;
+    e.preventDefault();
+    show("experience");
+    const target = document.querySelector(a.getAttribute("href"));
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+}
+
+$("mode-exp").addEventListener("click", () => show("experience"));
+$("mode-ex").addEventListener("click", () => show("explore"));
+$("lang").addEventListener("click", () => {
+  LANG = LANG === "ru" ? "en" : "ru";
+  try { localStorage.setItem("eva-lang", LANG); } catch (e) {}
+  renderAll();
+});
+document.querySelectorAll("[data-go]").forEach(el => {
+  el.addEventListener("click", () => show(el.dataset.go));
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeMenu();
+});
+function onScroll() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  $("bar").style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  const mark = window.scrollY + window.innerHeight * 0.35;
+  let current = "";
+  if (!$("experience").classList.contains("hidden")) {
+    [...$("nav").querySelectorAll("a")].forEach(a => {
+      const id = a.getAttribute("href").slice(1);
+      const node = $(id);
+      if (node && node.offsetTop <= mark) current = id;
+    });
+  }
+  [...$("nav").querySelectorAll("a")].forEach(a => {
+    if (a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+LANG = detectLang();
+renderAll();
+</script>
+</body>
+</html>
