@@ -15,6 +15,11 @@ The landing is the default public entry. Its central 3D section lazily loads `/m
 
 The landing and model are separate HTML documents on the same Wix site, not a second site or a static preview. The 3D application remains an independent, directly addressable page and is embedded on demand. The existing Three.js r185 scene and renderer are preserved; this change does not replace the engine or claim a performance improvement. Static source checks passed. Manual desktop/mobile interaction and performance acceptance remain open.
 
+## Primary integration specification
+
+- [Public Experience + 3D integration (EN)](../docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0.md)
+- [Спецификация интеграции (RU)](../docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0_RU.md)
+
 ## Experimental rendering preview — A-01 v4.9.5 (not primary)
 
 - [PBR and reflection preview HTML](eva-sphere-a01-v495-pbr-reflection-preview.html)
