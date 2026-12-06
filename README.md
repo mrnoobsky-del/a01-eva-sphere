@@ -23,6 +23,7 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 - [Project changelog](CHANGELOG.md) · [Russian changelog](CHANGELOG_RU.md) · [Release notes (EN)](releases/v4.14.2/RELEASE-NOTES.md) · [Заметки о выпуске (RU)](releases/v4.14.2/RELEASE-NOTES_RU.md)
 
 - [Public landing v9.7](digital-twin/eva-sphere-public-experience-9.html)
+- [Public Experience + 3D integration specification (EN)](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0.md) · [RU](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0_RU.md)
 - [Direct-entry 3D twin v4.14.2](digital-twin/model.html)
 - [Russian release notes](releases/v4.14.2/RELEASE-NOTES_RU.md)
 - [OPEN NUTRITION CHALLENGE charter](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
