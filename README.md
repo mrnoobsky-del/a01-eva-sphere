@@ -20,18 +20,18 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 ## Primary digital build — A-01 v4.14.1
 
-- [Public landing v9.1](digital-twin/eva-sphere-public-experience-9.html)
-- [Direct-entry 3D twin v4.14.0](digital-twin/eva-sphere-a01-v4140-direct-entry.html)
+- [Public landing v9.2](digital-twin/eva-sphere-public-experience-9.html)
+- [Direct-entry 3D twin v4.14.0](digital-twin/model.html)
 - [Russian release notes](releases/v4.14.1/RELEASE-NOTES_RU.md)
 - [OPEN NUTRITION CHALLENGE charter](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
 - [ONC public site](https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/)
 - [A-01 published site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
 
-The public landing replaces the former five-step welcome overlay as the first visitor experience. The 3D scene is opened from the landing page and has a return link. The existing Three.js scene and interaction systems are retained; no new performance result is claimed.
+The public landing replaces the former five-step welcome overlay as the first visitor experience. Its hero and all 36 concept images are now served from Wix Media Manager URLs; all 36 uploads returned READY. The landing opens the direct-entry A-01 model page, whose return navigation points back to the current landing. The model uses the existing Three.js r185 engine and a local module bundle; no new performance result is claimed.
 
 The landing includes OPEN NUTRITION CHALLENGE (ONC), with a direct link to its participant form. The ONC page accepts company and team profiles; the proposed free-distribution network and autonomous pickup points are not operating services. The current A-01 food concept is EVA POTATO CREAM in a 350–400 ml cup. The older soy-oat Nutrient Cup v0.1 is archived. Product safety, recipe and nutrition values remain unverified; the physical Sphere is not built.
 
-The published A-01 model page still displays a temporary 3D-scene availability notice at the time of this release. The engine was not changed in v4.14.1; runtime recovery remains a separate task.
+The published model page returned HTTP 200. A fresh DOM inspection found a Three.js r185 canvas and the loading overlay hidden, while the four local module assets returned HTTP 200. A full live pointer/rotation test could not be completed because the browser automation wallet was unavailable; visual interaction and mobile performance still require manual acceptance. The uCoz page at https://vibeshorts.ru/evasphere/ remains on an earlier build and still needs separate synchronization.
 
 ## Project status
 
