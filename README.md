@@ -18,17 +18,19 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 **Languages:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
-## Primary digital build — A-01 v4.11.3
+## Primary digital build — A-01 v4.14.0
 
-- [Primary A-01 v4.11.3 digital twin](digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html)
-- [Russian release overview](digital-twin/README_RU_v4113.md) · [Changelog](digital-twin/CHANGELOG_v4113.md) · [Release notes](releases/v4.11.3/RELEASE-NOTES_RU.md)
-- [Eva Welcome specification](docs/A01-WELCOME-GUIDED-EXPERIENCE-v0.1_RU.md)
-- [Previous v4.11.2 — preserved](digital-twin/eva-sphere-a01-v4112-interaction-hotfix.html)
-- [Previous stable build v4.11.1 — preserved](digital-twin/eva-sphere-a01-v4111-stable-interface.html)
+- [Public landing v9.0](digital-twin/eva-sphere-public-experience-9.html)
+- [Direct-entry 3D twin v4.14.0](digital-twin/eva-sphere-a01-v4140-direct-entry.html)
+- [Russian release notes](releases/v4.14.0/RELEASE-NOTES_RU.md)
+- [OPEN NUTRITION CHALLENGE charter](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
+- [ONC public site](https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/)
+- [A-01 published site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
 
-A-01 v4.11.3 is the current primary digital twin. It preserves the v4.11.2 Three.js r185 scene and interaction improvements and adds an optional five-step Eva welcome after the existing cinematic intro. Visitors can skip it at any time or choose an initial destination on L01–L04. The latest source correction keeps the cinematic intro above the welcome overlay (intro z-index 56; welcome z-index 50) and bounds the scene-bridge readiness wait to 100 retries at 180 ms intervals.
+The public landing replaces the former five-step welcome overlay as the first visitor experience. The 3D scene is opened from the landing page and has a return link. The existing Three.js scene and interaction systems are retained; no new performance result is claimed.
 
-Static checks: 19 inline JavaScript blocks passed Node.js syntax checking; 450 HTML IDs contain no duplicates. Browser/WebGL and physical-device acceptance remain outstanding; no FPS result is claimed. The Sphere remains a digital concept, not a deployed physical facility.
+The landing introduces OPEN NUTRITION CHALLENGE and the current EVA POTATO CREAM cup concept. Product safety, recipe, nutrition values and distribution remain unverified; the physical Sphere is not built.
+
 ## Project status
 
 A-01 is a developing concept and digital-twin project. Some interface elements and documentation prototypes exist as software; the physical complex and its infrastructure are not represented as built or operational.
