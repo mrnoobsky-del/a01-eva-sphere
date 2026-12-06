@@ -8,6 +8,8 @@ This directory contains the evolving A-01 digital workspace and software prototy
 - [Public Experience v9.7 source](eva-sphere-public-experience-9.html)
 - [Full interactive 3D workspace v4.14.2](model.html)
 - [Russian release notes](../releases/v4.14.2/RELEASE-NOTES_RU.md)
+- [English release notes](../releases/v4.14.2/RELEASE-NOTES.md)
+- [Project changelog (EN)](../CHANGELOG.md) · [История изменений (RU)](../CHANGELOG_RU.md)
 
 The landing is the default public entry. Its central 3D section lazily loads `/model.html?embed=1` after the visitor chooses to explore. The embed flag hides only the duplicate cinematic welcome overlay; the full 3D workspace, responsive navigation and context panels, level and object controls, themes and Eva chat remain available. A direct visit to `/model.html` still shows the cinematic arrival, and the replay action remains available from settings.
 
