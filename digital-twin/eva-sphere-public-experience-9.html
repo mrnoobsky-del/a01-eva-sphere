@@ -396,6 +396,41 @@ footer .footer-nav a:hover,footer .footer-resources a:hover{color:#b9b9b9;text-d
 .footer-resources{gap:.6rem 1.2rem}
 @media(min-width:850px){.footer-top{grid-template-columns:minmax(12rem,.7fr) minmax(0,1.3fr);gap:3rem}.footer-bottom{grid-template-columns:1fr auto;align-items:center}.footer-resources{justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){#top-bar{will-change:auto}}
+
+/* Public Experience 9.6: responsive containment and centered footer mark */
+html,body{max-width:100%;overflow-x:clip}
+img,svg,video,canvas,iframe{max-width:100%}
+.wrap,.bar,.footer-inner,.footer-top,.footer-bottom,.footer-brand,.onc-wrap,.onc-head,.onc-grid,.onc-identity,.food-wrap,.sys-panel,.eva-grid,.explore-grid,.viewer,.split,.card,.model-embed{min-width:0}
+h1,h2,h3,h4,p,a,button,li,td,th{overflow-wrap:anywhere}
+button,.btn{max-width:100%;white-space:normal}
+.tbl{max-width:100%}
+.footer-brand{align-items:center}
+.footer-mark{display:flex!important;align-items:center!important;justify-content:center!important;align-self:center;flex:0 0 3.2rem;box-sizing:border-box;text-align:center!important;line-height:1!important;padding:0!important;position:relative}
+@media(max-width:719px){
+  .bar-status{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .model-embed{max-width:100%;min-width:0}
+  .model-embed-head{flex-wrap:wrap;min-width:0}
+  .model-embed-head strong{min-width:0;overflow-wrap:anywhere}
+  .model-embed iframe{height:78vh;min-height:min(620px,72vh);max-width:100%}
+  .tbl{display:block;width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .tbl th,.tbl td{white-space:normal}
+  .tbl td.num{white-space:nowrap}
+  .onc-identity{grid-template-columns:3.5rem minmax(0,1fr);gap:.8rem;padding:1rem}
+  .onc-mark{width:3.5rem;height:3.5rem}
+  .onc-identity .btn,.onc-identity .onc-links{grid-column:1/-1}
+  .footer-top{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .footer-brand{width:100%;min-width:0}
+  .footer-bottom{grid-template-columns:minmax(0,1fr)}
+  .footer-resources{justify-content:flex-start}
+}
+@media(max-width:380px){
+  :root{--pad:1rem}
+  .footer-mark{flex-basis:3rem;width:3rem;height:3rem}
+  .stage-ctl{left:.55rem;right:.55rem;gap:.45rem}
+  .stage-ctl button{min-width:2.4rem;padding:0 .55rem}
+  .onc-identity{grid-template-columns:minmax(0,1fr)}
+  .onc-mark{margin-bottom:.15rem}
+}
 </style>
 </head>
 <body>
