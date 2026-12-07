@@ -7,6 +7,7 @@
 - [ADR-0002 — hosted baseline proposal (RU)](ADR-0002-HOSTED-BUILD-BASELINE-PROPOSED_RU.md)
 - [v4.15.1 acceptance plan (RU)](../digital-twin/README_UNIFIED_v4151_RU.md) · [EN](../digital-twin/README_UNIFIED_v4151_EN.md) · [中文](../digital-twin/README_UNIFIED_v4151_ZH.md)
 - [v4.15.1 deployment profiles](../digital-twin/DEPLOYMENT-PROFILES-v4151_RU.md)
+- [v4.15.1 external dependency registry](../digital-twin/EXTERNAL-DEPENDENCIES-v4151_RU.md)
 - [v4.15.1 candidate HTML](../digital-twin/eva-sphere-a01-unified-v4151.html)
 
 Control baseline: v4.14.2 on main. v4.15.0 is the original unified integration candidate. v4.15.1 is a separate platform-neutral hardening candidate and is not production-approved until automated browser and real-device acceptance pass.
