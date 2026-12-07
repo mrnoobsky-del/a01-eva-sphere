@@ -17,6 +17,17 @@
 - Kept Wix-hosted media and data URLs until assets can be migrated and verified.
 - Added automated DOM, inline JavaScript, Chromium navigation, five-module mounting, return navigation and mobile overflow checks.
 
+## Last verified CI run
+
+PASS — [Chromium acceptance run](https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47812065321) at commit e7d89a07d5b230a3dee2b7c5f0a8002c144a24cc.
+
+- 441 unique live DOM IDs; 19 inline scripts compile; no iframe/srcdoc.
+- Landing CTA and all five embedded modules work; return navigation passes.
+- WebGL canvas and WebGL2 context are created.
+- Desktop 1440×1000 and mobile 390×844 show no horizontal overflow.
+
+The acceptance script has since been strengthened to fail on application console errors and missing WebGL2; that rerun is pending. Real-device and performance testing remain NOT TESTED.
+
 ## Acceptance boundaries
 
 Automated checks do not prove 60/90/120 FPS, real iOS/Android behavior, long-session memory stability, full offline support, WCAG conformance or physical engineering safety. Each requires separate evidence and, where applicable, real-device or independent specialist review.
