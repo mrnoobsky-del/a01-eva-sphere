@@ -19,14 +19,17 @@
 
 ## 最近一次已验证 CI
 
-PASS — [Chromium 自动验收运行](https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47812065321)，提交 e7d89a07d5b230a3dee2b7c5f0a8002c144a24cc。
+<badge>PASS · 强化版 Chromium 验收</badge>
 
+- 运行记录：https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47812859920
+- 已验证提交：3c753b29ed2f6cb88618d5442f9c4a17f1e15d9f
 - 441 个有效 DOM ID 均唯一；19 个内嵌脚本语法检查通过；无 iframe/srcdoc。
 - 首页 CTA、五个内嵌模块和返回导航均通过。
 - WebGL canvas 与 WebGL2 context 成功创建。
-- 桌面 1440×1000、移动端 390×844 均无横向溢出。
+- 应用控制台错误：0。
+- 桌面 1440×1000、移动端 390×844 的首页与工作区均无横向溢出。
 
-随后已加强验收条件：应用控制台错误或 WebGL2 缺失都会使测试失败；新一轮检查正在进行。真实设备与性能测试仍为 NOT TESTED。
+这是 headless Chromium 自动化结果，不代表 FPS 或真实手机表现已得到证明。真实设备、长时间运行和性能仍为 NOT TESTED。
 
 ## 验收边界
 
