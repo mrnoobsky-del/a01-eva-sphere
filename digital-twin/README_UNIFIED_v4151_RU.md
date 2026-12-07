@@ -22,8 +22,8 @@
 
 <badge>PASS · усиленная Chromium CI-приёмка</badge>
 
-- Run: https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47812859920
-- Проверенный commit: 3c753b29ed2f6cb88618d5442f9c4a17f1e15d9f
+- Run: https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47813311415
+- Проверенный commit: d21b24038052361a49d040c6e0bcc6a00db872d0
 - 441 живой DOM-ID, все уникальны; 19 inline scripts прошли синтаксическую проверку; iframe/srcdoc отсутствуют.
 - CTA презентации работает; docs, registry, commons/L00, engineering и book монтируются; возврат на презентацию работает.
 - WebGL canvas и WebGL2 context созданы.
