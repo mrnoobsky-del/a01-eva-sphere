@@ -11,6 +11,23 @@ This directory contains the evolving A-01 digital workspace and software prototy
 
 v4.15.1 removes the Wix business bootstrap from the neutral core and adds automated DOM, JavaScript, Chromium, module-navigation and mobile-overflow acceptance. It remains a review candidate until the GitHub Actions run passes and real-device acceptance is recorded.
 
+## Unified integration candidate — A-01 v4.15.1
+
+- [v4.15.1 platform-neutral HTML candidate](eva-sphere-a01-unified-v4151.html)
+- [Acceptance and regression plan](README_UNIFIED_v4151_RU.md)
+- [Deployment profiles and external dependencies](DEPLOYMENT-PROFILES-v4151_RU.md)
+- [v4.15.0 original integration candidate](eva-sphere-a01-unified-v4150.html) — preserved unchanged.
+
+v4.15.1 removes the Wix business bootstrap from the neutral core and adds automated DOM, JavaScript, Chromium, module-navigation and mobile-overflow acceptance. It remains a review candidate until the GitHub Actions run passes and real-device acceptance is recorded.
+
+## Unified integration candidate — A-01 v4.15.0
+
+- [Single-document candidate](eva-sphere-a01-unified-v4150.html)
+- [Russian integration and QA notes](README_UNIFIED_v4150_RU.md)
+- [Release notes RU](../releases/v4.15.0/RELEASE-NOTES_RU.md) · [Release notes EN](../releases/v4.15.0/RELEASE-NOTES.md)
+
+v4.15.0 combines Public Experience 9.7 and the v4.14.2 digital twin in one HTML document. It removes internal iframe/srcdoc navigation and mounts five information modules through Shadow DOM. It is preserved as the original integration candidate; it retains Wix-specific bootstrap and network dependencies and has not passed browser/device acceptance.
+
 ## Latest published website — A-01 v4.14.2
 
 - [Open live Wix landing](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
