@@ -84,7 +84,7 @@ try {
     await page.locator('[data-nav="' + key + '"]').click();
     await page.waitForFunction(k => {
       const host = window.__A01_INLINE_MODULE_HOSTS?.[k];
-      return !document.querySelector('#integratedWorkspace').hidden && !!host?.shadowRoot && document.querySelector('#appShell').classList.contains('integrated-mode') && window.evaA01CurrentPage === k;
+      return !document.querySelector('#integratedWorkspace').hidden && !!host?.shadowRoot && host.parentElement === document.querySelector('#integratedModuleMount') && document.querySelector('#appShell').classList.contains('integrated-mode');
     }, key, { timeout: 20000 });
   }
   await page.locator('#returnLandingBtn').click();
