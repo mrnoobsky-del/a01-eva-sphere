@@ -68,7 +68,7 @@ try {
     const host = document.querySelector('#publicExperienceHost');
     const app = document.querySelector('#appShell');
     const root = host?.shadowRoot;
-    return { hostHidden: host?.hidden, appClass: app?.className, rootChildren: root?.childElementCount, rootText: root?.textContent?.slice(0, 500), rootHtmlLength: root?.innerHTML?.length, cta: root?.querySelector('#h-b')?.outerHTML };
+    return { hostHidden: host?.hidden, appClass: app?.className, rootChildren: root?.childElementCount, rootText: root?.textContent?.slice(0, 500), rootHtmlLength: root?.innerHTML?.length, cta: root?.querySelector('#h-b')?.outerHTML, proxyReady: !!window.__A01_LANDING_DOCUMENT, proxyButtonText: window.__A01_LANDING_DOCUMENT?.getElementById?.('h-b')?.textContent, runnerScripts: [...document.scripts].map(x => x.id || x.type || 'inline').slice(-5) };
   });
   if (!runtimeDiagnostic.cta) throw new Error('Landing runtime did not mount its CTA: ' + JSON.stringify({ runtimeDiagnostic, pageErrors, consoleErrors: consoleErrors.slice(0, 20) }));
   const initial = await page.evaluate(() => ({
@@ -76,7 +76,7 @@ try {
     landingButton: document.querySelector('#publicExperienceHost').shadowRoot.querySelector('#h-b')?.textContent?.trim(),
     landingActive: !document.querySelector('#publicExperienceHost').hidden && document.querySelector('#appShell').classList.contains('is-under-landing')
   }));
-  if (!initial.landingActive || !initial.landingButton) throw new Error('Landing did not reach its initial interactive state: ' + JSON.stringify(initial));
+  if (!initial.landingActive || !initial.landingButton) throw new Error('Landing did not reach its initial interactive state: ' + JSON.stringify({ initial, runtimeDiagnostic, pageErrors, consoleErrors: consoleErrors.slice(0, 20) }));
   await page.locator('#publicExperienceHost').locator('#h-b').click();
   await page.waitForFunction(() => document.querySelector('#publicExperienceHost').hidden && !document.querySelector('#appShell').classList.contains('is-under-landing'), null, { timeout: 10000 });
   const moduleKeys = ['docs', 'registry', 'commons', 'engineering', 'book'];
