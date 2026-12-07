@@ -5,7 +5,7 @@ This directory contains the evolving A-01 digital workspace and software prototy
 ## Unified integration candidate — A-01 v4.15.1
 
 - [v4.15.1 platform-neutral HTML candidate](eva-sphere-a01-unified-v4151.html)
-- [Acceptance and regression plan](README_UNIFIED_v4151_RU.md)
+- [Acceptance and regression plan](README_UNIFIED_v4151_RU.md) · [EN](README_UNIFIED_v4151_EN.md) · [中文](README_UNIFIED_v4151_ZH.md)
 - [Deployment profiles and external dependencies](DEPLOYMENT-PROFILES-v4151_RU.md)
 - [v4.15.0 original integration candidate](eva-sphere-a01-unified-v4150.html) — preserved unchanged.
 
