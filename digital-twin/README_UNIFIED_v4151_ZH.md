@@ -21,8 +21,8 @@
 
 <badge>PASS · 强化版 Chromium 验收</badge>
 
-- 运行记录：https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47812859920
-- 已验证提交：3c753b29ed2f6cb88618d5442f9c4a17f1e15d9f
+- 运行记录：https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47813311415
+- 已验证提交：d21b24038052361a49d040c6e0bcc6a00db872d0
 - 441 个有效 DOM ID 均唯一；19 个内嵌脚本语法检查通过；无 iframe/srcdoc。
 - 首页 CTA、五个内嵌模块和返回导航均通过。
 - WebGL canvas 与 WebGL2 context 成功创建。
