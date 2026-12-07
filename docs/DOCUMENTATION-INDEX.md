@@ -1,3 +1,18 @@
+# A-01 Product consolidation and unified build acceptance
+
+- [Product consolidation plan v1.0 (RU)](A01-PRODUCT-CONSOLIDATION-PLAN-v1.0_RU.md)
+- [Repository audit 2026-12-07 (RU)](A01-REPOSITORY-AUDIT-2026-12-07_RU.md)
+- [Candidate build comparison (RU)](A01-CANDIDATE-BUILD-COMPARISON-2026-12-07_RU.md)
+- [Decision records and evidence standard (RU)](A01-DECISION-RECORDS-AND-EVIDENCE-v1.0_RU.md)
+- [ADR-0002 — hosted baseline proposal (RU)](ADR-0002-HOSTED-BUILD-BASELINE-PROPOSED_RU.md)
+- [v4.15.1 acceptance plan (RU)](../digital-twin/README_UNIFIED_v4151_RU.md) · [EN](../digital-twin/README_UNIFIED_v4151_EN.md) · [中文](../digital-twin/README_UNIFIED_v4151_ZH.md)
+- [v4.15.1 deployment profiles](../digital-twin/DEPLOYMENT-PROFILES-v4151_RU.md)
+- [v4.15.1 candidate HTML](../digital-twin/eva-sphere-a01-unified-v4151.html)
+
+Control baseline: v4.14.2 on main. v4.15.0 is the original unified integration candidate. v4.15.1 is a separate platform-neutral hardening candidate and is not production-approved until automated browser and real-device acceptance pass.
+
+---
+
 ## EVA Sphere Urban Future — программа развития городской среды
 
 - [DEV-00 — программа EVA Sphere Urban Future](docs/A01-DEV-00-EVA-SPHERE-URBAN-FUTURE-PROGRAM-v0.1_RU.md)
