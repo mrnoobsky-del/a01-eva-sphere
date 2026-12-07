@@ -60,13 +60,13 @@ try {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('http://127.0.0.1:4173', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForFunction(() => !!document.querySelector('#publicExperienceHost')?.shadowRoot?.querySelector('#h-b'), null, { timeout: 45000 });
+  await page.waitForFunction(() => { const button = document.querySelector('#publicExperienceHost')?.shadowRoot?.querySelector('#h-b'); return !!button && !!button.textContent.trim(); }, null, { timeout: 45000 });
   const initial = await page.evaluate(() => ({
     title: document.title,
     landingButton: document.querySelector('#publicExperienceHost').shadowRoot.querySelector('#h-b')?.textContent?.trim(),
     landingActive: !document.querySelector('#publicExperienceHost').hidden && document.querySelector('#appShell').classList.contains('is-under-landing')
   }));
-  if (!initial.landingActive || !initial.landingButton) throw new Error('Landing did not reach its initial interactive state.');
+  if (!initial.landingActive || !initial.landingButton) throw new Error('Landing did not reach its initial interactive state: ' + JSON.stringify(initial));
   await page.locator('#publicExperienceHost').locator('#h-b').click();
   await page.waitForFunction(() => document.querySelector('#publicExperienceHost').hidden && !document.querySelector('#appShell').classList.contains('is-under-landing'), null, { timeout: 10000 });
   const moduleKeys = ['docs', 'registry', 'commons', 'engineering', 'book'];
