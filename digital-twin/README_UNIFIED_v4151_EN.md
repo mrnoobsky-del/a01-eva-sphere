@@ -21,8 +21,8 @@
 
 <badge>PASS · strengthened Chromium acceptance</badge>
 
-- Run: https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47812859920
-- Verified commit: 3c753b29ed2f6cb88618d5442f9c4a17f1e15d9f
+- Run: https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47813311415
+- Verified commit: d21b24038052361a49d040c6e0bcc6a00db872d0
 - 441 unique live DOM IDs; 19 inline scripts compile; no iframe/srcdoc.
 - Landing CTA, all five embedded modules and return navigation pass.
 - WebGL canvas and WebGL2 context initialize.
