@@ -19,14 +19,17 @@
 
 ## Last verified CI run
 
-PASS — [Chromium acceptance run](https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47812065321) at commit e7d89a07d5b230a3dee2b7c5f0a8002c144a24cc.
+<badge>PASS · strengthened Chromium acceptance</badge>
 
+- Run: https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/47812859920
+- Verified commit: 3c753b29ed2f6cb88618d5442f9c4a17f1e15d9f
 - 441 unique live DOM IDs; 19 inline scripts compile; no iframe/srcdoc.
-- Landing CTA and all five embedded modules work; return navigation passes.
-- WebGL canvas and WebGL2 context are created.
-- Desktop 1440×1000 and mobile 390×844 show no horizontal overflow.
+- Landing CTA, all five embedded modules and return navigation pass.
+- WebGL canvas and WebGL2 context initialize.
+- Application console errors: 0.
+- Desktop 1440×1000 and mobile 390×844 show no horizontal overflow in landing or workspace.
 
-The acceptance script has since been strengthened to fail on application console errors and missing WebGL2; that rerun is pending. Real-device and performance testing remain NOT TESTED.
+This is a headless Chromium result, not proof of FPS or physical-phone behavior. Real devices, long sessions and performance remain NOT TESTED.
 
 ## Acceptance boundaries
 
