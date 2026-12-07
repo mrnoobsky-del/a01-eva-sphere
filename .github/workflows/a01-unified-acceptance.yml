@@ -1,0 +1,28 @@
+name: A-01 unified integration acceptance
+
+on:
+  push:
+    branches:
+      - "integration/a01-v4151-acceptance-hardening"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  unified-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated QA dependencies
+        run: npm install --no-save --no-package-lock parse5 playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run static, browser, module and mobile acceptance
+        run: node tools/qa/a01-unified-acceptance.mjs
