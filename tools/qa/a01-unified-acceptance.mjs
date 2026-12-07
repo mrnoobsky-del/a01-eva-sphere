@@ -19,7 +19,7 @@ const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
 const scripts = elements.filter(node => node.tagName === 'script');
 const iframes = elements.filter(node => node.tagName === 'iframe');
 const srcdoc = elements.filter(node => (node.attrs || []).some(a => a.name === 'srcdoc'));
-const metaVersion = elements.find(node => node.tagName === 'meta' && (node.attrs || []).some(a => a.name === 'eva-sphere-version'));
+const metaVersion = elements.find(node => node.tagName === 'meta' && (node.attrs || []).some(a => a.name === 'name' && a.value === 'eva-sphere-version'));
 const version = metaVersion?.attrs?.find(a => a.name === 'content')?.value;
 if (duplicates.length) throw new Error('Duplicate live DOM IDs: ' + duplicates.join(', '));
 if (iframes.length || srcdoc.length) throw new Error('Unified document must not contain iframe/srcdoc.');
