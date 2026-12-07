@@ -96,8 +96,10 @@ try {
     try { context = canvas.getContext('webgl2'); } catch {}
     return { canvas: true, webgl2: !!context };
   });
-  if (pageErrors.length) throw new Error('Uncaught browser errors: ' + pageErrors.join(' | ') + '; console: ' + consoleErrors.slice(0, 20).join(' | '));
-  console.log(JSON.stringify({ browser: 'PASS', initialLanding: initial, modulesMounted: moduleKeys, returnToLanding: 'PASS', webglCanvas: canvasState }, null, 2));
+  const appConsoleErrors = consoleErrors.filter(message => /A-01 section render failed|A-01 local Three.js loader failed|TypeError|ReferenceError|SyntaxError|Failed to resolve module specifier/.test(message));
+  if (pageErrors.length || appConsoleErrors.length) throw new Error('Browser runtime errors: ' + [...pageErrors, ...appConsoleErrors].join(' | '));
+  if (!canvasState.canvas || !canvasState.webgl2) throw new Error('WebGL2 canvas did not initialize: ' + JSON.stringify(canvasState));
+  console.log(JSON.stringify({ browser: 'PASS', initialLanding: initial, modulesMounted: moduleKeys, returnToLanding: 'PASS', webglCanvas: canvasState, applicationConsoleErrors: appConsoleErrors }, null, 2));
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
