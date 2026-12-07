@@ -73,8 +73,7 @@ try {
   for (const key of moduleKeys) {
     await page.locator('[data-nav="' + key + '"]').click();
     await page.waitForFunction(k => {
-      const mount = document.querySelector('#integratedModuleMount');
-      const host = mount?.querySelector('.a01-inline-module');
+      const host = window.__A01_INLINE_MODULE_HOSTS?.[k];
       return !document.querySelector('#integratedWorkspace').hidden && !!host?.shadowRoot && document.querySelector('#appShell').classList.contains('integrated-mode') && window.evaA01CurrentPage === k;
     }, key, { timeout: 20000 });
   }
@@ -93,9 +92,13 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForFunction(() => !!document.querySelector('#publicExperienceHost')?.shadowRoot?.querySelector('#h-b'), null, { timeout: 45000 });
-  const mobileWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth }));
-  if (mobileWidth.document > mobileWidth.viewport + 2 || mobileWidth.body > mobileWidth.viewport + 2) throw new Error('Mobile horizontal overflow: ' + JSON.stringify(mobileWidth));
-  console.log(JSON.stringify({ mobile: 'PASS', viewport: mobileWidth }, null, 2));
+  const mobileLandingWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth }));
+  if (mobileLandingWidth.document > mobileLandingWidth.viewport + 2 || mobileLandingWidth.body > mobileLandingWidth.viewport + 2) throw new Error('Mobile landing horizontal overflow: ' + JSON.stringify(mobileLandingWidth));
+  await page.locator('#publicExperienceHost').locator('#h-b').click();
+  await page.waitForFunction(() => document.querySelector('#publicExperienceHost').hidden && !document.querySelector('#appShell').classList.contains('is-under-landing'), null, { timeout: 10000 });
+  const mobileWorkspaceWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth }));
+  if (mobileWorkspaceWidth.document > mobileWorkspaceWidth.viewport + 2 || mobileWorkspaceWidth.body > mobileWorkspaceWidth.viewport + 2) throw new Error('Mobile workspace horizontal overflow: ' + JSON.stringify(mobileWorkspaceWidth));
+  console.log(JSON.stringify({ mobile: 'PASS', landing: mobileLandingWidth, workspace: mobileWorkspaceWidth }, null, 2));
 } finally {
   if (browser) await browser.close();
   server.close();
