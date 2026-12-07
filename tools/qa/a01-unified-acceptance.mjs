@@ -1,0 +1,102 @@
+import { readFile, writeFile, unlink } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import vm from 'node:vm';
+import { parse } from 'parse5';
+import { chromium } from 'playwright';
+
+const htmlPath = 'digital-twin/eva-sphere-a01-unified-v4151.html';
+const html = await readFile(htmlPath, 'utf8');
+const document = parse(html);
+const all = [];
+function walk(node) { all.push(node); for (const child of node.childNodes || []) walk(child); if (node.content) walk(node.content); }
+walk(document);
+const elements = all.filter(node => node.tagName);
+const ids = elements.flatMap(node => (node.attrs || []).filter(a => a.name === 'id').map(a => a.value));
+const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+const scripts = elements.filter(node => node.tagName === 'script');
+const iframes = elements.filter(node => node.tagName === 'iframe');
+const srcdoc = elements.filter(node => (node.attrs || []).some(a => a.name === 'srcdoc'));
+const metaVersion = elements.find(node => node.tagName === 'meta' && (node.attrs || []).some(a => a.name === 'eva-sphere-version'));
+const version = metaVersion?.attrs?.find(a => a.name === 'content')?.value;
+if (duplicates.length) throw new Error('Duplicate live DOM IDs: ' + duplicates.join(', '));
+if (iframes.length || srcdoc.length) throw new Error('Unified document must not contain iframe/srcdoc.');
+if (version !== '4.15.1') throw new Error('Unexpected build version: ' + version);
+if (html.includes('wix-site-script') || html.includes('manage.wix.com/_api/headless-business-setup')) throw new Error('Wix business bootstrap must not be part of the platform-neutral core.');
+if (!html.includes('cdn.jsdelivr.net/npm/three@0.185.0')) throw new Error('Three.js r185 dependency is not declared as expected.');
+
+let compiled = 0;
+for (let i = 0; i < scripts.length; i++) {
+  const node = scripts[i];
+  const type = (node.attrs || []).find(a => a.name === 'type')?.value || 'text/javascript';
+  if (type === 'application/ld+json' || type === 'application/json' || type === 'importmap') continue;
+  const code = node.childNodes?.map(n => n.value || '').join('') || '';
+  if (!code.trim()) continue;
+  if (type === 'module') {
+    const path = join(tmpdir(), 'a01-module-' + process.pid + '-' + i + '.mjs');
+    await writeFile(path, code, 'utf8');
+    const result = spawnSync(process.execPath, ['--check', path], { encoding: 'utf8' });
+    await unlink(path).catch(() => {});
+    if (result.status !== 0) throw new Error('Module script #' + i + ' syntax error: ' + result.stderr);
+  } else {
+    try { new vm.Script(code, { filename: 'inline-script-' + i + '.js' }); }
+    catch (error) { throw new Error('Classic script #' + i + ' syntax error: ' + error.message); }
+  }
+  compiled++;
+}
+console.log(JSON.stringify({ static: 'PASS', version, liveDomIds: ids.length, uniqueIds: new Set(ids).size, scriptsCompiled: compiled, iframeCount: iframes.length, wixBootstrap: 'removed from core' }, null, 2));
+
+const server = createServer(async (_req, res) => {
+  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+  res.end(html);
+});
+await new Promise(resolve => server.listen(4173, '127.0.0.1', resolve));
+let browser;
+try {
+  browser = await chromium.launch({ headless: true, args: ['--enable-webgl', '--use-gl=swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await page.goto('http://127.0.0.1:4173', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForFunction(() => !!document.querySelector('#publicExperienceHost')?.shadowRoot?.querySelector('#h-b'), null, { timeout: 45000 });
+  const initial = await page.evaluate(() => ({
+    title: document.title,
+    landingButton: document.querySelector('#publicExperienceHost').shadowRoot.querySelector('#h-b')?.textContent?.trim(),
+    landingActive: !document.querySelector('#publicExperienceHost').hidden && document.querySelector('#appShell').classList.contains('is-under-landing')
+  }));
+  if (!initial.landingActive || !initial.landingButton) throw new Error('Landing did not reach its initial interactive state.');
+  await page.locator('#publicExperienceHost').locator('#h-b').click();
+  await page.waitForFunction(() => document.querySelector('#publicExperienceHost').hidden && !document.querySelector('#appShell').classList.contains('is-under-landing'), null, { timeout: 10000 });
+  const moduleKeys = ['docs', 'registry', 'commons', 'engineering', 'book'];
+  for (const key of moduleKeys) {
+    await page.locator('[data-nav="' + key + '"]').click();
+    await page.waitForFunction(k => {
+      const mount = document.querySelector('#integratedModuleMount');
+      const host = mount?.querySelector('.a01-inline-module');
+      return !document.querySelector('#integratedWorkspace').hidden && !!host?.shadowRoot && document.querySelector('#appShell').classList.contains('integrated-mode') && window.evaA01CurrentPage === k;
+    }, key, { timeout: 20000 });
+  }
+  await page.locator('#returnLandingBtn').click();
+  await page.waitForFunction(() => !document.querySelector('#publicExperienceHost').hidden && document.querySelector('#appShell').classList.contains('is-under-landing'), null, { timeout: 10000 });
+  const canvasState = await page.evaluate(() => {
+    const canvas = document.querySelector('#stage canvas');
+    if (!canvas) return { canvas: false, webgl2: false };
+    let context = null;
+    try { context = canvas.getContext('webgl2'); } catch {}
+    return { canvas: true, webgl2: !!context };
+  });
+  if (pageErrors.length) throw new Error('Uncaught browser errors: ' + pageErrors.join(' | '));
+  console.log(JSON.stringify({ browser: 'PASS', initialLanding: initial, modulesMounted: moduleKeys, returnToLanding: 'PASS', webglCanvas: canvasState }, null, 2));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForFunction(() => !!document.querySelector('#publicExperienceHost')?.shadowRoot?.querySelector('#h-b'), null, { timeout: 45000 });
+  const mobileWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth }));
+  if (mobileWidth.document > mobileWidth.viewport + 2 || mobileWidth.body > mobileWidth.viewport + 2) throw new Error('Mobile horizontal overflow: ' + JSON.stringify(mobileWidth));
+  console.log(JSON.stringify({ mobile: 'PASS', viewport: mobileWidth }, null, 2));
+} finally {
+  if (browser) await browser.close();
+  server.close();
+}
