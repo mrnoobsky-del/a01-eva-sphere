@@ -502,3 +502,13 @@ HTML product page: [A01-ARC-001 — EVA Walk Gallery Module](digital-twin/catalo
 - [Дорожная карта](platform/docs/ROADMAP_RU.md)
 
 Текущая версия — начальный каркас, а не полностью извлечённый production-движок. Браузерная/WebGL-проверка и приёмка на устройствах ещё впереди.
+
+## EVA SAFE ENVIRONMENT — Environment Simulator
+
+Первый интерактивный цифровой симулятор среды A-01 добавлен в основной репозиторий. Он работает как автономная HTML-страница без внешних библиотек и использует только синтетические данные.
+
+- [Открыть Environment Simulator](labs/environment-simulator/index.html)
+- [A01-ENV-07 — документация реализации](docs/A01-ENV-07-ENVIRONMENT-SIMULATOR-IMPLEMENTATION-v0.1_RU.md)
+- [EVA SAFE ENVIRONMENT — архитектура и реестр решений](docs/A01-ENV-00-SAFE-ENVIRONMENT-ARCHITECTURE-v0.1_RU.md)
+
+Включены виртуальные каналы, тренды, инспектор, схема LAB-01, журнал событий и сценарии отказов/отклонений. Все данные имеют метку SIMULATED; физические датчики и safety-контроллеры не подключены. Проверка браузеров и устройств ещё требуется.
