@@ -5,6 +5,7 @@
 - Удалён Wix business setup bootstrap из core.
 - Canonical/Open Graph направлены на VibeShorts /evasphere/.
 - Сохранены внешние медиа и данные до подтверждённого переноса.
+- Исправлена передача записи свойств через Shadow DOM document proxy, блокировавшая запуск публичного сценария с `Illegal invocation`.
 - Добавлены автоматические проверки HTML DOM, синтаксиса inline JavaScript, Chromium-переходов, пяти встроенных модулей и мобильного горизонтального переполнения.
 
 Статус: integration candidate. Не production-approved. WebGL, производительность, реальные мобильные устройства, offline и физическая инженерия не считаются подтверждёнными этим выпуском.
