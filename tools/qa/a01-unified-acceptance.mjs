@@ -58,9 +58,19 @@ try {
   browser = await chromium.launch({ headless: true, args: ['--enable-webgl', '--use-gl=swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const pageErrors = [];
+  const consoleErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   await page.goto('http://127.0.0.1:4173', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForFunction(() => { const button = document.querySelector('#publicExperienceHost')?.shadowRoot?.querySelector('#h-b'); return !!button && !!button.textContent.trim(); }, null, { timeout: 45000 });
+  await page.waitForFunction(() => !!document.querySelector('#publicExperienceHost')?.shadowRoot, null, { timeout: 15000 });
+  await page.waitForFunction(() => { const button = document.querySelector('#publicExperienceHost')?.shadowRoot?.querySelector('#h-b'); return !!button && !!button.textContent.trim(); }, null, { timeout: 15000 }).catch(() => {});
+  const runtimeDiagnostic = await page.evaluate(() => {
+    const host = document.querySelector('#publicExperienceHost');
+    const app = document.querySelector('#appShell');
+    const root = host?.shadowRoot;
+    return { hostHidden: host?.hidden, appClass: app?.className, rootChildren: root?.childElementCount, rootText: root?.textContent?.slice(0, 500), rootHtmlLength: root?.innerHTML?.length, cta: root?.querySelector('#h-b')?.outerHTML };
+  });
+  if (!runtimeDiagnostic.cta) throw new Error('Landing runtime did not mount its CTA: ' + JSON.stringify({ runtimeDiagnostic, pageErrors, consoleErrors: consoleErrors.slice(0, 20) }));
   const initial = await page.evaluate(() => ({
     title: document.title,
     landingButton: document.querySelector('#publicExperienceHost').shadowRoot.querySelector('#h-b')?.textContent?.trim(),
@@ -86,7 +96,7 @@ try {
     try { context = canvas.getContext('webgl2'); } catch {}
     return { canvas: true, webgl2: !!context };
   });
-  if (pageErrors.length) throw new Error('Uncaught browser errors: ' + pageErrors.join(' | '));
+  if (pageErrors.length) throw new Error('Uncaught browser errors: ' + pageErrors.join(' | ') + '; console: ' + consoleErrors.slice(0, 20).join(' | '));
   console.log(JSON.stringify({ browser: 'PASS', initialLanding: initial, modulesMounted: moduleKeys, returnToLanding: 'PASS', webglCanvas: canvasState }, null, 2));
 
   await page.setViewportSize({ width: 390, height: 844 });
