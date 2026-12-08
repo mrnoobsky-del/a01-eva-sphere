@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Сфера Евы A-01 v4.14.2 — интерактивная 3D-модель, открывающаяся после публичного лендинга; автономный Three.js и адаптивные панели.">
+<meta name="description" content="Сфера Евы A-01 — автономная интерактивная 3D-модель с инженерными системами, встроенной документацией и локальными данными. Работает без привязки к платформе.">
 <meta name="robots" content="index,follow">
 <meta name="author" content="Александр Владимирович Пономарев">
 <meta name="application-name" content="Сфера Евы A-01"><meta name="version" content="4.14.2"><meta name="eva-sphere-version" content="4.14.2-offline"><meta name="eva-a01-build" content="4.14.2-public-landing-direct-entry-three-r185"><meta name="eva-a01-resource-loop" content="scenario-balance-model-v0.1; synthetic assumptions; no live telemetry; no equipment control."><meta name="eva-a01-charging-registry" content="charging, autonomy and equipment-registry scenario parameters v0.1; derived from the energy calculator; not selected equipment; no live telemetry.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Сфера Евы A-01 — энергия, интеллект, жизнь">
 <meta name="twitter:description" content="Цифровой двойник концепции автономного жилого пространства: жильё, забота, энергия и ресурсная автономность.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Сфера Евы A-01 — энергия, интеллект, жизнь","alternateName":"A-01 Digital Twin","url":"https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/","inLanguage":"ru-RU","description":"Концепция доступной жизни в комплексе A-01: базовые потребности независимо от дохода, гибкие форматы жилья, общественные сервисы и частично замкнутые ресурсные циклы. Проект находится в стадии разработки; материалы не подтверждают существование построенного объекта.","creator":{"@type":"Person","name":"Александр Владимирович Пономарев"},"locationCreated":{"@type":"Place","name":"Бийск, Алтайский край, Россия"},"genre":["Архитектурная концепция","Цифровой двойник","Концептуальный проект"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Сфера Евы A-01 — энергия, интеллект, жизнь","alternateName":"A-01 Digital Twin","inLanguage":"ru-RU","description":"Концепция доступной жизни в комплексе A-01: базовые потребности независимо от дохода, гибкие форматы жилья, общественные сервисы и частично замкнутые ресурсные циклы. Проект находится в стадии разработки; материалы не подтверждают существование построенного объекта.","creator":{"@type":"Person","name":"Александр Владимирович Пономарев"},"locationCreated":{"@type":"Place","name":"Бийск, Алтайский край, Россия"},"genre":["Архитектурная концепция","Цифровой двойник","Концептуальный проект"]}</script>
 <meta name="theme-color" content="#f1f3f2">
 <title>Сфера Евы A-01 — Universal Offline Edition</title>
 <style>
@@ -6463,7 +6463,7 @@ O0 означает отсутствие намеренно добавленно
  <button class="nav-collapse" id="navCollapseBtn" type="button" aria-label="Свернуть боковую панель" aria-expanded="true" title="Свернуть меню; щёлкни вне панели, чтобы свернуть автоматически"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5 7 12l7 7M7 12h13"/></svg></button>
 </div>
  <div class="nav-group">
-  <a class="nav-item" href="https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/eva-sphere-public-experience-9.html" title="Вернуться к лендингу" aria-label="Вернуться к лендингу" style="text-decoration:none;color:inherit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5 7 12l7 7M7 12h13"/></svg><span class="nav-text">На лендинг</span></a>
+  <a class="nav-item" href="#appShell" title="К началу проекта" aria-label="К началу проекта" style="text-decoration:none;color:inherit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5 7 12l7 7M7 12h13"/></svg><span class="nav-text">К началу</span></a>
   <button class="nav-item active" type="button" data-nav="overview" title="Обзор" aria-label="Обзор"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span class="nav-text">Обзор</span></button>
   <button class="nav-item" type="button" data-nav="levels" title="Уровни" aria-label="Уровни"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span class="nav-text">Уровни</span></button>
   <button class="nav-item" type="button" data-nav="object" title="Объект" aria-label="Объект"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg><span class="nav-text">Объекты</span></button>
@@ -12475,7 +12475,7 @@ const frame=document.getElementById('integratedFrame');
 (()=>{
  const button=document.getElementById('sphereShareBtn');
  if(!button)return;
- const url='https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/';
+ const url=location.protocol==='file:'?'':'https://vibeshorts.ru/evasphere/';
  const title='Сфера Евы A-01 — энергия, интеллект, жизнь';
  const text='Изучи Сферу Евы A-01 — концепцию доступной жизни, общественной заботы и ресурсной автономности.';
  button.addEventListener('click',async()=>{
