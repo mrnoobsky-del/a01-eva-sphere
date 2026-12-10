@@ -135,3 +135,19 @@ The shared platform implements the first two-way scene transition:
 - \`docs/A01-CAMPUS-02-OPEN-SOURCE-RESEARCH-v0.1_RU.md\`
 - \`docs/A01-PLATFORM-00-SHARED-3D-FOUNDATION-v0.2_RU.md\`
 - \`Сфера Евы A-01 — Design Basis v1.0\` в Notion
+
+
+## L00 geometry migration — v0.5
+
+The Dome builder now mounts `scenes/l00.js:createL00Level` inside the shared scene root. The adapter creates 12 individually selectable radial modules with conceptual floors, roof plates, glazed outer arc, radial partitions, inner entry opening and type-specific fixture silhouettes. It also registers the L00 care gallery, separate service route and closed waste-service node.
+
+- Canonical module IDs: `A01-L00-D01` through `A01-L00-D12`.
+- Route IDs: `A01-ST-L00-01`, `A01-ST-L00-02`.
+- Waste node: `A01-WASTE-L00`.
+- Source: v4.95 `moduleCatalog[0]`, `levelY`, `DOLEK_INNER_RADIUS`, `DOLEK_OUTER_RADIUS`, `DOLEK_HALF_ANGLE`, and the master spatial matrix.
+- Geometry is a source-derived conceptual reconstruction, not a dimensionally validated BIM model. The module catalogue's functions are preserved; room dimensions and equipment schedules remain TBD.
+- L01–L04 still use simplified instanced placeholders and are explicitly not considered migrated.
+
+### L00 validation status
+
+Structural source checks and ID reconciliation are recorded. Browser/WebGL rendering, selection hit-testing, portal operation, mobile performance and visual parity remain pending.
