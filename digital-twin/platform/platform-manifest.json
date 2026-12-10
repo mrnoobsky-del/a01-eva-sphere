@@ -1,6 +1,6 @@
 {
   "schema": "eva-sphere-a01-platform",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "status": "prototype",
   "engine": {
     "name": "Three.js",
@@ -23,6 +23,38 @@
       "continuous": "isRunning()",
       "controls": "actions",
       "cleanup": "dispose()"
+    },
+    "navigation": {
+      "mode": "first-person-walk",
+      "enabledScenes": [
+        "dome",
+        "r01"
+      ],
+      "desktop": {
+        "move": "WASD / arrow keys",
+        "look": "mouse drag",
+        "interact": "E / Enter",
+        "sprint": "Shift"
+      },
+      "mobile": {
+        "move": "virtual joystick",
+        "look": "touch drag",
+        "interact": "on-screen interaction button"
+      },
+      "camera": "shared-perspective-camera",
+      "movement": "delta-time-based planar movement",
+      "collision": "scene-specific approximate XZ bounds and AABB obstacles",
+      "transition": {
+        "doorAnimationMs": 420,
+        "fadeDurationMs": 520,
+        "renderer": "reuse-single-shared-renderer"
+      },
+      "returnState": "preserve L03 approach position, yaw and pitch when returning from R-01",
+      "limitations": [
+        "No rigid-body physics or gravity",
+        "Collision geometry is approximate and requires browser QA",
+        "Walk mode is currently limited to L03 approach and R-01 interior"
+      ]
     }
   },
   "scenes": [
@@ -77,7 +109,8 @@
           "technology-workshop",
           "coworking"
         ],
-        "navigation": "all-60-modules-and-10-level-routes"
+        "navigation": "first-person-L03-approach",
+        "portal": "A01-PORTAL-R01"
       }
     },
     {
@@ -149,7 +182,12 @@
         "water-meter-and-leak-protection",
         "eva-status-panel",
         "schematic-utility-lines",
-        "shared-portal-return-to-dome"
+        "shared-portal-return-to-dome",
+        "first-person-walk",
+        "animated-entry-door",
+        "approximate-room-collision",
+        "touch-joystick",
+        "portal-return-state"
       ],
       "portal": {
         "entryFrom": "dome",
@@ -179,6 +217,10 @@
     "L01 canonical module IDs A01-L01-D01..D12 are sourced from the v4.95 module catalog and master spatial matrix; L01 geometry adapter owns these IDs and two route IDs.",
     "L02 canonical module IDs A01-L02-D01..D12 and route IDs A01-ST-L02-01..02 are source-derived from v4.95 and the master spatial matrix; scenes/l02.js owns their concept geometry.",
     "L03 canonical module IDs A01-L03-D01..D12 and route IDs A01-ST-L03-01..02 are source-derived from v4.95 and the master spatial matrix; scenes/l03.js owns the level concept geometry. R-01 remains a separately streamed interior linked to A01-L03-D01.",
-    "L04 canonical module IDs A01-L04-D01..D12 and route IDs A01-ST-L04-01..02 are source-derived from v4.95 and the master spatial matrix; scenes/l04.js owns their concept geometry. No room areas, equipment specifications or engineering systems are verified."
+    "L04 canonical module IDs A01-L04-D01..D12 and route IDs A01-ST-L04-01..02 are source-derived from v4.95 and the master spatial matrix; scenes/l04.js owns their concept geometry. No room areas, equipment specifications or engineering systems are verified.",
+    "First-person navigation is owned by the shared platform and reuses its existing camera, renderer, canvas and frame scheduler.",
+    "The L03 portal can be approached in first-person mode; selecting A01-PORTAL-R01 enters walk mode without replacing the orbit-based dome inspection mode.",
+    "R-01 mounts in first-person walk mode with a scene-local collision boundary and approximate furniture obstacles; this is not a physics-validated navigation mesh.",
+    "Portal transitions animate the active door and preserve the L03 approach transform for return from R-01."
   ]
 }
