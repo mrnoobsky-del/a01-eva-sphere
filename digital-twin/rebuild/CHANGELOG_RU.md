@@ -29,3 +29,11 @@
 - Обновлён platform manifest до v0.3; зарегистрирован Spatial ID A01-L03-D01.
 - Добавлен паспорт R-01 с компонентным реестром, интерфейсами, рисками и verification checklist.
 - Браузерная WebGL-приёмка, мобильная проверка и визуальное сравнение не выполнены.
+
+
+## 2026-12-10 — Shared portals v0.4
+- Added a selectable entrance portal to the Dome and a return portal to R-01.
+- Added shared portal metadata, camera-distance approach threshold, portal action button and E/Enter activation.
+- Added transition veil and scene swap through the existing platform renderer/canvas.
+- Added a source anatomy and extraction specification for migrating the v4.95 Dome geometry into a shared-runtime adapter.
+- Full v4.95 geometry migration remains pending; browser/WebGL QA and physical walking navigation are not yet verified.
