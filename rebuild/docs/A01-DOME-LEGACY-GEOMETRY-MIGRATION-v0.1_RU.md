@@ -5,7 +5,7 @@
 **Source baseline:** `digital-twin/eva-sphere-a01-v495-pbr-reflection-preview.html`  
 **Secondary reference:** `digital-twin/eva-sphere-a01-v400-primary-architecture-baseline.html`  
 **Stable space registry:** `docs/A01-MASTER-SPACES-SYSTEMS-MATRIX-v0.1_RU.csv`  
-**Status:** source audited; L00–L01 concept geometry migrated; L02–L04 extraction and browser QA pending
+**Status:** source audited; L00–L02 concept geometry migrated; L03–L04 extraction and browser QA pending
 
 ## 1. Migration decision
 
@@ -87,3 +87,19 @@ Migrated concept elements:
 The source v4.95 contains a richer garden and full Dome construction. This adapter is a focused geometry extraction, not a pixel-identical port. The 3D model units are not calibrated construction dimensions. Water treatment, humidity, drainage, plant lighting, structural loads, food-service exhaust, fire strategy, accessibility and all utility capacities remain TBD.
 
 L02–L04 remain simplified placeholders. Browser/WebGL QA, mobile interaction/performance, visual parity and geometry hit-testing have not been performed.
+
+
+## 8. L02 service and retail migration — v0.7
+
+The v4.95 level-2 catalogue and master spatial matrix were reconciled. The new adapter `digital-twin/platform/scenes/l02.js` owns the 12 canonical module IDs `A01-L02-D01..D12` and route IDs `A01-ST-L02-01..02`.
+
+Migrated concept elements:
+- ring floor plate, radial sector shells, glazed outer arc, partitions, roof plates and entry openings;
+- retail gallery, cafe/kitchen, two workshops, energy node, boutique, mini-market, service salon, coffee point, shop, repair studio and delivery point;
+- indicative fixtures: shelving, counters, workshop benches, symbolic energy cabinets and storage modules, food-service silhouettes and delivery lockers;
+- separate public Trade Street and service-corridor route markers;
+- registry descriptions and explicit CONCEPT / TBD metadata.
+
+The adapter preserves the v4.95 L02 half-sector rotation offset. The energy node's cabinets and storage blocks are visual placeholders, not an electrical single-line diagram, battery specification or verified power system. Kitchen hood, cold display and service equipment are illustrative only.
+
+No floor area, occupancy, retail capacity, energy capacity, electrical protection, battery chemistry, food safety, ventilation, drainage, fire compartmentation, accessibility or egress performance is calculated or approved. The service corridor is not a certified fire or evacuation route. L03–L04 remain simplified placeholders except for the separate R-01 interior adapter. Browser/WebGL QA, mobile performance, visual parity and hit-testing remain pending.
