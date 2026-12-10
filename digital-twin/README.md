@@ -15,6 +15,14 @@ The landing is the default public entry. Its central 3D section lazily loads `/m
 
 The landing and model are separate HTML documents on the same Wix site, not a second site or a static preview. The 3D application remains an independent, directly addressable page and is embedded on demand. The existing Three.js r185 scene and renderer are preserved; this change does not replace the engine or claim a performance improvement. Static source checks passed. Manual desktop/mobile interaction and performance acceptance remain open.
 
+## Portal & first-person walk prototype v0.1
+
+- [Спецификация порталов и прогулки (RU)](../docs/A01-PORTAL-AND-WALK-SYSTEM-v0.1_RU.md)
+- [Portal & Walk System specification (EN)](../docs/A01-PORTAL-AND-WALK-SYSTEM-v0.1.md)
+- [Shared 3D platform source](platform/index.html) · [Scene manifest](platform/platform-manifest.json)
+
+The experimental platform branch adds a first-person approach to the L03 residential portal and walk mode in R-01. It reuses the shared renderer, camera, canvas and frame scheduler. The feature is a prototype: collision bounds and spawn points require manual desktop/mobile browser acceptance before publication.
+
 ## Primary integration specification
 
 - [Public Experience + 3D integration (EN)](../docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0.md)

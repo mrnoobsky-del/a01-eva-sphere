@@ -55,9 +55,10 @@ export function createR01Scene(ctx={}){
  box('Дверца шкафа одежды',[.035,2,.58],[-1.77,1.09,.4],M.woodLight,'A01-R01-GENKAN');
  const rail=cylinder('Штанга для одежды',.025,.025,.52,[-1.95,1.84,.4],M.metal,'A01-R01-GENKAN');rail.rotation.z=Math.PI/2;
  for(let i=0;i<3;i++){const hanger=new THREE.Group();hanger.position.set(-2.03,1.73,.17+i*.17);room.add(hanger);const h=new THREE.Mesh(new THREE.TorusGeometry(.07,.012,6,14,Math.PI),M.gold);h.rotation.z=Math.PI;h.position.y=.02;hanger.add(h);box('Плечики',[.22,.025,.025],[0,-.08,0],M.woodLight,'A01-R01-GENKAN',hanger);}
- const entryDoor=box('Наружное дверное полотно',[.09,2.16,.93],[-1.36,1.08,-1.45],M.black,'A01-R01-PORTAL');
- box('Ручка двери',[.025,.16,.035],[-1.32,1.06,-.96],M.gold,'A01-R01-PORTAL');
- box('Внутренняя раздвижная перегородка',[.045,2.2,.93],[-.52,1.1,-.78],M.glass,'A01-R01-GENKAN');
+ const entryDoor=new THREE.Group();entryDoor.name='r01-entry-door-hinge';entryDoor.position.set(-1.36,0,-1.915);room.add(entryDoor);
+ box('Наружное дверное полотно',[.09,2.16,.93],[0,1.08,.465],M.black,'A01-R01-PORTAL',entryDoor);
+ box('Ручка двери',[.025,.16,.035],[.04,1.06,.91],M.gold,'A01-R01-PORTAL',entryDoor);
+ const partition=box('Внутренняя раздвижная перегородка',[.045,2.2,.93],[-.52,1.1,-.78],M.glass,'A01-R01-GENKAN');
  box('Верхняя направляющая перегородки',[.07,.06,1],[-.52,2.24,-.78],M.metal,'A01-R01-GENKAN');
  // Optional wet pod, kitchen and transformable living furniture.
  box('Санузел-модуль · оболочка',[1.34,2.35,1.5],[-1.53,1.18,.76],M.glass,'A01-R01-WET');
@@ -112,7 +113,7 @@ export function createR01Scene(ctx={}){
  label('GENKAN · ВХОД',[-1.15,2.65,-.76],'#9b773c');label('ЖИЛАЯ ЗОНА',[.72,2.70,-.05],'#4e806f');label('ИНЖЕНЕРНЫЙ ШКАФ',[-1.72,2.74,.2],'#4c7790');
  const meta={
   'A01-R01-GENKAN':{name:'Genkan · чистый вход',category:'Входная зона',description:'Японский принцип genkan: уличная обувь и одежда остаются у входа; тамбур отделён от чистой жилой зоны порогом и внутренней раздвижной перегородкой.',facts:[['Функция','Переобувание и хранение'],['Статус','CONCEPT'],['Размеры','TBD · условная 3D-геометрия']]},
-  'A01-R01-PORTAL':{name:'Входная дверь R-01',category:'Портал',description:'Внешняя граница жилого модуля. Переход обратно к общей Сфере A-01. Выберите дверь, приблизьте камеру и нажмите кнопку возврата.',facts:[['Сценарий','Возврат в A-01'],['Статус','CONCEPT']],portal:{destination:'dome',label:'Вернуться в Сферу A-01',approachDistance:6.2,transitionText:'ВОЗВРАТ В ОБЩУЮ СФЕРУ'}},
+  'A01-R01-PORTAL':{name:'Входная дверь R-01',category:'Портал',description:'Внешняя граница жилого модуля. Переход обратно к общей Сфере A-01. Выберите дверь, приблизьте камеру и нажмите кнопку возврата.',facts:[['Сценарий','Возврат в A-01'],['Статус','CONCEPT']],portal:{destination:'dome',label:'Вернуться в Сферу A-01',approachDistance:2.1,transitionText:'ВОЗВРАТ В ОБЩУЮ СФЕРУ',doorObject:entryDoor,openRotation:-1.28}},
   'A01-R01-WET':{name:'Санузел-модуль',category:'Влажная зона',description:'Опциональная конфигурация санитарного блока. Гидроизоляция, вытяжка, доступность, канализация и пожарные требования требуют отдельной проработки.',facts:[['Вариант','Опциональный'],['Расчёты','Не выполнены'],['Статус','CONCEPT']]},
   'A01-R01-KITCHEN':{name:'Компактная кухня',category:'Кухня',description:'Малая кухня с мойкой, индукционной панелью и холодильным пеналом. Вытяжка кухни должна проектироваться отдельно от общей рециркуляции жилого воздуха.',facts:[['Состав','Мойка · панель · холодильник'],['Вытяжка','Отдельная система · TBD']]},
   'A01-R01-BED':{name:'Кровать-трансформер',category:'Мебель',description:'Компактная спальная зона. Механизм трансформации и крепление должны быть разработаны как отдельный продуктовый узел.',facts:[['Режим','День / ночь'],['Механизм','TBD']]},
@@ -124,8 +125,17 @@ export function createR01Scene(ctx={}){
   'A01-R01-PLANT':{name:'Зелёный элемент',category:'Интерьер',description:'Декоративное озеленение; не заменяет вентиляцию, фильтрацию и контроль влажности.',facts:[['Роль','Интерьерный элемент'],['Статус','CONCEPT']]}
  };
  for(const [id,object] of records)registry.set(id,{id,object,meta:{status:'CONCEPT',...(meta[id]||{name:id,description:'Концептуальный компонент R-01.',facts:[]})}});
- let cutaway=true,systemsVisible=false;
+ let cutaway=true,systemsVisible=false,entryDoorOpen=false,partitionOpen=false;
  function setCutaway(value){cutaway=!!value;roof.visible=!cutaway;rightWall.visible=!cutaway;lintel.visible=true;invalidate();return cutaway;}
  function setSystems(value){systemsVisible=!!value;systems.visible=systemsVisible;invalidate();return systemsVisible;}
- return {apiVersion:'a01-scene-v1',id:'r01',title:'R-01 · Genkan Living',intro:'Компактная жилая долька с японским genkan, гибкой мебелью и локальными сервисными узлами. Крупная инженерия остаётся общей для Сферы Евы.',home:{target:[0,1.15,0],az:.78,pol:1.12,rad:8.4},list:[['A01-R01-GENKAN','Genkan · вход'],['A01-R01-PORTAL','Входная дверь · возврат'],['A01-R01-WET','Санузел · опция'],['A01-R01-KITCHEN','Кухня'],['A01-R01-BED','Кровать-трансформер'],['A01-R01-DESK','Рабочее место'],['A01-R01-AIR','Климатическая кассета'],['A01-R01-ENERGY','Электрический узел'],['A01-R01-WATER','Водяной узел'],['A01-R01-EVA','Панель Евы'],['A01-R01-PLANT','Зелёный элемент']],metrics:{spatialId:'A01-L03-D01',profile:'R-01',status:'CONCEPT',units:'Uncalibrated 3D units'},actions:{setCutaway,setSystems},getState(){return {cutaway,systemsVisible};},dispose(){systems.visible=false;}};
+ function setEntryDoor(value){entryDoorOpen=!!value;entryDoor.rotation.y=entryDoorOpen?-1.28:0;invalidate();return entryDoorOpen;}
+ function setPartition(value){partitionOpen=!!value;partition.position.z=partitionOpen?-1.72:-.78;invalidate();return partitionOpen;}
+ function getWalkObstacles(){return [
+  {minX:-2.18,maxX:-1.72,minZ:.05,maxZ:1.48},
+  {minX:-1.76,maxX:-1.20,minZ:-1.26,maxZ:-.30},
+  {minX:-.92,maxX:.82,minZ:.82,maxZ:1.48},
+  {minX:1.02,maxX:2.18,minZ:-1.10,maxZ:.92},
+  {minX:-.56,maxX:-.43,minZ:-1.25,maxZ:-.30,active:!partitionOpen}
+ ];}
+ return {apiVersion:'a01-scene-v1',id:'r01',title:'R-01 · Genkan Living',intro:'Компактная жилая долька с японским genkan, гибкой мебелью и локальными сервисными узлами. Крупная инженерия остаётся общей для Сферы Евы.',home:{target:[0,1.15,0],az:.78,pol:1.12,rad:8.4},list:[['A01-R01-GENKAN','Genkan · вход'],['A01-R01-PORTAL','Входная дверь · возврат'],['A01-R01-WET','Санузел · опция'],['A01-R01-KITCHEN','Кухня'],['A01-R01-BED','Кровать-трансформер'],['A01-R01-DESK','Рабочее место'],['A01-R01-AIR','Климатическая кассета'],['A01-R01-ENERGY','Электрический узел'],['A01-R01-WATER','Водяной узел'],['A01-R01-EVA','Панель Евы'],['A01-R01-PLANT','Зелёный элемент']],metrics:{spatialId:'A01-L03-D01',profile:'R-01',status:'CONCEPT',units:'Uncalibrated 3D units'},actions:{setCutaway,setSystems,setEntryDoor,setPartition},getWalkObstacles,getState(){return {cutaway,systemsVisible,entryDoorOpen,partitionOpen};},dispose(){systems.visible=false;setEntryDoor(false);setPartition(false);}};
 }

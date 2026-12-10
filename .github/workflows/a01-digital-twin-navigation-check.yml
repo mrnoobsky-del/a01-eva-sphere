@@ -1,0 +1,31 @@
+name: A-01 Digital Twin navigation checks
+
+on:
+  push:
+    paths:
+      - "digital-twin/platform/**"
+      - "docs/A01-PORTAL-AND-WALK-SYSTEM-v0.1*.md"
+      - ".github/workflows/a01-digital-twin-navigation-check.yml"
+  pull_request:
+    paths:
+      - "digital-twin/platform/**"
+      - "docs/A01-PORTAL-AND-WALK-SYSTEM-v0.1*.md"
+      - ".github/workflows/a01-digital-twin-navigation-check.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract shared platform module script
+        run: |
+          node -e "const fs=require('fs');const html=fs.readFileSync('digital-twin/platform/index.html','utf8');const scripts=[...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];if(!scripts.length)throw new Error('No script block found');fs.writeFileSync('/tmp/a01-platform.mjs',scripts.at(-1)[1]);"
+      - name: Check JavaScript syntax
+        run: |
+          node --check /tmp/a01-platform.mjs
+          node --check digital-twin/platform/scenes/r01.js
+      - name: Validate platform manifest
+        run: node -e "JSON.parse(require('fs').readFileSync('digital-twin/platform/platform-manifest.json','utf8'));"
