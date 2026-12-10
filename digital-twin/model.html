@@ -1947,7 +1947,7 @@ html[data-theme="dark"] .sky-screen-service-btn{background:#3b3325!important;col
 @media(min-width:781px){
  #appShell{display:flex!important;flex-direction:column!important;width:100%!important;max-width:none!important;min-width:0!important;overflow-x:hidden!important}
  #appShell main.workspace{display:grid!important;width:100%!important;max-width:none!important;min-width:0!important;grid-template-columns:minmax(0,1fr) 0px!important;column-gap:0!important;row-gap:0!important;align-items:stretch!important;overflow:visible!important}
- #appShell.drawer-open main.workspace{grid-template-columns:minmax(0,1fr) clamp(320px,26vw,390px)!important;column-gap:16px!important}
+ body.drawer-open #appShell main.workspace{grid-template-columns:minmax(0,1fr) clamp(320px,26vw,390px)!important;column-gap:16px!important}
  #appShell main.workspace>.workspace-main{grid-column:1!important;grid-row:1!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
  #appShell main.workspace>#contextDrawer.side{grid-column:2!important;grid-row:1!important;justify-self:stretch!important;align-self:stretch!important;position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;min-width:0!important;height:calc(100svh - 112px)!important;min-height:0!important;max-height:calc(100svh - 112px)!important;margin:0!important;padding:0 12px 16px!important;overflow-x:hidden!important;overflow-y:auto!important;transform:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;z-index:2!important}
  #appShell main.workspace>#contextDrawer.side.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
@@ -1955,7 +1955,7 @@ html[data-theme="dark"] .sky-screen-service-btn{background:#3b3325!important;col
  #appShell .drawer-scrim,#appShell .drawer-scrim.open{display:none!important;pointer-events:none!important}
 }
 @media(min-width:781px) and (max-width:1100px){
- #appShell.drawer-open main.workspace{grid-template-columns:minmax(0,1fr) minmax(300px,34vw)!important;column-gap:12px!important}
+ body.drawer-open #appShell main.workspace{grid-template-columns:minmax(0,1fr) minmax(300px,34vw)!important;column-gap:12px!important}
  #appShell main.workspace>#contextDrawer.side{height:calc(100svh - 100px)!important;max-height:calc(100svh - 100px)!important}
 }
 @media(max-width:780px){
