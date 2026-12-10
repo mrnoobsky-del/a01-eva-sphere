@@ -147,7 +147,15 @@ function buildDome(){
  const postGeo=new THREE.CylinderGeometry(.055,.075,7.5,8),posts=new THREE.InstancedMesh(postGeo,M.graphite,8),postDummy=new THREE.Object3D();
  for(let i=0;i<8;i++){const a=i*Math.PI/4;postDummy.position.set(Math.cos(a)*8.1,4.1,Math.sin(a)*8.1);postDummy.updateMatrix();posts.setMatrixAt(i,postDummy.matrix);}
  posts.instanceMatrix.needsUpdate=true;posts.castShadow=true;posts.userData.decorative=true;root.add(posts);
- return {title:'EVA Dome · A-01',intro:'Пять уровней и 60 пространств. L00–L04 перенесены на детальную концептуальную секторную геометрию.',home:{target:[0,3.9,0],az:.78,pol:1.08,rad:24},list:[['A01-CORE','Центральное ядро'],['A01-SKY','Оболочка / Smart Sky'],['A01-ATRIUM','Атриум'],['A01-PORTAL-R01','Вход в R-01'],['A01-ST-L00-01','Галерея заботы'],['A01-ST-L00-02','Служебный контур'],['A01-WASTE-L00','Сервисный узел L00'],...Array.from({length:12},(_,i)=>[`A01-L00-D${String(i+1).padStart(2,'0')}`,`L00 · ${['Стойка приветствия','Станция вкусов','Общий стол','Санитарные комнаты','Семейная комната','Душевые','Тихая гостиная','Зал отдыха','Комнаты тишины','Гардероб заботы','Первая помощь','Сервисная команда'][i]}`]),...Array.from({length:4},(_,l)=>[`A01-L0${l+1}-D01`,`L0${l+1} · Долька 01`])]};
+ const upperCatalogs=[
+  ['Зимний сад','Тихая гостиная','Бутик 01','Кафе 01','Магазин 02','Сервисная точка 01','Магазин 03','Кофейня 01','Пункт выдачи','Бутик 02','Галерея локальных брендов','Семейная гостиная'],
+  ['Торговая галерея','Кафе и кухня','Мастерская 01','Энергетический узел','Бутик 03','Мини-маркет','Мастерская 02','Сервисный салон','Кофейня 02','Магазин 04','Студия ремонта','Пункт доставки'],
+  ['Апартаменты 01','Гостевые апартаменты 01','Апартаменты 02','Апартаменты 03','Зелёная терраса','Апартаменты 04','Гостевые апартаменты 02','Апартаменты 05','Апартаменты 06','Гостевые апартаменты 03','Общая гостиная','Апартаменты 07'],
+  ['Башня управления','Центр Евы','Обзорная площадка','Офисный блок 01','Лаборатория 01','Офисный блок 02','Учебная студия','Офисный блок 03','Технологическая мастерская','Коворкинг','Офисный блок 04','Лаборатория 02']
+ ];
+ const upperModules=upperCatalogs.flatMap((names,l)=>names.map((name,i)=>[`A01-L0${l+1}-D${String(i+1).padStart(2,'0')}`,`L0${l+1} · ${name}`]));
+ const upperRoutes=[['A01-ST-L01-01','L01 · Площадь Атриума'],['A01-ST-L01-02','L01 · Садовая аллея'],['A01-ST-L02-01','L02 · Торговая улица'],['A01-ST-L02-02','L02 · Сервисный коридор'],['A01-ST-L03-01','L03 · Жилая аллея'],['A01-ST-L03-02','L03 · Зелёный бульвар'],['A01-ST-L04-01','L04 · Галерея управления'],['A01-ST-L04-02','L04 · Технический контур']];
+ return {title:'EVA Dome · A-01',intro:'Пять уровней и 60 пространств. L00–L04 перенесены на детальную концептуальную секторную геометрию.',home:{target:[0,3.9,0],az:.78,pol:1.08,rad:24},list:[['A01-CORE','Центральное ядро'],['A01-SKY','Оболочка / Smart Sky'],['A01-ATRIUM','Атриум'],['A01-PORTAL-R01','Вход в R-01'],['A01-ST-L00-01','Галерея заботы'],['A01-ST-L00-02','Служебный контур'],['A01-WASTE-L00','Сервисный узел L00'],...Array.from({length:12},(_,i)=>[`A01-L00-D${String(i+1).padStart(2,'0')}`,`L00 · ${['Стойка приветствия','Станция вкусов','Общий стол','Санитарные комнаты','Семейная комната','Душевые','Тихая гостиная','Зал отдыха','Комнаты тишины','Гардероб заботы','Первая помощь','Сервисная команда'][i]}`]),...upperModules,...upperRoutes]};
 }
 function buildCampus(){
  return createCampusScene({
@@ -212,8 +220,8 @@ function switchScene(id){
  document.querySelectorAll('[data-scene]').forEach(b=>{const on=b.dataset.scene===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
  renderList();renderCard(null);
  $('explodeBtn').style.display=id==='dome'?'':'none';
- $('explodeBtn').setAttribute('aria-pressed','false');
- exploded=false;
+ $('explodeBtn').setAttribute('aria-pressed',String(id==='dome'&&exploded));
+ $('explodeBtn').classList.toggle('active',id==='dome'&&exploded);
  syncCampusControls();syncR01Controls();
  requestRender();
 }
