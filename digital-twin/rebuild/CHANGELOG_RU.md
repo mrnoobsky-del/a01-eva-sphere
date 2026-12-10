@@ -72,3 +72,12 @@
 - Preserved R-01 as a separately streamed interior; L03-D01 remains the residential sector and portal destination.
 - Updated manifest to 0.8.0, migration map and rebuild documentation.
 - Browser/WebGL, mobile, visual parity and hit-testing QA remain pending; all areas, dimensions, occupancy and engineering systems remain TBD.
+
+
+## 2026-12-10 — L04 control and intelligence migration v0.9
+- Added shared-runtime `scenes/l04.js` with 12 canonical control, Eva digital center, observation, office, research, learning, workshop and coworking modules.
+- Added illustrative operator consoles, equipment cabinets, screens, lab benches and workshop fixtures.
+- Added source-aligned Management Gallery and Technical Contour route markers.
+- Mounted L04 through the shared Dome runtime at the active exploded-view elevation; all five Dome levels now use dedicated concept adapters.
+- Updated platform manifest to 0.9.0, migration map, README and geometry migration specification.
+- Browser/WebGL, mobile, visual parity and hit-testing QA remain pending; room areas, equipment specifications and engineering systems remain TBD.
