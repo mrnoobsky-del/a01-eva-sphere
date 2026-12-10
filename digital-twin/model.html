@@ -1902,6 +1902,45 @@ html[data-theme="dark"] .sky-screen-service-btn{background:#3b3325!important;col
 }
 </style>
 
+
+<style id="a01-digital-twin-workspace-v415">
+/* One authoritative layout layer: desktop split workspace, mobile bottom sheet. */
+@media(min-width:781px){
+ #appShell{width:100%;max-width:1920px;margin:0 auto}
+ main.workspace{display:grid!important;grid-template-columns:minmax(0,1fr) 0;gap:0;align-items:stretch;width:100%;min-width:0;transition:grid-template-columns .26s ease,gap .26s ease}
+ .workspace-main{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
+ .stage{width:100%;min-width:0}
+ body.drawer-open{overflow-y:auto!important;overflow-x:hidden!important}
+ body.drawer-open main.workspace{grid-template-columns:minmax(0,1fr) minmax(290px,min(380px,34vw));gap:16px}
+ #contextDrawer.side{position:relative!important;inset:auto!important;align-self:stretch!important;width:100%!important;height:calc(100svh - 104px)!important;min-height:480px!important;max-height:calc(100svh - 104px)!important;margin:0!important;padding:0 12px 16px!important;border-radius:20px!important;transform:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;display:flex!important;flex-direction:column;z-index:2!important;transition:opacity .18s ease,visibility .18s ease!important}
+ #contextDrawer.side.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ #contextDrawer .drawer-head{position:sticky;top:0;flex:none}
+ #contextDrawer .card{flex:none}
+ .drawer-scrim,.drawer-scrim.open{display:none!important;pointer-events:none!important}
+}
+@media(min-width:781px) and (max-width:1100px){
+ #appShell,#appShell.nav-expanded,#appShell.nav-collapsed{padding-left:98px!important;padding-right:14px!important}
+ body.drawer-open main.workspace{grid-template-columns:minmax(0,1fr) minmax(270px,310px);gap:10px}
+ #contextDrawer.side{height:calc(100svh - 92px)!important;max-height:calc(100svh - 92px)!important;min-height:420px!important}
+}
+@media(max-width:780px){
+ #appShell,#appShell.nav-expanded,#appShell.nav-collapsed{width:100%!important;padding:9px 10px max(12px,env(safe-area-inset-bottom))!important;min-height:100svh}
+ main.workspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;min-width:0}
+ .workspace-main{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
+ body.drawer-open{overflow:hidden!important}
+ body.drawer-open main.workspace{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ #contextDrawer.side{position:fixed!important;top:auto!important;right:0!important;bottom:0!important;left:0!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:min(88svh,760px)!important;margin:0!important;padding:0 11px max(14px,env(safe-area-inset-bottom))!important;border-radius:23px 23px 0 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;transform:translateY(calc(100% + 20px))!important;opacity:1!important;visibility:hidden!important;pointer-events:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;z-index:80!important;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility .26s!important}
+ #contextDrawer.side.open{transform:translateY(0)!important;visibility:visible!important;pointer-events:auto!important}
+ #contextDrawer .drawer-head{position:sticky;top:0;z-index:3;margin:0 -11px 10px!important;padding:14px 15px 12px!important;border-radius:23px 23px 0 0!important}
+ #contextDrawer .card{padding:13px!important;border-radius:15px!important}
+ .drawer-scrim{display:none!important}
+ .drawer-scrim.open{display:block!important;position:fixed!important;inset:0!important;z-index:70!important;background:rgba(5,10,14,.28)!important;backdrop-filter:none!important;pointer-events:auto!important}
+}
+@media(prefers-reduced-motion:reduce){
+ main.workspace,#contextDrawer.side,.nav-rail{transition:none!important}
+}
+</style>
+
 </head>
 <body data-theme="light">
 <div class="app nav-expanded" id="appShell">
@@ -2413,7 +2452,7 @@ html[data-theme="dark"] .sky-screen-service-btn{background:#3b3325!important;col
   appearance:{title:'Настройки интерфейса',show:['panelAppearance']}
  };
  function closeNav(){navRail.classList.remove('mobile-open');navScrim.classList.remove('open');mobileMenuBtn?.setAttribute('aria-expanded','false');}
- const isModalDrawer=()=>false;
+ const isModalDrawer=()=>window.matchMedia('(max-width:780px)').matches;
  function closePanel(){
   const restoreFocus=drawer.contains(document.activeElement);
   drawer.inert=true;drawer.classList.remove('open');drawerScrim.classList.remove('open');
@@ -2470,6 +2509,14 @@ html[data-theme="dark"] .sky-screen-service-btn{background:#3b3325!important;col
 
  closeDrawer?.addEventListener('click',closePanel);
  drawerScrim?.addEventListener('click',closePanel);
+ window.addEventListener('resize',()=>{
+  if(!drawer.classList.contains('open'))return;
+  const modal=isModalDrawer();
+  drawerScrim.classList.toggle('open',modal);
+  drawer.setAttribute('role',modal?'dialog':'complementary');
+  if(modal)drawer.setAttribute('aria-modal','true');else drawer.removeAttribute('aria-modal');
+ });
+
  mobileMenuBtn?.addEventListener('click',()=>{closePanel();navRail.classList.add('mobile-open');navScrim.classList.add('open');mobileMenuBtn.setAttribute('aria-expanded','true');});
  const originalCloseNav=closeNav;
  // Keep mobile menu state reflected on its trigger.
