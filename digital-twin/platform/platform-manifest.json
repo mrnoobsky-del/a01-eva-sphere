@@ -1,6 +1,6 @@
 {
   "schema": "eva-sphere-a01-platform",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "status": "prototype",
   "engine": {
     "name": "Three.js",
@@ -29,11 +29,11 @@
     {
       "id": "dome",
       "title": "EVA Dome",
-      "description": "Пять уровней A-01 и 60 Spatial IDs. L00–L03 перенесены на детальную концептуальную геометрию; L04 пока использует упрощённое представление, кроме отдельного адаптера R-01.",
+      "description": "Пять уровней A-01 и 60 Spatial IDs. L00–L04 перенесены на детальную концептуальную геометрию; R-01 остаётся отдельной потоковой интерьерной сценой.",
       "status": "concept",
-      "adapter": "embedded:buildDome + scenes/l00.js:createL00Level + scenes/l01.js:createL01Level + scenes/l02.js:createL02Level + scenes/l03.js:createL03Level",
-      "geometrySource": "v4.95 source-derived L00-L03 concept geometry; L04 simplified",
-      "migrationStatus": "L00-L03-detailed-concept-migrated-browser-qa-pending-L04-pending",
+      "adapter": "embedded:buildDome + scenes/l00.js:createL00Level + scenes/l01.js:createL01Level + scenes/l02.js:createL02Level + scenes/l03.js:createL03Level + scenes/l04.js:createL04Level",
+      "geometrySource": "v4.95 source-derived L00-L04 concept geometry",
+      "migrationStatus": "L00-L04-detailed-concept-migrated-browser-qa-pending",
       "objectIdPattern": "A01-L{level}-{sector}",
       "features": {
         "levels": 5,
@@ -64,6 +64,18 @@
           "guest-apartments",
           "green-terrace",
           "shared-lounge"
+        ],
+        "l04Modules": 12,
+        "l04Routes": 2,
+        "l04Zones": [
+          "control-tower",
+          "eva-digital-center",
+          "observation-deck",
+          "offices",
+          "research-labs",
+          "learning-studio",
+          "technology-workshop",
+          "coworking"
         ]
       }
     },
@@ -165,6 +177,7 @@
     "L00 canonical module IDs A01-L00-D01..D12 are sourced from the v4.95 module catalog and master spatial matrix.",
     "L01 canonical module IDs A01-L01-D01..D12 are sourced from the v4.95 module catalog and master spatial matrix; L01 geometry adapter owns these IDs and two route IDs.",
     "L02 canonical module IDs A01-L02-D01..D12 and route IDs A01-ST-L02-01..02 are source-derived from v4.95 and the master spatial matrix; scenes/l02.js owns their concept geometry.",
-    "L03 canonical module IDs A01-L03-D01..D12 and route IDs A01-ST-L03-01..02 are source-derived from v4.95 and the master spatial matrix; scenes/l03.js owns the level concept geometry. R-01 remains a separately streamed interior linked to A01-L03-D01."
+    "L03 canonical module IDs A01-L03-D01..D12 and route IDs A01-ST-L03-01..02 are source-derived from v4.95 and the master spatial matrix; scenes/l03.js owns the level concept geometry. R-01 remains a separately streamed interior linked to A01-L03-D01.",
+    "L04 canonical module IDs A01-L04-D01..D12 and route IDs A01-ST-L04-01..02 are source-derived from v4.95 and the master spatial matrix; scenes/l04.js owns their concept geometry. No room areas, equipment specifications or engineering systems are verified."
   ]
 }
