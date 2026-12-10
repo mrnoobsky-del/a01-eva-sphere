@@ -62,3 +62,13 @@
 - Replaced L02 simplified instances in the shared Dome builder with the L02 adapter and passed the active exploded-view elevation.
 - Updated platform manifest, migration map, geometry migration specification, README and changelog.
 - Energy, food-service, electrical, fire, access and route details remain conceptual/TBD; browser/WebGL and mobile QA remain pending.
+
+
+## 2026-12-10 — L03 residential and terrace migration v0.8
+- Added shared-runtime `scenes/l03.js` with 12 canonical residential, guest, terrace and shared-lounge modules.
+- Added concept apartment/guest-room furniture silhouettes, planted terrace and shared lounge fixtures.
+- Added source-aligned Residential Walk and Green Boulevard route markers.
+- Mounted L03 through the existing shared Dome runtime at the active exploded-view elevation; L04 remains simplified.
+- Preserved R-01 as a separately streamed interior; L03-D01 remains the residential sector and portal destination.
+- Updated manifest to 0.8.0, migration map and rebuild documentation.
+- Browser/WebGL, mobile, visual parity and hit-testing QA remain pending; all areas, dimensions, occupancy and engineering systems remain TBD.
