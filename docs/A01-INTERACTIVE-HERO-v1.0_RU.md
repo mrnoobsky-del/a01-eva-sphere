@@ -1,8 +1,10 @@
 # A-01 Interactive Hero v1.0
 
 **Release:** Public Experience 9.10  
-**Status:** implemented in source; Wix publication pending  
-**Canonical key art:** https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png  
+**Status:** implemented in source and published on Wix  
+**Canonical key art:** https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png
+
+**Live page:** https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/eva-sphere-public-experience-9.html  
 **Scope:** public landing-page hero only. The Digital Twin 4.15.1 runtime and its Three.js scene are unchanged.
 
 ## Purpose
