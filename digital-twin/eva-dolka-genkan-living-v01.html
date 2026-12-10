@@ -96,7 +96,7 @@ const moduleLabel=moduleNames[moduleId]||'ЖИЛОЙ МОДУЛЬ';
 document.getElementById('moduleBadge').textContent=`${moduleId} · ${moduleLabel} · v0.1`;
 document.getElementById('footerModule').textContent=`A-01 · L03 · ${moduleId}`;
 const backButton=document.getElementById('backToSphereBtn');
-if(window.parent!==window){backButton.hidden=false;backButton.addEventListener('click',()=>window.parent.postMessage({type:'eva-a01:close-residential'},'*'));}
+if(window.parent!==window){const closeFromChild=()=>window.parent.postMessage({type:'eva-a01:close-residential'},'*');backButton.hidden=false;backButton.addEventListener('click',closeFromChild);window.addEventListener('keydown',event=>{if(event.key==='Escape')closeFromChild();});}
 
 const isMobile=matchMedia('(max-width:680px)').matches;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!isMobile,alpha:true,powerPreference:'high-performance'});
