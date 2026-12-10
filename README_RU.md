@@ -1,5 +1,9 @@
 # A-01 — Сфера Евы
 
+![A-01 — фирменный визуальный образ Сферы Евы](https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png)
+
+**Фирменный key art:** [правила использования (RU)](docs/A01-SIGNATURE-KEY-ART-v1.0_RU.md) · [EN](docs/A01-SIGNATURE-KEY-ART-v1.0.md) · [中文](docs/A01-SIGNATURE-KEY-ART-v1.0_ZH.md)
+
 ## EVA Sphere Urban Future — программа развития городской среды
 
 - [DEV-00 — программа EVA Sphere Urban Future](docs/A01-DEV-00-EVA-SPHERE-URBAN-FUTURE-PROGRAM-v0.1_RU.md)
