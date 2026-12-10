@@ -125,9 +125,8 @@ export function createL00Level({THREE,root,registry,invalidate=()=>{}}={}){
  const routeMeta=new THREE.Group();routeMeta.position.set(0,yLevel,0);group.add(routeMeta);
  const routeMarker=mesh(routeMeta,new THREE.TorusGeometry(4.35,.035,6,96),materials.blue,[0,.13,0]);routeMarker.rotation.x=Math.PI/2;
  register('A01-ST-L00-01',routeMeta,'Галерея заботы','Общественная галерея L00: вода, отдых, гигиена, помощь и навигация.',[0,yLevel+.2,0],'Маршрут',[['Тип','Общественная галерея']]);
- const serviceRoute=mesh(group,new THREE.TorusGeometry(7.35,.018,5,128),materials.trim,[0,yLevel+.02,0]);serviceRoute.rotation.x=Math.PI/2;
- const serviceGroup=new THREE.Group();serviceGroup.position.set(0,yLevel,0);group.add(serviceGroup);
- register('A01-ST-L00-02',serviceGroup,'Служебный контур L00','Концептуальный отдельный маршрут пополнения запасов, уборки и работы персонала. Не является подтверждённым инженерным проектом.',[0,yLevel+.1,0],'Маршрут',[['Тип','Служебный маршрут']]);
+ const serviceRoute=mesh(group,new THREE.TorusGeometry(7.35,.018,5,128),materials.trim,[0,yLevel+.02,0],'Служебный контур L00');serviceRoute.rotation.x=Math.PI/2;
+ register('A01-ST-L00-02',serviceRoute,'Служебный контур L00','Концептуальный отдельный маршрут пополнения запасов, уборки и работы персонала. Не является подтверждённым инженерным проектом.',[0,yLevel+.1,0],'Маршрут',[['Тип','Служебный маршрут']]);
  const info={id:'l00',title:'L00 · Пространство заботы',moduleCount:12,spatialIds:ids.map(x=>x[0]),status:'concept'};
  invalidate();
  return {apiVersion:'a01-scene-v1',id:'l00',group,info,dispose(){}};
