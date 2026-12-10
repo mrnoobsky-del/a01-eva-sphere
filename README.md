@@ -1,4 +1,15 @@
-<!-- Updated with Build · Measure · Explain · Share standard v1.0 -->
+# A-01 — Build · Measure · Explain · Share
+
+**Project-wide principle:** build technology, measure outcomes, explain the value, and share knowledge with the world.
+
+- [Стандарт v1.0 — RU](docs/A01-BUILD-MEASURE-EXPLAIN-SHARE-STANDARD-v1.0_RU.md)
+- [Standard v1.0 — EN](docs/A01-BUILD-MEASURE-EXPLAIN-SHARE-STANDARD-v1.0.md)
+- [Public bilingual explainer](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/build-measure-explain-share.html)
+
+Every significant development should document its problem, architecture, maturity, evidence, limitations, human impact, sources and next verifiable milestone. Concepts, simulations, prototypes, tests, measurements and deployments must be labelled distinctly.
+
+---
+
 # A-01 — The Sphere of Eva
 
 **Energy · Intelligence · Life**
