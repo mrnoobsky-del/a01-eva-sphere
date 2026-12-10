@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A-01 Human Wellbeing Metric",
+  "type": "object",
+  "required": ["metric_id", "value", "unit", "period", "evidence_status", "method"],
+  "properties": {
+    "metric_id": {"type": "string"},
+    "label": {"type": "string"},
+    "value": {"type": ["number", "null"]},
+    "unit": {"type": "string"},
+    "period": {"type": "string"},
+    "population_scope": {"type": "string"},
+    "source": {"type": ["string", "null"]},
+    "method": {"type": "string"},
+    "evidence_status": {"enum": ["CONCEPT", "SIMULATED", "MEASURED", "VALIDATED", "INDEPENDENTLY_REVIEWED", "TBD"]},
+    "model_version": {"type": ["string", "null"]},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "updated_at": {"type": ["string", "null"], "format": "date-time"}
+  },
+  "additionalProperties": false
+}
