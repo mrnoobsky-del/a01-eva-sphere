@@ -12,6 +12,7 @@ This note records the first implementation of entering residential module R-01 f
 
 1. In EVA Dome, the user selects `A01-PORTAL-R01` in the 3D scene or object catalogue.
 2. The platform switches from orbit inspection to first-person walking on the L03 approach.
+Before walking starts, the sphere is aligned to the canonical level orientation so an orbit-tilted model is not carried into first-person navigation.
 3. The user approaches the door with WASD or arrow keys; mouse dragging controls the view.
 4. Within interaction range, the entry action becomes available. E / Enter starts the transition.
 5. The door swings open, the transition overlay appears, and R-01 is mounted using the same renderer and canvas.
