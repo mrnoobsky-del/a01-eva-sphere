@@ -37,3 +37,11 @@
 - Added transition veil and scene swap through the existing platform renderer/canvas.
 - Added a source anatomy and extraction specification for migrating the v4.95 Dome geometry into a shared-runtime adapter.
 - Full v4.95 geometry migration remains pending; browser/WebGL QA and physical walking navigation are not yet verified.
+
+
+## 2026-12-10 — L00 geometry migration v0.5
+- Added shared-runtime L00 adapter with 12 canonical modules, sector shell/floor/roof geometry, glazed outer arc, entry openings and indicative function fixtures.
+- Added L00 care gallery, service route and waste-service node IDs.
+- Reworked Dome concept scale and level elevations around the v4.95 source baseline; L01–L04 remain simplified instances.
+- Added canonical module catalog names and Spatial IDs for upper-level placeholders.
+- Browser/WebGL and mobile QA remain pending; dimensions and systems are conceptual/TBD.
