@@ -1,5 +1,5 @@
 // A-01 L01 geometry adapter. Source-derived concept geometry; dimensions and systems remain unverified.
-export function createL01Level({THREE,root,registry,invalidate=()=>{}}={}){
+export function createL01Level({THREE,root,registry,invalidate=()=>{},yLevel=2.0}={}){
  if(!THREE||!root||!registry)throw new Error('L01 requires the shared A-01 runtime');
  const group=new THREE.Group();group.name='A01-L01 · Атриум и общественные пространства';root.add(group);
  const M={
@@ -17,7 +17,7 @@ export function createL01Level({THREE,root,registry,invalidate=()=>{}}={}){
   water:new THREE.MeshPhysicalMaterial({color:0x83cbd0,transparent:true,opacity:.68,roughness:.12,metalness:.08,clearcoat:1,side:THREE.DoubleSide}),
   glow:new THREE.MeshBasicMaterial({color:0xa6e5d9,transparent:true,opacity:.72})
  };
- const yLevel=2.0,inner=5.08,outer=6.98,half=Math.PI/12-.07,wallBottom=.12,wallHeight=.78;
+ const inner=5.08,outer=6.98,half=Math.PI/12-.07,wallBottom=.12,wallHeight=.78;
  const modules=[
   ['A01-L01-D01','Зимний сад','Зелёная зона','garden','Внутренний зимний сад с посадками, водным элементом, прогулочными связями и местами отдыха.'],
   ['A01-L01-D02','Тихая гостиная','Общественная зона','lounge','Спокойная общественная гостиная с мягкой мебелью и низкой сенсорной нагрузкой.'],
