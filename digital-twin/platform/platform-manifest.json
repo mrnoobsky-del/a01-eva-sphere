@@ -1,6 +1,6 @@
 {
   "schema": "eva-sphere-a01-platform",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "prototype",
   "engine": {
     "name": "Three.js",
@@ -29,12 +29,20 @@
     {
       "id": "dome",
       "title": "EVA Dome",
-      "description": "Главная пространственная модель Сферы Евы: пять концептуальных уровней, 60 модулей и центральный атриум.",
+      "description": "Пять уровней A-01 и 60 Spatial IDs. L00 перенесён на детальную секторную геометрию; L01–L04 пока используют упрощённое представление.",
       "status": "concept",
-      "adapter": "legacy-normalized-buildDome",
-      "geometrySource": "platform-prototype-js",
-      "migrationStatus": "full-production-v4.11.x-scene-not-yet-migrated",
-      "objectIdPattern": "A01-L{level}-{sector}"
+      "adapter": "embedded:buildDome + scenes/l00.js:createL00Level",
+      "geometrySource": "v4.95 source-derived L00; remaining levels simplified",
+      "migrationStatus": "L00-detailed-concept-migrated-browser-qa-pending-L01-L04-pending",
+      "objectIdPattern": "A01-L{level}-{sector}",
+      "features": {
+        "levels": 5,
+        "spatialModules": 60,
+        "l00Modules": 12,
+        "l00Routes": 2,
+        "l00WasteNodes": 1,
+        "geometry": "sector-shell-floor-roof-glazed-facade"
+      }
     },
     {
       "id": "campus",
@@ -112,19 +120,6 @@
         "exitId": "A01-R01-PORTAL",
         "approachDistance": 6.2
       }
-    },
-    {
-      "id": "dome",
-      "title": "EVA Dome",
-      "description": "Five-level A-01 conceptual dome and central atrium. Current geometry remains the simplified platform baseline; full v4.95 migration is a separate task.",
-      "status": "concept",
-      "adapter": "embedded:buildDome",
-      "portal": {
-        "entryId": "A01-PORTAL-R01",
-        "destination": "r01",
-        "approachDistance": 6.2
-      },
-      "migrationStatus": "legacy-v4.95-audited-full-scene-extraction-pending"
     }
   ],
   "objectStatusVocabulary": [
@@ -143,6 +138,8 @@
     "Prototype values must not be shown as real telemetry or confirmed engineering values.",
     "Production A-01 v4.11.x remains unchanged; its complete scene is not yet migrated into this prototype.",
     "R-01 is a concept interior adapter; dimensions and engineering values are not calibrated or verified.",
-    "Scene portals use shared registry metadata; scene transitions reuse the single platform renderer and canvas. Approach is currently camera-distance based, not character walking."
+    "Scene portals use shared registry metadata; scene transitions reuse the single platform renderer and canvas. Approach is currently camera-distance based, not character walking.",
+    "L00 canonical module IDs A01-L00-D01..D12 are sourced from the v4.95 module catalog and master spatial matrix.",
+    "L01-L04 are still simplified concept instances; do not describe the whole five-level dome as fully migrated."
   ]
 }
