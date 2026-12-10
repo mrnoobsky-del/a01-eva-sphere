@@ -51,27 +51,22 @@ A-01 — открытая история развития долгосрочно
 
 В цифровом кампусе представлены концептуальные макеты Eva Mobility, Eva Shuttle, Eva Hub, Eva Energy и Eva Habitat. Это процедурные 3D-прототипы, а не инженерные CAD-модели или физически построенные объекты.
 
-## Актуальная цифровая сборка — A-01 v4.14.3 / Public Experience 9.8
+## Актуальная цифровая сборка — A-01 v4.15.1 / Public Experience 9.9
 
 - [История изменений (RU)](CHANGELOG_RU.md) · [Changelog (EN)](CHANGELOG.md)
-- [Исходник публичного лендинга v9.8](digital-twin/eva-sphere-public-experience-9.html)
-- [Заметки Public Experience 9.8 (RU)](releases/v9.8/RELEASE-NOTES_RU.md) · [EN](releases/v9.8/RELEASE-NOTES.md)
-- [Спецификация адаптивной навигации (RU)](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0_RU.md) · [EN](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0.md)
-- [Спецификация интеграции лендинга и 3D (RU)](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0_RU.md) · [EN](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0.md)
-- [Открыть опубликованный лендинг Wix v9.7](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
-- [Открыть опубликованную 3D-модель Wix A-01 v4.14.2](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/model.html)
-- [Исходник 3D-модели v4.14.3](digital-twin/model.html)
-- [R-01 / Genkan Living — интерьер жилой дольки](digital-twin/eva-dolka-genkan-living-v01.html)
-- [Паспорт R-01 (RU)](docs/A01-RESIDENTIAL-DOLKA-GENKAN-v0.1_RU.md) · [Engineering note](docs/A01-RESIDENTIAL-DOLKA-ENGINEERING-v0.1_RU.md)
-- [Release Notes v4.14.3](releases/v4.14.3/RELEASE-NOTES_RU.md)
-- [Хартия OPEN NUTRITION CHALLENGE](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
-- [EVA POTATO CREAM — продуктовая концепция](docs/A01-POTATO-CREAM-SOUP-v0.1_RU.md)
+- [Исходник Public Experience 9.9](digital-twin/eva-sphere-public-experience-9.html)
+- [Исходник Digital Twin 4.15.1](digital-twin/model.html)
+- [Визуальный стандарт A-01 v1.0 (RU)](docs/A01-VISUAL-STANDARD-v1.0_RU.md) · [EN](docs/A01-VISUAL-STANDARD-v1.0.md) · [中文](docs/A01-VISUAL-STANDARD-v1.0_ZH.md)
+- [Схема рабочего пространства ПК](docs/figures/A01-VISUAL-01-DESKTOP-WORKSPACE-v1.0.svg) · [телефон](docs/figures/A01-VISUAL-02-MOBILE-WORKSPACE-v1.0.svg)
+- [Монохромная палитра](docs/figures/A01-VISUAL-03-MONOCHROME-PALETTE-v1.0.svg) · [композиция первого экрана](docs/figures/A01-VISUAL-04-HERO-COMPOSITION-v1.0.svg) · [типографика и компоненты](docs/figures/A01-VISUAL-05-TYPOGRAPHY-COMPONENTS-v1.0.svg)
+- [Спецификация адаптивной навигации](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0_RU.md)
+- [Спецификация интеграции лендинга и 3D](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0_RU.md)
+- [Открыть Public Experience 9.9 на Wix](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/eva-sphere-public-experience-9.html)
+- [Открыть Digital Twin 4.15.1 на Wix](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/model.html)
 
-Основной исходник лендинга в GitHub обновлён до Public Experience 9.8. Переключатель «Обзор / Уровни» остаётся в одну строку; на ширинах 1020–1199 CSS px длинная навигация сворачивается в меню. Лендинг содержит историю проекта, первый день, OPEN NUTRITION CHALLENGE, инженерные системы, статус и документацию. В исходнике GitHub центральный раздел «Модель» по запросу загружает рабочую область A-01 v4.14.3 — интерактивную сцену Three.js r185 с навигацией по уровням, карточками объектов и интерьером R-01. Опубликованная Wix-копия модели на момент этого коммита остаётся v4.14.2 до отдельного развёртывания и проверки.
+Опубликованные версии Wix проверены пользователем и приняты как визуальная основа. PR #39 синхронизирует исходники и исправления панелей с GitHub; основная ветка не меняется до принятия PR. На ПК публичная версия использует левую колонку 236 px и резервирует 344 px под правый инспектор; на телефоне использует компактную верхнюю шапку и нижнюю панель. В цифровом двойнике правая панель занимает отдельную колонку сетки, а на телефоне открывается снизу. Интерфейс имеет только две монохромные темы; материалы 3D-сцены сохраняют собственные цвета.
 
-Лендинг и модель остаются отдельными HTML-документами одного Wix-сайта. Полная 3D-среда загружается по требованию во встроенном режиме через `/model.html?embed=1`: повторное приветственное окно отключается только при встраивании. При прямом открытии `/model.html` кинематографическое приветствие сохраняется; его можно повторно запустить через настройки. Сам рендерер и сцена не переписывались.
-
-Коммит в GitHub `main` не публикует автоматически Wix или uCoz. Опубликованный Wix-лендинг пока остаётся v9.7, пока исходник v9.8 не будет отдельно загружен на площадку. Ручная приёмка мыши, сенсорного управления и производительности на реальных устройствах ещё требуется; измерения FPS не заявляются. Страница uCoz https://vibeshorts.ru/evasphere/ нуждается в отдельной синхронизации.
+Лендинг и модель остаются отдельными HTML-документами одного Wix-сайта. Полная 3D-среда загружается по требованию через /model.html?embed=1; прямой вход в /model.html сохраняет кинематографическое приветствие. Пользовательская проверка относится к опубликованной Wix-версии; независимое тестирование всех браузеров, измерения WebGL/FPS и формальная оценка WCAG здесь не заявляются.
 
 ## Единый комплект проекта A-01
 
