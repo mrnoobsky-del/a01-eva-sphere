@@ -5,7 +5,7 @@
 **Source baseline:** `digital-twin/eva-sphere-a01-v495-pbr-reflection-preview.html`  
 **Secondary reference:** `digital-twin/eva-sphere-a01-v400-primary-architecture-baseline.html`  
 **Stable space registry:** `docs/A01-MASTER-SPACES-SYSTEMS-MATRIX-v0.1_RU.csv`  
-**Status:** source audited; extraction and shared-runtime migration pending
+**Status:** source audited; L00 concept geometry migrated; L01–L04 extraction and browser QA pending
 
 ## 1. Migration decision
 
@@ -69,4 +69,4 @@ All geometry must be attached under the supplied scene root and disposed by the 
 
 ## 6. Current boundary
 
-The platform's `buildDome()` is still the simplified five-ring concept baseline. v4.95 has been audited and mapped, but its full shell, high-detail module geometry, LOD, streets, systems and walk interactions are not yet extracted into `dome.js`. The current portal is a first shared-runtime proof of concept and uses orbit-camera proximity, not the legacy walking controller.
+The platform now mounts `scenes/l00.js:createL00Level` from the shared Dome builder. L00 contains 12 source-derived conceptual module shells, canonical IDs, two route markers and the L00 waste-service node. The other four levels remain simplified instanced concept geometry; the complete v4.95 shell, high-detail module interiors, LOD, streets, systems and legacy walk interactions are not yet migrated. The portal remains a shared-runtime proof of concept and uses orbit-camera proximity, not the legacy walking controller.
