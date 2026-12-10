@@ -1,0 +1,72 @@
+# A-01 Dome — legacy geometry migration specification
+
+**Revision:** 0.1 · **Date:** 10 December 2026  
+**Target:** `digital-twin/platform/scenes/dome.js`  
+**Source baseline:** `digital-twin/eva-sphere-a01-v495-pbr-reflection-preview.html`  
+**Secondary reference:** `digital-twin/eva-sphere-a01-v400-primary-architecture-baseline.html`  
+**Stable space registry:** `docs/A01-MASTER-SPACES-SYSTEMS-MATRIX-v0.1_RU.csv`  
+**Status:** source audited; extraction and shared-runtime migration pending
+
+## 1. Migration decision
+
+The v4.95 file is the current detailed geometry and interaction reference for the dome. It is a complete web experience, not a portable scene module: its main 3D script includes renderer/camera setup, adaptive rendering, orbit and first-person walking, UI and DOM references, selection and hover systems, material/theme bindings, LOD, shell service animations, engineering overlays, and scene construction in one large runtime.
+
+Do not copy the entire HTML into an iframe or mount its renderer inside the new platform. Extract only geometry, stable data, and scene-local interactions; reimplement them against the shared A-01 Scene API.
+
+## 2. Source anatomy confirmed
+
+The v4.95 main scene script includes:
+- five level elevations in `levelY` and level metadata in `levelInfo`;
+- the 60-space catalog assembled from `coreItems`, `unitItems`, and `moduleCatalog`;
+- street / circulation features in `streetFeatures`;
+- service and envelope feature registries in `shellPanelFeatures`, `skyPanelFeatures`, and `allFeatures`;
+- stable feature lookup through `featureById`, `itemGroups`, and `itemMeshes`;
+- per-module curved geometry helpers, including `makeDolekArcWall`, `makeDolekArcRail`, `curvedFootprint`, `makeBuilding`, and the R-01-related door / vestibule geometry;
+- level-specific and global systems such as the central core, waste nodes, energy and climate concepts, crown ventilation, shell cassettes, sky panels, tower, galleries and streets;
+- LOD batching and pick proxies for repeated modules, including `buildDolekLodBatches`, `setDolekLodMode`, and `updateDolekLod`;
+- walking interactions such as `createWalkDoor`, `findNearbyWalkDoor`, stairs, and `interactWalkTarget`.
+
+This inventory is a source map, not a claim that all functions have already been migrated.
+
+## 3. Required adapter boundary
+
+The new `createDomeScene(context)` must receive the shared `THREE`, `root`, `registry`, `invalidate`, and capability services. It must not create a new WebGLRenderer, canvas, camera, global animation loop, or duplicate app shell.
+
+Recommended internal groups:
+- `shell`: primary envelope, lattice, doors, serviceable cassettes;
+- `levels/L00-L04`: floor plates, ring galleries, 60 spaces and furniture;
+- `core`: atrium, vertical circulation and shared risers;
+- `streets`: public and service routes;
+- `systems`: air, water, energy, waste, thermal and ICT overlays;
+- `landscape`: gardens and planted areas;
+- `interaction`: selection proxies, portal and stair metadata.
+
+All geometry must be attached under the supplied scene root and disposed by the scene manager. Materials/textures must be owned by the scene or explicitly shared through an asset/material registry to avoid cross-scene disposal bugs.
+
+## 4. Migration order
+
+1. **Data contract:** parse and reconcile the 60 IDs against the master matrix. No renumbering; preserve source IDs and aliases.
+2. **Silhouette:** envelope, structural ring / support concept, five floor levels, central atrium and crown.
+3. **Spatial layout:** map each L00–L04 record to a group, transform and source geometry family.
+4. **Dolek modules:** port high-detail geometry and create MID/FAR representations plus selection proxies; verify that LOD transitions preserve selectable IDs.
+5. **Circulation:** public streets, service routes, vertical links, stairs and lifts as concept geometry.
+6. **Systems:** air, energy, water, waste, thermal, ICT and fire/alarm interface markers. All routes remain illustrative until engineered.
+7. **Interaction:** object inspection, level focus, door portals, walk mode and safe transitions.
+8. **Performance:** reuse shared geometry/materials, instance repeatable components, limit high-detail modules by camera distance, dispose correctly and profile on target devices.
+9. **Parity review:** compare screenshots and interaction behaviour against v4.95 on desktop and mobile before replacing any existing platform scene.
+
+## 5. Acceptance gates
+
+- All 60 Spatial IDs resolve to exactly one canonical feature or a documented alias.
+- The five levels and their names match the current matrix and source baseline.
+- Every interactive module retains its stable ID through HIGH/MID/FAR LOD.
+- Portal, stairs and lift interactions work on mouse, keyboard and touch.
+- No per-scene renderer, canvas or independent RAF loop is created.
+- Scene exit disposes scene-owned geometry, materials, textures, instanced buffers, event listeners and timers.
+- Repeated Dome → R-01 → Dome transitions do not accumulate GPU resources.
+- Mobile performance is measured, not inferred from desktop.
+- All physical dimensions, engineering loads and compliance claims remain TBD until validated.
+
+## 6. Current boundary
+
+The platform's `buildDome()` is still the simplified five-ring concept baseline. v4.95 has been audited and mapped, but its full shell, high-detail module geometry, LOD, streets, systems and walk interactions are not yet extracted into `dome.js`. The current portal is a first shared-runtime proof of concept and uses orbit-camera proximity, not the legacy walking controller.
