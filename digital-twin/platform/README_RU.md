@@ -74,6 +74,23 @@ python -m http.server 8000
 
 Spatial ID: `A01-L03-D01`. Статус: CONCEPT. Геометрия не откалибрована в метрах; инженерные параметры TBD. Браузерная приёмка и визуальное сравнение ещё не выполнены.
 
+
+## Scene portals — shared runtime
+
+The platform now uses a common portal interaction contract through registry metadata:
+`meta.portal = { destination, label, approachDistance, transitionText }`.
+
+- Dome entry: `A01-PORTAL-R01` → `r01`.
+- R-01 exit: `A01-R01-PORTAL` → `dome`.
+- Select/click the door to focus the camera; zoom or pinch closer until the approach threshold is reached.
+- The shared object card exposes the portal action only for a portal object; the action is disabled until the camera is within the approach distance.
+- The same action is available by E/Enter when the 3D stage has focus.
+- A transition overlay appears, then the platform unloads the current scene root and mounts the destination scene using the existing renderer/canvas/camera.
+- No iframe, document reload, second renderer, or per-scene animation loop is created for the transition.
+- Scene state currently resets to the destination scene's declared home camera. Persistent position restoration and failure/retry UI remain future work.
+
+The current camera is orbit/zoom based, not a first-person walking controller. “Approach” is therefore a camera-distance interaction, not physical character navigation. Portal visuals and approach thresholds are conceptual and uncalibrated.
+
 ## Текущее состояние других сцен
 
 - **EVA Dome:** в платформе пока остаётся упрощённый процедурный макет v0.1. Он приведён к общему контракту через совместимый wrapper, но полная геометрия, интерфейсы и функции production-сборки A-01 v4.11.x ещё не перенесены.
