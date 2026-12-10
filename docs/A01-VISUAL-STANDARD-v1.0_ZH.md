@@ -115,6 +115,12 @@ Public Experience 是面向访客的展示入口；Digital Twin 是完整的 3D 
 - 考虑设备安全区域、独立垂直滚动和背景遮罩。
 - 左侧菜单与底部检查面板是两个独立层。
 
+## 6. 标志性主视觉与首屏构图
+
+![A-01 — Eva Sphere Signature Key Art](https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png)
+
+正式主视觉及使用规范：[A-01 Signature Key Art v1.0](A01-SIGNATURE-KEY-ART-v1.0_ZH.md)。网站使用无文字母版；文档和演示文稿可在图片之外添加说明。紫色光束是艺术视觉点缀，不代表第三种界面主题。
+
 ## 6. 首屏构图
 
 ![桌面与手机首屏构图](figures/A01-VISUAL-04-HERO-COMPOSITION-v1.0.svg)
