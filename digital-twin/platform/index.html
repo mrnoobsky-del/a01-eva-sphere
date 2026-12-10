@@ -157,7 +157,7 @@ function buildDome(){
  addMesh(new THREE.BoxGeometry(2.18,.12,.12),M.gold,[6.05,frameY+2.1,0]);
  const arrivalDoor=addMesh(new THREE.BoxGeometry(.055,1.85,.82),M.graphite,[5.06,frameY+.95,0]);
  registerMesh('A01-PORTAL-R01',arrivalDoor,'Переход к жилому модулю R-01','Портал открывает отдельную интерьерную сцену R-01. Привязка к конкретному жилому модулю L03-D01 сохраняется в Spatial ID.',[['Назначение','A01-L03-D01'],['Сценарий','Scene streaming'],['Статус','CONCEPT']], 'Портал');
- registry.get('A01-PORTAL-R01').meta.portal={destination:'r01',label:'Войти в R-01',approachDistance:6.2,transitionText:'ЗАГРУЗКА ЖИЛОГО ПРОСТРАНСТВА'};
+ registry.get('A01-PORTAL-R01').meta.portal={destination:'r01',label:'Войти в R-01',approachDistance:1.8,transitionText:'ЗАГРУЗКА ЖИЛОГО ПРОСТРАНСТВА'};
  const postGeo=new THREE.CylinderGeometry(.055,.075,7.5,8),posts=new THREE.InstancedMesh(postGeo,M.graphite,8),postDummy=new THREE.Object3D();
  for(let i=0;i<8;i++){const a=i*Math.PI/4;postDummy.position.set(Math.cos(a)*8.1,4.1,Math.sin(a)*8.1);postDummy.updateMatrix();posts.setMatrixAt(i,postDummy.matrix);}
  posts.instanceMatrix.needsUpdate=true;posts.castShadow=true;posts.userData.decorative=true;sphereAssembly.add(posts);
@@ -245,7 +245,7 @@ function switchScene(id){
 function renderCard(id){const item=id?shared.get(id):null;$('objectFacts').innerHTML='';const status=$('objectCard').querySelector('.status');$('portalAction').hidden=true;$('portalAction').disabled=true;$('portalHint').hidden=true;if(!item){status.textContent='Concept · Demo';$('objectTitle').textContent=activeSceneData?.title||'Обзор';$('objectText').textContent=activeSceneData?.intro||'';const facts=currentScene==='dome'?[['Уровни','5'],['Модули','60'],['Статус','Concept']]:currentScene==='campus'?[['Функциональные зоны',String(registry.size)],['Сценарии','Визуальные']]:currentScene==='r01'?[['Spatial ID','A01-L03-D01'],['Профиль','R-01'],['Статус','CONCEPT']]:[['Типология','Urban Yard'],['Статус','Concept']];facts.forEach(([k,v])=>fact(k,v));return;}status.textContent=item.meta.status||'Concept';$('objectTitle').textContent=item.meta.name||item.id;$('objectText').textContent=item.meta.description||'Интерактивный объект сцены.';(item.meta.facts||[]).forEach(([k,v])=>fact(k,v));}
 function fact(k,v){const row=document.createElement('div');row.className='fact';const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=v;row.append(a,b);$('objectFacts').append(row);}
 function renderList(){const list=$('objectList');list.innerHTML='';(activeSceneData?.list||[]).forEach(([id,label])=>{const b=document.createElement('button');b.className='module';b.type='button';b.setAttribute('aria-pressed',String(id===selectedId));const strong=document.createElement('b');strong.textContent=id;b.append(strong,document.createTextNode(label));b.addEventListener('click',()=>selectObject(id,true));list.append(b);});}
-function selectObject(id,focus=false){const item=shared.get(id);if(!item)return;if(currentScene==='campus'){const zone=activeAdapter?.getZone?.(id);if(zone)item.meta.facts=zone.facts();}if(item.meta.portal)focus=true;shared.select(id);if(focus){if(item.meta.position)target.set(...item.meta.position);else{const p=new THREE.Vector3();item.object.getWorldPosition(p);target.copy(p);}radius=item.meta.portal?10:Math.min(radius,currentScene==='campus'?95:45);moveCamera();}syncPortalAction();requestRender();if(window.matchMedia('(max-width:900px)').matches){panel.classList.add('open');$('panelToggle').setAttribute('aria-expanded','true');}}
+function selectObject(id,focus=false){const item=shared.get(id);if(!item)return;if(currentScene==='campus'){const zone=activeAdapter?.getZone?.(id);if(zone)item.meta.facts=zone.facts();}if(item.meta.portal&&currentScene==='dome'&&!walkMode){setWalkMode(true);return;}if(item.meta.portal)focus=true;shared.select(id);if(focus){if(item.meta.position)target.set(...item.meta.position);else{const p=new THREE.Vector3();item.object.getWorldPosition(p);target.copy(p);}radius=item.meta.portal?10:Math.min(radius,currentScene==='campus'?95:45);moveCamera();}syncPortalAction();requestRender();if(window.matchMedia('(max-width:900px)').matches){panel.classList.add('open');$('panelToggle').setAttribute('aria-expanded','true');}}
 function syncPortalAction(){const item=shared.get(selectedId);const portal=item?.meta?.portal;const button=$('portalAction'),hint=$('portalHint'),walkButton=$('walkUseBtn');if(!portal){button.hidden=true;hint.hidden=true;walkButton.hidden=true;return false;}const pos=new THREE.Vector3();item.object.getWorldPosition(pos);const distance=walkMode?walkPlayer.distanceTo(pos):camera.position.distanceTo(pos);const near=distance<=(portal.approachDistance||(walkMode?2.1:6));button.hidden=false;button.disabled=!near;button.textContent=portal.label||'Войти';hint.hidden=false;hint.textContent=near?'Вы у двери. Нажмите кнопку или клавишу E.':`Подойдите ближе: приблизьте камеру ещё на ${(distance-(portal.approachDistance||6)).toFixed(1)} условных единиц.`;walkButton.hidden=!walkMode||!near;return near;}
 let portalTransitioning=false;
 let walkMode=false;
@@ -260,6 +260,7 @@ function applyWalkCamera(){
  camera.rotation.set(walkPitch,walkYaw,0,'YXZ');
 }
 function walkBlocked(x,z){
+ if(currentScene==='dome'){const radial=Math.hypot(x,z);return radial<2.72||radial>8.35;}
  const radius=.18;
  if(x<-2.02+radius||x>2.02-radius||z<-1.43+radius||z>1.36-radius)return true;
  const obstacles=activeAdapter?.getWalkObstacles?.()||[];
@@ -285,18 +286,25 @@ function updateWalk(dt){
  syncPortalAction();
 }
 function setWalkMode(enabled){
- walkMode=!!enabled&&currentScene==='r01';
+ walkMode=!!enabled&&(currentScene==='r01'||currentScene==='dome');
  $('walkUI').hidden=!walkMode;
  walkKeys.clear();walkStick={x:0,y:0};
  if(walkMode){
-  walkPlayer.set(-.9,1.62,-1.12);walkYaw=Math.PI;walkPitch=-.035;
-  activeAdapter?.actions?.setEntryDoor?.(true);
-  activeAdapter?.actions?.setPartition?.(true);
-  shared.select('A01-R01-PORTAL');
-  renderCard('A01-R01-PORTAL');
+  if(currentScene==='r01'){
+   walkPlayer.set(-.9,1.62,-1.12);walkYaw=Math.PI;
+   activeAdapter?.actions?.setEntryDoor?.(true);
+   activeAdapter?.actions?.setPartition?.(true);
+   shared.select('A01-R01-PORTAL');
+   renderCard('A01-R01-PORTAL');
+  }else{
+   walkPlayer.set(3.0,6.9,0);walkYaw=-Math.PI/2;
+   shared.select('A01-PORTAL-R01');
+   renderCard('A01-PORTAL-R01');
+  }
+  walkPitch=-.035;
   renderList();
   applyWalkCamera();
- }else if(currentScene!=='r01'){
+ }else if(currentScene!=='r01'&&currentScene!=='dome'){
   $('walkUseBtn').hidden=true;
  }
  syncPortalAction();
