@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Сфера Евы A-01 — R-01 / Genkan residential interior v0.1</title>
+<style>
+:root{--bg:#edf0ee;--panel:rgba(250,252,250,.88);--panel-solid:#f8faf8;--ink:#172329;--muted:#68777a;--line:rgba(29,51,57,.13);--green:#4e9e83;--blue:#63a9c4;--violet:#7774cb;--gold:#c69a52;--shadow:0 18px 56px rgba(26,43,47,.12)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;color:inherit;cursor:pointer}.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14px}.stage{position:relative;min-width:0;min-height:0;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#fff 0%,#edf3f0 53%,#e3e9e6 100%);box-shadow:var(--shadow)}#view{position:absolute;inset:0;width:100%;height:100%;display:block}.topbar{position:absolute;top:18px;left:20px;right:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}.brand{display:flex;gap:11px;align-items:center}.mark{width:38px;height:38px;border-radius:13px;background:#fdfefe;border:1px solid var(--line);display:grid;place-items:center;color:var(--green);font-size:22px;box-shadow:0 5px 20px rgba(25,50,55,.08)}.brand b{display:block;font-size:12px;letter-spacing:.17em}.brand span{display:block;margin-top:4px;font-size:10px;color:var(--muted);letter-spacing:.1em}.model-tag{padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.72);font-size:10px;letter-spacing:.12em;color:#58686b;backdrop-filter:blur(12px)}.stage-bottom{position:absolute;bottom:18px;left:18px;right:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}.hint{max-width:290px;padding:10px 13px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);font-size:11px;line-height:1.45;color:#627176}.stage-actions{display:flex;gap:7px;pointer-events:auto}.stage-actions button,.chip,.tab,.action{border:1px solid var(--line);background:rgba(255,255,255,.86);border-radius:999px;padding:9px 12px;font-size:11px;transition:.2s ease}.stage-actions button:hover,.chip:hover,.tab:hover,.action:hover{transform:translateY(-1px);border-color:rgba(78,158,131,.55)}.stage-actions button.active,.tab.active,.chip.active{background:#e5f2ed;border-color:rgba(78,158,131,.4);color:#2c6f59}.side{min-height:0;overflow:auto;border:1px solid var(--line);border-radius:26px;background:var(--panel);backdrop-filter:blur(22px);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:17px}.eyebrow{font-size:9px;font-weight:700;letter-spacing:.2em;color:var(--green);text-transform:uppercase}.side h1{font-size:25px;line-height:1.04;letter-spacing:-.045em;margin:7px 0 8px;font-weight:650}.lead{font-size:12px;line-height:1.55;color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.6)}.stat b{display:block;font-size:17px;letter-spacing:-.04em}.stat span{display:block;margin-top:4px;font-size:9px;line-height:1.35;color:var(--muted)}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#526268}.tabs{display:flex;flex-wrap:wrap;gap:6px}.tab{font-size:10px;padding:8px 10px}.system-card{padding:14px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid var(--line)}.system-card h2{font-size:14px;margin:0 0 7px;letter-spacing:-.02em}.system-card p{font-size:11px;line-height:1.55;color:#607075;margin:0}.facts{display:grid;gap:8px;margin-top:12px}.fact{display:grid;grid-template-columns:8px minmax(0,1fr);gap:8px;align-items:start;font-size:10px;line-height:1.45;color:#526268}.dot{width:7px;height:7px;border-radius:50%;margin-top:3px;background:var(--green)}.object-list{display:grid;gap:6px}.object{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;text-align:left;border-radius:12px;background:transparent;border:1px solid transparent;font-size:10px;color:#4e5e63}.object:hover,.object.selected{background:#fff;border-color:var(--line)}.object .ico{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#edf2ef;color:#527d70;font-size:12px}.object span:last-child{flex:1}.object small{font-size:8px;color:#91a0a2}.note{padding:11px 12px;border-radius:14px;background:#f1f3f1;border:1px solid rgba(43,67,70,.08);font-size:9px;line-height:1.5;color:#738083}.legend{display:flex;flex-wrap:wrap;gap:10px}.legend span{display:flex;align-items:center;gap:5px;font-size:9px;color:#718083}.linekey{width:17px;height:3px;border-radius:4px;background:var(--blue)}.linekey.water{background:#4a9dca}.linekey.energy{background:#9a83d9}.linekey.heat{background:#d28f61}.linekey.air{background:#49a999}.footer{margin-top:auto;display:flex;justify-content:space-between;gap:8px;font-size:9px;color:#8a999b}.footer a{color:#618b7d;text-decoration:none}.toast{position:absolute;left:50%;top:76px;transform:translateX(-50%);padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.9);font-size:10px;color:#516267;box-shadow:0 8px 26px rgba(20,40,44,.1);opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}.mobile-head{display:none}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr) 310px;gap:9px;padding:9px}.side{padding:16px}.side h1{font-size:22px}}
+@media(max-width:680px){html,body{overflow:hidden}.app{display:block;padding:0}.stage{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none}.topbar{top:calc(10px + env(safe-area-inset-top));left:13px;right:13px}.mark{width:34px;height:34px}.brand b{font-size:10px}.brand span{font-size:8px}.model-tag{font-size:8px;padding:8px 9px}.stage-bottom{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));align-items:flex-end}.hint{max-width:185px;font-size:9px;padding:8px 10px}.stage-actions{flex-direction:column}.stage-actions button{font-size:9px;padding:8px 10px;background:rgba(255,255,255,.92)}.side{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-height:min(56vh,460px);border-radius:22px;padding:14px;gap:11px;transform:translateY(calc(100% - 48px));transition:transform .32s cubic-bezier(.2,.75,.2,1);z-index:4}.side.open{transform:translateY(0)}.side-handle{height:26px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;touch-action:pan-y}.handle{width:34px;height:4px;border-radius:9px;background:#b6c1bf}.side-handle span{font-size:9px;letter-spacing:.12em;color:#708083}.side h1{font-size:20px;margin:2px 0 4px}.lead{font-size:10px}.stats{gap:5px}.stat{padding:8px}.stat b{font-size:15px}.stat span{font-size:8px}.system-card{padding:11px}.system-card p{font-size:10px}.facts{gap:6px}.object-list{grid-template-columns:1fr 1fr}.object{padding:7px;font-size:9px}.note{font-size:8px}.footer{font-size:8px}.mobile-head{display:block}.stage-actions button{min-height:34px}.toast{top:58px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script type="importmap">
+{"imports":{"three":"../vendor/three/build/three.module.min.js","three/addons/":"../vendor/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="app">
+ <main class="stage" id="stage">
+  <canvas id="view"></canvas>
+  <div class="topbar">
+   <div class="brand"><div class="mark">✧</div><div><b>СФЕРА ЕВЫ · A-01</b><span>L03 · RESIDENTIAL MICRO-HOME</span></div></div>
+   <div class="model-tag" id="moduleBadge">R-01 · GENKAN · v0.1</div>
+  </div>
+  <div class="toast" id="toast">Режим инженерных контуров включён</div>
+  <div class="stage-bottom">
+   <div class="hint">Вращай модель мышью или пальцем. Выбирай предметы в сцене или в списке справа.</div>
+   <div class="stage-actions">
+    <button id="cutBtn" class="active">Разрез: открыт</button>
+    <button id="systemsBtn">Инженерия: скрыта</button>
+    <button id="resetBtn">Сбросить вид</button>
+    <button id="backToSphereBtn" hidden>Назад к A-01</button>
+   </div>
+  </div>
+ </main>
+ <aside class="side" id="side">
+  <div class="side-handle" id="sideHandle"><div class="handle"></div><span>ПАНЕЛЬ ПРОЕКТА</span></div>
+  <div>
+   <div class="eyebrow">R-01 · эталонная жилая долька</div>
+   <h1>Японский принцип компактного жилья</h1>
+   <p class="lead">Приватное пространство с собственным входным genkan, гибкой мебелью и локальным управлением ресурсами. Крупная инженерия остаётся общей для Сферы.</p>
+  </div>
+  <div class="stats">
+   <div class="stat"><b>TBD</b><span>площадь и габариты</span></div>
+   <div class="stat"><b>05</b><span>функциональных зон</span></div>
+   <div class="stat"><b>R-01</b><span>жилой профиль</span></div>
+  </div>
+  <div>
+   <div class="section-title"><span>Слои концепции</span><span>01—05</span></div>
+   <div class="tabs" id="tabs">
+    <button class="tab active" data-key="genkan">Вход</button>
+    <button class="tab" data-key="air">Воздух</button>
+    <button class="tab" data-key="water">Вода</button>
+    <button class="tab" data-key="energy">Энергия</button>
+    <button class="tab" data-key="eva">Ева</button>
+   </div>
+  </div>
+  <section class="system-card" id="systemCard">
+   <h2 id="systemTitle">Genkan — чистый вход</h2>
+   <p id="systemText">Небольшая входная зона по японскому принципу genkan: обувь и уличная одежда остаются у входа, уровень пола ниже чистой жилой части. Раздвижная перегородка отделяет тамбур от личного пространства.</p>
+   <div class="facts" id="facts">
+    <div class="fact"><i class="dot"></i><span>Скамья для переобувания и закрытая обувная секция.</span></div>
+    <div class="fact"><i class="dot"></i><span>Вертикальный шкаф для верхней одежды, сушильная ниша и бытовое хранение.</span></div>
+    <div class="fact"><i class="dot"></i><span>Входная дверь и внутренняя раздвижная створка создают две последовательные границы.</span></div>
+   </div>
+  </section>
+  <div>
+   <div class="section-title"><span>Объекты внутри</span><span>выбрать</span></div>
+   <div class="object-list" id="objectList">
+    <button class="object selected" data-object="bench"><span class="ico">▤</span><span>Скамья и обувница</span><small>01</small></button>
+    <button class="object" data-object="airbox"><span class="ico">≋</span><span>Фильтрация воздуха</span><small>02</small></button>
+    <button class="object" data-object="waterbox"><span class="ico">◉</span><span>Водяной узел</span><small>03</small></button>
+    <button class="object" data-object="panel"><span class="ico">⌘</span><span>Панель Евы</span><small>04</small></button>
+    <button class="object" data-object="bed"><span class="ico">⌂</span><span>Кровать-трансформер</span><small>05</small></button>
+    <button class="object" data-object="wetroom"><span class="ico">◌</span><span>Санузел-модуль</span><small>06</small></button>
+   </div>
+  </div>
+  <div class="legend">
+   <span><i class="linekey air"></i>воздух</span><span><i class="linekey water"></i>вода</span><span><i class="linekey heat"></i>тепло</span><span><i class="linekey energy"></i>электрика / данные</span>
+  </div>
+  <div class="note">Статус: концептуальный интерьер. Все размеры сцены заданы в условных 3D-единицах, не в метрах. Площадь, вместимость, оборудование, пожарные и нормативные решения не подтверждены расчётами. Это не BIM, не строительный и не инженерный проект.</div>
+  <div class="footer"><span id="footerModule">A-01 · L03 / A01-L03-D01</span><span>Концепт v0.1 · не для строительства</span></div>
+ </aside>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const canvas=document.getElementById('view');
+const stage=document.getElementById('stage');
+const moduleId=new URLSearchParams(location.search).get('module')||'A01-L03-D01';
+const moduleNames={'A01-L03-D01':'АПАРТАМЕНТЫ 01','A01-L03-D02':'ГОСТЕВЫЕ АПАРТАМЕНТЫ 01'};
+const moduleLabel=moduleNames[moduleId]||'ЖИЛОЙ МОДУЛЬ';
+document.getElementById('moduleBadge').textContent=`${moduleId} · ${moduleLabel} · v0.1`;
+document.getElementById('footerModule').textContent=`A-01 · L03 · ${moduleId}`;
+const backButton=document.getElementById('backToSphereBtn');
+if(window.parent!==window){backButton.hidden=false;backButton.addEventListener('click',()=>window.parent.postMessage({type:'eva-a01:close-residential'},'*'));}
+
+const isMobile=matchMedia('(max-width:680px)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:!isMobile,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,isMobile?1.4:1.8));
+renderer.setSize(stage.clientWidth,stage.clientHeight,false);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.08;
+renderer.shadowMap.enabled=!isMobile;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xeaf0ed);
+scene.fog=new THREE.Fog(0xeaf0ed,15,30);
+const camera=new THREE.PerspectiveCamera(40,stage.clientWidth/stage.clientHeight,.1,100);
+camera.position.set(7.8,6.5,8.9);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,1.0,0);controls.enableDamping=true;controls.dampingFactor=.065;
+controls.minDistance=4.8;controls.maxDistance=15;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.12;
+controls.autoRotate=false;controls.enablePan=true;
+scene.add(new THREE.HemisphereLight(0xf5fbff,0x728078,2.05));
+const key=new THREE.DirectionalLight(0xfff8e9,3.0);key.position.set(4.5,8,5.5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-7;key.shadow.camera.right=7;key.shadow.camera.top=7;key.shadow.camera.bottom=-7;scene.add(key);
+const fill=new THREE.DirectionalLight(0xc1e4ef,1.35);fill.position.set(-5,4,-3);scene.add(fill);
+const warm=new THREE.PointLight(0xffd4a0,20,12,2);warm.position.set(0,3,1);scene.add(warm);
+
+const root=new THREE.Group();scene.add(root);
+const room=new THREE.Group();root.add(room);
+const objects=new Map();
+const pickables=[];
+const systemLines=new THREE.Group();systemLines.visible=false;root.add(systemLines);
+let cutaway=true,systemsVisible=false,selectedKey='bench';
+const mats={
+ floor:new THREE.MeshStandardMaterial({color:0xd9cfc0,roughness:.86}),
+ tile:new THREE.MeshStandardMaterial({color:0x7d898b,roughness:.7}),
+ wall:new THREE.MeshStandardMaterial({color:0xf5f5ef,roughness:.82,side:THREE.DoubleSide}),
+ wood:new THREE.MeshStandardMaterial({color:0xc59c70,roughness:.72}),
+ woodLight:new THREE.MeshStandardMaterial({color:0xe0c9a8,roughness:.78}),
+ darkWood:new THREE.MeshStandardMaterial({color:0x79604d,roughness:.76}),
+ metal:new THREE.MeshStandardMaterial({color:0x89979a,metalness:.65,roughness:.3}),
+ white:new THREE.MeshPhysicalMaterial({color:0xf7f9f6,roughness:.28,metalness:.05,clearcoat:.5}),
+ glass:new THREE.MeshPhysicalMaterial({color:0xa9d3d7,transparent:true,opacity:.28,roughness:.12,metalness:.05,side:THREE.DoubleSide,depthWrite:false}),
+ green:new THREE.MeshStandardMaterial({color:0x5d9e84,roughness:.55}),
+ fabric:new THREE.MeshStandardMaterial({color:0x9daea5,roughness:.92}),
+ violet:new THREE.MeshStandardMaterial({color:0x7774c8,roughness:.42,metalness:.15}),
+ blue:new THREE.MeshStandardMaterial({color:0x5ba4c7,roughness:.4,metalness:.15}),
+ gold:new THREE.MeshStandardMaterial({color:0xc69a52,roughness:.42,metalness:.4}),
+ black:new THREE.MeshStandardMaterial({color:0x27363b,roughness:.46,metalness:.24})
+};
+function box(parent,name,size,pos,material,key=null,rotY=0){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(...size),material);m.name=name;m.position.set(...pos);m.rotation.y=rotY;m.castShadow=!isMobile;m.receiveShadow=true;
+ if(key){m.userData.key=key;pickables.push(m);if(!objects.has(key))objects.set(key,[]);objects.get(key).push(m);}parent.add(m);return m;
+}
+function cylinder(parent,name,rTop,rBottom,height,pos,material,key=null){const m=new THREE.Mesh(new THREE.CylinderGeometry(rTop,rBottom,height,24),material);m.name=name;m.position.set(...pos);m.castShadow=!isMobile;if(key){m.userData.key=key;pickables.push(m);if(!objects.has(key))objects.set(key,[]);objects.get(key).push(m);}parent.add(m);return m;}
+function tube(parent,name,points,radius,material){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const m=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(24,points.length*8),radius,8,false),material);m.name=name;parent.add(m);return m;}
+function addLabel(text,position,color='#33464a'){
+ const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
+ x.clearRect(0,0,512,128);x.fillStyle='rgba(249,252,250,.92)';x.strokeStyle='rgba(49,75,77,.16)';x.lineWidth=3;x.beginPath();x.roundRect(5,8,502,110,28);x.fill();x.stroke();x.fillStyle=color;x.font='600 31px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,65);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const mat=new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false});const s=new THREE.Sprite(mat);s.position.set(...position);s.scale.set(1.8,.45,1);s.renderOrder=20;root.add(s);return s;
+}
+function addFloorGrid(){const grid=new THREE.GridHelper(11,22,0xb7c6c1,0xd8e0dc);grid.position.y=-.025;grid.material.transparent=true;grid.material.opacity=.36;root.add(grid);}
+addFloorGrid();
+// Base floor: the genkan is intentionally 130 mm lower than the clean zone.
+box(room,'Основной пол',[4.5,.12,3.0],[0,-.02,0],mats.floor);
+box(room,'Пониженный пол genkan',[1.35,.10,1.32],[-1.48,-.12,-.78],mats.tile);
+// Low threshold and tactile transition strip.
+box(room,'Порог между грязной и чистой зонами',[.07,.14,1.32],[-.79,-.045,-.78],mats.gold);
+// Back and side walls; front remains open for the cutaway camera.
+box(room,'Задняя стена',[4.5,2.55,.12],[0,1.25,1.5],mats.wall);
+const leftWall=box(room,'Левая стена',[.12,2.55,3.0],[-2.25,1.25,0],mats.wall);
+const rightWall=box(room,'Правая стена',[.12,2.55,3.0],[2.25,1.25,0],mats.wall);
+const frontLintel=box(room,'Верхняя балка входного фасада',[4.5,.16,.13],[0,2.45,-1.5],mats.white);
+// Soft internal ceiling ring / roof panel, hidden in cutaway mode.
+const roof=box(room,'Съёмная потолочная панель',[4.5,.11,3.0],[0,2.55,0],mats.white);
+// Slender facade glazing on the living side.
+const windowGlass=box(room,'Панорамное окно жилой зоны',[2.0,1.22,.035],[1.18,1.34,1.425],mats.glass);
+box(room,'Нижний подоконник',[2.02,.09,.14],[1.18,.72,1.43],mats.woodLight);
+box(room,'Верхняя рама окна',[2.02,.06,.09],[1.18,1.98,1.43],mats.metal);
+// Genkan storage wall: shoe cabinet, seat, coat rail, overhead shelf.
+box(room,'Обувной шкаф',[.42,1.62,1.0],[-2.0,.83,-.75],mats.wood,'bench');
+box(room,'Фасад обувного шкафа',[.035,1.42,.92],[-1.77,.83,-.75],mats.woodLight,'bench');
+for(let i=0;i<3;i++)box(room,'Полка обувницы',[.35,.035,.91],[-1.78,.32+i*.42,-.75],mats.darkWood,'bench');
+box(room,'Скамья для переобувания',[.5,.11,.94],[-1.48,.47,-.78],mats.wood,'bench');
+box(room,'Мягкая подушка скамьи',[.46,.075,.88],[-1.48,.56,-.78],mats.fabric,'bench');
+box(room,'Шкаф верхней одежды',[.42,2.18,.62],[-2.0,1.09,.40],mats.wood,'bench');
+box(room,'Дверца шкафа одежды',[.035,2.0,.58],[-1.77,1.09,.40],mats.woodLight,'bench');
+const rail=cylinder(room,'Штанга для одежды',.025,.025,.52,[-1.95,1.84,.40],mats.metal,'bench');rail.rotation.z=Math.PI/2;
+for(let i=0;i<3;i++){
+ const hanger=new THREE.Group();hanger.position.set(-2.03,1.73,.17+i*.17);room.add(hanger);
+ const h=new THREE.Mesh(new THREE.TorusGeometry(.07,.012,6,14,Math.PI),mats.gold);h.rotation.z=Math.PI;h.position.y=.02;hanger.add(h);
+ box(hanger,'Плечики',[.22,.025,.025],[0,-.08,0],mats.woodLight,'bench');
+}
+// Double-door entry logic: outside door and inner sliding partition are both visible in the model.
+box(room,'Наружное дверное полотно',[.09,2.16,.93],[-1.36,1.08,-1.45],mats.black,'genkan');
+box(room,'Ручка двери',[.025,.16,.035],[-1.32,1.06,-.96],mats.gold,'genkan');
+box(room,'Внутренняя раздвижная перегородка',[.045,2.20,.93],[-.52,1.1,-.78],mats.glass,'genkan');
+box(room,'Верхняя направляющая перегородки',[.07,.06,1.0],[-.52,2.24,-.78],mats.metal,'genkan');
+// Wet pod with a frosted divider.
+const wetShell=box(room,'Санузел-модуль · оболочка',[1.34,2.35,1.5],[-1.53,1.18,.76],mats.glass,'wetroom');
+box(room,'Душевой поддон',[1.08,.10,.88],[-1.62,.08,1.02],mats.tile,'wetroom');
+box(room,'Душевой экран',[.035,2.05,.90],[-.97,1.10,1.02],mats.glass,'wetroom');
+cylinder(room,'Душевой поддон-сиденье',.16,.16,.06,[-1.78,.17,1.27],mats.woodLight,'wetroom');
+tube(room,'Душевой шланг',[[-2.0,2.12,1.33],[-2.0,1.72,1.33],[-1.93,1.2,1.12]],.018,mats.metal);
+box(room,'Унитаз · компактный',[.42,.42,.62],[-1.98,.25,.25],mats.white,'wetroom');
+cylinder(room,'Чаша унитаза',.19,.23,.09,[-1.98,.48,.25],mats.white,'wetroom');
+box(room,'Раковина санузла',[.48,.10,.36],[-1.16,.86,.25],mats.white,'wetroom');
+cylinder(room,'Смеситель',.025,.025,.28,[-1.15,1.02,.37],mats.metal,'wetroom');
+// Compact kitchenette and cold-storage column.
+box(room,'Кухонный нижний модуль',[1.6,.76,.58],[-.05,.41,1.18],mats.wood,'kitchen');
+box(room,'Столешница кухни',[1.66,.08,.66],[-.05,.82,1.15],mats.white,'kitchen');
+box(room,'Фартук кухни',[1.62,.58,.035],[-.05,1.15,1.45],mats.wall,'kitchen');
+box(room,'Мойка кухни',[.48,.045,.34],[-.45,.88,1.08],mats.metal,'kitchen');
+cylinder(room,'Кран кухни',.025,.025,.30,[-.45,1.05,1.25],mats.metal,'kitchen');
+box(room,'Варочная панель',[.44,.045,.32],[.25,.89,1.08],mats.black,'kitchen');
+box(room,'Холодильный пенал',[.52,2.1,.62],[.92,1.05,1.12],mats.white,'kitchen');
+box(room,'Экран холодильника',[.30,.20,.025],[.92,1.73,.79],mats.blue,'kitchen');
+// Fold-away living furniture: bed, storage, work surface.
+box(room,'Кровать-трансформер · основание',[.98,.17,1.88],[1.54,.48,-.08],mats.wood,'bed');
+box(room,'Матрас',[.92,.16,1.78],[1.54,.64,-.08],mats.fabric,'bed');
+box(room,'Подушка',[.74,.13,.34],[1.54,.78,.60],mats.white,'bed');
+box(room,'Мягкое изголовье',[.10,1.1,1.94],[2.12,1.15,-.08],mats.wood,'bed');
+box(room,'Настенный стол',[.78,.08,.53],[.62,.92,-1.18],mats.woodLight,'desk');
+box(room,'Рабочая полка',[.78,.05,.16],[.62,1.48,-1.29],mats.wood,'desk');
+box(room,'Кресло компактное',[.55,.18,.55],[.65,.34,-.56],mats.fabric,'desk');
+// The shared service wall: local air treatment, electrical protection, water filters and leak detection.
+box(room,'Инженерный шкаф · оболочка',[.56,2.28,.64],[-2.0,1.14,-.02],mats.white,'airbox');
+box(room,'Воздушный блок · лицевая панель',[.045,.52,.43],[-1.70,1.77,-.02],mats.blue,'airbox');
+box(room,'Кассета фильтра тонкой очистки',[.06,.38,.40],[-1.70,1.18,-.02],mats.green,'airbox');
+box(room,'Сорбционный картридж · опция',[.06,.25,.40],[-1.70,.76,-.02],mats.violet,'airbox');
+box(room,'Рекуператор · блок',[.26,.32,.40],[-1.98,1.78,-.02],mats.metal,'airbox');
+box(room,'Распределительный электрощит',[.08,.48,.44],[-1.72,1.28,-.02],mats.violet,'energy');
+box(room,'Водяной фильтр',[.12,.42,.18],[-2.10,.60,-.20],mats.blue,'waterbox');
+cylinder(room,'Фильтр питьевой воды',.075,.075,.32,[-1.90,.62,-.20],mats.white,'waterbox');
+box(room,'Узел счётчика и отсечного клапана',[.20,.22,.20],[-1.92,.93,-.20],mats.metal,'waterbox');
+box(room,'Датчик протечки',[.16,.035,.16],[-1.88,.05,-.02],mats.blue,'waterbox');
+// Eva's compact status panel at eye level by the entry.
+box(room,'Сенсорная панель Евы',[.035,.48,.33],[-1.68,1.67,-.88],mats.black,'panel');
+box(room,'Экран Евы',[.018,.32,.25],[-1.655,1.69,-.88],mats.green,'panel');
+box(room,'Световой индикатор статуса',[.025,.035,.16],[-1.64,1.42,-.88],mats.gold,'panel');
+// Interior plants soften the compact Japanese-inspired space without blocking circulation.
+cylinder(room,'Кашпо',.18,.22,.28,[1.87,.14,1.05],mats.woodLight,'plant');
+const plantStem=cylinder(room,'Стебель растения',.025,.04,.58,[1.87,.55,1.05],mats.green,'plant');
+for(let i=0;i<5;i++){
+ const leaf=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),mats.green);leaf.scale.set(1.7,.45,.65);leaf.position.set(1.87+Math.cos(i*1.26)*.16,.74+Math.sin(i*1.26)*.08,1.05+Math.sin(i*1.26)*.16);leaf.rotation.z=(i-2)*.18;room.add(leaf);leaf.userData.key='plant';pickables.push(leaf);if(!objects.has('plant'))objects.set('plant',[]);objects.get('plant').push(leaf);
+}
+// Ceiling strips and gentle indirect lighting.
+box(room,'Световой профиль genkan',[.045,.035,1.0],[-1.45,2.30,-.78],mats.gold);
+box(room,'Световой профиль жилой зоны',[2.2,.035,.05],[.70,2.31,.05],mats.gold);
+
+function arrow(parent,from,to,color,r=.018){
+ const a=new THREE.Vector3(...from),b=new THREE.Vector3(...to),dir=b.clone().sub(a);const len=dir.length();
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len-.10,8),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.18,roughness:.35,metalness:.1}));shaft.position.copy(a).addScaledVector(dir,.5);shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());parent.add(shaft);
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(r*2.5,.13,10),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.2}));cone.position.copy(b);cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);parent.add(cone);
+}
+// Colour-coded resource lines are schematic: each module connects to shared risers and plant rooms.
+const airMat=new THREE.MeshStandardMaterial({color:0x49a999,emissive:0x1a6b5f,emissiveIntensity:.35});
+const waterMat=new THREE.MeshStandardMaterial({color:0x4a9dca,emissive:0x1e5d86,emissiveIntensity:.32});
+const heatMat=new THREE.MeshStandardMaterial({color:0xd28f61,emissive:0x75421f,emissiveIntensity:.3});
+const powerMat=new THREE.MeshStandardMaterial({color:0x9a83d9,emissive:0x594c9e,emissiveIntensity:.32});
+tube(systemLines,'Приток воздуха',[[-1.85,2.3,-.02],[-1.3,2.28,.35],[-.4,2.28,.45],[.55,2.25,.65]],.028,airMat);
+tube(systemLines,'Вытяжка воздуха',[[-1.85,2.12,.18],[-1.25,2.12,.55],[-.5,2.10,.9],[-.15,2.10,1.35]],.024,airMat);
+tube(systemLines,'Питьевая вода',[[-2.1,.65,-.2],[-1.35,.65,.45],[-.85,.70,1.1],[-.45,.88,1.1]],.026,waterMat);
+tube(systemLines,'Серая вода / возвратный контур',[[-.45,.24,1.1],[-.1,.2,.55],[-.9,.16,.05],[-1.45,.14,-.05]],.022,waterMat);
+tube(systemLines,'Тепловой контур пола',[[1.9,.15,-1.15],[1.9,.14,-.55],[.95,.14,-.55],[.95,.14,.35],[-.55,.14,.35],[-.55,.14,-.55]],.027,heatMat);
+tube(systemLines,'Электропитание и данные',[[-1.7,1.5,-.02],[-1.55,1.9,-.25],[-1.45,2.1,-.8],[-1.25,1.8,-.88]],.022,powerMat);
+arrow(systemLines,[-.35,2.28,.45],[.55,2.25,.65],0x49a999,.018);
+arrow(systemLines,[-.9,.7,1.1],[-.45,.88,1.1],0x4a9dca,.018);
+arrow(systemLines,[.95,.14,.0],[-.55,.14,.0],0xd28f61,.018);
+
+// Transparent service boundary / footprint guide.
+const outline=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4.5,2.55,3.0)),new THREE.LineBasicMaterial({color:0x91a39e,transparent:true,opacity:.55}));outline.position.y=1.22;root.add(outline);
+addLabel('GENKAN · ВХОД',[ -1.15,2.65,-.76],'#9b773c');
+addLabel('ЖИЛАЯ ЗОНА',[.72,2.70,-.05],'#4e806f');
+addLabel('ИНЖЕНЕРНЫЙ ШКАФ',[-1.72,2.74,.2],'#4c7790');
+
+function setCutaway(value){cutaway=value;roof.visible=!value;frontLintel.visible=true;rightWall.visible=!value;leftWall.visible=true;document.getElementById('cutBtn').classList.toggle('active',value);document.getElementById('cutBtn').textContent=value?'Разрез: открыт':'Оболочка: закрыта';}
+function setSystems(value){systemsVisible=value;systemLines.visible=value;document.getElementById('systemsBtn').classList.toggle('active',value);document.getElementById('systemsBtn').textContent=value?'Инженерия: показана':'Инженерия: скрыта';showToast(value?'Показаны условные пути воздуха, воды, тепла и данных':'Инженерные контуры скрыты');}
+setCutaway(true);
+
+const content={
+ genkan:{title:'Genkan — чистый вход',text:'Небольшая входная зона по японскому принципу genkan: обувь и уличная одежда остаются у входа, уровень пола ниже чистой жилой части. Раздвижная перегородка отделяет тамбур от личного пространства.',facts:['Скамья для переобувания и закрытая обувная секция.','Вертикальный шкаф для верхней одежды, сушильная ниша и бытовое хранение.','Входная дверь и внутренняя раздвижная створка создают две последовательные границы.']},
+ air:{title:'Воздух — локальный чистый контур',text:'Встроенный малошумный вентиляционный модуль работает как зона общей климатической системы. Он получает подготовленный воздух, возвращает вытяжку через теплообменник и контролирует качество воздуха в жилой комнате.',facts:['Датчики температуры, влажности, CO₂ и PM2.5.','Сменный фильтр тонкой очистки; сорбционный картридж — только по результатам оценки загрязнений.','Рекуперация, балансировка и пожарные режимы проектируются на уровне общего HVAC.']},
+ water:{title:'Вода — локальная точка учёта и защиты',text:'В дольке остаются компактные приборы учёта, защита от протечки и фильтр питьевой воды. Основная очистка, накопление, подготовка горячей воды и обработка стоков располагаются в общих инженерных помещениях.',facts:['Отдельный контроль расхода питьевой и хозяйственной воды.','Автоматический отсечной клапан и датчик протечки.','Возврат серой воды — только после отдельной технологической и санитарной схемы.']},
+ energy:{title:'Энергия — модуль подключён к общему контуру',text:'Внутри — защищённый распределительный щит, учёт потребления и низковольтное управление. Основное накопление энергии, источники тепла и резервирование размещаются в энергетическом центре A-01.',facts:['Тепло подаётся от общего источника через локальный контур отопления.','Критические датчики, связь и автоматика могут иметь малый локальный резерв.','Солнечная генерация и BESS рассчитываются на весь комплекс, а не обещаются каждой дольке отдельно.']},
+ eva:{title:'Ева — интерфейс среды и заботы',text:'Ева объясняет состояние помещения и помогает жильцу управлять комфортом. Защита, пожарные сценарии, вентиляция и безопасные отсечки остаются на независимой инженерной автоматике.',facts:['Экран показывает температуру, влажность, CO₂, PM2.5 и расход ресурсов.','Команды Евы не обходят аварийные блокировки и обязательные ограничения.','Один интерфейс — свет, температура, климат и бытовые сценарии.']}
+};
+const objectFacts={
+ bench:'Входной шкаф и скамья формируют отдельное место для обуви, одежды и ежедневных вещей. Система хранения скрывает бытовой визуальный шум и не сужает основной проход.',
+ airbox:'Локальный вентиляционный блок, фильтры и датчики. Он подключается к рассчитанному воздуховоду или общей распределительной системе; точные расходы воздуха и сопротивление фильтров ещё должны быть рассчитаны.',
+ waterbox:'Узел счётчика, клапана, фильтра и датчика протечки. Крупные баки и основные процессы водоподготовки лучше оставить в доступном общем техническом блоке.',
+ panel:'Панель Евы — видимая точка взаимодействия с невидимой инфраструктурой. Здесь доступны сценарии комфорта и понятные объяснения, но защитная автоматика работает независимо.',
+ bed:'Кровать и рабочая поверхность трансформируются, чтобы освободить площадь днём. Мебель закрепляется к несущей зоне, а не к сменным фасадным кассетам.',
+ wetroom:'Компактный санитарный модуль показан как вариант для расширенной жилой дольки. Его габариты, вентиляция, гидроизоляция, доступность и пожарные требования нужно проверить отдельно.',
+ kitchen:'Малая кухня с мойкой, индукционной панелью и холодильным пеналом. Вытяжка кухни должна быть самостоятельной и не объединяться с общей рециркуляцией жилого воздуха.',
+ desk:'Рабочая зона у окна с настенной столешницей и компактным креслом. Складная поверхность оставляет свободный проход.',
+ plant:'Небольшая зелёная деталь. Она улучшает визуальное ощущение дома, но не заменяет фильтрацию, вентиляцию и контроль влажности.'
+};
+const selectedDetails={
+ bench:['Скамья и обувница','Genkan — место переобувания и хранения.'],airbox:['Фильтрация воздуха','Климатическая кассета и доступное обслуживание.'],waterbox:['Водяной узел','Учёт, фильтр, клапан и защита от протечки.'],panel:['Панель Евы','Понятный интерфейс для состояния среды.'],bed:['Кровать-трансформер','Дневной и ночной сценарии одного пространства.'],wetroom:['Санузел-модуль','Компактный мокрый блок для расширенного варианта.'],kitchen:['Кухня','Минимальный кухонный ряд с отдельной вытяжкой.'],desk:['Рабочее место','Складная столешница у окна.'],plant:['Зелёный элемент','Декоративное озеленение без замены инженерии.'],genkan:['Входная группа','Две границы: улица → тамбур → чистая зона.']
+};
+function showContent(key){const v=content[key]||content.genkan;document.getElementById('systemTitle').textContent=v.title;document.getElementById('systemText').textContent=v.text;const facts=document.getElementById('facts');facts.replaceChildren();for(const t of v.facts){const row=document.createElement('div');row.className='fact';const dot=document.createElement('i');dot.className='dot';const span=document.createElement('span');span.textContent=t;row.append(dot,span);facts.append(row);}document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.key===key));}
+function showObject(key){selectedKey=key;document.querySelectorAll('.object').forEach(b=>b.classList.toggle('selected',b.dataset.object===key));const d=selectedDetails[key]||selectedDetails.bench;document.getElementById('systemTitle').textContent=d[0];document.getElementById('systemText').textContent=objectFacts[key]||d[1];const facts=document.getElementById('facts');facts.replaceChildren();for(const t of [d[1],'Нажми на вкладку инженерной системы, чтобы увидеть её общий принцип.']){const row=document.createElement('div');row.className='fact';const dot=document.createElement('i');dot.className='dot';const span=document.createElement('span');span.textContent=t;row.append(dot,span);facts.append(row);} }
+let toastTimer;function showToast(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1900);}
+function focusObject(key){const list=objects.get(key)||[];if(!list.length)return;const p=new THREE.Vector3();const box3=new THREE.Box3();for(const m of list)box3.expandByObject(m);box3.getCenter(p);controls.target.lerp(p,.42);showObject(key);}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showContent(b.dataset.key)));
+document.querySelectorAll('.object').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.object;focusObject(k);const m=objects.get(k)?.[0];if(m){const p=m.getWorldPosition(new THREE.Vector3());camera.position.lerp(new THREE.Vector3(p.x+4.8,p.y+3.4,p.z+5.4),.28);}}));
+document.getElementById('cutBtn').addEventListener('click',()=>setCutaway(!cutaway));
+document.getElementById('systemsBtn').addEventListener('click',()=>setSystems(!systemsVisible));
+document.getElementById('resetBtn').addEventListener('click',()=>{camera.position.set(7.8,6.5,8.9);controls.target.set(0,1,0);controls.update();showContent('genkan');showObject('bench');});
+document.getElementById('sideHandle').addEventListener('click',()=>document.getElementById('side').classList.toggle('open'));
+
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null;
+canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
+canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){down=null;return;}down=null;const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(pickables,true)[0];if(hit?.object?.userData?.key){const key=hit.object.userData.key;focusObject(key);showToast((selectedDetails[key]||['Объект'])[0]);}});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,isMobile?1.4:1.8));}
+new ResizeObserver(resize).observe(stage);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}
+showContent('genkan');showObject('bench');animate();
+</script>
+</body>
+</html>
