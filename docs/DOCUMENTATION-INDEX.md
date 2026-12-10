@@ -38,6 +38,19 @@
 
 ---
 
+## R-01 — жилая долька Genkan Living v0.1
+
+- [Паспорт жилой дольки R-01 (RU)](A01-RESIDENTIAL-DOLKA-GENKAN-v0.1_RU.md) · [EN](A01-RESIDENTIAL-DOLKA-GENKAN-v0.1_EN.md) · [中文](A01-RESIDENTIAL-DOLKA-GENKAN-v0.1_ZH.md)
+- [Инженерная координация R-01](A01-RESIDENTIAL-DOLKA-ENGINEERING-v0.1_RU.md)
+- [Предварительная ведомость компонентов](A01-RESIDENTIAL-DOLKA-COMPONENT-SCHEDULE-v0.1_RU.csv)
+- [Реестр рисков](A01-RESIDENTIAL-DOLKA-RISK-REGISTER-v0.1_RU.csv)
+- [Машиночитаемый паспорт](../schemas/A01-RESIDENTIAL-DOLKA-MODEL-v0.1.json)
+- [Интерактивная сцена](../digital-twin/eva-dolka-genkan-living-v01.html) · [README сцены](../digital-twin/README_RESIDENTIAL_DOLKA_RU.md) · [Changelog](../digital-twin/CHANGELOG_RESIDENTIAL_DOLKA_v01.md)
+
+Эталонный жилой модуль привязан к A01-L03-D01 и профилю R-01. Сцена открывается из основной модели A-01 v4.14.3. Размеры и инженерные параметры остаются TBD; автономность off-grid не подтверждена.
+
+---
+
 ## Reference module engineering — S-01 / W-01 / R-01
 
 - [A01-MOD-ENGINEERING-BASELINE-01 — инженерная база трёх эталонных модулей (RU)](A01-MOD-ENGINEERING-BASELINE-v0.1_RU.md)
