@@ -45,3 +45,11 @@
 - Reworked Dome concept scale and level elevations around the v4.95 source baseline; L01–L04 remain simplified instances.
 - Added canonical module catalog names and Spatial IDs for upper-level placeholders.
 - Browser/WebGL and mobile QA remain pending; dimensions and systems are conceptual/TBD.
+
+
+## 2026-12-10 — L01 geometry migration v0.6
+- Added `scenes/l01.js` on the shared runtime with the winter garden, pond, bridge, cascade, planting, public promenade and 12 canonical module shells.
+- Migrated L01 module registry IDs and added Atrium Plaza / Garden Walk route IDs.
+- Replaced L01 simplified instanced placeholders in the Dome builder with the detailed concept adapter; L02–L04 remain simplified.
+- Updated the platform manifest, spatial migration map, migration specification and platform README.
+- Browser/WebGL, mobile and visual parity QA remain pending; all dimensions and engineering systems remain conceptual/TBD.
