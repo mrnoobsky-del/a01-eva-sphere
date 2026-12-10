@@ -81,14 +81,14 @@ export function createL04Level({THREE,root,registry,invalidate=()=>{},yLevel=6.9
    const p1=new THREE.Vector3(outer*Math.cos(a),.16,outer*Math.sin(a));
    const p2=new THREE.Vector3(outer*Math.cos(a+da),.16,outer*Math.sin(a+da));
    const mid=p1.clone().add(p2).multiplyScalar(.5),len=p1.distanceTo(p2);
-   const pane=box(shell,len,.78,.045,M.glass,[mid.x,.56,mid.z],'Панель фасадного остекления');pane.rotation.y=-a-da/2;
+   const pane=box(shell,len,.78,.045,M.glass,[mid.x,.56,mid.z],'Панель фасадного остекления');pane.rotation.y=Math.PI/2-a-da/2;
    const mullion=box(shell,.035,.84,.07,M.frame,[outerMid*Math.cos(a),.56,outerMid*Math.sin(a)],'Фасадный импост');mullion.rotation.y=-a;
   }
   for(const sign of [-1,1]){const a=sign*half;const wall=box(shell,outer-inner,.88,.075,M.shell,[outerMid*Math.cos(a),.56,outerMid*Math.sin(a)],'Радиальная перегородка');wall.rotation.y=-a;}
   const doorHalf=.31/inner;
   for(const [a0,a1] of [[-half,-doorHalf],[doorHalf,half]]){
    const mid=(a0+a1)/2,len=inner*(a1-a0);
-   const wall=box(shell,len,.88,.075,M.shell,[inner*Math.cos(mid),.56,inner*Math.sin(mid)],'Внутренняя стена входного проёма');wall.rotation.y=-mid;
+   const wall=box(shell,len,.88,.075,M.shell,[inner*Math.cos(mid),.56,inner*Math.sin(mid)],'Внутренняя стена входного проёма');wall.rotation.y=Math.PI/2-mid;
   }
   for(const a of [-doorHalf,doorHalf]){const post=box(shell,.055,.88,.07,M.frame,[(inner+.02)*Math.cos(a),.56,(inner+.02)*Math.sin(a)],'Стойка входного проёма');post.rotation.y=-a;}
   // Functional silhouettes by room type.
