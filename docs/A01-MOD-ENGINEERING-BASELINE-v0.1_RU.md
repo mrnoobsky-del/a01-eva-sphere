@@ -164,6 +164,17 @@ Accessible and standard sanitary facilities, washbasins, hand drying, cleaning/m
 
 Fixture schedule and accessible layouts; users per peak interval; operating hours; water temperatures; hot-water delivery and recirculation concept; pipe routes and invert levels; water pressure and quality; local/central DHW choice; extraction/make-up air strategy; waterproofing assembly; cleaning regime; emergency call and fire strategy.
 
+## R-01 detailed development — Genkan Living
+
+The first functional interior pilot for the residential reference profile is documented separately:
+- [R-01 / Genkan Living functional brief](A01-RESIDENTIAL-DOLKA-GENKAN-v0.1_RU.md)
+- [R-01 engineering coordination](A01-RESIDENTIAL-DOLKA-ENGINEERING-v0.1_RU.md)
+- [Component schedule](A01-RESIDENTIAL-DOLKA-COMPONENT-SCHEDULE-v0.1_RU.csv)
+- [Risk register](A01-RESIDENTIAL-DOLKA-RISK-REGISTER-v0.1_RU.csv)
+- [3D companion scene](../digital-twin/eva-dolka-genkan-living-v01.html)
+
+This is a concept-level elaboration of R-01, not a new module family. Its geometry uses conceptual 3D units; area, occupancy, loads and system capacities remain TBD. The profile remains M0 until a project-specific autonomy strategy is calculated and verified.
+
 ## 6. Reference card R-01 — residential module
 
 **Profile ID:** A01-MOD-R-001  
