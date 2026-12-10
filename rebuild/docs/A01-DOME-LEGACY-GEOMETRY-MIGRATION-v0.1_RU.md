@@ -5,7 +5,7 @@
 **Source baseline:** `digital-twin/eva-sphere-a01-v495-pbr-reflection-preview.html`  
 **Secondary reference:** `digital-twin/eva-sphere-a01-v400-primary-architecture-baseline.html`  
 **Stable space registry:** `docs/A01-MASTER-SPACES-SYSTEMS-MATRIX-v0.1_RU.csv`  
-**Status:** source audited; L00 concept geometry migrated; L01–L04 extraction and browser QA pending
+**Status:** source audited; L00–L01 concept geometry migrated; L02–L04 extraction and browser QA pending
 
 ## 1. Migration decision
 
@@ -70,3 +70,20 @@ All geometry must be attached under the supplied scene root and disposed by the 
 ## 6. Current boundary
 
 The platform now mounts `scenes/l00.js:createL00Level` from the shared Dome builder. L00 contains 12 source-derived conceptual module shells, canonical IDs, two route markers and the L00 waste-service node. The other four levels remain simplified instanced concept geometry; the complete v4.95 shell, high-detail module interiors, LOD, streets, systems and legacy walk interactions are not yet migrated. The portal remains a shared-runtime proof of concept and uses orbit-camera proximity, not the legacy walking controller.
+
+
+## 7. L01 concept geometry migration — v0.6
+
+The L01 source catalogue was reconciled against the master spatial matrix. The adapter `digital-twin/platform/scenes/l01.js` now owns the 12 canonical module IDs `A01-L01-D01..D12` and the two route IDs `A01-ST-L01-01` / `A01-ST-L01-02`.
+
+Migrated concept elements:
+- central winter garden with a low oval pond, stepping stones, footbridge, cascade, layered planting and planters;
+- ring floor plate and inner public promenade;
+- 12 sector shells with glazed outer arc, radial partitions, roof plates and entry openings;
+- indicative fixtures for quiet lounge, retail, cafe, service counter and pickup point;
+- Atrium Plaza and Garden Walk route markers;
+- stable selection metadata, descriptions and explicit CONCEPT / TBD boundaries.
+
+The source v4.95 contains a richer garden and full Dome construction. This adapter is a focused geometry extraction, not a pixel-identical port. The 3D model units are not calibrated construction dimensions. Water treatment, humidity, drainage, plant lighting, structural loads, food-service exhaust, fire strategy, accessibility and all utility capacities remain TBD.
+
+L02–L04 remain simplified placeholders. Browser/WebGL QA, mobile interaction/performance, visual parity and geometry hit-testing have not been performed.
