@@ -1,6 +1,6 @@
 {
   "schema": "eva-sphere-a01-platform",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "status": "prototype",
   "engine": {
     "name": "Three.js",
@@ -33,7 +33,7 @@
       "status": "concept",
       "adapter": "embedded:buildDome + scenes/l00.js:createL00Level + scenes/l01.js:createL01Level + scenes/l02.js:createL02Level + scenes/l03.js:createL03Level + scenes/l04.js:createL04Level",
       "geometrySource": "v4.95 source-derived L00-L04 concept geometry",
-      "migrationStatus": "L00-L04-detailed-concept-migrated-browser-qa-pending",
+      "migrationStatus": "L00-L04-static-qa-fixes-applied-browser-qa-pending",
       "objectIdPattern": "A01-L{level}-{sector}",
       "features": {
         "levels": 5,
@@ -76,7 +76,8 @@
           "learning-studio",
           "technology-workshop",
           "coworking"
-        ]
+        ],
+        "navigation": "all-60-modules-and-10-level-routes"
       }
     },
     {
