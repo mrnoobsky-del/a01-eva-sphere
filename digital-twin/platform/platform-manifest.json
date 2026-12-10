@@ -1,6 +1,6 @@
 {
   "schema": "eva-sphere-a01-platform",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "prototype",
   "engine": {
     "name": "Three.js",
@@ -29,11 +29,11 @@
     {
       "id": "dome",
       "title": "EVA Dome",
-      "description": "Пять уровней A-01 и 60 Spatial IDs. L00 и L01 перенесены на детальную концептуальную геометрию; L02–L04 пока используют упрощённое представление.",
+      "description": "Пять уровней A-01 и 60 Spatial IDs. L00–L02 перенесены на детальную концептуальную геометрию; L03–L04 пока используют упрощённое представление, кроме отдельного адаптера R-01.",
       "status": "concept",
-      "adapter": "embedded:buildDome + scenes/l00.js:createL00Level + scenes/l01.js:createL01Level",
-      "geometrySource": "v4.95 source-derived L00/L01 concept geometry; remaining levels simplified",
-      "migrationStatus": "L00-L01-detailed-concept-migrated-browser-qa-pending-L02-L04-pending",
+      "adapter": "embedded:buildDome + scenes/l00.js:createL00Level + scenes/l01.js:createL01Level + scenes/l02.js:createL02Level",
+      "geometrySource": "v4.95 source-derived L00-L02 concept geometry; remaining levels simplified",
+      "migrationStatus": "L00-L02-detailed-concept-migrated-browser-qa-pending-L03-L04-pending",
       "objectIdPattern": "A01-L{level}-{sector}",
       "features": {
         "levels": 5,
@@ -44,7 +44,19 @@
         "geometry": "sector-shell-floor-roof-glazed-facade",
         "l01Modules": 12,
         "l01Routes": 2,
-        "l01Garden": "atrium-pond-bridge-cascade-planting"
+        "l01Garden": "atrium-pond-bridge-cascade-planting",
+        "l02Modules": 12,
+        "l02Routes": 2,
+        "l02Zones": [
+          "retail-gallery",
+          "cafe-kitchen",
+          "workshops",
+          "energy-node",
+          "shops",
+          "mini-market",
+          "service-salon",
+          "delivery-point"
+        ]
       }
     },
     {
@@ -144,6 +156,7 @@
     "Scene portals use shared registry metadata; scene transitions reuse the single platform renderer and canvas. Approach is currently camera-distance based, not character walking.",
     "L00 canonical module IDs A01-L00-D01..D12 are sourced from the v4.95 module catalog and master spatial matrix.",
     "L01 canonical module IDs A01-L01-D01..D12 are sourced from the v4.95 module catalog and master spatial matrix; L01 geometry adapter owns these IDs and two route IDs.",
-    "L02-L04 remain simplified concept instances; do not describe the whole five-level dome as fully migrated."
+    "L02 canonical module IDs A01-L02-D01..D12 and route IDs A01-ST-L02-01..02 are source-derived from v4.95 and the master spatial matrix; scenes/l02.js owns their concept geometry.",
+    "L03-L04 remain simplified concept instances except the separate R-01 interior adapter; do not describe the whole five-level dome as fully migrated."
   ]
 }
