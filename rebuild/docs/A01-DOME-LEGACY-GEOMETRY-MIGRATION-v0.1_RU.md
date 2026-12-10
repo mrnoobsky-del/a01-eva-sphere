@@ -103,3 +103,19 @@ Migrated concept elements:
 The adapter preserves the v4.95 L02 half-sector rotation offset. The energy node's cabinets and storage blocks are visual placeholders, not an electrical single-line diagram, battery specification or verified power system. Kitchen hood, cold display and service equipment are illustrative only.
 
 No floor area, occupancy, retail capacity, energy capacity, electrical protection, battery chemistry, food safety, ventilation, drainage, fire compartmentation, accessibility or egress performance is calculated or approved. The service corridor is not a certified fire or evacuation route. L03–L04 remain simplified placeholders except for the separate R-01 interior adapter. Browser/WebGL QA, mobile performance, visual parity and hit-testing remain pending.
+
+
+## 9. L03 residential and green terrace migration — v0.8
+
+The v4.95 module catalogue and master spatial matrix were reconciled for all 12 L03 IDs. The adapter `digital-twin/platform/scenes/l03.js` owns `A01-L03-D01..D12` and route IDs `A01-ST-L03-01..02`. The source level rotation offset is zero; the adapter preserves the source's 12-sector sequence and common ring radii.
+
+Migrated concept elements:
+- ring floor plate, radial sector shells, glazed outer arc, partitions, roof plates and inner entry openings;
+- seven residential apartment modules, three guest-apartment modules, a shared green terrace and a common lounge;
+- indicative transformable-bed/storage silhouettes for residential modules, guest storage detail, lounge furniture, terrace deck, planters and vegetation;
+- Residential Walk and Green Boulevard route markers;
+- canonical registry IDs and explicit CONCEPT / TBD metadata.
+
+R-01 / Genkan remains a separate streamed interior scene and is not duplicated inside the L03 adapter. L03-D01 is the corresponding residential sector and retains the existing portal destination relationship. Portal proximity remains camera-based in the shared runtime, not character-walking based.
+
+This migration is concept geometry, not a validated apartment design. Floor areas, occupancy, privacy/acoustic performance, daylight, ventilation, water and drainage, structural loads, accessibility, fire compartmentation, escape routes, terrace waterproofing, guardrails and landscape maintenance remain TBD. Browser/WebGL QA, mobile performance, visual parity, portal interaction and hit-testing remain pending. L04 remains simplified.
