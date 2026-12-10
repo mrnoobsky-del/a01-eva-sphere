@@ -51,7 +51,7 @@ A-01 — открытая история развития долгосрочно
 
 В цифровом кампусе представлены концептуальные макеты Eva Mobility, Eva Shuttle, Eva Hub, Eva Energy и Eva Habitat. Это процедурные 3D-прототипы, а не инженерные CAD-модели или физически построенные объекты.
 
-## Актуальная цифровая сборка — A-01 v4.14.2 / Public Experience 9.8
+## Актуальная цифровая сборка — A-01 v4.14.3 / Public Experience 9.8
 
 - [История изменений (RU)](CHANGELOG_RU.md) · [Changelog (EN)](CHANGELOG.md)
 - [Исходник публичного лендинга v9.8](digital-twin/eva-sphere-public-experience-9.html)
@@ -59,12 +59,15 @@ A-01 — открытая история развития долгосрочно
 - [Спецификация адаптивной навигации (RU)](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0_RU.md) · [EN](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0.md)
 - [Спецификация интеграции лендинга и 3D (RU)](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0_RU.md) · [EN](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0.md)
 - [Открыть опубликованный лендинг Wix v9.7](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
-- [Открыть полную 3D-модель A-01 v4.14.2](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/model.html)
-- [Исходник 3D-модели v4.14.2](digital-twin/model.html)
+- [Открыть полную 3D-модель A-01 v4.14.3](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/model.html)
+- [Исходник 3D-модели v4.14.3](digital-twin/model.html)
+- [R-01 / Genkan Living — интерьер жилой дольки](digital-twin/eva-dolka-genkan-living-v01.html)
+- [Паспорт R-01 (RU)](docs/A01-RESIDENTIAL-DOLKA-GENKAN-v0.1_RU.md) · [Engineering note](docs/A01-RESIDENTIAL-DOLKA-ENGINEERING-v0.1_RU.md)
+- [Release Notes v4.14.3](releases/v4.14.3/RELEASE-NOTES_RU.md)
 - [Хартия OPEN NUTRITION CHALLENGE](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
 - [EVA POTATO CREAM — продуктовая концепция](docs/A01-POTATO-CREAM-SOUP-v0.1_RU.md)
 
-Основной исходник лендинга в GitHub обновлён до Public Experience 9.8. Переключатель «Обзор / Уровни» остаётся в одну строку; на ширинах 1020–1199 CSS px длинная навигация сворачивается в меню. Лендинг содержит историю проекта, первый день, OPEN NUTRITION CHALLENGE, инженерные системы, статус и документацию. В центральном разделе «Модель» по запросу загружается полная рабочая область A-01 v4.14.2 — интерактивная сцена Three.js r185 с навигацией по уровням, объектными карточками, адаптивными панелями, темами и чатом Евы.
+Основной исходник лендинга в GitHub обновлён до Public Experience 9.8. Переключатель «Обзор / Уровни» остаётся в одну строку; на ширинах 1020–1199 CSS px длинная навигация сворачивается в меню. Лендинг содержит историю проекта, первый день, OPEN NUTRITION CHALLENGE, инженерные системы, статус и документацию. В центральном разделе «Модель» по запросу загружается полная рабочая область A-01 v4.14.3 — интерактивная сцена Three.js r185 с навигацией по уровням, объектными карточками, адаптивными панелями, темами и чатом Евы.
 
 Лендинг и модель остаются отдельными HTML-документами одного Wix-сайта. Полная 3D-среда загружается по требованию во встроенном режиме через `/model.html?embed=1`: повторное приветственное окно отключается только при встраивании. При прямом открытии `/model.html` кинематографическое приветствие сохраняется; его можно повторно запустить через настройки. Сам рендерер и сцена не переписывались.
 
