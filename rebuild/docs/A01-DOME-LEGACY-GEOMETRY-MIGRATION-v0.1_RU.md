@@ -102,7 +102,7 @@ Migrated concept elements:
 
 The adapter preserves the v4.95 L02 half-sector rotation offset. The energy node's cabinets and storage blocks are visual placeholders, not an electrical single-line diagram, battery specification or verified power system. Kitchen hood, cold display and service equipment are illustrative only.
 
-No floor area, occupancy, retail capacity, energy capacity, electrical protection, battery chemistry, food safety, ventilation, drainage, fire compartmentation, accessibility or egress performance is calculated or approved. The service corridor is not a certified fire or evacuation route. L03–L04 remain simplified placeholders except for the separate R-01 interior adapter. Browser/WebGL QA, mobile performance, visual parity and hit-testing remain pending.
+No floor area, occupancy, retail capacity, energy capacity, electrical protection, battery chemistry, food safety, ventilation, drainage, fire compartmentation, accessibility or egress performance is calculated or approved. The service corridor is not a certified fire or evacuation route. At the time of that earlier audit, L03–L04 were simplified placeholders; L03 and L04 have since been migrated to dedicated concept adapters. The separate R-01 interior adapter remains independent. Browser/WebGL QA, mobile performance, visual parity and hit-testing remain pending.
 
 
 ## 9. L03 residential and green terrace migration — v0.8
