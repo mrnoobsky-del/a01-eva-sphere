@@ -53,3 +53,12 @@
 - Replaced L01 simplified instanced placeholders in the Dome builder with the detailed concept adapter; L02–L04 remain simplified.
 - Updated the platform manifest, spatial migration map, migration specification and platform README.
 - Browser/WebGL, mobile and visual parity QA remain pending; all dimensions and engineering systems remain conceptual/TBD.
+
+
+## 2026-12-10 — L02 service and retail migration v0.7
+- Added `scenes/l02.js` with 12 canonical module shells and source-aligned half-sector rotation.
+- Added indicative retail, cafe/kitchen, workshop, energy-node, mini-market, service, repair and delivery fixtures.
+- Added separate Trade Street and service-corridor route markers with canonical IDs.
+- Replaced L02 simplified instances in the shared Dome builder with the L02 adapter and passed the active exploded-view elevation.
+- Updated platform manifest, migration map, geometry migration specification, README and changelog.
+- Energy, food-service, electrical, fire, access and route details remain conceptual/TBD; browser/WebGL and mobile QA remain pending.
