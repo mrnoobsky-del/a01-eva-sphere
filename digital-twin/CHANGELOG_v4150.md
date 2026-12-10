@@ -41,3 +41,12 @@ Static patch inspection only. Browser, touch-device, accessibility and WebGL reg
 
 ## Verification
 Static DOM/CSS/JS inspection only. Browser, touch-device and WebGL regression checks remain required.
+
+
+## v4.15.1 — visual refinement
+- Fixed desktop grid sizing so the inspector occupies a reserved second column and cannot overlap the central 3D workspace.
+- Added explicit grid placement and min-width constraints for the scene and inspector.
+- Removed the Space theme and System theme choice; only strict white/black and black/white modes remain.
+- Removed violet/cosmic UI accents from the active theme layer. 3D model materials remain unchanged.
+- Normalized legacy saved theme values to one of the two supported modes.
+- Static source verification only; local browser retest is still required.
