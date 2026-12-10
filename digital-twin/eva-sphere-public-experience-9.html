@@ -458,7 +458,7 @@ button,.btn{max-width:100%;white-space:normal}
   will-change:transform;
   pointer-events:none;
 }
-.hero .bg{
+.hero img.bg{
   position:absolute;
   inset:0;
   width:100%;
@@ -571,7 +571,7 @@ button,.btn{max-width:100%;white-space:normal}
 @media(max-width:560px){
   .hero{height:70svh;min-height:440px}
   .hero-visual{inset:-1%}
-  .hero .bg{object-fit:contain}
+  .hero img.bg{object-fit:contain}
   .hero-light::before{width:78vw;height:58%;filter:blur(30px)}
   .hero-intro{padding:2rem 0 3rem}
   .hero-intro .copy{gap:1.25rem}
@@ -582,7 +582,7 @@ button,.btn{max-width:100%;white-space:normal}
   .hero-intro .btn{min-height:2.85rem;padding:0 1.1rem;font-size:.9rem}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero .bg,.hero-hint span{animation:none!important}
+  .hero img.bg,.hero-hint span{animation:none!important}
   .hero-visual{transform:none!important;will-change:auto}
 }
 
