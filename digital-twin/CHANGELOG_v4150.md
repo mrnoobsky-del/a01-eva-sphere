@@ -24,3 +24,20 @@
 
 ## Verification
 Static patch inspection only. Browser, touch-device, accessibility and WebGL regression checks remain required before merging to main.
+
+
+# A-01 v4.15.0 — Digital Twin Workspace repair
+
+## Fixed
+- Consolidated the effective desktop drawer layout into a real second grid column.
+- Removed desktop fixed-position overlap: the context panel now narrows the 3D stage instead of covering it.
+- Restored the mobile bottom-sheet model with a working backdrop scrim.
+- Enabled modal semantics on mobile through the shared 780 px breakpoint.
+- Synchronized scrim and accessibility role when viewport size changes while the panel is open.
+- Updated digital twin version labels to 4.15.0.
+
+## Preserved
+- Three.js scene, geometry, model sources, object cards, Eva commands, level controls, themes and interior overlays.
+
+## Verification
+Static DOM/CSS/JS inspection only. Browser, touch-device and WebGL regression checks remain required.
