@@ -122,9 +122,8 @@ function buildDome(){
  const l00=createL00Level({THREE,root,registry,invalidate:requestRender});
  for(let level=1;level<5;level++){
   const y=levelY[level]+(exploded?level*1.15:0);
-  const slab=addMesh(new THREE.RingGeometry(4.78,7.30,96),M.pearl,[0,y,0]);slab.rotation.x=-Math.PI/2;slab.castShadow=true;slab.receiveShadow=true;slab.userData.decorative=true;
-  const edge=addMesh(new THREE.TorusGeometry(7.28,.065,8,96),M.gold,[0,y+.12,0]);edge.userData.decorative=true;
-  addModuleInstances(level,y);
+  if(level===1){createL01Level({THREE,root,registry,invalidate:requestRender,yLevel:y});}
+  else{const slab=addMesh(new THREE.RingGeometry(4.78,7.30,96),M.pearl,[0,y,0]);slab.rotation.x=-Math.PI/2;slab.castShadow=true;slab.receiveShadow=true;slab.userData.decorative=true;const edge=addMesh(new THREE.TorusGeometry(7.28,.065,8,96),M.gold,[0,y+.12,0]);edge.userData.decorative=true;addModuleInstances(level,y);}
   createLabel(`L${String(level).padStart(2,'0')} · ${levelNames[level]}`,[0,y+.72,8.4]);
  }
  createLabel('L00 · '+levelNames[0],[0,1.15,8.4]);
