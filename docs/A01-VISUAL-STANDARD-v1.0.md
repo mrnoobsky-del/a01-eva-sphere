@@ -115,6 +115,12 @@ Do not shrink body text to fit more controls. Simplify secondary metadata or cha
 - Respect device safe areas, independent vertical scrolling and backdrop scrim.
 - Left navigation and bottom inspector are separate layers.
 
+## 6. Signature key art and hero composition
+
+![A-01 — Eva Sphere Signature Key Art](https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png)
+
+Canonical artwork and usage rules: [A-01 Signature Key Art v1.0](A01-SIGNATURE-KEY-ART-v1.0.md). Use the clean, uncaptioned master on the website; editorial captions may sit outside the image in documentation and presentations. The violet beam is an artwork accent, not a third UI theme.
+
 ## 6. Hero composition
 
 ![Hero composition for desktop and mobile](figures/A01-VISUAL-04-HERO-COMPOSITION-v1.0.svg)
