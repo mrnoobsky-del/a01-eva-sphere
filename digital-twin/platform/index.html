@@ -68,6 +68,7 @@ import { createL00Level } from './scenes/l00.js';
 import { createL01Level } from './scenes/l01.js';
 import { createL02Level } from './scenes/l02.js';
 import { createL03Level } from './scenes/l03.js';
+import { createL04Level } from './scenes/l04.js';
 
 const $=id=>document.getElementById(id);
 let platformManifest={schema:'eva-sphere-a01-platform',version:'0.1.0',scenes:[]};
@@ -127,6 +128,7 @@ function buildDome(){
   if(level===1){createL01Level({THREE,root,registry,invalidate:requestRender,yLevel:y});}
   else if(level===2){createL02Level({THREE,root,registry,invalidate:requestRender,yLevel:y});}
   else if(level===3){createL03Level({THREE,root,registry,invalidate:requestRender,yLevel:y});}
+  else if(level===4){createL04Level({THREE,root,registry,invalidate:requestRender,yLevel:y});}
   else{const slab=addMesh(new THREE.RingGeometry(4.78,7.30,96),M.pearl,[0,y,0]);slab.rotation.x=-Math.PI/2;slab.castShadow=true;slab.receiveShadow=true;slab.userData.decorative=true;const edge=addMesh(new THREE.TorusGeometry(7.28,.065,8,96),M.gold,[0,y+.12,0]);edge.userData.decorative=true;addModuleInstances(level,y);}
   createLabel(`L${String(level).padStart(2,'0')} · ${levelNames[level]}`,[0,y+.72,8.4]);
  }
@@ -145,7 +147,7 @@ function buildDome(){
  const postGeo=new THREE.CylinderGeometry(.055,.075,7.5,8),posts=new THREE.InstancedMesh(postGeo,M.graphite,8),postDummy=new THREE.Object3D();
  for(let i=0;i<8;i++){const a=i*Math.PI/4;postDummy.position.set(Math.cos(a)*8.1,4.1,Math.sin(a)*8.1);postDummy.updateMatrix();posts.setMatrixAt(i,postDummy.matrix);}
  posts.instanceMatrix.needsUpdate=true;posts.castShadow=true;posts.userData.decorative=true;root.add(posts);
- return {title:'EVA Dome · A-01',intro:'Пять уровней и 60 пространств. L00 перенесён на детальную секторную геометрию; L01–L04 пока используют упрощённое представление.',home:{target:[0,3.9,0],az:.78,pol:1.08,rad:24},list:[['A01-CORE','Центральное ядро'],['A01-SKY','Оболочка / Smart Sky'],['A01-ATRIUM','Атриум'],['A01-PORTAL-R01','Вход в R-01'],['A01-ST-L00-01','Галерея заботы'],['A01-ST-L00-02','Служебный контур'],['A01-WASTE-L00','Сервисный узел L00'],...Array.from({length:12},(_,i)=>[`A01-L00-D${String(i+1).padStart(2,'0')}`,`L00 · ${['Стойка приветствия','Станция вкусов','Общий стол','Санитарные комнаты','Семейная комната','Душевые','Тихая гостиная','Зал отдыха','Комнаты тишины','Гардероб заботы','Первая помощь','Сервисная команда'][i]}`]),...Array.from({length:4},(_,l)=>[`A01-L0${l+1}-D01`,`L0${l+1} · Долька 01`])]};
+ return {title:'EVA Dome · A-01',intro:'Пять уровней и 60 пространств. L00–L04 перенесены на детальную концептуальную секторную геометрию.',home:{target:[0,3.9,0],az:.78,pol:1.08,rad:24},list:[['A01-CORE','Центральное ядро'],['A01-SKY','Оболочка / Smart Sky'],['A01-ATRIUM','Атриум'],['A01-PORTAL-R01','Вход в R-01'],['A01-ST-L00-01','Галерея заботы'],['A01-ST-L00-02','Служебный контур'],['A01-WASTE-L00','Сервисный узел L00'],...Array.from({length:12},(_,i)=>[`A01-L00-D${String(i+1).padStart(2,'0')}`,`L00 · ${['Стойка приветствия','Станция вкусов','Общий стол','Санитарные комнаты','Семейная комната','Душевые','Тихая гостиная','Зал отдыха','Комнаты тишины','Гардероб заботы','Первая помощь','Сервисная команда'][i]}`]),...Array.from({length:4},(_,l)=>[`A01-L0${l+1}-D01`,`L0${l+1} · Долька 01`])]};
 }
 function buildCampus(){
  return createCampusScene({
