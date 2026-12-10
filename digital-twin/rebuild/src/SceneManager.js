@@ -8,7 +8,7 @@ export class SceneManager{
    const manifest=this.context.manifest[sceneId];
    if(!manifest) throw new Error("Scene not found: "+sceneId);
    if(previous&&remember)this.history.push({id:previous.id,state:previous.getState?.()??{}});
-   if(previous){previous.dispose?.();this.context.root.clear();this.active=null;}
+   if(previous){previous.dispose?.();this.disposeRoot();this.active=null;}
    const module=await manifest.load();
    const api=await module.createScene(this.context);
    if(!api||api.id!==sceneId) throw new Error("Invalid scene contract");
@@ -35,5 +35,17 @@ export class SceneManager{
  }
  update(dt,time){this.active?.update?.(dt,time)}
  isRunning(){return !!this.active?.isRunning?.()}
- dispose(){this.active?.dispose?.();this.active=null;this.history=[]}
+ dispose(){this.active?.dispose?.();this.disposeRoot();this.active=null;this.history=[]}
+ disposeRoot(){
+  const root=this.context.root;
+  root.traverse(object=>{
+   if(object.geometry)object.geometry.dispose();
+   const materials=Array.isArray(object.material)?object.material:[object.material];
+   for(const material of materials.filter(Boolean)){
+    for(const value of Object.values(material))if(value?.isTexture)value.dispose();
+    material.dispose();
+   }
+  });
+  root.clear();
+ }
 }

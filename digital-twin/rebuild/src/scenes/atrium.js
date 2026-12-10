@@ -14,5 +14,5 @@ export async function createScene(ctx){
  add(new THREE.BoxGeometry(1.6,2.35,.04),mats.glass,0,1.45,5.74);
  const light=new THREE.HemisphereLight("#ffffff","#a5a99d",2.1);root.add(light);const sun=new THREE.DirectionalLight("#fff4df",2.3);sun.position.set(-3,8,4);sun.castShadow=true;root.add(sun);
  const portals=[{id:"A01-PORTAL-ATRIUM-R01",target:"A01-L03-D01-R01",entry:"genkan",label:"Войти в жилую дольку",position:new THREE.Vector3(0,1.2,5.5),radius:2.4}];
- return {id:"A01-L00-ATRIUM",title:"Галерея · вход в жилую дольку",home:{position:new THREE.Vector3(0,1.7,1.2),target:new THREE.Vector3(0,1.5,5.2)},portals,getNearbyPortal(pos){return portals.find(p=>pos.distanceTo(p.position)<p.radius)||null},update(){},isRunning(){return false},getState(){return {scene:this.id}},dispose(){root.clear()}};
+ return {id:"A01-L00-ATRIUM",title:"Галерея · вход в жилую дольку",home:{position:new THREE.Vector3(0,1.7,1.2),target:new THREE.Vector3(0,1.5,5.2)},portals,getNearbyPortal(pos){return portals.find(p=>pos.distanceTo(p.position)<p.radius)||null},update(){},isRunning(){return false},getState(){return {scene:this.id}},dispose(){}};
 }

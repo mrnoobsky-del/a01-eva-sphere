@@ -19,5 +19,5 @@ export async function createScene(ctx){
  add(new THREE.HemisphereLight("#fffdf4","#b6aa99",2.2));
  const sun=new THREE.DirectionalLight("#fff1d9",1.8);sun.position.set(-3,7,5);sun.castShadow=true;root.add(sun);
  const portals=[{id:"A01-PORTAL-R01-ATRIUM",target:"A01-L00-ATRIUM",entry:"return",label:"Вернуться в галерею",position:new THREE.Vector3(0,1.2,3.5),radius:2.2}];
- return {id:"A01-L03-D01-R01",title:"R-01 · Genkan Living",home:{position:new THREE.Vector3(0,1.65,1.1),target:new THREE.Vector3(0,1.5,3.4)},portals,getNearbyPortal(pos){return portals.find(p=>pos.distanceTo(p.position)<p.radius)||null},update(){},isRunning(){return false},getState(){return {scene:this.id}},dispose(){root.clear()}};
+ return {id:"A01-L03-D01-R01",title:"R-01 · Genkan Living",home:{position:new THREE.Vector3(0,1.65,1.1),target:new THREE.Vector3(0,1.5,3.4)},portals,getNearbyPortal(pos){return portals.find(p=>pos.distanceTo(p.position)<p.radius)||null},update(){},isRunning(){return false},getState(){return {scene:this.id}},dispose(){}};
 }
