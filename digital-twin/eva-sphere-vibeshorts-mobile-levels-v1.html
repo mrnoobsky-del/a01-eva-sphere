@@ -1356,10 +1356,6 @@ function renderExplore() {
   tabs.innerHTML = LEVELS.map((lv, i) => "<button type='button' role='tab' id='tab-" + i + "' data-i='" + i + "'><b>" + lv.code + "</b>" + t(lv.name) + "</button>").join("");
   tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { idx = Number(b.dataset.i); draw(); }));
   draw();
-  const activeTab = $("tab-" + idx);
-  if (activeTab && window.matchMedia("(max-width:719px)").matches) {
-    activeTab.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
-  }
 }
 function list(items, cls) { return "<ul class='mods " + cls + "'>" + items.map(x => "<li>" + x + "</li>").join("") + "</ul>"; }
 function draw() {
@@ -1377,6 +1373,10 @@ function draw() {
   const partner = t(lv.partner).length ? "<div><h4>" + t(EX.partner) + "</h4>" + list(t(lv.partner), "partner") + "<p class='note' style='margin-top:.6rem'>" + t(EX.partnerNote) + "</p></div>" : "";
   $("level-card").innerHTML = pic + "<div class='body'><div><h2><small>" + lv.code + "</small>" + t(lv.full) + "</h2><p class='purpose'>" + t(lv.sub) + "</p></div><div class='feel'><h4>" + t(EX.feel) + "</h4><p>" + t(lv.feel) + "</p></div><div><h4>" + t(EX.inside) + "</h4>" + list(t(lv.core), "") + "</div>" + partner + "<div class='limit'><h4>" + t(EX.limit) + "</h4><p>" + t(lv.limit) + "</p></div></div>";
   $("level-card").querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => { view = b.dataset.view; draw(); }));
+  const activeTab = $("tab-" + idx);
+  if (activeTab && window.matchMedia("(max-width:719px)").matches) {
+    activeTab.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
+  }
 }
 function step(d) { idx = (idx + LEVELS.length + d) % LEVELS.length; draw(); }
 function openLevel(i) { idx = i; show("explore"); draw(); }
