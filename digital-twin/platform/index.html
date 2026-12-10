@@ -254,6 +254,7 @@ const walkPlayer=new THREE.Vector3(-.9,1.62,-1.12);
 let walkYaw=Math.PI,walkPitch=-.035;
 let walkStick={x:0,y:0};
 let walkPadPointer=null;
+let portalReturnState=null;
 function applyWalkCamera(){
  camera.position.copy(walkPlayer);
  camera.rotation.order='YXZ';
@@ -321,7 +322,7 @@ function animatePortalDoor(door,rotation){
  };
  requestAnimationFrame(tick);
 }
-function activateSelectedPortal(){if(portalTransitioning)return;const item=shared.get(selectedId),portal=item?.meta?.portal;if(!portal||!syncPortalAction())return;portalTransitioning=true;$('portalTransitionText').textContent=portal.transitionText||'ПЕРЕХОД В ДРУГОЕ ПРОСТРАНСТВО';$('portalTransition').classList.add('active');animatePortalDoor(portal.doorObject,portal.openRotation??-1.18);window.setTimeout(()=>{switchScene(portal.destination);$('portalTransition').classList.remove('active');portalTransitioning=false;},520);}
+function activateSelectedPortal(){if(portalTransitioning)return;const item=shared.get(selectedId),portal=item?.meta?.portal;if(!portal||!syncPortalAction())return;if(currentScene==='dome'&&walkMode)portalReturnState={position:walkPlayer.clone(),yaw:walkYaw,pitch:walkPitch};portalTransitioning=true;$('portalTransitionText').textContent=portal.transitionText||'ПЕРЕХОД В ДРУГОЕ ПРОСТРАНСТВО';$('portalTransition').classList.add('active');animatePortalDoor(portal.doorObject,portal.openRotation??-1.18);window.setTimeout(()=>{switchScene(portal.destination);if(portal.destination==='dome'&&portalReturnState){setWalkMode(true);walkPlayer.copy(portalReturnState.position);walkYaw=portalReturnState.yaw;walkPitch=portalReturnState.pitch;applyWalkCamera();syncPortalAction();portalReturnState=null;} $('portalTransition').classList.remove('active');portalTransitioning=false;},520);}
 function renderFrame(now){
  renderFrameId=0;
  const dt=Math.min(.05,Math.max(0,(now-lastFrameTime)/1000));
