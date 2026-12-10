@@ -239,6 +239,7 @@ function renderFrame(now){
  const dt=Math.min(.05,Math.max(0,(now-lastFrameTime)/1000));
  lastFrameTime=now;
  activeAdapter?.update?.(dt,now);
+ if(currentScene==='dome'&&!pointerDown){root.rotation.y+=sphereVelocity.y;root.rotation.x=clampSphereTilt(root.rotation.x+sphereVelocity.x);sphereVelocity.x*=.92;sphereVelocity.y*=.92;if(Math.abs(sphereVelocity.x)<.00005)sphereVelocity.x=0;if(Math.abs(sphereVelocity.y)<.00005)sphereVelocity.y=0;}
  renderer.render(scene,camera);
  if(activeAdapter?.isRunning?.()||(currentScene==='dome'&&!pointerDown&&(Math.abs(sphereVelocity.x)>.00005||Math.abs(sphereVelocity.y)>.00005)))renderFrameId=requestAnimationFrame(renderFrame);
 }
