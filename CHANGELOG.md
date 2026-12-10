@@ -1,5 +1,15 @@
 # A-01 Project Changelog
 
+## 2026-12-10 — Public Experience 9.8 / responsive navigation
+
+- Fixed the Overview / Levels switcher shrinking and wrapping at intermediate viewport widths.
+- At 1020–1199 px, long section links collapse into the menu while the view switcher and language control remain on one row.
+- Added explicit `aria-controls`, the Russian “Уровни” label and responsive acceptance checks.
+- Tested eight viewport widths, both public modes and the separate 3D `overview` / `levels` controls.
+- The 3D twin remains A-01 v4.14.2 / Three.js r185. Hands-on physical-device and WebGL acceptance remains open.
+
+Release notes: [Public Experience 9.8 EN](releases/v9.8/RELEASE-NOTES.md) · [RU](releases/v9.8/RELEASE-NOTES_RU.md). Specification: [EN](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0.md) · [RU](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0_RU.md).
+
 This file records notable changes to the A-01 public project, digital twin and documentation. Detailed implementation notes live in the linked release records. Historical versions remain available; the primary build is identified in the root README.
 
 ## 2026-12-06 — A-01 v4.14.2 / Public Experience 9.7
