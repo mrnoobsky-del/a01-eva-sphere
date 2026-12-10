@@ -1266,7 +1266,7 @@ renderAll();
  const scrim=document.getElementById('workspace-scrim');
  let target=null;
  const mobile=()=>matchMedia('(max-width:1099px)').matches;
- const closePanel=()=>{document.body.classList.remove('workspace-panel-open');panel.setAttribute('aria-hidden','true');scrim.setAttribute('aria-hidden','true')};
+ const closePanel=()=>{document.body.classList.remove('workspace-panel-open');panel.setAttribute('aria-hidden','true');panel.setAttribute('role','complementary');panel.removeAttribute('aria-modal');scrim.setAttribute('aria-hidden','true')};
  const openPanel=(link)=>{
   const id=(link.getAttribute('href')||'').slice(1);
   const section=document.getElementById(id);
@@ -1279,6 +1279,8 @@ renderAll();
   open.textContent=mobile()?'Показать раздел':'Перейти к разделу';
   document.body.classList.add('workspace-panel-open');
   panel.setAttribute('aria-hidden','false');
+  panel.setAttribute('role',mobile()?'dialog':'complementary');
+  if(mobile())panel.setAttribute('aria-modal','true');else panel.removeAttribute('aria-modal');
   scrim.setAttribute('aria-hidden','false');
  };
  document.querySelectorAll('#nav a[href^="#"]').forEach(link=>link.addEventListener('click',()=>openPanel(link)));
