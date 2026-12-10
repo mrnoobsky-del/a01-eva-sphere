@@ -81,3 +81,12 @@
 - Mounted L04 through the shared Dome runtime at the active exploded-view elevation; all five Dome levels now use dedicated concept adapters.
 - Updated platform manifest to 0.9.0, migration map, README and geometry migration specification.
 - Browser/WebGL, mobile, visual parity and hit-testing QA remain pending; room areas, equipment specifications and engineering systems remain TBD.
+
+
+## 2026-12-10 — Static QA and interaction fixes v0.9.1
+- Fixed a temporal-dead-zone runtime error in L00: `portalHalf` is now initialized before constructing the inner doorway wall segments.
+- Fixed exploded-view state reset during Dome rebuild; the control now preserves and reflects the active state, supporting collapse on the next click.
+- Expanded the Dome object list to all 60 modules and all 10 level route IDs.
+- Removed the unused simplified module fallback from the five-level Dome loop; unsupported level values now fail explicitly.
+- Confirmed the local Three.js module exists at repository-root `vendor/three/build/three.module.min.js`, matching the relative import from the platform page.
+- Static source review only. Browser/WebGL, mobile-device, visual, picking and portal interaction QA remain pending.
