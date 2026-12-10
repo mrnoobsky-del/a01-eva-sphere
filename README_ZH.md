@@ -1,5 +1,9 @@
 # A-01 — 伊娃之球
 
+![A-01 — Eva Sphere Signature Key Art](https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png)
+
+**品牌主视觉：** [中文使用规范](docs/A01-SIGNATURE-KEY-ART-v1.0_ZH.md) · [RU](docs/A01-SIGNATURE-KEY-ART-v1.0_RU.md) · [EN](docs/A01-SIGNATURE-KEY-ART-v1.0.md)
+
 **能源 · 智能 · 生命**
 
 A-01 是一个长期愿景的公开项目记录：探索以人为中心的韧性生活环境，将建筑、能源系统、数字基础设施、知识保存和 AI 辅助服务结合起来。
