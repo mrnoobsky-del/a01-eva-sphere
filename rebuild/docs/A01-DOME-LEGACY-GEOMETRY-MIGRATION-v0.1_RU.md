@@ -133,3 +133,22 @@ Migrated concept elements:
 - stable registry IDs with CONCEPT/TBD metadata.
 
 No actual control-room architecture, data-center topology, compute capacity, cooling strategy, electrical single-line diagram, laboratory specialization, machine schedule, occupancy, room area, acoustic treatment, structural design, guardrail, accessibility, fire strategy or egress calculation is represented as verified. The technical route is conceptual and is not a certified evacuation route. Browser/WebGL QA, mobile performance, visual parity, route and hit-testing remain pending.
+
+
+## 11. Static integration QA — v0.9.1
+
+The source audit identified and corrected a startup-blocking temporal-dead-zone error in L00: the `portalHalf` constant was referenced while constructing the two inner wall segments before its declaration. Its declaration now precedes both geometry calls.
+
+The Dome scene rebuild previously reset `exploded` unconditionally after mounting. The state is now preserved when rebuilding Dome, and the control's `aria-pressed` and active class reflect the actual exploded state. Switching to a non-Dome scene still resets the exploded state.
+
+The Dome navigation list now contains all 60 module IDs and all ten L00–L04 route IDs. The legacy simplified module-instance fallback was removed from the five-level mount loop; unsupported level numbers fail explicitly instead of silently rendering placeholder geometry.
+
+The platform imports Three.js from `../../vendor/three/build/three.module.min.js`, resolving to the repository-root `vendor/three/build/three.module.min.js` file. The local file was confirmed present on the active rebuild branch.
+
+### QA boundary
+
+Completed: repository source review; required module and route ID checks; local dependency existence check; shared-renderer architecture checks (no additional `WebGLRenderer` or `requestAnimationFrame` in the level adapters); navigation-state source fixes.
+
+Not completed: browser execution, JavaScript runtime/console inspection, WebGL rendering, pointer picking, portal transitions, mobile viewport/device performance, visual parity and GPU/resource profiling. The browser automation run did not start because the connected browser wallet balance was insufficient. No claim of browser verification is made.
+
+Known design limitation retained: portal approach is measured by camera-to-portal distance, not a first-person character collider or walking position. All geometry, routes, occupancy and systems remain conceptual until independently engineered and verified.
