@@ -91,6 +91,19 @@ The platform now uses a common portal interaction contract through registry meta
 
 The current camera is orbit/zoom based, not a first-person walking controller. “Approach” is therefore a camera-distance interaction, not physical character navigation. Portal visuals and approach thresholds are conceptual and uncalibrated.
 
+
+## Portal navigation — v0.4
+
+The shared platform implements the first two-way scene transition:
+- `A01-PORTAL-R01` on the Dome scene → `r01`.
+- `A01-R01-PORTAL` on the R-01 scene → `dome`.
+- Both portal objects are selectable through the same registry and appear in the object navigator.
+- Selection focuses the camera on the door. Mouse wheel / touch pinch reduces the orbit radius; the action becomes enabled inside the configured approach radius (6.2 model units).
+- The action button and E/Enter trigger the same transition path.
+- A transition veil appears, then the current root is disposed and the destination adapter is mounted in the existing scene, renderer and canvas.
+
+**Current limitation:** approach is measured by orbit-camera distance, not a character walking controller. Scene transitions reset to the destination's home camera; persistent entry/exit transforms, load failure retry and progress feedback are not yet implemented.
+
 ## Текущее состояние других сцен
 
 - **EVA Dome:** в платформе пока остаётся упрощённый процедурный макет v0.1. Он приведён к общему контракту через совместимый wrapper, но полная геометрия, интерфейсы и функции production-сборки A-01 v4.11.x ещё не перенесены.
