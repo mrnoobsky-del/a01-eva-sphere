@@ -1941,6 +1941,51 @@ html[data-theme="dark"] .sky-screen-service-btn{background:#3b3325!important;col
 }
 </style>
 
+
+<style id="a01-monochrome-workspace-v4151">
+/* Definitive layout geometry: reserve a real, non-overlapping inspector column. */
+@media(min-width:781px){
+ #appShell{display:flex!important;flex-direction:column!important;width:100%!important;max-width:none!important;min-width:0!important;overflow-x:hidden!important}
+ #appShell main.workspace{display:grid!important;width:100%!important;max-width:none!important;min-width:0!important;grid-template-columns:minmax(0,1fr) 0px!important;column-gap:0!important;row-gap:0!important;align-items:stretch!important;overflow:visible!important}
+ #appShell.drawer-open main.workspace{grid-template-columns:minmax(0,1fr) clamp(320px,26vw,390px)!important;column-gap:16px!important}
+ #appShell main.workspace>.workspace-main{grid-column:1!important;grid-row:1!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ #appShell main.workspace>#contextDrawer.side{grid-column:2!important;grid-row:1!important;justify-self:stretch!important;align-self:stretch!important;position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;min-width:0!important;height:calc(100svh - 112px)!important;min-height:0!important;max-height:calc(100svh - 112px)!important;margin:0!important;padding:0 12px 16px!important;overflow-x:hidden!important;overflow-y:auto!important;transform:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;z-index:2!important}
+ #appShell main.workspace>#contextDrawer.side.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ #appShell main.workspace>.workspace-main .stage{width:100%!important;max-width:100%!important;min-width:0!important}
+ #appShell .drawer-scrim,#appShell .drawer-scrim.open{display:none!important;pointer-events:none!important}
+}
+@media(min-width:781px) and (max-width:1100px){
+ #appShell.drawer-open main.workspace{grid-template-columns:minmax(0,1fr) minmax(300px,34vw)!important;column-gap:12px!important}
+ #appShell main.workspace>#contextDrawer.side{height:calc(100svh - 100px)!important;max-height:calc(100svh - 100px)!important}
+}
+@media(max-width:780px){
+ #appShell{display:flex!important;flex-direction:column!important;width:100%!important;max-width:none!important;min-width:0!important;overflow-x:hidden!important}
+ #appShell main.workspace,#appShell.drawer-open main.workspace{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;overflow:visible!important}
+ #appShell main.workspace>.workspace-main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ #appShell main.workspace>#contextDrawer.side{position:fixed!important;top:auto!important;right:0!important;bottom:0!important;left:0!important;z-index:90!important;display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:min(82svh,760px)!important;margin:0!important;padding:0 12px max(14px,env(safe-area-inset-bottom))!important;border-radius:20px 20px 0 0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;transform:translateY(calc(100% + 24px))!important;opacity:1!important;visibility:hidden!important;pointer-events:none!important;transition:transform .24s ease,visibility .24s ease!important}
+ #appShell main.workspace>#contextDrawer.side.open{transform:translateY(0)!important;visibility:visible!important;pointer-events:auto!important}
+ #appShell .drawer-scrim{display:none!important}
+ #appShell .drawer-scrim.open{display:block!important;position:fixed!important;inset:0!important;z-index:80!important;background:rgba(0,0,0,.42)!important;backdrop-filter:none!important;pointer-events:auto!important}
+}
+/* Strict monochrome UI. The 3D model itself retains its authored materials. */
+:root{--bg:#ffffff;--panel:#ffffff;--panel2:#f5f5f5;--line:rgba(0,0,0,.18);--text:#000000;--muted:#555555;--ice:#000000;--mint:#000000;--gold:#000000;--violet:#000000;--a01-primary:#000000;--a01-primary-hover:#222222;--a01-primary-soft:#eeeeee;--a01-on-primary:#ffffff;--a01-border:#bdbdbd;--a01-surface:#ffffff;--a01-canvas:#ffffff;--a01-ink:#000000}
+html[data-theme="light"],html[data-theme="light"] body{color-scheme:light!important;background:#fff!important;color:#000!important}
+html[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark!important;background:#000!important;color:#fff!important}
+html[data-theme="light"] #appShell,html[data-theme="light"] .nav-rail,html[data-theme="light"] .top,html[data-theme="light"] #contextDrawer,html[data-theme="light"] .card,html[data-theme="light"] .stage{background:#fff!important;color:#000!important;border-color:#000!important;box-shadow:none!important}
+html[data-theme="dark"] #appShell,html[data-theme="dark"] .nav-rail,html[data-theme="dark"] .top,html[data-theme="dark"] #contextDrawer,html[data-theme="dark"] .card,html[data-theme="dark"] .stage{background:#000!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important}
+html[data-theme="light"] .btn,html[data-theme="light"] .theme-toggle,html[data-theme="light"] .nav-item,html[data-theme="light"] .level-btn,html[data-theme="light"] .drawer-close{background:#fff!important;color:#000!important;border:1px solid #000!important;box-shadow:none!important}
+html[data-theme="dark"] .btn,html[data-theme="dark"] .theme-toggle,html[data-theme="dark"] .nav-item,html[data-theme="dark"] .level-btn,html[data-theme="dark"] .drawer-close{background:#000!important;color:#fff!important;border:1px solid #fff!important;box-shadow:none!important}
+html[data-theme="light"] .btn.active,html[data-theme="light"] .nav-item.active,html[data-theme="light"] .level-btn.active{background:#000!important;color:#fff!important}
+html[data-theme="dark"] .btn.active,html[data-theme="dark"] .nav-item.active,html[data-theme="dark"] .level-btn.active{background:#fff!important;color:#000!important}
+html[data-theme="light"] .drawer-head,html[data-theme="light"] .nav-brand,html[data-theme="light"] .page-context{color:#000!important}
+html[data-theme="dark"] .drawer-head,html[data-theme="dark"] .nav-brand,html[data-theme="dark"] .page-context{color:#fff!important}
+html[data-theme="light"] .stage:before,html[data-theme="dark"] .stage:before{background:none!important;box-shadow:none!important}
+html[data-theme="light"] .theme-toggle:hover{background:#000!important;color:#fff!important}
+html[data-theme="dark"] .theme-toggle:hover{background:#fff!important;color:#000!important}
+html[data-theme="light"] [data-skin="space"],html[data-theme="dark"] [data-skin="space"]{filter:none!important}
+@media(prefers-reduced-motion:reduce){#appShell main.workspace,#contextDrawer.side{transition:none!important}}
+</style>
+
 </head>
 <body data-theme="light">
 <div class="app nav-expanded" id="appShell">
@@ -1986,7 +2031,7 @@ html[data-theme="dark"] .sky-screen-service-btn{background:#3b3325!important;col
   <button class="btn panel-toggle" id="panelToggle" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM14 5v14"/></svg><span>Подробности</span></button>
   <button class="btn eva-toggle" id="evaOpenBtn" type="button" aria-label="Открыть чат с Евой"><span class="eva-orb" aria-hidden="true">✧</span><span>Ева</span></button>
   <button class="btn lang-toggle" id="languageBtn" type="button" aria-label="Язык интерфейса: авто">AUTO</button>
-  <button class="theme-toggle" id="themeBtn" type="button" aria-label="Тема интерфейса: система">◐ Авто</button>
+  <button class="theme-toggle" id="themeBtn" type="button" aria-label="Переключить тему">Чёрная тема</button>
  </div>
 </header>
 
@@ -2219,8 +2264,8 @@ html[data-theme="dark"] .sky-screen-service-btn{background:#3b3325!important;col
 
 <section class="card" id="panelAppearance">
  <div class="eyebrow">Настройки интерфейса</div><h2>Внешний вид</h2>
- <p>Выбери светлую, тёмную или космическую тему. Выбор сохраняется на этом устройстве.</p>
- <div class="appearance-actions"><button class="btn" id="themePanelAuto" type="button">Система</button><button class="btn" id="themePanelLight" type="button">Светлая тема</button><button class="btn" id="themePanelDark" type="button">Тёмная тема</button><button class="btn" id="themePanelSpace" type="button">Космическая тема</button></div>
+ <p>Два режима оформления: белый с чёрным и чёрный с белым. Выбор сохраняется на этом устройстве.</p>
+ <div class="appearance-actions"><button class="btn" id="themePanelLight" type="button">Белая тема</button><button class="btn" id="themePanelDark" type="button">Чёрная тема</button></div>
  <div class="appearance-language"><div class="eyebrow">ЯЗЫК ИНТЕРФЕЙСА</div><div class="appearance-actions"><button class="btn" id="languagePanelAuto" type="button">Авто</button><button class="btn" id="languagePanelRu" type="button">Русский</button><button class="btn" id="languagePanelEn" type="button">English</button></div></div>
  <div class="sphere-intro-settings"><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div><p>Короткое появление Сферы при входе. Его можно пропустить или отключить.</p><button class="btn" id="replaySphereIntro" type="button">Повторить появление Сферы ↗</button></div>
  <p class="climate-note">Ширина левого меню на компьютере меняется кнопкой со стрелкой в его верхней части.</p>
@@ -7174,14 +7219,14 @@ window.addEventListener('beforeunload',()=>{resizeObserver?.disconnect();if(!res
   const savedLanguage=localStorage.getItem('evaSphereLanguageMode');
   if(['auto','ru','en'].includes(savedLanguage))languageMode=savedLanguage;
   const savedThemeMode=localStorage.getItem('evaSphereThemeMode');
-  if(['auto','light','dark','space'].includes(savedThemeMode))themeMode=savedThemeMode;
+  if(savedThemeMode==='dark')themeMode='dark';
   else themeMode='light';
  }catch{}
  function detectedLanguage(){const candidates=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);return candidates.some(x=>/^ru(?:-|$)/i.test(x))?'ru':'en';}
  function resolveLanguage(){return languageMode==='auto'?detectedLanguage():languageMode;}
  window.EVA_A01_RESOLVE_LANGUAGE=resolveLanguage;
- function resolveTheme(){return themeMode==='auto'?(mediaDark.matches?'dark':'light'):(themeMode==='space'?'dark':themeMode);}
- window.EVA_A01_RESOLVE_THEME=resolveTheme;window.EVA_A01_RESOLVE_SKIN=()=>themeMode==='space'?'space':'default';
+ function resolveTheme(){return themeMode;}
+ window.EVA_A01_RESOLVE_THEME=resolveTheme;window.EVA_A01_RESOLVE_SKIN=()=>'default';
  function translateNodeTree(root,lang,skipSelectors){
   if(!root)return;
   const dict=lang==='en'?UI_RU_EN:UI_EN_RU;
@@ -7205,10 +7250,10 @@ window.addEventListener('beforeunload',()=>{resizeObserver?.disconnect();if(!res
  }
  function updateSettingsLabels(){
   const lang=resolveLanguage();currentLanguage=lang;
-  const themeNames=lang==='en'?{auto:'◐ System',light:'☀ Light',dark:'☾ Dark',space:'✦ Space'}:{auto:'◐ Авто',light:'☀ Светлая',dark:'☾ Тёмная',space:'✦ Космос'};
-  const themeBtn=document.getElementById('themeBtn');if(themeBtn){themeBtn.textContent=themeNames[themeMode];themeBtn.title=lang==='en'?'Appearance: '+themeMode:'Тема: '+(themeMode==='auto'?'автоматически':themeMode==='light'?'светлая':themeMode==='space'?'космическая':'тёмная');themeBtn.setAttribute('aria-label',themeBtn.title);}
+  const themeNames=lang==='en'?{light:'White theme',dark:'Black theme'}:{light:'Белая тема',dark:'Чёрная тема'};
+  const themeBtn=document.getElementById('themeBtn');if(themeBtn){themeBtn.textContent=themeNames[themeMode];themeBtn.title=lang==='en'?'Switch to '+(themeMode==='light'?'black':'white')+' theme':'Переключить на '+(themeMode==='light'?'чёрную':'белую')+' тему';themeBtn.setAttribute('aria-label',themeBtn.title);}
   const langBtn=document.getElementById('languageBtn');if(langBtn){langBtn.textContent=languageMode==='auto'?'AUTO':languageMode.toUpperCase();langBtn.title=lang==='en'?'Language: '+(languageMode==='auto'?'automatic':languageMode.toUpperCase()):'Язык: '+(languageMode==='auto'?'автоматически':languageMode.toUpperCase());langBtn.setAttribute('aria-label',langBtn.title);}
-  for(const [id,mode] of [['themePanelAuto','auto'],['themePanelLight','light'],['themePanelDark','dark'],['themePanelSpace','space']])document.getElementById(id)?.classList.toggle('active',themeMode===mode);
+  for(const [id,mode] of [['themePanelLight','light'],['themePanelDark','dark']])document.getElementById(id)?.classList.toggle('active',themeMode===mode);
   for(const [id,mode] of [['languagePanelAuto','auto'],['languagePanelRu','ru'],['languagePanelEn','en']])document.getElementById(id)?.classList.toggle('active',languageMode===mode);
   const title=document.querySelector('.page-context strong');if(title&&window.evaA01CurrentPage)title.textContent=lang==='en'?({docs:'Documentation',registry:'Registry',commons:'Commons · L00',engineering:'Engineering center'}[window.evaA01CurrentPage]||'Sector A-01'):({docs:'Документация',registry:'Реестр',commons:'Пространство заботы · L00',engineering:'Инженерный центр'}[window.evaA01CurrentPage]||'Сектор A-01');
  }
@@ -7224,19 +7269,17 @@ window.addEventListener('beforeunload',()=>{resizeObserver?.disconnect();if(!res
   window.EVA_A01_SYNC_LANGUAGE?.(currentLanguage);
   updateSettingsLabels();
  }
- function applyTheme(){const value=resolveTheme();const skin=themeMode==='space'?'space':'default';document.documentElement.dataset.skin=skin;document.body.dataset.skin=skin;document.documentElement.dataset.theme=value;document.body.dataset.theme=value;const metaTheme=document.querySelector('meta[name="theme-color"]');if(metaTheme)metaTheme.setAttribute('content',skin==='space'?'#070818':(value==='dark'?'#050505':'#f1f3f2'));if(window.EVA_A01_APPLY_THEME)window.EVA_A01_APPLY_THEME(value);window.dispatchEvent(new CustomEvent('eva-a01:theme-skin',{detail:{skin}}));updateSettingsLabels();}
- window.EVA_A01_SET_THEME_MODE=mode=>{if(!['auto','light','dark','space'].includes(mode))return;themeMode=mode;try{localStorage.setItem('evaSphereThemeMode',mode);}catch{}applyTheme();};
+ function applyTheme(){const value=resolveTheme();const skin='default';document.documentElement.dataset.skin=skin;document.body.dataset.skin=skin;document.documentElement.dataset.theme=value;document.body.dataset.theme=value;const metaTheme=document.querySelector('meta[name="theme-color"]');if(metaTheme)metaTheme.setAttribute('content',value==='dark'?'#000000':'#ffffff');if(window.EVA_A01_APPLY_THEME)window.EVA_A01_APPLY_THEME(value);window.dispatchEvent(new CustomEvent('eva-a01:theme-skin',{detail:{skin}}));updateSettingsLabels();}
+ window.EVA_A01_SET_THEME_MODE=mode=>{if(!['light','dark'].includes(mode))return;themeMode=mode;try{localStorage.setItem('evaSphereThemeMode',mode);}catch{}applyTheme();};
  window.EVA_A01_SET_LANGUAGE_MODE=mode=>{if(!['auto','ru','en'].includes(mode))return;languageMode=mode;try{localStorage.setItem('evaSphereLanguageMode',mode);}catch{}applyLanguage();};
- window.EVA_A01_CYCLE_THEME=()=>window.EVA_A01_SET_THEME_MODE(themeMode==='space'?'light':(resolveTheme()==='light'?'dark':'space'));
+ window.EVA_A01_CYCLE_THEME=()=>window.EVA_A01_SET_THEME_MODE(themeMode==='light'?'dark':'light');
  document.getElementById('themeBtn')?.addEventListener('click',window.EVA_A01_CYCLE_THEME);
  window.EVA_A01_CYCLE_LANGUAGE=()=>window.EVA_A01_SET_LANGUAGE_MODE(languageMode==='auto'?'ru':languageMode==='ru'?'en':'auto');
  window.EVA_A01_REFRESH_PREFS_UI=()=>{applyLanguage();updateSettingsLabels();};
- mediaDark.addEventListener?.('change',()=>{if(themeMode==='auto')applyTheme();});
+ mediaDark.addEventListener?.('change',()=>{});
  document.getElementById('languageBtn')?.addEventListener('click',window.EVA_A01_CYCLE_LANGUAGE);
- document.getElementById('themePanelAuto')?.addEventListener('click',()=>window.EVA_A01_SET_THEME_MODE('auto'));
  document.getElementById('themePanelLight')?.addEventListener('click',()=>window.EVA_A01_SET_THEME_MODE('light'));
  document.getElementById('themePanelDark')?.addEventListener('click',()=>window.EVA_A01_SET_THEME_MODE('dark'));
-  document.getElementById('themePanelSpace')?.addEventListener('click',()=>window.EVA_A01_SET_THEME_MODE('space'));
  document.getElementById('languagePanelAuto')?.addEventListener('click',()=>window.EVA_A01_SET_LANGUAGE_MODE('auto'));
  document.getElementById('languagePanelRu')?.addEventListener('click',()=>window.EVA_A01_SET_LANGUAGE_MODE('ru'));
  document.getElementById('languagePanelEn')?.addEventListener('click',()=>window.EVA_A01_SET_LANGUAGE_MODE('en'));
