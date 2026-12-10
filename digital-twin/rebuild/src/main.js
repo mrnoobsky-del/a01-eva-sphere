@@ -9,8 +9,9 @@ const world=new THREE.Scene();world.background=new THREE.Color("#d9ded8");
 const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,180);
 const root=new THREE.Group();world.add(root);
 const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=1;controls.maxDistance=18;
-const state={last:performance.now(),dirty:true};
-const context={THREE,scene:world,root,renderer,camera,controls,invalidate(){state.dirty=true},setLoading(v){$("loading").hidden=!v},notify(s){const el=$("toast");el.textContent=s;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)},setSceneInfo(api){$("sceneName").textContent=api.title;$("sceneCode").textContent=api.id},manifest:{}};
+let frameQueued=false;let last=performance.now();
+function scheduleFrame(){if(!frameQueued){frameQueued=true;requestAnimationFrame(frame)}}
+const context={THREE,scene:world,root,renderer,camera,controls,invalidate(){scheduleFrame()},setLoading(v){$("loading").hidden=!v},notify(s){const el=$("toast");el.textContent=s;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)},setSceneInfo(api){$("sceneName").textContent=api.title;$("sceneCode").textContent=api.id},manifest:{}};
 context.manifest={
  "A01-L00-ATRIUM":{load:()=>import("./scenes/atrium.js")},
  "A01-L03-D01-R01":{load:()=>import("./scenes/r01.js")}
@@ -23,16 +24,15 @@ $("enterPortal").addEventListener("click",portalAction);
 $("start").addEventListener("click",()=>{$("intro").hidden=true;});
 $("resetView").addEventListener("click",()=>{const h=manager.active?.home;if(h){camera.position.copy(h.position);controls.target.copy(h.target);controls.update();context.invalidate()}});
 document.addEventListener("keydown",e=>{if((e.key==="e"||e.key==="E"||e.key==="Enter")&&activePortal){e.preventDefault();portalAction()}});
-document.addEventListener("pointerlockchange",()=>{if(document.pointerLockElement!==canvas)controls.enabled=true});
-const keys=new Set();document.addEventListener("keydown",e=>{if(["w","a","s","d","W","A","S","D"].includes(e.key))keys.add(e.key.toLowerCase())});document.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
+
+const keys=new Set();document.addEventListener("keydown",e=>{if(["w","a","s","d","W","A","S","D"].includes(e.key)){keys.add(e.key.toLowerCase());scheduleFrame()}});document.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));controls.addEventListener("change",scheduleFrame);
 
 window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight,false);context.invalidate()});
-let last=performance.now();
-function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;
- if(keys.size&&manager.active){const forward=new THREE.Vector3();camera.getWorldDirection(forward);forward.y=0;forward.normalize();const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0)).normalize();const speed=dt*3.2;if(keys.has("w"))camera.position.addScaledVector(forward,(keys.has("w")?speed:0)-(keys.has("s")?speed:0));camera.position.addScaledVector(right,(keys.has("a")?speed:0)-(keys.has("d")?speed:0));controls.target.addScaledVector(forward,(keys.has("w")?speed:0)-(keys.has("s")?speed:0));controls.target.addScaledVector(right,(keys.has("a")?speed:0)-(keys.has("d")?speed:0));context.invalidate()}
+function frame(now){frameQueued=false;const dt=Math.min((now-last)/1000,.05);last=now;
+ if(keys.size&&manager.active){const forward=new THREE.Vector3();camera.getWorldDirection(forward);forward.y=0;forward.normalize();const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0)).normalize();const speed=dt*3.2;const f=(keys.has("w")?speed:0)-(keys.has("s")?speed:0);const r=(keys.has("a")?speed:0)-(keys.has("d")?speed:0);camera.position.addScaledVector(forward,f);camera.position.addScaledVector(right,r);controls.target.addScaledVector(forward,f);controls.target.addScaledVector(right,r)}
  controls.update();manager.update(dt,now);
  const portal=manager.active?.getNearbyPortal?.(camera.position);if(portal?.target!==activePortal?.target)setPortal(portal||null);
- if(state.dirty||manager.isRunning()){renderer.render(world,camera);state.dirty=false}
+ renderer.render(world,camera);
+ if(keys.size||manager.isRunning())scheduleFrame();
 }
-requestAnimationFrame(frame);
 manager.open("A01-L00-ATRIUM");
