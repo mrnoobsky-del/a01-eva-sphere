@@ -1,6 +1,6 @@
 # A-01 Digital Twin Rebuild — рабочая ветка
 
-**Ветка:** `rebuild/scene-architecture-v0.1` · **База:** main / A-01 v4.14.3  
+**Ветка:** `rebuild/scene-architecture-v0.1` · **База:** main / A-01 v4.95 source audit  
 **Статус:** архитектурное проектирование и proof of concept. Не production-релиз.
 
 ## Решение
@@ -13,10 +13,20 @@
 
 ## Документы
 - [Программа пересборки](docs/A01-DIGITAL-TWIN-REBUILD-PLAN-v0.1_RU.md)
+- [Аудит legacy-исходников](docs/A01-LEGACY-SOURCE-AUDIT-v0.1_RU.md)
+- [Карта миграции 60 Spatial IDs](docs/A01-SPATIAL-MIGRATION-MAP-v0.1_RU.csv)
 - [Scene Runtime и порталы](docs/A01-SCENE-RUNTIME-AND-PORTAL-TRANSITIONS-v0.1_RU.md)
 - [UI Shell и панели](docs/A01-UI-SHELL-AND-PANEL-SYSTEM-v0.1_RU.md)
 - [Стандарт продуктовых модулей](docs/A01-PRODUCT-MODULE-DOCUMENTATION-STANDARD-v0.1_RU.md)
 - [Changelog](../digital-twin/rebuild/CHANGELOG_RU.md)
 
+## Вывод аудита
+В репозитории уже есть общая платформа `digital-twin/platform/` v0.2 на Three.js r185: один renderer/canvas/camera/scheduler и Scene API v1. Её следует сделать единственной основой runtime. Scene Portal Lab остаётся временным proof of concept для lifecycle порталов; не нужно поддерживать второй движок.
+
+Полная Dome-сцена v4.95 ещё не мигрирована в платформу. R-01 / Genkan уже существует отдельным HTML-источником и должен стать независимым адаптером `createScene(context)`. 60 Spatial IDs сохранены в отдельной карте миграции.
+
 ## Источники истины
 Использовать мастер-матрицу Spatial IDs, A01-MOD-ENGINEERING-BASELINE, реестр нагрузок, паспорта W-01/R-01 и документы EVA POTATO CREAM. Не переносить условные 3D-единицы в строительные размеры. Не превращать CONCEPT/TBD/SYNTHETIC в подтверждённые данные.
+
+## Текущий статус проверки
+Структура и ключевые исходники изучены через GitHub. Браузерный запуск, WebGL, визуальное сравнение и тесты на реальных ПК/телефонах не выполнены. Эта ветка не является production-релизом.
