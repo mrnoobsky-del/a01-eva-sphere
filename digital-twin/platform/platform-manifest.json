@@ -1,6 +1,6 @@
 {
   "schema": "eva-sphere-a01-platform",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "prototype",
   "engine": {
     "name": "Three.js",
@@ -83,6 +83,29 @@
       "geometrySource": "platform-prototype-js",
       "migrationStatus": "simplified-platform-prototype",
       "sourceReference": "digital-twin/campus/urban-comfort-typologies.json"
+    },
+    {
+      "id": "r01",
+      "title": "R-01 · Genkan Living",
+      "description": "Жилая долька A01-L03-D01: японский genkan, компактная кухня, трансформируемая мебель и локальные инженерные узлы.",
+      "status": "concept",
+      "adapter": "scenes/r01.js:createR01Scene",
+      "geometrySource": "adapted-from-digital-twin/eva-dolka-genkan-living-v01.html",
+      "migrationStatus": "first-shared-runtime-adapter-implemented-browser-qa-pending",
+      "spatialId": "A01-L03-D01",
+      "profile": "R-01",
+      "features": [
+        "genkan-entry",
+        "double-threshold",
+        "compact-kitchen",
+        "transformable-bed",
+        "work-desk",
+        "optional-wet-pod",
+        "local-air-service",
+        "water-meter-and-leak-protection",
+        "eva-status-panel",
+        "schematic-utility-lines"
+      ]
     }
   ],
   "objectStatusVocabulary": [
@@ -99,6 +122,7 @@
     "Scene adapters may create content only beneath the supplied replaceable scene root.",
     "Every selectable zone or object must have a stable ID and factual status metadata.",
     "Prototype values must not be shown as real telemetry or confirmed engineering values.",
-    "Production A-01 v4.11.x remains unchanged; its complete scene is not yet migrated into this prototype."
+    "Production A-01 v4.11.x remains unchanged; its complete scene is not yet migrated into this prototype.",
+    "R-01 is a concept interior adapter; dimensions and engineering values are not calibrated or verified."
   ]
 }
