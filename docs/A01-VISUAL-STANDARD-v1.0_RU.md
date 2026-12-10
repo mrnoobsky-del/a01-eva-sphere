@@ -146,6 +146,10 @@ Public Experience 9.9 использует Inter и Manrope. Для новых �
 
 ## 6. Первый экран и изображение Сферы
 
+![A-01 — фирменный key art](https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png)
+
+Канонический мастер-образ и правила его применения: [A-01 Signature Key Art v1.0](A01-SIGNATURE-KEY-ART-v1.0_RU.md). На сайте используется чистая версия без надписей поверх изображения; в документах и презентациях допустима отдельная редакционная подпись. Фиолетовый луч — художественный акцент, а не третья тема интерфейса.
+
 ![Композиция первого экрана для desktop и mobile](figures/A01-VISUAL-04-HERO-COMPOSITION-v1.0.svg)
 
 ![Текущий визуальный источник первого экрана](https://static.wixstatic.com/media/f9ecd4_ecd5450bd47a4b2f89b240f43bfb9842~mv2.webp)
