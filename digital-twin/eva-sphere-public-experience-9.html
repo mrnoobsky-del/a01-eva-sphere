@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.9</title>
+<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.10</title>
 <meta name="description" content="Сфера Евы A-01 — открытая концепция заботы, питания и цифровой модели. Физический объект не построен.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000'/%3E%3Cpath d='M10 32Q32 12 54 32Q32 52 10 32Z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23fff'/%3E%3C/svg%3E">
@@ -431,6 +431,161 @@ button,.btn{max-width:100%;white-space:normal}
   .onc-identity{grid-template-columns:minmax(0,1fr)}
   .onc-mark{margin-bottom:.15rem}
 }
+
+
+/* A-01 Interactive Hero v1.0 — image-first, lightweight 2.5D interaction */
+.hero{
+  position:relative;
+  display:block;
+  height:clamp(500px,80svh,960px);
+  min-height:0;
+  padding:0;
+  overflow:hidden;
+  isolation:isolate;
+  perspective:1400px;
+  background:#000;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.hero-visual{
+  position:absolute;
+  inset:-2%;
+  overflow:hidden;
+  transform:translate3d(var(--hero-x,0%),var(--hero-y,0%),0) rotateX(var(--hero-rx,0deg)) rotateY(var(--hero-ry,0deg)) scale(1.025);
+  transform-style:preserve-3d;
+  transform-origin:center;
+  will-change:transform;
+  pointer-events:none;
+}
+.hero .bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  opacity:1;
+  filter:contrast(1.04) saturate(.96);
+  animation:heroBreath 18s ease-in-out infinite alternate;
+  transform-origin:center;
+  will-change:transform;
+}
+.hero-light{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:radial-gradient(ellipse at var(--hero-glow-x,50%) var(--hero-glow-y,24%),rgba(198,174,255,.16),transparent 36%);
+  mix-blend-mode:screen;
+  opacity:.8;
+}
+.hero-light::before{
+  content:"";
+  position:absolute;
+  top:-8%;
+  left:50%;
+  width:min(54vw,680px);
+  height:68%;
+  transform:translateX(-50%);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(194,165,255,.13),rgba(255,255,255,.025) 72%,transparent);
+  filter:blur(24px);
+}
+.hero .shade{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.04),transparent 58%,rgba(0,0,0,.18));
+}
+.hero-hint{
+  position:absolute;
+  z-index:3;
+  bottom:1.25rem;
+  left:50%;
+  width:28px;
+  height:42px;
+  transform:translateX(-50%);
+  display:grid;
+  place-items:start center;
+  opacity:.62;
+  pointer-events:none;
+}
+.hero-hint span{
+  width:1px;
+  height:25px;
+  background:linear-gradient(180deg,transparent,#fff);
+  animation:heroHint 2.4s ease-in-out infinite;
+}
+.hero-intro{
+  background:#000;
+  color:#fff;
+  padding:clamp(2rem,5vw,4.5rem) 0 clamp(3rem,6vw,5rem);
+  --mut:#aaa;
+  --line2:#666;
+}
+.hero-intro .copy{
+  width:min(74rem,100%);
+  margin:0 auto;
+  padding:0 var(--pad);
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(19rem,.9fr);
+  align-items:end;
+  gap:clamp(1.5rem,4vw,4rem);
+}
+.hero-intro h1{
+  font-size:clamp(2.8rem,7vw,6rem);
+  line-height:.98;
+  letter-spacing:.015em;
+  animation:none;
+}
+.hero-intro .slogan{
+  margin:1rem 0 0;
+  font-size:clamp(1.25rem,2.6vw,2rem);
+  animation:none;
+}
+.hero-intro .after{animation:none}
+.hero-intro .lede{
+  max-width:34rem;
+  margin:0;
+  color:rgba(255,255,255,.82);
+  font-size:1.04rem;
+}
+.hero-intro .actions{justify-content:flex-start;margin-top:1.25rem}
+.hero-intro .note{margin-top:.8rem}
+.hero-intro .model-entry-note{margin-top:.35rem;font-size:.8rem}
+@keyframes heroBreath{
+  from{transform:scale(1.018)}
+  to{transform:scale(1.068)}
+}
+@keyframes heroHint{
+  0%,100%{transform:translateY(0);opacity:.35}
+  50%{transform:translateY(8px);opacity:1}
+}
+@media(max-width:900px){
+  .hero{height:74svh;min-height:480px}
+  .hero-intro .copy{grid-template-columns:1fr;gap:1.15rem}
+  .hero-intro .after{max-width:42rem}
+}
+@media(max-width:560px){
+  .hero{height:70svh;min-height:440px}
+  .hero-visual{inset:-1%}
+  .hero .bg{object-fit:contain}
+  .hero-light::before{width:78vw;height:58%;filter:blur(30px)}
+  .hero-intro{padding:2rem 0 3rem}
+  .hero-intro .copy{gap:1.25rem}
+  .hero-intro h1{font-size:clamp(2.6rem,12vw,4.3rem)}
+  .hero-intro .slogan{font-size:1.25rem}
+  .hero-intro .lede{font-size:.98rem}
+  .hero-intro .actions{gap:.55rem}
+  .hero-intro .btn{min-height:2.85rem;padding:0 1.1rem;font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .bg,.hero-hint span{animation:none!important}
+  .hero-visual{transform:none!important;will-change:auto}
+}
+
 </style>
 
 <style id="a01-responsive-header-v9-8">
@@ -546,19 +701,28 @@ body.workspace-panel-open #workspace-inspector{transform:translateX(0);opacity:1
 
 <div id="experience">
 <main id="content">
-  <section class="hero tone-dark" id="top" data-tone="dark">
-    <img class="bg" id="hero-img" alt="" src="https://static.wixstatic.com/media/f9ecd4_ecd5450bd47a4b2f89b240f43bfb9842~mv2.webp">
-    <div class="shade"></div>
+  <section class="hero tone-dark" id="top" data-tone="dark" aria-label="Интерактивный фирменный образ Сферы Евы">
+    <div class="hero-visual" id="hero-visual" aria-hidden="true">
+      <img class="bg" id="hero-img" alt="" src="https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png">
+    </div>
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="hero-hint" aria-hidden="true"><span></span></div>
+  </section>
+  <section class="hero-intro tone-dark" id="hero-intro" data-tone="dark">
     <div class="copy">
-      <h1 id="h-title"></h1>
-      <p class="slogan" id="h-slogan"></p>
+      <div class="headline">
+        <h1 id="h-title"></h1>
+        <p class="slogan" id="h-slogan"></p>
+      </div>
       <div class="after">
         <p class="lede" id="h-lede"></p>
         <div class="actions">
           <a class="btn solid" href="#idea" id="h-a"></a>
           <a class="btn line" href="#model" id="h-b" data-open-model="true"></a>
         </div>
-        <p class="note" id="h-note"></p><p class="note model-entry-note">3D-модель открывается после знакомства с концепцией.</p>
+        <p class="note" id="h-note"></p>
+        <p class="note model-entry-note">3D-модель открывается после знакомства с концепцией.</p>
       </div>
     </div>
   </section>
@@ -879,7 +1043,7 @@ const FIN = {
 };
 const FOOT = {
   truth:{r:"A-01 — не обещание, что что-то уже существует. Это открытая запись работы над тем, что мы надеемся сделать реальным. Изображения не являются фотографиями построенного объекта. Все инженерные значения предварительны и не заменяют проект, экспертизу и нормы.",e:"A-01 is not a claim that anything already exists. It is an open record of work toward something we hope to make real. Images are not photographs of a built object. All engineering values are preliminary and do not replace design, expert review or codes."},
-  ver:{r:"Публичная концепция, версия 9.8 · A-01",e:"Public concept, version 9.9 · A-01"},
+  ver:{r:"Публичная концепция, версия 9.8 · A-01",e:"Public concept, version 9.10 · A-01"},
   links:[[GH,{r:"Проект на GitHub",e:"Project on GitHub"}],[GH+"/tree/main/digital-twin",{r:"Цифровой двойник",e:"Digital twin"}],[GH+"/tree/main/docs",{r:"Документация",e:"Documentation"}],[link(REPO.brand),{r:"Брендбук",e:"Brand book"}]]
 };
 const EX = {
@@ -1249,6 +1413,68 @@ window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("resize", onScroll);
 LANG = detectLang();
 renderAll();
+</script>
+
+<script id="a01-interactive-hero-v1">
+(()=>{
+  const hero=document.getElementById("top");
+  const visual=document.getElementById("hero-visual");
+  if(!hero||!visual)return;
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced)return;
+  let tx=0,ty=0,cx=0,cy=0,raf=0,dragging=false,startX=0,startY=0;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const wake=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  const tick=()=>{
+    cx+=(tx-cx)*.085;
+    cy+=(ty-cy)*.085;
+    visual.style.setProperty("--hero-ry",(cx*4.2).toFixed(3)+"deg");
+    visual.style.setProperty("--hero-rx",(-cy*2.8).toFixed(3)+"deg");
+    visual.style.setProperty("--hero-x",(-cx*.42).toFixed(3)+"%");
+    visual.style.setProperty("--hero-y",(-cy*.3).toFixed(3)+"%");
+    if(Math.abs(tx-cx)+Math.abs(ty-cy)>.012){raf=requestAnimationFrame(tick)}
+    else{cx=tx;cy=ty;raf=0}
+  };
+  const setGlow=(x,y)=>{
+    hero.style.setProperty("--hero-glow-x",(50+x*18)+"%");
+    hero.style.setProperty("--hero-glow-y",(25+y*12)+"%");
+  };
+  const mouseMove=e=>{
+    if(e.pointerType==="touch"||dragging)return;
+    const r=hero.getBoundingClientRect();
+    tx=clamp((e.clientX-r.left-r.width/2)/(r.width/2),-1,1);
+    ty=clamp((e.clientY-r.top-r.height/2)/(r.height/2),-1,1);
+    setGlow(tx,ty);wake();
+  };
+  hero.addEventListener("pointermove",e=>{
+    if(e.pointerType==="touch"||e.pointerType==="pen"){
+      if(!dragging)return;
+      const r=hero.getBoundingClientRect();
+      tx=clamp((e.clientX-startX)/r.width*1.5,-.9,.9);
+      ty=clamp((e.clientY-startY)/r.height*1.5,-.65,.65);
+      setGlow(tx,ty);wake();
+    }else mouseMove(e);
+  },{passive:true});
+  hero.addEventListener("pointerdown",e=>{
+    if(e.pointerType!=="touch"&&e.pointerType!=="pen")return;
+    dragging=true;startX=e.clientX;startY=e.clientY;
+    try{hero.setPointerCapture(e.pointerId)}catch(_){}
+  },{passive:true});
+  const release=()=>{
+    if(!dragging)return;
+    dragging=false;tx=0;ty=0;setGlow(0,0);wake();
+  };
+  hero.addEventListener("pointerup",release,{passive:true});
+  hero.addEventListener("pointercancel",release,{passive:true});
+  hero.addEventListener("lostpointercapture",release,{passive:true});
+  hero.addEventListener("pointerleave",()=>{
+    if(dragging)return;
+    tx=0;ty=0;setGlow(0,0);wake();
+  },{passive:true});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){tx=0;ty=0;wake()}
+  });
+})();
 </script>
 
 <div id="workspace-scrim" aria-hidden="true"></div>
