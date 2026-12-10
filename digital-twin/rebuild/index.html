@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A-01 Digital Twin Rebuild — proof of concept for lazy-loaded scene portals.">
+<meta name="theme-color" content="#f3f1eb">
+<title>A-01 · Scene Portal Prototype</title>
+<link rel="stylesheet" href="./src/styles.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+<main id="app">
+ <canvas id="view" aria-label="Интерактивная 3D-сцена"></canvas>
+ <header class="topbar"><a class="brand" href="./">A-01 <span>SCENE PORTAL LAB</span></a><div id="sceneName">Загрузка…</div><button id="resetView" type="button">Сбросить вид</button></header>
+ <section class="intro" id="intro"><div class="eyebrow">DIGITAL TWIN · REBUILD 0.1</div><h1>Пространство, которое открывается по мере исследования</h1><p>Подойдите к двери и нажмите «Войти». Интерьер загрузится отдельной сценой.</p><button id="start" type="button">Начать исследование</button></section>
+ <aside class="help"><strong>Управление</strong><span>W A S D — движение</span><span>Мышь — осмотр</span><span>E / Enter — войти</span><span>Esc — освободить курсор</span></aside>
+ <div id="portalPrompt" class="portal-prompt" hidden><span id="portalLabel">Войти</span><button id="enterPortal" type="button">Войти <kbd>E</kbd></button></div>
+ <div id="toast" role="status" aria-live="polite"></div>
+ <div id="loading" class="loading" hidden><div class="spinner"></div><span>Открываем пространство…</span></div>
+ <footer><span id="sceneCode">A01-L00-ATRIUM</span><span>CONCEPT SCENE · условные единицы · не BIM</span></footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body></html>
