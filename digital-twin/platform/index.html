@@ -28,7 +28,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0b1114;--panel:rgba(18,27,31,.9)
   <div class="loading" id="loading"><div><div class="spinner"></div><strong>EVA Sphere A-01</strong><span id="loadingText">Подключение локального Three.js r185…</span></div></div>
   <div class="overlay">
    <div class="hud"><div class="chip">СЦЕНА<b id="hudScene">EVA Dome</b></div><div class="chip">ОБЪЕКТЫ<b id="hudObjects">0</b></div><div class="chip">RENDER<b id="hudRender">r185 · local</b></div></div>
-   <nav class="scene-switch" aria-label="Выбор пространства"><button class="btn active" data-scene="dome" aria-pressed="true">Сфера</button><button class="btn" data-scene="campus" aria-pressed="false">Retail Campus</button><button class="btn" data-scene="yard" aria-pressed="false">Urban Yard</button></nav>
+   <nav class="scene-switch" aria-label="Выбор пространства"><button class="btn active" data-scene="dome" aria-pressed="true">Сфера</button><button class="btn" data-scene="campus" aria-pressed="false">Retail Campus</button><button class="btn" data-scene="yard" aria-pressed="false">Urban Yard</button><button class="btn" data-scene="r01" aria-pressed="false">R-01 · Genkan</button></nav>
    <div class="hint">Перетаскивание · вращение &nbsp; Колесо · масштаб &nbsp; Клик · объект</div>
   </div>
  </section>
@@ -37,6 +37,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0b1114;--panel:rgba(18,27,31,.9)
   <div class="detail" id="objectCard"><span class="status">Concept · Demo</span><h2 id="objectTitle">Общий вид пространства</h2><p id="objectText">Пять концептуальных уровней и центральный атриум. Геометрия предназначена для визуального исследования.</p><div class="facts" id="objectFacts"><div class="fact"><span>Уровни</span><b>5</b></div><div class="fact"><span>Модули</span><b>60</b></div></div></div>
   <section class="section"><h3>Быстрый переход</h3><div class="module-list" id="objectList"></div></section>
   <section class="section"><h3>Инструменты сцены</h3><div class="tool-row"><button class="btn" id="explodeBtn" type="button" aria-pressed="false">Разнести уровни</button><button class="btn" id="labelsBtn" type="button" aria-pressed="true">Подписи зон</button></div></section>
+  <section class="section campus-tools" id="r01Tools" hidden><h3>R-01 · настройки интерьера</h3><div class="tool-row"><button class="btn" id="r01CutBtn" type="button" aria-pressed="true">Разрез открыт</button><button class="btn" id="r01SystemsBtn" type="button" aria-pressed="false">Показать инженерные линии</button></div><div class="campus-step">Концептуальная геометрия. Размеры и инженерные параметры не подтверждены.</div></section>
   <section class="section campus-tools" id="campusTools" hidden>
    <h3>Retail Campus · сценарии</h3>
    <div class="tool-row"><button class="btn" id="campusSimBtn" type="button" aria-pressed="true">Пауза</button><button class="btn" id="campusWinterBtn" type="button" aria-pressed="false">Зимний режим</button></div>
@@ -61,6 +62,7 @@ if(location.protocol==='file:'){
 
 import * as THREE from '../../vendor/three/build/three.module.min.js';
 import { createCampusScene } from './scenes/campus.js';
+import { createR01Scene } from './scenes/r01.js';
 
 const $=id=>document.getElementById(id);
 let platformManifest={schema:'eva-sphere-a01-platform',version:'0.1.0',scenes:[]};
@@ -135,6 +137,7 @@ function buildCampus(){
   onRoofChange:(type,note)=>{const el=$('campusRoofNote');if(el)el.textContent=note+' Сравнение качественное, Concept: выбор требует обследования и расчётов.';}
  });
 }
+function buildR01(){return createR01Scene({THREE,scene,root,renderer,registry,invalidate:requestRender});}
 function buildYard(){
  addPlane(160,140,M.ground,-.15);
  addPlane(118,92,M.green2,-.05);
@@ -145,7 +148,7 @@ function buildYard(){
  for(let x=-22;x<=22;x+=11){const bench=addBox(5,.55,.7,M.wood,[x,.15,20]);bench.userData.decorative=true;}
  return {title:'Urban Yard',intro:'Типовой городской двор: защищённые маршруты, озеленение, небольшой сервисный павильон и общественное пространство.',home:{target:[0,1,0],az:.8,pol:1.05,rad:110},list:[['YARD-COURT','Общественный двор'],['YARD-PAVILION','Сервисный павильон'],['YARD-COVER','Защищённая галерея']]};
 }
-const sceneBuilders={dome:buildDome,campus:buildCampus,yard:buildYard};
+const sceneBuilders={dome:buildDome,campus:buildCampus,yard:buildYard,r01:buildR01};
 function moveCamera(){const s=Math.sin(polar);camera.position.set(target.x+radius*s*Math.sin(azimuth),target.y+radius*Math.cos(polar),target.z+radius*s*Math.cos(azimuth));camera.lookAt(target);}
 function setHome(data){target.set(...data.home.target);azimuth=data.home.az;polar=data.home.pol;radius=data.home.rad;moveCamera();}
 function normalizeSceneAdapter(id,built){
@@ -166,6 +169,7 @@ function syncCampusControls(){
  document.querySelectorAll('[data-campus-roof]').forEach(b=>{const on=b.dataset.campusRoof===s.roof;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
 }
 
+function syncR01Controls(){const visible=currentScene==='r01';$('r01Tools').hidden=!visible;if(!visible||!activeAdapter?.getState)return;const s=activeAdapter.getState();$('r01CutBtn').textContent=s.cutaway?'Разрез открыт':'Оболочка закрыта';$('r01CutBtn').setAttribute('aria-pressed',String(s.cutaway));$('r01SystemsBtn').textContent=s.systemsVisible?'Скрыть инженерные линии':'Показать инженерные линии';$('r01SystemsBtn').setAttribute('aria-pressed',String(s.systemsVisible));}
 function switchScene(id){
  if(!sceneBuilders[id])return;
  activeAdapter?.dispose?.();
@@ -189,10 +193,10 @@ function switchScene(id){
  $('explodeBtn').style.display=id==='dome'?'':'none';
  $('explodeBtn').setAttribute('aria-pressed','false');
  exploded=false;
- syncCampusControls();
+ syncCampusControls();syncR01Controls();
  requestRender();
 }
-function renderCard(id){const item=id?shared.get(id):null;$('objectFacts').innerHTML='';if(!item){$('objectTitle').textContent=activeSceneData?.title||'Обзор';$('objectText').textContent=activeSceneData?.intro||'';const facts=currentScene==='dome'?[['Уровни','5'],['Модули','60'],['Статус','Concept']]:currentScene==='campus'?[['Функциональные зоны',String(registry.size)],['Сценарии','Визуальные']]:[['Типология','Urban Comfort'],['Статус','Concept']];facts.forEach(([k,v])=>fact(k,v));return;}$('objectTitle').textContent=item.meta.name||item.id;$('objectText').textContent=item.meta.description||'Интерактивный объект сцены.';const st=document.createElement('span');st.className='status';st.textContent=item.meta.status||'Concept';$('objectCard').querySelector('.status').replaceWith(st);(item.meta.facts||[]).forEach(([k,v])=>fact(k,v));}
+function renderCard(id){const item=id?shared.get(id):null;$('objectFacts').innerHTML='';if(!item){$('objectTitle').textContent=activeSceneData?.title||'Обзор';$('objectText').textContent=activeSceneData?.intro||'';const facts=currentScene==='dome'?[['Уровни','5'],['Модули','60'],['Статус','Concept']]:currentScene==='campus'?[['Функциональные зоны',String(registry.size)],['Сценарии','Визуальные']]:currentScene==='r01'?[['Spatial ID','A01-L03-D01'],['Профиль','R-01'],['Статус','CONCEPT']]:[['Типология','Urban Comfort'],['Статус','Concept']];facts.forEach(([k,v])=>fact(k,v));return;}$('objectTitle').textContent=item.meta.name||item.id;$('objectText').textContent=item.meta.description||'Интерактивный объект сцены.';const st=document.createElement('span');st.className='status';st.textContent=item.meta.status||'Concept';$('objectCard').querySelector('.status').replaceWith(st);(item.meta.facts||[]).forEach(([k,v])=>fact(k,v));}
 function fact(k,v){const row=document.createElement('div');row.className='fact';const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=v;row.append(a,b);$('objectFacts').append(row);}
 function renderList(){const list=$('objectList');list.innerHTML='';(activeSceneData?.list||[]).forEach(([id,label])=>{const b=document.createElement('button');b.className='module';b.type='button';b.setAttribute('aria-pressed',String(id===selectedId));const strong=document.createElement('b');strong.textContent=id;b.append(strong,document.createTextNode(label));b.addEventListener('click',()=>selectObject(id,true));list.append(b);});}
 function selectObject(id,focus=false){const item=shared.get(id);if(!item)return;if(currentScene==='campus'){const zone=activeAdapter?.getZone?.(id);if(zone)item.meta.facts=zone.facts();}shared.select(id);if(focus){if(item.meta.position)target.set(...item.meta.position);else{const p=new THREE.Vector3();item.object.getWorldPosition(p);target.copy(p);}radius=Math.min(radius,currentScene==='campus'?95:45);moveCamera();}requestRender();if(window.matchMedia('(max-width:900px)').matches){panel.classList.add('open');$('panelToggle').setAttribute('aria-expanded','true');}}
@@ -218,6 +222,8 @@ document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',
 $('explodeBtn').addEventListener('click',e=>{exploded=!exploded;e.currentTarget.setAttribute('aria-pressed',String(exploded));e.currentTarget.classList.toggle('active',exploded);switchScene('dome');});
 $('labelsBtn').addEventListener('click',e=>{labelsVisible=!labelsVisible;e.currentTarget.setAttribute('aria-pressed',String(labelsVisible));root.traverse(o=>{if(o.userData.isLabel)o.visible=labelsVisible;});requestRender();});
 
+$('r01CutBtn').addEventListener('click',()=>{if(currentScene!=='r01')return;activeAdapter.actions.setCutaway(!activeAdapter.getState().cutaway);syncR01Controls();requestRender();});
+$('r01SystemsBtn').addEventListener('click',()=>{if(currentScene!=='r01')return;activeAdapter.actions.setSystems(!activeAdapter.getState().systemsVisible);syncR01Controls();requestRender();});
 $('campusSimBtn').addEventListener('click',()=>{if(currentScene!=='campus')return;activeAdapter.actions.togglePlaying();syncCampusControls();requestRender();});
 $('campusWinterBtn').addEventListener('click',()=>{if(currentScene!=='campus')return;activeAdapter.actions.toggleWinter();syncCampusControls();requestRender();});
 $('campusPickupBtn').addEventListener('click',()=>{if(currentScene!=='campus')return;activeAdapter.actions.startPickup();syncCampusControls();requestRender();});
