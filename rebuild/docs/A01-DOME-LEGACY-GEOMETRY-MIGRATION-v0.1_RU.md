@@ -119,3 +119,17 @@ Migrated concept elements:
 R-01 / Genkan remains a separate streamed interior scene and is not duplicated inside the L03 adapter. L03-D01 is the corresponding residential sector and retains the existing portal destination relationship. Portal proximity remains camera-based in the shared runtime, not character-walking based.
 
 This migration is concept geometry, not a validated apartment design. Floor areas, occupancy, privacy/acoustic performance, daylight, ventilation, water and drainage, structural loads, accessibility, fire compartmentation, escape routes, terrace waterproofing, guardrails and landscape maintenance remain TBD. Browser/WebGL QA, mobile performance, visual parity, portal interaction and hit-testing remain pending. L04 remains simplified.
+
+
+## 10. L04 control and intelligence migration — v0.9
+
+The v4.95 module catalogue and master spatial matrix were reconciled for all 12 L04 IDs. The source rotation offset is `Math.PI/12`; the adapter `digital-twin/platform/scenes/l04.js` owns `A01-L04-D01..D12` and route IDs `A01-ST-L04-01..02`.
+
+Migrated concept elements:
+- ring floor plate, sector shells, radial partitions, glazed outer facade, inner access openings and roof plates;
+- control tower, Eva digital center, observation deck, four office blocks, two laboratories, learning studio, technology workshop and coworking;
+- indicative operator consoles, display surfaces, cabinet/rack silhouettes, lab bench and apparatus placeholders, learning presentation screen and workshop prototype stand;
+- Management Gallery and Technical Contour route markers;
+- stable registry IDs with CONCEPT/TBD metadata.
+
+No actual control-room architecture, data-center topology, compute capacity, cooling strategy, electrical single-line diagram, laboratory specialization, machine schedule, occupancy, room area, acoustic treatment, structural design, guardrail, accessibility, fire strategy or egress calculation is represented as verified. The technical route is conceptual and is not a certified evacuation route. Browser/WebGL QA, mobile performance, visual parity, route and hit-testing remain pending.
