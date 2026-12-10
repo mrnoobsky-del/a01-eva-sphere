@@ -1,0 +1,27 @@
+component_id,zone,component,function,system_interfaces,quantity,selection_status,engineering_status,maintenance_access,notes
+R01-GEN-001,Genkan,Входная дверь,Первая граница между галереей и жильём,ARC;STR;FLS,1,TBD,not_calculated,TBD,Тип открывания и противопожарные характеристики по проекту
+R01-GEN-002,Genkan,Внутренняя раздвижная перегородка,Отделение грязной и чистой зоны,ARC;STR,1,candidate,not_calculated,front_or_side_service,Не должна ухудшать доступный проход и эвакуацию
+R01-GEN-003,Genkan,Обувница и скамья,Хранение и переобувание,ARC;FUR,1,set,candidate_only,front_access,Крепление к назначенным несущим точкам
+R01-GEN-004,Genkan,Грязезащитная поверхность / поддон,Сбор влаги и грязи с обуви,ARC;WAT;OPS,1,TBD,not_calculated,removable,Дренаж не предполагается до инженерного решения
+R01-GEN-005,Genkan,Шкаф верхней одежды и сушильная ниша,Хранение одежды,ARC;ENE;HVA,1,set,candidate_only,front_access,Сушка не должна создавать неконтролируемую влажность
+R01-LIV-001,Living,Кровать-трансформер,Ночной и дневной сценарии,ARC;STR;FUR,1,candidate,not_calculated,front_access,Кинематика и фиксация не разработаны
+R01-LIV-002,Living,Встроенное хранение,Хранение личных вещей,ARC;STR,1,set,candidate_only,front_access,Не блокирует вентиляционные отверстия и сервисные люки
+R01-LIV-003,Living,Рабочая столешница,Компактное рабочее место,ARC;STR;ENE;ICT,1,candidate,not_calculated,front_access,Высота и доступность TBD
+R01-LIV-004,Living,Управляемое освещение,Общее и локальное освещение,ENE;ICT,1,concept,not_calculated,front_access,Светотехнический расчёт TBD
+R01-KIT-001,Kitchen,Кухонная мойка и смеситель,Приготовление и бытовое использование воды,WAT;WST;ARC,1,TBD,not_calculated,service_access,Защита от протечки и ревизия соединений
+R01-KIT-002,Kitchen,Холодильный пенал,Хранение продуктов,ENE;HVA;OPS,1,optional,not_calculated,front_access,Тепловыделение и вентиляционные зазоры по паспорту
+R01-KIT-003,Kitchen,Индукционная панель,Приготовление пищи,ENE;FLS;HVA,1,optional,not_calculated,front_access,Не выбирать до расчёта нагрузки и пожарной оценки
+R01-KIT-004,Kitchen,Отдельная кухонная вытяжка,Удаление тепла, запахов и аэрозолей,HVA;FLS;STR,1,TBD,not_calculated,filter_duct_access,Не соединять с обычной рециркуляцией жилой зоны без расчёта
+R01-WET-001,Wet core,Санитарный прибор,Санитарная функция,WAT;WST;FLS;ARC,1,TBD,not_calculated,maintenance_access,Габариты и доступность TBD
+R01-WET-002,Wet core,Душевой комплект,Гигиена,WAT;WST;HVA;ARC,1,TBD,not_calculated,maintenance_access,Гидроизоляция, уклоны, температура и слив TBD
+R01-WET-003,Wet core,Умывальник,Гигиена,WAT;WST;ENE,1,TBD,not_calculated,maintenance_access,Состав стоков учитывать отдельно
+R01-WET-004,Wet core,Санитарная вытяжка,Удаление влажного воздуха,HVA;ENE;FLS,1,TBD,not_calculated,filter_or_fan_access,Отдельный баланс и управление влажностью
+R01-SYS-001,Service spine,Комнатный HVAC-терминал,Подача/возврат воздуха,HVA;ENE;OPS,1,TBD,not_calculated,removable_panel,Выбор после зонирования и аэродинамического расчёта
+R01-SYS-002,Service spine,Датчики среды,Измерение температуры, влажности, CO2 и опционально PM2.5,ICT;HVA;GOV,1,set,candidate_only,front_access,Точки и точность по заданию; не система наблюдения за человеком
+R01-SYS-003,Service spine,Локальный фильтр воздуха,Дополнительная очистка при обосновании,HVA;OPS,1,optional,not_calculated,front_access,Перепад давления и замена по регламенту
+R01-SYS-004,Service spine,Электрический распределительный щит,Защита и распределение групп,ENE;FLS;OPS,1,TBD,not_calculated,front_access,Расчёт селективности, защиты и безопасных расстояний
+R01-SYS-005,Service spine,Счётчик воды и отсечной клапан,Учёт и ограничение утечек,WAT;ICT;ENE,1,set,candidate_only,front_access,Тип клапана и ручное управление TBD
+R01-SYS-006,Service spine,Датчик протечки,Раннее обнаружение утечки,WAT;ICT;ENE,1,set,candidate_only,floor_or_service_access,Точное место определяется сантехнической схемой
+R01-SYS-007,Service spine,Питьевой фильтр,Точка доочистки при необходимости,WAT;OPS,1,optional,not_calculated,front_access,Только после определения качества воды и санитарного регламента
+R01-SYS-008,Service spine,Панель Евы,Интерфейс жителя,ICT;ENE;GOV,1,concept,not_calculated,front_access,Не заменяет FLS и защитную автоматику
+R01-FLS-001,All zones,Пожарные извещатели и оповещение,Обнаружение/оповещение по общей стратегии,FLS;ENE;ICT,by_design,TBD,not_calculated,per_code,Не определять состав до пожарной стратегии
