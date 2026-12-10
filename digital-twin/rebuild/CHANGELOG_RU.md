@@ -19,3 +19,13 @@
 - Добавлен proof of concept Atrium → R-01 → Atrium: lazy-loaded modules, общий renderer/canvas, portal prompt.
 - Добавлен dispose геометрии, материалов и текстур.
 - Prototype не является основной сборкой и не прошёл браузерную приёмку.
+
+
+## 2026-12-10 — R-01 shared platform adapter v0.3
+- Создана актуальная ветка `rebuild/scene-architecture-v0.2` непосредственно от latest `main`; v0.1 сохранена как историческая ветка.
+- Перенесены документы, 60-ID migration map и Scene Portal Lab proof of concept из v0.1.
+- В shared platform добавлен `scenes/r01.js` на общем Scene API v1.
+- В платформенный интерфейс добавлен выбор R-01, cutaway и переключатель схематических инженерных линий.
+- Обновлён platform manifest до v0.3; зарегистрирован Spatial ID A01-L03-D01.
+- Добавлен паспорт R-01 с компонентным реестром, интерфейсами, рисками и verification checklist.
+- Браузерная WebGL-приёмка, мобильная проверка и визуальное сравнение не выполнены.
