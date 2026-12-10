@@ -1,5 +1,16 @@
 # A-01 Project Changelog
 
+## 2026-12-10 — A-01 v4.15.1 / Public Experience 9.9 visual baseline
+
+- Added the approved interface visual standard in Russian, English and Simplified Chinese.
+- Added five SVG diagrams: desktop workspace, mobile workspace, monochrome palette, hero composition and typography/components.
+- Recorded the two-theme monochrome rule and the responsive inspector behavior.
+- User confirmed the published Wix Public Experience 9.9 and Digital Twin 4.15.1 as the visual baseline.
+- PR #39 keeps source synchronization and runtime changes isolated from main until accepted.
+
+Visual standard: [RU](docs/A01-VISUAL-STANDARD-v1.0_RU.md) · [EN](docs/A01-VISUAL-STANDARD-v1.0.md) · [ZH](docs/A01-VISUAL-STANDARD-v1.0_ZH.md).
+
+
 ## 2026-12-10 — Public Experience 9.8 / responsive navigation
 
 - Fixed the Overview / Levels switcher shrinking and wrapping at intermediate viewport widths.

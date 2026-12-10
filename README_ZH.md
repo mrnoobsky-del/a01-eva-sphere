@@ -1,5 +1,9 @@
 # A-01 — 伊娃之球
 
+![A-01 — Eva Sphere Signature Key Art](https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png)
+
+**品牌主视觉：** [中文使用规范](docs/A01-SIGNATURE-KEY-ART-v1.0_ZH.md) · [RU](docs/A01-SIGNATURE-KEY-ART-v1.0_RU.md) · [EN](docs/A01-SIGNATURE-KEY-ART-v1.0.md)
+
 **能源 · 智能 · 生命**
 
 A-01 是一个长期愿景的公开项目记录：探索以人为中心的韧性生活环境，将建筑、能源系统、数字基础设施、知识保存和 AI 辅助服务结合起来。
@@ -12,6 +16,18 @@ A-01 是一个长期愿景的公开项目记录：探索以人为中心的韧性
 **项目源代码与文档：** https://github.com/mrnoobsky-del/a01-eva-sphere
 
 **语言：** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
+
+## A-01 当前已批准的数字版本 — Public Experience 9.9 / Digital Twin 4.15.1
+
+- [Public Experience 9.9 源码](digital-twin/eva-sphere-public-experience-9.html)
+- [Digital Twin 4.15.1 源码](digital-twin/model.html)
+- [界面视觉规范 v1.0（中文）](docs/A01-VISUAL-STANDARD-v1.0_ZH.md) · [俄语](docs/A01-VISUAL-STANDARD-v1.0_RU.md) · [英语](docs/A01-VISUAL-STANDARD-v1.0.md)
+- [桌面工作区示意图](docs/figures/A01-VISUAL-01-DESKTOP-WORKSPACE-v1.0.svg) · [移动端工作区](docs/figures/A01-VISUAL-02-MOBILE-WORKSPACE-v1.0.svg)
+- [黑白配色](docs/figures/A01-VISUAL-03-MONOCHROME-PALETTE-v1.0.svg) · [首屏构图](docs/figures/A01-VISUAL-04-HERO-COMPOSITION-v1.0.svg) · [字体与组件](docs/figures/A01-VISUAL-05-TYPOGRAPHY-COMPONENTS-v1.0.svg)
+- [Wix 公共页面 9.9](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/eva-sphere-public-experience-9.html)
+- [Wix 3D 数字孪生 4.15.1](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/model.html)
+
+用户已检查 Wix 上发布的 9.9 和 4.15.1，并批准其作为视觉基准。GitHub PR #39 用于同步源码和面板修复；在 PR 被接受之前，main 主分支保持不变。界面仅保留黑白两种主题，3D 场景材质保持原样。
 
 ## A-01 数字孪生 — v4.11.3
 

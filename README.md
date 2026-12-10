@@ -2,6 +2,10 @@
 
 **Energy · Intelligence · Life**
 
+![A-01 — Eva Sphere Signature Key Art](https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png)
+
+**Signature key art:** [usage standard](docs/A01-SIGNATURE-KEY-ART-v1.0.md) · [RU](docs/A01-SIGNATURE-KEY-ART-v1.0_RU.md) · [中文](docs/A01-SIGNATURE-KEY-ART-v1.0_ZH.md)
+
 A-01 is an open project record for a long-term vision: a resilient, human-centred environment combining architecture, energy systems, digital infrastructure, knowledge preservation and AI-assisted services.
 
 > A-01 is not a claim that the Sphere already exists. It is an open record of the work, research and design exploration toward something we hope to bring into reality.
@@ -18,23 +22,22 @@ A-01 is an open project record for a long-term vision: a resilient, human-centre
 
 **Languages:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
 
-## Primary digital build — A-01 v4.14.2 / Public Experience 9.8
+## Primary digital build — A-01 v4.15.1 / Public Experience 9.9
 
 - [Project changelog](CHANGELOG.md) · [Russian changelog](CHANGELOG_RU.md)
-- [Public Experience 9.8 source](digital-twin/eva-sphere-public-experience-9.html)
-- [Public Experience 9.8 release notes (EN)](releases/v9.8/RELEASE-NOTES.md) · [RU](releases/v9.8/RELEASE-NOTES_RU.md)
-- [Responsive navigation specification (EN)](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0.md) · [RU](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0_RU.md)
+- [Public Experience 9.9 source](digital-twin/eva-sphere-public-experience-9.html)
+- [Direct-entry Digital Twin 4.15.1](digital-twin/model.html)
+- [A-01 Interface Visual Standard v1.0 (EN)](docs/A01-VISUAL-STANDARD-v1.0.md) · [RU](docs/A01-VISUAL-STANDARD-v1.0_RU.md) · [中文](docs/A01-VISUAL-STANDARD-v1.0_ZH.md)
+- [Desktop workspace diagram](docs/figures/A01-VISUAL-01-DESKTOP-WORKSPACE-v1.0.svg) · [Mobile workspace](docs/figures/A01-VISUAL-02-MOBILE-WORKSPACE-v1.0.svg)
+- [Monochrome palette](docs/figures/A01-VISUAL-03-MONOCHROME-PALETTE-v1.0.svg) · [Hero composition](docs/figures/A01-VISUAL-04-HERO-COMPOSITION-v1.0.svg) · [Typography/components](docs/figures/A01-VISUAL-05-TYPOGRAPHY-COMPONENTS-v1.0.svg)
 - [Public Experience + 3D integration specification (EN)](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0.md) · [RU](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0_RU.md)
-- [Direct-entry 3D twin v4.14.2](digital-twin/model.html)
-- [OPEN NUTRITION CHALLENGE charter](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
-- [ONC public site](https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/)
-- [A-01 published site](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
+- [Responsive navigation specification (EN)](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0.md) · [RU](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0_RU.md)
+- [A-01 published site (Wix)](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/eva-sphere-public-experience-9.html)
+- [Digital Twin direct entry](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/model.html)
 
-The GitHub primary landing source is now Public Experience 9.8. Its header keeps the Overview / Levels switcher on one row; at 1020–1199 CSS px the long section navigation collapses into the menu. The public landing contains the project story, first-visit journey, nutrition challenge, systems, status and documentation. Its central model section expands the complete A-01 v4.14.2 workspace only when requested.
+The user has checked the published Wix Public Experience 9.9 and Digital Twin 4.15.1 and approved them as the visual baseline. PR #39 synchronizes the source files and workspace-panel repair with GitHub; the main branch remains unchanged until that pull request is accepted. The desktop public workspace uses a 236 px left rail and reserves 344 px for the right inspector; mobile uses a compact top bar and bottom sheet. The Digital Twin uses a reserved grid column for its desktop inspector and a bottom sheet on phones. The interface has only two monochrome themes; 3D scene materials retain their authored colors.
 
-The landing and model remain separate, cacheable HTML documents in the published site. The full Three.js r185 application loads on demand in a same-site iframe with `loading="lazy"`; the embed-specific `?embed=1` flag suppresses the duplicate cinematic welcome overlay. Direct visits to `/model.html` retain the cinematic arrival and the replay control remains available in settings. The 3D scene, responsive navigation rail, desktop context panel, mobile sheet, level navigation, object inspection, appearance controls and Eva chat remain in the model application.
-
-The source update is committed to GitHub `main`. The currently published Wix landing remains v9.7 until the updated HTML is separately deployed; GitHub commits do not automatically publish to Wix or uCoz. Manual pointer/touch and device-performance acceptance remains required; no FPS result is claimed. The uCoz page at https://vibeshorts.ru/evasphere/ still needs separate synchronization.
+The landing and model remain separate HTML documents in the published site. The full Three.js r185 application loads on demand in a same-site iframe with loading="lazy"; the embed-specific ?embed=1 flag suppresses the duplicate cinematic welcome overlay. Direct visits to /model.html retain the cinematic arrival and replay control. Browser acceptance confirmed by the user applies to the published Wix baseline; independent cross-browser, WebGL performance, FPS and WCAG measurements are not claimed here.
 
 ## Project status
 

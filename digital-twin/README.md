@@ -2,18 +2,18 @@
 
 This directory contains the evolving A-01 digital workspace and software prototypes. A digital model is not evidence that physical systems have been built, commissioned or validated.
 
-## Latest published website — A-01 v4.14.2
+## Current review build — A-01 v4.15.0 (not yet deployed)
 
 - [Open live Wix landing](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
 - [Public Experience v9.7 source](eva-sphere-public-experience-9.html)
-- [Full interactive 3D workspace v4.14.2](model.html)
+- [Full interactive 3D workspace v4.15.0](model.html)
 - [Russian release notes](../releases/v4.14.2/RELEASE-NOTES_RU.md)
 - [English release notes](../releases/v4.14.2/RELEASE-NOTES.md)
 - [Project changelog (EN)](../CHANGELOG.md) · [История изменений (RU)](../CHANGELOG_RU.md)
 
-The landing is the default public entry. Its central 3D section lazily loads `/model.html?embed=1` after the visitor chooses to explore. The embed flag hides only the duplicate cinematic welcome overlay; the full 3D workspace, responsive navigation and context panels, level and object controls, themes and Eva chat remain available. A direct visit to `/model.html` still shows the cinematic arrival, and the replay action remains available from settings.
+[Digital Twin Workspace panel repair (RU)](../docs/A01-v4.15.0-DIGITAL-TWIN-PANELS_RU.md) · [Desktop layout](assets/workspace/a01-digital-twin-desktop-v415.svg) · [Mobile layout](assets/workspace/a01-digital-twin-mobile-v415.svg)\n\nThe landing is the default public entry. Its central 3D section lazily loads `/model.html?embed=1` after the visitor chooses to explore. The embed flag hides only the duplicate cinematic welcome overlay; the full 3D workspace, responsive navigation and context panels, level and object controls, themes and Eva chat remain available. A direct visit to `/model.html` still shows the cinematic arrival, and the replay action remains available from settings.
 
-The landing and model are separate HTML documents on the same Wix site, not a second site or a static preview. The 3D application remains an independent, directly addressable page and is embedded on demand. The existing Three.js r185 scene and renderer are preserved; this change does not replace the engine or claim a performance improvement. Static source checks passed. Manual desktop/mobile interaction and performance acceptance remain open.
+The landing and model are separate HTML documents on the same Wix site, not a second site or a static preview. The 3D application remains an independent, directly addressable page and is embedded on demand. The existing Three.js r185 scene and renderer are preserved; this change does not replace the engine or claim a performance improvement. The v4.15.0 panel patch consolidates desktop panels into a right-side grid column and mobile panels into a bottom sheet. Static source inspection is complete; manual desktop/mobile interaction, accessibility and WebGL regression acceptance remain open.
 
 ## Primary integration specification
 
