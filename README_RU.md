@@ -53,6 +53,10 @@ A-01 — открытая история развития долгосрочно
 
 ## Актуальная цифровая сборка — A-01 v4.14.3 / Public Experience 9.8
 
+- [R-01 / Genkan Living — интерьер жилой дольки](digital-twin/eva-dolka-genkan-living-v01.html)
+- [Паспорт R-01 (RU)](docs/A01-RESIDENTIAL-DOLKA-GENKAN-v0.1_RU.md)
+- [Release Notes v4.14.3](releases/v4.14.3/RELEASE-NOTES_RU.md)
+
 - [История изменений (RU)](CHANGELOG_RU.md) · [Changelog (EN)](CHANGELOG.md)
 - [Исходник публичного лендинга v9.8](digital-twin/eva-sphere-public-experience-9.html)
 - [Заметки Public Experience 9.8 (RU)](releases/v9.8/RELEASE-NOTES_RU.md) · [EN](releases/v9.8/RELEASE-NOTES.md)
