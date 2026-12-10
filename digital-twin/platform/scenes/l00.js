@@ -39,10 +39,10 @@ export function createL00Level({THREE,root,registry,invalidate=()=>{}}={}){
   for(let i=steps;i>=0;i--){const t=-a+2*a*i/steps;shape.lineTo(r0*Math.cos(t),r0*Math.sin(t));}
   shape.closePath();const g=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:1,steps:1,bevelSize:.018,bevelThickness:.014,curveSegments:10});g.rotateX(-Math.PI/2);return g;
  }
- function arcWall(radius,bottom,h,a0,a1,mat){
+ function arcWall(parent,radius,bottom,h,a0,a1,mat){
   const span=Math.max(.001,a1-a0),segments=Math.max(10,Math.ceil(radius*span*30));
   const g=new THREE.CylinderGeometry(radius,radius,h,segments,1,true,Math.PI/2-a1,span);
-  const o=mesh(group,g,mat,[0,bottom+h/2,0],'Дуговая стена');return o;
+  return mesh(parent,g,mat,[0,bottom+h/2,0],'Дуговая стена');
  }
  function register(id,object,name,description,position,category='Модуль',facts=[]){
   object.traverse(o=>{if(o.isMesh)o.userData.registryId=id;});
@@ -92,7 +92,7 @@ export function createL00Level({THREE,root,registry,invalidate=()=>{}}={}){
   const shell=new THREE.Group();shell.name='Сборка оболочки';unit.add(shell);
   const base=mesh(shell,curvedFootprint(inner-.075,outer+.055,half+.010,.105),materials.dark,[0,.018,0],'Несущий пол дольки');
   const roof=mesh(shell,curvedFootprint(inner-.045,outer+.045,half+.006,.085),materials.white,[0,.99,0],'Потолочная плита дольки');roof.userData.cutaway=true;
-  arcWall(outer-.055,wallBottom,wallHeight,-half,half,materials.glass);
+  arcWall(shell,outer-.055,wallBottom,wallHeight,-half,half,materials.glass);
   const sideMat=materials.shell.clone();
   for(const sign of [-1,1]){
    const a=sign*half,mid=(inner+outer)/2;
@@ -100,8 +100,10 @@ export function createL00Level({THREE,root,registry,invalidate=()=>{}}={}){
    side.rotation.y=-a;
   }
   const frameMat=materials.frame;
-  const innerWall=arcWall(inner+.018,wallBottom,wallHeight,-half,half,sideMat);
-  innerWall.name='Внутренняя стена';innerWall.userData.cutaway=true;
+  const innerWallLeft=arcWall(shell,inner+.018,wallBottom,wallHeight,-half,-portalHalf,sideMat);
+  const innerWallRight=arcWall(shell,inner+.018,wallBottom,wallHeight,portalHalf,half,sideMat);
+  innerWallLeft.name='Левая часть внутренней стены';innerWallRight.name='Правая часть внутренней стены';
+  innerWallLeft.userData.cutaway=true;innerWallRight.userData.cutaway=true;
   const portalWidth=.52,portalHalf=portalWidth/(2*inner);
   for(const a of [-portalHalf,portalHalf]){
    const post=mesh(shell,new THREE.BoxGeometry(.055,wallHeight,.07),frameMat,[(inner+.02)*Math.cos(a),wallBottom+wallHeight/2,(inner+.02)*Math.sin(a)],'Косяк входа');post.rotation.y=-a;
