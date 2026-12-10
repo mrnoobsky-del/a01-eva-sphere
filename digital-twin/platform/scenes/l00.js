@@ -100,11 +100,11 @@ export function createL00Level({THREE,root,registry,invalidate=()=>{}}={}){
    side.rotation.y=-a;
   }
   const frameMat=materials.frame;
+  const portalWidth=.52,portalHalf=portalWidth/(2*inner);
   const innerWallLeft=arcWall(shell,inner+.018,wallBottom,wallHeight,-half,-portalHalf,sideMat);
   const innerWallRight=arcWall(shell,inner+.018,wallBottom,wallHeight,portalHalf,half,sideMat);
   innerWallLeft.name='Левая часть внутренней стены';innerWallRight.name='Правая часть внутренней стены';
   innerWallLeft.userData.cutaway=true;innerWallRight.userData.cutaway=true;
-  const portalWidth=.52,portalHalf=portalWidth/(2*inner);
   for(const a of [-portalHalf,portalHalf]){
    const post=mesh(shell,new THREE.BoxGeometry(.055,wallHeight,.07),frameMat,[(inner+.02)*Math.cos(a),wallBottom+wallHeight/2,(inner+.02)*Math.sin(a)],'Косяк входа');post.rotation.y=-a;
   }
