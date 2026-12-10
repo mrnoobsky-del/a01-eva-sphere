@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" role="img" aria-labelledby="t d">
+<title id="t">A-01 Interactive Hero — схема взаимодействия</title>
+<desc id="d">Фирменное изображение занимает отдельную верхнюю область, текст расположен в нижней полосе. Указаны управление мышью, касанием, плавное возвращение и режим уменьшения движения.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090a0e"/><stop offset="1" stop-color="#1a1b22"/></linearGradient>
+ <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#c9b2ff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <style>
+ .h{font:600 26px Inter,Arial,sans-serif;fill:#fff}.s{font:400 17px Inter,Arial,sans-serif;fill:#c8c8ce}.k{font:600 13px Inter,Arial,sans-serif;fill:#bcbcc5;letter-spacing:2px}.n{font:500 16px Inter,Arial,sans-serif;fill:#fff}.line{stroke:#777985;stroke-width:1.5;fill:none}.box{fill:#14151b;stroke:#51525c;stroke-width:1.5}
+ </style>
+</defs>
+<rect width="1440" height="720" rx="28" fill="#08090d"/>
+<rect x="40" y="40" width="1360" height="455" rx="18" fill="url(#bg)" stroke="#41434d"/>
+<path d="M720 40 L1040 470 L400 470Z" fill="url(#beam)" opacity=".3"/>
+<circle cx="720" cy="268" r="174" fill="none" stroke="#dce3f2" stroke-width="2" opacity=".65"/>
+<circle cx="720" cy="268" r="145" fill="none" stroke="#aeb6c9" stroke-width="1" opacity=".5"/>
+<path d="M574 268L610 166L720 94L830 166L866 268L830 370L720 442L610 370Z" fill="none" stroke="#e8edf7" stroke-width="2" opacity=".72"/>
+<path d="M610 166L830 370M830 166L610 370M720 94V442M574 268H866" stroke="#c9d0df" opacity=".4"/>
+<path d="M720 40V150" stroke="#d4c4ff" stroke-width="5" opacity=".8"/>
+<text x="82" y="88" class="k">A-01 / INTERACTIVE HERO</text>
+<text x="82" y="455" class="s">Чистая композиция · сфера не перекрыта текстом</text>
+<rect x="40" y="520" width="1360" height="160" rx="18" class="box"/>
+<text x="82" y="570" class="h">СФЕРА ЕВЫ</text>
+<text x="82" y="610" class="s">Заголовок и действия вынесены под изображение</text>
+<rect x="820" y="550" width="220" height="58" rx="29" fill="#fff"/>
+<text x="930" y="586" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="600" fill="#000">О проекте</text>
+<rect x="1060" y="550" width="260" height="58" rx="29" fill="none" stroke="#777985"/>
+<text x="1190" y="586" text-anchor="middle" class="n">Войти в 3D-модель</text>
+<path d="M118 160H320" class="line"/><text x="82" y="145" class="n">Мышь: наклон ±4°</text>
+<path d="M1120 160H1310" class="line"/><text x="1120" y="145" class="n">Touch: drag + возврат</text>
+<text x="82" y="645" class="k">REDUCED MOTION → STATIC IMAGE</text>
+</svg>
