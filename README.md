@@ -2,6 +2,10 @@
 
 **Energy · Intelligence · Life**
 
+![A-01 — Eva Sphere Signature Key Art](https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png)
+
+**Signature key art:** [usage standard](docs/A01-SIGNATURE-KEY-ART-v1.0.md) · [RU](docs/A01-SIGNATURE-KEY-ART-v1.0_RU.md) · [中文](docs/A01-SIGNATURE-KEY-ART-v1.0_ZH.md)
+
 A-01 is an open project record for a long-term vision: a resilient, human-centred environment combining architecture, energy systems, digital infrastructure, knowledge preservation and AI-assisted services.
 
 > A-01 is not a claim that the Sphere already exists. It is an open record of the work, research and design exploration toward something we hope to bring into reality.
