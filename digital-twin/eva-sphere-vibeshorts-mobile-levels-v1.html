@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="https://vibeshorts.ru/evasphere/">
+<title>Сфера Евы A-01 — Время принадлежит тебе · VibeShorts 9.10</title>
+<meta name="description" content="Сфера Евы A-01 — открытая концепция заботы, питания и цифровой модели. Физический объект не построен.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://vibeshorts.ru/evasphere/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000'/%3E%3Cpath d='M10 32Q32 12 54 32Q32 52 10 32Z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#fff; --fg:#000; --mut:#595959; --line:#e6e6e6; --line2:#bdbdbd; --surf:#f4f4f4;
+  --sans:"Inter","Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --soft:"Manrope","Inter",ui-sans-serif,system-ui,sans-serif;
+  --pad:clamp(1.25rem,4vw,2.5rem);
+  --gap:clamp(4.5rem,9vw,8rem);
+}
+.tone-dark { --bg:#000; --fg:#fff; --mut:#a8a8a8; --line:#2b2b2b; --line2:#4a4a4a; --surf:#111; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; background:#fff; scroll-padding-top:5rem; }
+body { margin:0; min-height:100vh; background:#fff; color:#000; font-family:var(--sans); font-size:1.0625rem; line-height:1.6; -webkit-font-smoothing:antialiased; }
+button, a { font:inherit; }
+button { cursor:pointer; }
+img { max-width:100%; display:block; }
+h1, h2, h3, h4, p, dl, dd, ol, ul, figure, table { margin:0; }
+ol, ul { padding:0; list-style:none; }
+a { color:inherit; }
+::selection { background:#000; color:#fff; }
+:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.skip { position:absolute; left:1rem; top:1rem; transform:translateY(-200%); background:#000; color:#fff; padding:.5rem 1rem; border-radius:999px; z-index:60; text-decoration:none; }
+.skip:focus { transform:none; }
+.hidden { display:none !important; }
+.mut { color:var(--mut); }
+.wrap { width:min(74rem,100%); margin:0 auto; padding:0 var(--pad); }
+section { background:var(--bg); color:var(--fg); }
+
+header { --hf:#000; --hm:#595959; --hbg:rgba(255,255,255,.86); position:fixed; inset:0 0 auto 0; z-index:40; height:4rem; display:flex; align-items:center; border-bottom:1px solid #e6e6e6; background:var(--hbg); color:var(--hf); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); transition:background .3s, border-color .3s; }
+header.over { --hf:#fff; --hm:rgba(255,255,255,.82); --hbg:transparent; border-bottom-color:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; }
+header:not(.over) { --hf:#111; --hm:#555; --hbg:rgba(255,255,255,.94); border-bottom-color:rgba(0,0,0,.08); box-shadow:0 4px 24px rgba(0,0,0,.06); }
+header:not(.over) .modes, header:not(.over) .icon-btn { border-color:rgba(0,0,0,.18); }
+header:not(.over) .modes button.on { background:#111; color:#fff; }
+.bar { width:min(74rem,100%); margin:0 auto; padding:0 var(--pad); display:flex; align-items:center; gap:.6rem; }
+.brand { color:var(--hf); text-decoration:none; font-weight:600; font-size:.9rem; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+nav { display:none; gap:1.15rem; margin-left:1.4rem; }
+nav a { color:var(--hm); text-decoration:none; font-size:.9rem; padding:.3rem 0; border-bottom:1px solid transparent; white-space:nowrap; }
+nav a:hover { color:var(--hf); }
+nav a[aria-current="true"] { color:var(--hf); border-bottom-color:var(--hf); }
+nav.open { display:flex; flex-direction:column; gap:0; position:fixed; top:4rem; left:0; right:0; margin:0; padding:.5rem var(--pad) 1rem; background:#fff; border-bottom:1px solid #e6e6e6; max-height:calc(100vh - 4rem); overflow:auto; }
+nav.open a { color:#000; padding:.9rem 0; border-bottom:1px solid #e6e6e6; font-size:1.05rem; }
+.modes { margin-left:auto; display:flex; border:1px solid color-mix(in srgb, var(--hf) 30%, transparent); border-radius:999px; padding:.2rem; }
+.modes button { border:0; background:transparent; color:var(--hm); border-radius:999px; padding:.4rem .8rem; min-height:2.25rem; font-size:.9rem; font-weight:500; transition:background .2s, color .2s; }
+.modes button.on { background:var(--hf); color:#fff; }
+header:not(.over) .modes button.on { color:#fff; }
+header.over .modes button.on { color:#000; }
+.icon-btn { min-width:2.75rem; height:2.75rem; padding:0 .6rem; border:1px solid color-mix(in srgb, var(--hf) 30%, transparent); background:transparent; border-radius:999px; color:var(--hf); display:grid; place-items:center; flex:none; font-weight:600; font-size:.85rem; }
+.icon-btn svg { width:1.15rem; height:1.15rem; }
+.progress { position:absolute; left:0; right:0; bottom:-1px; height:2px; }
+.progress span { display:block; height:100%; background:var(--hf); transform:scaleX(0); transform-origin:left; }
+
+h1, h2, h3, h4, .display { font-family:var(--sans); font-weight:600; }
+.hero { background:#000; color:#fff; min-height:100svh; display:grid; place-items:center; position:relative; overflow:hidden; text-align:center; --mut:#a8a8a8; --line2:#4a4a4a; }
+.hero img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:68% 40%; opacity:.5; filter:grayscale(1) contrast(1.05); animation:reveal 3.6s 2.1s cubic-bezier(.3,.6,.2,1) both, settle 7s 2.1s cubic-bezier(.2,.7,.2,1) both; }
+.hero .shade { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 52%, rgba(0,0,0,.66), rgba(0,0,0,.3) 62%, rgba(0,0,0,.65)); }
+.hero .copy { position:relative; z-index:1; width:min(52rem,100%); padding:7rem var(--pad) 5rem; }
+h1 { font-size:clamp(3rem,10vw,6.5rem); line-height:1; letter-spacing:.02em; text-transform:uppercase; text-wrap:balance; animation:rise 1.3s .3s ease both; }
+.slogan { font-style:italic; font-weight:500; font-size:clamp(1.4rem,3.2vw,2.1rem); line-height:1.25; margin-top:1rem; animation:rise 1.3s .9s ease both; }
+.hero .after { animation:rise 1.2s 4.2s ease both; }
+.lede { max-width:32rem; margin:2.25rem auto 0; font-size:1.1rem; color:rgba(255,255,255,.88); }
+.actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.75rem; }
+.hero .actions { justify-content:center; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:0 1.5rem; border-radius:999px; text-decoration:none; border:1px solid transparent; font-weight:600; font-size:.98rem; transition:background .2s, color .2s, border-color .2s; }
+.btn.solid { background:var(--fg); color:var(--bg); }
+.btn.solid:hover { background:transparent; color:var(--fg); border-color:var(--fg); }
+.btn.line { border-color:var(--line2); color:var(--fg); background:transparent; }
+.btn.line:hover { border-color:var(--fg); }
+.note { color:var(--mut); font-size:.9rem; line-height:1.5; }
+.hero .note { margin-top:1.25rem; color:rgba(255,255,255,.68); }.hero .model-entry-note{margin-top:.5rem;font-size:.82rem;opacity:.8}
+
+.facts { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--line); }
+.facts > div { padding:1.6rem 1rem 1.6rem 0; border-top:1px solid var(--line); }
+.facts > div:nth-child(-n+2) { border-top:0; }
+.facts b { display:block; font-size:clamp(2.4rem,5vw,3.6rem); line-height:1; font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.facts span { display:block; margin-top:.6rem; color:var(--mut); font-size:.92rem; line-height:1.4; max-width:15rem; }
+
+section.block { padding:var(--gap) 0; }
+section.tight { padding-top:0; }
+h2 { font-size:clamp(2rem,4.6vw,3.25rem); line-height:1.1; letter-spacing:-.015em; text-wrap:balance; max-width:20ch; }
+h3 { font-size:1.35rem; line-height:1.25; letter-spacing:-.01em; }
+h4 { font-size:1rem; line-height:1.35; }
+.split { display:grid; gap:2.5rem; }
+.lead { font-weight:500; font-size:clamp(1.2rem,2.1vw,1.5rem); line-height:1.5; max-width:38rem; }
+.points { margin-top:2.5rem; }
+.points > div { display:grid; gap:.3rem; border-top:1px solid var(--line); padding:1.3rem 0; }
+.points dt { font-weight:600; font-size:1.2rem; }
+.points dd { color:var(--mut); max-width:32rem; }
+.nots { margin-top:2.5rem; border:1px solid var(--fg); border-radius:1.25rem; padding:1.4rem 1.5rem; }
+.nots h4 { margin-bottom:.7rem; }
+.nots li { padding:.45rem 0; border-top:1px solid var(--line); color:var(--mut); }
+.nots li:first-of-type { border-top:0; }
+
+.head-row { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem; }
+.head-row p { max-width:30rem; margin-top:1rem; }
+.film-ctl { display:flex; align-items:center; gap:.6rem; }
+.film-ctl output { color:var(--mut); font-size:.92rem; min-width:3.6rem; text-align:right; margin-right:.4rem; font-variant-numeric:tabular-nums; }
+.round { width:3rem; height:3rem; border-radius:999px; border:1px solid var(--line2); background:transparent; color:var(--fg); display:grid; place-items:center; transition:border-color .2s, background .2s, color .2s; }
+.round:hover:not(:disabled) { background:var(--fg); color:var(--bg); }
+.round:disabled { opacity:.3; cursor:default; }
+.round svg { width:1.1rem; height:1.1rem; }
+.film { --edge:max(var(--pad), calc((100vw - 74rem) / 2 + var(--pad))); display:flex; gap:1.25rem; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:var(--edge); padding:2.5rem var(--edge) 1rem; scrollbar-width:thin; scrollbar-color:#000 transparent; }
+.film:focus-visible { outline-offset:-4px; }
+.film article { flex:0 0 clamp(17rem,80vw,42rem); scroll-snap-align:start; }
+.shot { position:relative; border-radius:1.25rem; overflow:hidden; background:#000; }
+.film img { width:100%; aspect-ratio:3/2; object-fit:cover; }
+.tag { display:inline-flex; align-items:center; font-size:.8rem; font-weight:500; line-height:1; padding:.45rem .7rem; border-radius:999px; background:#000; color:#fff; border:1px solid rgba(255,255,255,.35); }
+.shot .tag { position:absolute; left:.9rem; top:.9rem; }
+.film .meta { margin-top:1.1rem; display:grid; gap:.9rem; }
+.film h3 { font-size:1.5rem; }
+.film .tagline { font-weight:500; margin-top:.2rem; font-style:italic; }
+.chip { justify-self:start; display:inline-flex; align-items:center; gap:.5rem; min-height:2.5rem; padding:0 .95rem; border:1px solid var(--line2); border-radius:999px; background:transparent; color:var(--fg); font-size:.9rem; transition:background .2s, color .2s; }
+.chip b { font-weight:600; }
+.chip:hover { background:var(--fg); color:var(--bg); }
+.film-note { margin-top:1rem; }
+
+.day { margin-top:3rem; display:grid; gap:0; border-top:1px solid var(--fg); }
+.day li { display:grid; grid-template-columns:3rem 1fr; gap:1rem; padding:1.5rem 0; border-bottom:1px solid var(--line); }
+.day .n { font-weight:600; font-size:1.5rem; font-variant-numeric:tabular-nums; }
+.day h3 { font-size:1.3rem; }
+.day p { color:var(--mut); margin-top:.35rem; max-width:40rem; }
+.day .st { display:inline-block; margin-top:.6rem; font-size:.8rem; font-weight:600; border:1px solid var(--line2); border-radius:999px; padding:.25rem .65rem; }
+.day-note { margin-top:1.5rem; max-width:44rem; }
+
+.model { padding:var(--gap) 0; }
+.model .head { display:grid; gap:1.25rem; }
+.model .head p { max-width:34rem; }
+.viewer { margin-top:3rem; display:grid; gap:1.5rem; }
+.stage { position:relative; border:1px solid var(--line); border-radius:1.5rem; background:#000; overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; }
+.stage:active { cursor:grabbing; }
+.stage img { width:100%; aspect-ratio:16/10; object-fit:cover; pointer-events:none; }
+.stage .tag { position:absolute; left:.9rem; top:.9rem; }
+.stage-ctl { position:absolute; left:.9rem; right:.9rem; bottom:.9rem; display:flex; align-items:center; gap:.8rem; }
+.stage-ctl button { flex:none; min-width:2.75rem; height:2.75rem; border-radius:999px; border:1px solid rgba(255,255,255,.5); background:rgba(0,0,0,.7); color:#fff; display:grid; place-items:center; padding:0 .7rem; font-size:.85rem; font-weight:600; }
+.stage-ctl input { flex:1; accent-color:#fff; min-width:0; }
+.seg { display:flex; flex-wrap:wrap; gap:.4rem; }
+.seg button { min-height:2.75rem; padding:0 1rem; border-radius:999px; border:1px solid var(--line2); background:transparent; color:var(--fg); font-size:.92rem; font-weight:500; }
+.seg button b { font-weight:600; margin-right:.4rem; }
+.seg button[aria-pressed="true"] { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+.viewer-text { display:grid; gap:1.5rem; }
+.counts { display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--line); }
+.counts div { padding:1rem 1rem 1rem 0; border-bottom:1px solid var(--line); }
+.counts b { display:block; font-size:1.8rem; font-weight:600; line-height:1.1; font-variant-numeric:tabular-nums; }
+.counts span { color:var(--mut); font-size:.9rem; line-height:1.4; display:block; margin-top:.25rem; }
+.viewer-text .links { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; }
+
+.food-wrap { display:grid; gap:3rem; }
+.big-nums { display:grid; grid-template-columns:1fr; gap:0; border-top:1px solid var(--fg); margin-top:2.5rem; }
+.big-nums > div { display:grid; grid-template-columns:minmax(6.5rem,9rem) 1fr; gap:1.25rem; align-items:baseline; padding:1.1rem 0; border-bottom:1px solid var(--line); }
+.big-nums b { font-size:clamp(1.8rem,4vw,2.6rem); font-weight:600; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.big-nums span { color:var(--mut); }
+.src { margin-top:.9rem; }
+.food-grid { display:grid; gap:2.5rem; margin-top:3rem; }
+.tbl { width:100%; border-collapse:collapse; font-size:.98rem; }
+.tbl caption { text-align:left; font-weight:600; font-size:1.1rem; padding-bottom:.7rem; }
+.tbl th, .tbl td { text-align:left; padding:.7rem .6rem .7rem 0; border-top:1px solid var(--line); vertical-align:top; }
+.tbl th { font-weight:600; }
+.tbl td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; padding-right:0; font-weight:500; }
+.tbl tr:last-child th, .tbl tr:last-child td { border-bottom:1px solid var(--line); }
+.tbl .fn { color:var(--mut); font-size:.9rem; }
+.box { border:1px solid var(--fg); border-radius:1.25rem; padding:1.4rem 1.5rem; display:grid; gap:1rem; align-content:start; }
+.box.dash { border-style:dashed; border-color:var(--line2); }
+.box h3 { font-size:1.2rem; }
+.tags { display:flex; flex-wrap:wrap; gap:.4rem; }
+.tags li { font-size:.9rem; padding:.3rem .7rem; border-radius:999px; background:var(--surf); }
+.tags.no li { text-decoration:line-through; text-decoration-thickness:1px; background:transparent; border:1px solid var(--line2); }
+.tags.yes li { background:#000; color:#fff; }
+.adv { margin-top:3rem; display:grid; gap:0; border-top:1px solid var(--fg); }
+.adv > div { padding:1.2rem 0; border-bottom:1px solid var(--line); display:grid; gap:.3rem; }
+.adv h4 { font-size:1.1rem; }
+.adv p { color:var(--mut); max-width:36rem; }
+.steps { margin-top:1rem; display:grid; gap:0; }
+.steps li { display:grid; grid-template-columns:2.5rem 1fr; gap:.8rem; padding:.9rem 0; border-top:1px solid var(--line); }
+.steps li:last-child { border-bottom:1px solid var(--line); }
+.steps .n { font-weight:600; font-variant-numeric:tabular-nums; }
+.steps p { color:var(--mut); margin-top:.15rem; }
+
+.sys-tabs { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:2.5rem; }
+.sys-tabs button { min-height:2.75rem; padding:0 1rem; border-radius:999px; border:1px solid var(--line2); background:transparent; color:var(--fg); font-weight:500; font-size:.94rem; }
+.sys-tabs button[aria-selected="true"] { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+.sys-panel { margin-top:1.5rem; display:grid; gap:2rem; border-top:1px solid var(--fg); padding-top:2rem; }
+.sys-panel h3 { font-size:clamp(1.5rem,2.6vw,2rem); }
+.sys-panel .lead { font-size:1.15rem; }
+.sys-list li { padding:.85rem 0; border-top:1px solid var(--line); }
+.sys-list li:last-child { border-bottom:1px solid var(--line); }
+.sys-list b { font-weight:600; }
+.sys-side { display:grid; gap:1.25rem; align-content:start; }
+.sys-side h4 { margin-bottom:.4rem; }
+.sys-side ul li { padding:.3rem 0; }
+.sys-side a { color:var(--fg); }
+
+.bar-status { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; margin-top:2.5rem; }
+.seg-s { border-top:6px solid var(--fg); padding-top:.7rem; }
+.seg-s.half { border-image:linear-gradient(90deg,#000 50%,#bdbdbd 50%) 1; border-top-width:6px; }
+.seg-s.next { border-top-color:#bdbdbd; }
+.seg-s.none { border-top:6px dotted #bdbdbd; }
+.seg-s h4 { font-size:.98rem; }
+.seg-s span { font-size:.8rem; font-weight:600; color:var(--mut); }
+.areas { margin-top:3rem; }
+.ladder-note { margin-top:1.25rem; max-width:44rem; }
+
+.docs { margin-top:3rem; display:grid; gap:0; border-top:1px solid var(--fg); }
+.docs a, .docs div.row { display:grid; gap:.3rem; padding:1.2rem 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--fg); }
+.docs a:hover h3 { text-decoration:underline; }
+.docs .k { font-size:.8rem; font-weight:600; color:var(--mut); }
+.docs h3 { font-size:1.15rem; }
+.docs p { color:var(--mut); max-width:40rem; }
+
+.eva-grid { display:grid; gap:2.5rem; }
+.eva-grid p.mut { margin-top:1.25rem; max-width:26rem; }
+.chat { border:1px solid var(--fg); border-radius:1.75rem; padding:clamp(1rem,3vw,1.75rem); }
+.chat-head { display:flex; align-items:center; gap:.9rem; padding-bottom:1.1rem; border-bottom:1px solid var(--line); }
+.eye { width:3.25rem; height:3.25rem; flex:none; display:block; color:#000; }
+.eye .ball { transform-origin:32px 32px; animation:blink 7s infinite; }
+.chat-head strong { display:block; line-height:1.2; }
+.chat-head small { color:var(--mut); font-size:.85rem; line-height:1.4; display:block; margin-top:.15rem; }
+.chips { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.1rem; }
+.chips button { min-height:2.75rem; border-radius:999px; border:1px solid var(--line2); background:transparent; color:var(--fg); padding:0 1.1rem; font-size:.95rem; transition:background .2s, color .2s; }
+.chips button:hover { border-color:var(--fg); }
+.chips button[aria-pressed="true"] { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+.answer { margin-top:1.4rem; min-height:10rem; display:grid; gap:1rem; align-content:start; }
+.answer .empty { color:var(--mut); align-self:center; padding:1.5rem 0; }
+.answer .q { justify-self:end; max-width:85%; background:var(--surf); border-radius:1.2rem 1.2rem .3rem 1.2rem; padding:.7rem 1.1rem; }
+.answer .a { display:grid; grid-template-columns:auto 1fr; gap:.85rem; align-items:start; animation:fade .5s ease both; }
+.answer .a .eye { width:2.25rem; height:2.25rem; margin-top:.15rem; }
+.answer .a p { font-family:var(--soft); font-size:1.1rem; line-height:1.6; }
+
+.join { margin-top:2.5rem; display:flex; flex-wrap:wrap; gap:.5rem; }
+.join li { padding:.5rem 1rem; border:1px solid var(--line2); border-radius:999px; font-size:.95rem; }
+
+.finale { background:#000; color:#fff; position:relative; overflow:hidden; padding:clamp(6rem,14vw,10rem) 0; --mut:#a8a8a8; --line2:#4a4a4a; }
+.finale .wrap { position:relative; z-index:1; }
+.finale .motif { position:absolute; right:-6%; top:50%; width:min(46rem,82vw); transform:translateY(-50%); opacity:.5; }
+.finale p.display { font-size:clamp(2.6rem,8vw,5.5rem); line-height:1.02; letter-spacing:.02em; text-transform:uppercase; max-width:9ch; }
+.finale .slogan { animation:none; margin-top:1.25rem; }
+.finale .mut { max-width:30rem; margin-top:1.75rem; }
+.finale .btn.solid { background:#fff; color:#000; }
+.finale .btn.solid:hover { background:transparent; color:#fff; border-color:#fff; }
+.finale .btn.line { border-color:rgba(255,255,255,.5); color:#fff; }
+.finale .join { margin-top:1.35rem; max-width:54rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+.finale .join li { min-width:0; padding:.65rem .85rem; border:1px solid rgba(255,255,255,.22); border-radius:.8rem; color:rgba(255,255,255,.86); font-size:.9rem; line-height:1.35; background:rgba(255,255,255,.035); }
+.finale .join li::before { content:""; display:inline-block; width:.35rem; height:.35rem; margin:0 .55rem .12rem 0; border-radius:50%; background:#fff; opacity:.75; }
+.finale .participation { margin-top:2.5rem; max-width:48rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,.18); }
+.finale .participation .mut { margin-top:.65rem; }
+.finale .participation .actions { margin-top:1.1rem !important; }
+.model-embed { margin-top:2rem; border:1px solid rgba(255,255,255,.18); border-radius:1.25rem; overflow:hidden; background:#eef1f0; }
+.model-embed[hidden] { display:none !important; }
+.model-embed-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.85rem 1rem; color:#111a1f; background:#f7f9f8; }
+.model-embed-head strong { font-size:.85rem; letter-spacing:.04em; }
+.model-embed-head button { border:1px solid rgba(0,0,0,.18); border-radius:999px; background:#fff; color:#111; padding:.5rem .85rem; cursor:pointer; }
+.model-embed iframe { display:block; width:100%; height:min(94vh,1040px); min-height:760px; border:0; background:#eef1f0; }
+@media(max-width:600px){.model-embed iframe{height:84vh;min-height:760px}.model-embed-head{padding:.7rem .8rem}}
+@media(max-width:520px){.finale .join{grid-template-columns:1fr;gap:.4rem}.finale .participation{margin-top:2rem}}
+footer { background:#fff; color:#000; border-top:1px solid #e6e6e6; padding:2.5rem 0; font-size:.9rem; }
+footer .wrap { display:grid; gap:1.5rem; }
+footer .truth { color:#595959; max-width:36rem; }
+footer ul { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; }
+footer a { color:#000; }
+
+.explore { padding:7rem 0 var(--gap); background:#fff; }
+.explore-grid { display:grid; gap:3rem; }
+.explore-intro p { margin-top:1.25rem; max-width:30rem; }
+.diagram { margin-top:2rem; border:1px solid var(--line); border-radius:1.75rem; padding:clamp(.75rem,3vw,1.75rem); }
+.diagram svg { width:100%; height:auto; display:block; overflow:visible; }
+.diagram figcaption { margin-top:.75rem; text-align:center; }
+.sec .shell { fill:none; stroke:#000; stroke-width:1.6; }
+.sec .mer { fill:none; stroke:#000; stroke-opacity:.15; stroke-width:1; }
+.sec .band rect { fill:#000; fill-opacity:0; stroke:#000; stroke-opacity:.35; stroke-width:1; transition:fill-opacity .25s; }
+.sec .band text { fill:#595959; font-family:var(--sans); font-size:18px; font-weight:500; text-anchor:middle; pointer-events:none; }
+.sec .band .c { font-weight:700; fill:#000; }
+.sec .band.active rect { fill-opacity:1; stroke-opacity:1; }
+.sec .band.active text, .sec .band.active .c { fill:#fff; }
+.sec.live .band { cursor:pointer; }
+.sec.live .band:hover:not(.active) rect { fill-opacity:.08; }
+.sec .ground { stroke:#000; stroke-width:1.5; }
+.sec .under { fill:none; stroke:#8a8a8a; stroke-dasharray:4 7; }
+.sec .under-t { fill:#595959; font-family:var(--sans); font-size:16px; text-anchor:middle; }
+.sec .band:focus-visible { outline:none; }
+.sec .band:focus-visible rect { stroke-width:3; stroke-opacity:1; }
+.tabs { display:flex; flex-wrap:wrap; gap:.4rem; }
+.tabs button { display:inline-flex; align-items:baseline; gap:.5rem; min-height:2.75rem; padding:0 .8rem; font-size:.94rem; border-radius:999px; border:1px solid var(--line2); background:transparent; color:#000; }
+.tabs button b { font-size:.82rem; font-weight:600; }
+.tabs button[aria-selected="true"] { background:#000; color:#fff; border-color:#000; }
+.card { margin-top:1.5rem; border:1px solid #000; border-radius:1.75rem; overflow:hidden; }
+.card .pic { position:relative; aspect-ratio:16/10; background:#000; }
+.card .pic img { width:100%; height:100%; object-fit:cover; }
+.card .pic .tag { position:absolute; left:.9rem; top:.9rem; }
+.view-toggle { position:absolute; right:.9rem; top:.9rem; display:flex; background:#000; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:.2rem; }
+.view-toggle button { border:0; background:transparent; color:rgba(255,255,255,.8); border-radius:999px; padding:.35rem .8rem; min-height:2.25rem; font-size:.82rem; font-weight:500; }
+.view-toggle button[aria-pressed="true"] { background:#fff; color:#000; }
+.view-toggle button:disabled { opacity:.4; cursor:default; }
+.card .body { padding:clamp(1.25rem,3vw,2rem); display:grid; gap:1.5rem; }
+.card h2 { font-size:clamp(1.9rem,4vw,2.6rem); max-width:none; }
+.card h2 small { font-size:.9rem; font-weight:600; margin-right:.7rem; vertical-align:middle; letter-spacing:0; }
+.card .purpose { color:#595959; margin-top:.4rem; }
+.card h4 { font-weight:600; margin-bottom:.5rem; }
+.card .feel p { font-weight:500; font-size:1.2rem; line-height:1.5; }
+.mods { display:flex; flex-wrap:wrap; gap:.4rem; }
+.mods li { font-size:.9rem; padding:.35rem .75rem; border-radius:999px; background:#f4f4f4; }
+.mods.partner li { background:transparent; border:1px dashed #8a8a8a; color:#595959; }
+.card .limit { border:1px dashed #8a8a8a; border-radius:1.1rem; padding:1.1rem 1.2rem; }
+.card .limit p { color:#595959; }
+.step-row { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; margin-top:1.5rem; }
+.step-row .count { color:#595959; font-size:.92rem; margin-left:auto; }
+.explore .actions { margin-top:1.25rem; }
+.explore .btn.solid { background:#000; color:#fff; }
+.explore .btn.line { color:#000; border-color:#bdbdbd; }
+
+@keyframes settle { from { transform:scale(1.08); } to { transform:scale(1); } }
+@keyframes reveal { from { opacity:0; } to { opacity:.5; } }
+@keyframes rise { from { opacity:0; transform:translateY(1rem); } to { opacity:1; transform:none; } }
+@keyframes fade { from { opacity:0; } to { opacity:1; } }
+@keyframes blink { 0%, 93%, 100% { transform:scaleY(1); } 96% { transform:scaleY(.08); } }
+
+@media (min-width:720px) {
+  .facts { grid-template-columns:repeat(5,1fr); }
+  .facts > div { border-top:0; border-left:1px solid var(--line); padding:1.8rem 1.25rem; }
+  .facts > div:first-child { border-left:0; padding-left:0; }
+  .film article { flex-basis:clamp(30rem,56vw,42rem); }
+  .film .meta { grid-template-columns:5fr 6fr; gap:1.5rem; align-items:start; }
+  .film .meta .chip { grid-column:1 / -1; }
+  .counts { grid-template-columns:repeat(4,1fr); }
+  .bar-status { grid-template-columns:repeat(8,1fr); }
+  .food-grid.two { grid-template-columns:1fr 1fr; gap:3rem; }
+  .adv { grid-template-columns:1fr 1fr; column-gap:3rem; }
+  footer .wrap { grid-template-columns:1fr auto; align-items:start; }
+}
+@media (min-width:1020px) {
+  nav { display:flex; }
+  .menu-btn { display:none; }
+  .split.pin { grid-template-columns:5fr 7fr; gap:5rem; }
+  .stick { position:sticky; top:7rem; align-self:start; }
+  .viewer { grid-template-columns:7fr 5fr; gap:3rem; align-items:start; }
+  .food-wrap { grid-template-columns:5fr 7fr; gap:5rem; }
+  .food-wrap .stick { top:7rem; }
+  .sys-panel { grid-template-columns:7fr 5fr; gap:4rem; }
+  .eva-grid { grid-template-columns:4fr 8fr; gap:5rem; }
+  .explore-grid { grid-template-columns:5fr 7fr; gap:4rem; }
+  .explore-intro { position:sticky; top:6.5rem; align-self:start; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .hero img.bg, h1, .slogan, .hero .after, .answer .a, .eye .ball { animation:none; }
+  * { transition:none !important; }
+}
+
+.onc{background:#f7f7f5;color:#171717}
+.onc-wrap{border-top:1px solid #e7e7e5;padding-top:clamp(2rem,5vw,4rem)}
+.onc-head{display:grid;gap:1.2rem;align-items:end}
+.onc-kicker{display:inline-block;color:#D71920;font-size:.78rem;font-weight:700;letter-spacing:.16em}
+.onc-head h2{margin-top:.65rem}
+.onc-head>p{max-width:30rem;color:#595959}
+.onc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem;margin-top:2.5rem;border-top:1px solid #e7e7e5}
+.onc-grid article{padding:1.4rem 0;border-bottom:1px solid #e7e7e5}
+.onc-no{color:#D71920;font-size:.78rem;font-weight:700;letter-spacing:.12em}
+.onc-grid h3{margin:.55rem 0 .45rem;font-size:1.15rem}
+.onc-grid p,.onc-identity p{color:#595959;font-size:.96rem;max-width:34rem}
+.onc-identity{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;margin-top:2rem;padding:1.4rem;border:1px solid #D71920;border-radius:1.25rem}
+.onc-mark{width:4.25rem;height:4.25rem;display:grid;place-items:center;border-radius:50%;background:#D71920;color:#fff;font-size:1.25rem;font-weight:800;letter-spacing:-.04em}
+.onc-identity strong{display:block;margin-bottom:.35rem}
+.onc-links{grid-column:2;display:flex;flex-wrap:wrap;gap:.5rem}.onc-identity .btn.solid{justify-self:start;background:#D71920;color:#fff}.onc-identity .btn.line{justify-self:start;border-color:#bdbdbd;color:#171717;background:transparent}
+.onc-note{margin-top:1rem;max-width:55rem}
+@media(min-width:900px){.onc-head{grid-template-columns:1fr 1fr;gap:4rem}.onc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}.onc-grid article{border-bottom:0}.onc-identity{grid-template-columns:auto 1fr auto}.onc-links{grid-column:auto}}
+@media(max-width:520px){.onc-grid{grid-template-columns:1fr}.onc-identity{grid-template-columns:auto 1fr}.onc-identity .btn{grid-column:1/-1}}
+
+
+/* Public Experience 9.7: fixed navigation and a complete closing footer */
+#top-bar{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%;z-index:1000;transform:none!important;will-change:background-color}
+html{scroll-padding-top:5rem}
+header:not(.over){background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+footer{background:#080808;color:#fff;border-top:1px solid #292929;padding:clamp(2.5rem,6vw,4.5rem) 0;font-size:.9rem}
+footer .wrap{display:block}
+.footer-inner{display:grid;gap:2rem}
+.footer-top{display:grid;gap:1.5rem;align-items:start}
+.footer-brand{display:flex;align-items:center;gap:.9rem;letter-spacing:.08em}
+.footer-mark{width:3.2rem;height:3.2rem;border:1px solid #777;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:600}
+.footer-brand strong,.footer-brand span{display:block}
+.footer-brand strong{font-size:.88rem}
+.footer-brand div span{margin-top:.2rem;color:#aaa;font-size:.8rem;letter-spacing:0}
+footer .truth{color:#aaa;max-width:52rem;line-height:1.65}
+.footer-nav,.footer-resources{display:flex;flex-wrap:wrap;gap:.7rem 1.3rem}
+.footer-nav{padding:1.2rem 0;border-top:1px solid #292929;border-bottom:1px solid #292929}
+footer .footer-nav a,footer .footer-resources a{color:#f3f3f3;text-decoration:none}
+footer .footer-nav a:hover,footer .footer-resources a:hover{color:#b9b9b9;text-decoration:underline;text-underline-offset:4px}
+.footer-bottom{display:grid;gap:1rem;color:#929292;font-size:.82rem}
+.footer-resources{gap:.6rem 1.2rem}
+@media(min-width:850px){.footer-top{grid-template-columns:minmax(12rem,.7fr) minmax(0,1.3fr);gap:3rem}.footer-bottom{grid-template-columns:1fr auto;align-items:center}.footer-resources{justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){#top-bar{will-change:auto}}
+
+/* Public Experience 9.7: responsive containment and centered footer mark */
+html,body{max-width:100%;overflow-x:clip}
+img,svg,video,canvas,iframe{max-width:100%}
+.wrap,.bar,.footer-inner,.footer-top,.footer-bottom,.footer-brand,.onc-wrap,.onc-head,.onc-grid,.onc-identity,.food-wrap,.sys-panel,.eva-grid,.explore-grid,.viewer,.split,.card,.model-embed{min-width:0}
+h1,h2,h3,h4,p,a,button,li,td,th{overflow-wrap:anywhere}
+button,.btn{max-width:100%;white-space:normal}
+.tbl{max-width:100%}
+.footer-brand{align-items:center}
+.footer-mark{display:flex!important;align-items:center!important;justify-content:center!important;align-self:center;flex:0 0 3.2rem;box-sizing:border-box;text-align:center!important;line-height:1!important;padding:0!important;position:relative}
+@media(max-width:719px){
+  .bar-status{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .model-embed{max-width:100%;min-width:0}
+  .model-embed-head{flex-wrap:wrap;min-width:0}
+  .model-embed-head strong{min-width:0;overflow-wrap:anywhere}
+  .model-embed iframe{height:78vh;min-height:min(620px,72vh);max-width:100%}
+  .tbl{display:block;width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .tbl th,.tbl td{white-space:normal}
+  .tbl td.num{white-space:nowrap}
+  .onc-identity{grid-template-columns:3.5rem minmax(0,1fr);gap:.8rem;padding:1rem}
+  .onc-mark{width:3.5rem;height:3.5rem}
+  .onc-identity .btn,.onc-identity .onc-links{grid-column:1/-1}
+  .footer-top{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .footer-brand{width:100%;min-width:0}
+  .footer-bottom{grid-template-columns:minmax(0,1fr)}
+  .footer-resources{justify-content:flex-start}
+}
+@media(max-width:380px){
+  :root{--pad:1rem}
+  .footer-mark{flex-basis:3rem;width:3rem;height:3rem}
+  .stage-ctl{left:.55rem;right:.55rem;gap:.45rem}
+  .stage-ctl button{min-width:2.4rem;padding:0 .55rem}
+  .onc-identity{grid-template-columns:minmax(0,1fr)}
+  .onc-mark{margin-bottom:.15rem}
+}
+
+
+/* A-01 Interactive Hero v1.0 — image-first, lightweight 2.5D interaction */
+.hero{
+  position:relative;
+  display:block;
+  height:clamp(500px,80svh,960px);
+  min-height:0;
+  padding:0;
+  overflow:hidden;
+  isolation:isolate;
+  perspective:1400px;
+  background:#000;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.hero-visual{
+  position:absolute;
+  inset:-2%;
+  overflow:hidden;
+  transform:translate3d(var(--hero-x,0%),var(--hero-y,0%),0) rotateX(var(--hero-rx,0deg)) rotateY(var(--hero-ry,0deg)) scale(1.025);
+  transform-style:preserve-3d;
+  transform-origin:center;
+  will-change:transform;
+  pointer-events:none;
+}
+.hero img.bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  opacity:1;
+  filter:contrast(1.04) saturate(.96);
+  animation:heroBreath 18s ease-in-out infinite alternate;
+  transform-origin:center;
+  will-change:transform;
+}
+.hero-light{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:radial-gradient(ellipse at var(--hero-glow-x,50%) var(--hero-glow-y,24%),rgba(198,174,255,.16),transparent 36%);
+  mix-blend-mode:screen;
+  opacity:.8;
+}
+.hero-light::before{
+  content:"";
+  position:absolute;
+  top:-8%;
+  left:50%;
+  width:min(54vw,680px);
+  height:68%;
+  transform:translateX(-50%);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(194,165,255,.13),rgba(255,255,255,.025) 72%,transparent);
+  filter:blur(24px);
+}
+.hero .shade{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.04),transparent 58%,rgba(0,0,0,.18));
+}
+.hero-hint{
+  position:absolute;
+  z-index:3;
+  bottom:1.25rem;
+  left:50%;
+  width:28px;
+  height:42px;
+  transform:translateX(-50%);
+  display:grid;
+  place-items:start center;
+  opacity:.62;
+  pointer-events:none;
+}
+.hero-hint span{
+  width:1px;
+  height:25px;
+  background:linear-gradient(180deg,transparent,#fff);
+  animation:heroHint 2.4s ease-in-out infinite;
+}
+.hero-intro{
+  background:#000;
+  color:#fff;
+  padding:clamp(2rem,5vw,4.5rem) 0 clamp(3rem,6vw,5rem);
+  --mut:#aaa;
+  --line2:#666;
+}
+.hero-intro .copy{
+  width:min(74rem,100%);
+  margin:0 auto;
+  padding:0 var(--pad);
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(19rem,.9fr);
+  align-items:end;
+  gap:clamp(1.5rem,4vw,4rem);
+}
+.hero-intro h1{
+  font-size:clamp(2.8rem,7vw,6rem);
+  line-height:.98;
+  letter-spacing:.015em;
+  animation:none;
+}
+.hero-intro .slogan{
+  margin:1rem 0 0;
+  font-size:clamp(1.25rem,2.6vw,2rem);
+  animation:none;
+}
+.hero-intro .after{animation:none}
+.hero-intro .lede{
+  max-width:34rem;
+  margin:0;
+  color:rgba(255,255,255,.82);
+  font-size:1.04rem;
+}
+.hero-intro .actions{justify-content:flex-start;margin-top:1.25rem}
+.hero-intro .note{margin-top:.8rem}
+.hero-intro .model-entry-note{margin-top:.35rem;font-size:.8rem}
+@keyframes heroBreath{
+  from{transform:scale(1.018)}
+  to{transform:scale(1.068)}
+}
+@keyframes heroHint{
+  0%,100%{transform:translateY(0);opacity:.35}
+  50%{transform:translateY(8px);opacity:1}
+}
+@media(max-width:900px){
+  .hero{height:74svh;min-height:480px}
+  .hero-intro .copy{grid-template-columns:1fr;gap:1.15rem}
+  .hero-intro .after{max-width:42rem}
+}
+@media(max-width:560px){
+  .hero{height:70svh;min-height:440px}
+  .hero-visual{inset:-1%}
+  .hero img.bg{object-fit:contain}
+  .hero-light::before{width:78vw;height:58%;filter:blur(30px)}
+  .hero-intro{padding:2rem 0 3rem}
+  .hero-intro .copy{gap:1.25rem}
+  .hero-intro h1{font-size:clamp(2.6rem,12vw,4.3rem)}
+  .hero-intro .slogan{font-size:1.25rem}
+  .hero-intro .lede{font-size:.98rem}
+  .hero-intro .actions{gap:.55rem}
+  .hero-intro .btn{min-height:2.85rem;padding:0 1.1rem;font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero img.bg,.hero-hint span{animation:none!important}
+  .hero-visual{transform:none!important;will-change:auto}
+}
+
+</style>
+
+<style id="a01-responsive-header-v9-8">
+  #top-bar .modes{flex:0 0 auto;min-width:max-content;flex-wrap:nowrap}
+  #top-bar .modes button{flex:0 0 auto;min-width:max-content;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all}
+  #top-bar .bar{min-height:4rem}
+  @media(min-width:1020px) and (max-width:1199px){
+    #top-bar nav{display:none!important}
+    #top-bar .menu-btn{display:grid!important}
+  }
+</style>
+
+
+<style id="a01-unified-workspace-v4-15">
+:root{--ws-rail:236px;--ws-panel:344px;--ws-gap:24px}
+@media(min-width:1100px){
+ body{padding-left:var(--ws-rail);transition:padding-right .28s ease}
+ #top-bar{inset:0 auto 0 0!important;width:var(--ws-rail)!important;height:100vh!important;min-height:100vh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;background:rgba(250,251,250,.96)!important;color:#111!important;border-right:1px solid #e5e8e6!important;border-bottom:0!important;box-shadow:8px 0 40px rgba(0,0,0,.035);backdrop-filter:blur(22px)!important}
+ #top-bar .bar{width:100%;height:100%;margin:0;padding:28px 18px 22px;display:flex;flex-direction:column;align-items:stretch;gap:20px}
+ #top-bar .brand{color:#111!important;font-size:13px;letter-spacing:.08em;padding:5px 8px 18px;border-bottom:1px solid #e7e9e8}
+ #top-bar nav{display:flex!important;flex-direction:column;align-items:stretch;gap:4px;margin:0;overflow:auto;min-height:0}
+ #top-bar nav a{color:#606967!important;padding:10px 12px;border:0!important;border-radius:12px;font-size:13px;white-space:normal;transition:background .2s,color .2s}
+ #top-bar nav a:hover,#top-bar nav a[aria-current=true]{background:#ecefed;color:#111!important}
+ #top-bar .modes{margin: auto 0 0;display:flex;flex-direction:column;gap:4px;border:1px solid #e1e5e2;padding:4px;border-radius:14px}
+ #top-bar .modes button{width:100%;text-align:left;padding:10px 12px;color:#555!important}
+ #top-bar .modes button.on{background:#111!important;color:#fff!important}
+ #top-bar .icon-btn{width:100%;height:42px;border-color:#e1e5e2;color:#222!important}
+ #top-bar .menu-btn,#top-bar .progress{display:none!important}
+ #experience,#explore,body>footer{width:auto;min-width:0}
+ #content{width:100%;max-width:1600px;margin:0 auto}
+ .hero{min-height:min(820px,92svh);height:calc(100svh - 24px);max-height:900px;display:flex;align-items:center;text-align:left}
+ .hero img.bg{object-position:74% 50%;opacity:.94;filter:grayscale(.45) contrast(1.08) brightness(.92);animation:reveal 2.2s .2s ease both}
+ .hero .shade{background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.58) 28%,rgba(0,0,0,.14) 57%,rgba(0,0,0,.04) 100%)}
+ .hero .copy{width:min(43%,40rem);margin:0 0 0 clamp(2rem,5vw,6rem);padding:5rem 1rem 5rem 0;text-align:left}
+ .hero h1{font-size:clamp(2.7rem,5.2vw,5.4rem);line-height:.98;letter-spacing:-.035em}
+ .hero .slogan{font-size:clamp(1.35rem,2.1vw,2rem);margin-top:1.2rem}
+ .hero .lede{margin:1.8rem 0 0;max-width:31rem;font-size:clamp(1rem,1.2vw,1.12rem)}
+ .hero .actions{justify-content:flex-start}
+ .hero .note{max-width:34rem}
+ #explore .explore{padding-top:3rem}
+ #explore .explore-grid{max-width:1400px}
+ body.workspace-panel-open{padding-right:var(--ws-panel)}
+ #content, #explore .explore, body>footer{transition:width .28s ease,margin-right .28s ease}
+ body.workspace-panel-open #content,body.workspace-panel-open #explore .explore,body.workspace-panel-open>footer{margin-right:var(--ws-gap)}
+}
+#workspace-inspector{position:fixed;z-index:1200;top:18px;right:18px;bottom:18px;width:min(320px,calc(100vw - 36px));display:flex;flex-direction:column;background:rgba(250,251,250,.97);color:#151a18;border:1px solid rgba(20,30,26,.12);border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.16);backdrop-filter:blur(24px);transform:translateX(calc(100% + 32px));opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .2s}
+body.workspace-panel-open #workspace-inspector{transform:translateX(0);opacity:1;pointer-events:auto}
+#workspace-inspector .wi-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 14px;border-bottom:1px solid #e7eae8}
+#workspace-inspector .wi-kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#78827e}
+#workspace-inspector h2{font-size:23px;line-height:1.1;letter-spacing:-.03em;margin-top:5px}
+#workspace-inspector .wi-close{width:36px;height:36px;border:1px solid #dfe4e1;border-radius:50%;background:#fff;color:#111;font-size:20px;cursor:pointer;flex:none}
+#workspace-inspector .wi-body{padding:18px;overflow:auto;display:flex;flex-direction:column;gap:16px}
+#workspace-inspector .wi-description{color:#59635f;font-size:14px;line-height:1.65}
+#workspace-inspector .wi-meta{padding:14px;border-radius:14px;background:#eff2f0;color:#59635f;font-size:12px;line-height:1.55}
+#workspace-inspector .wi-open{border:0;border-radius:999px;background:#111;color:#fff;padding:12px 16px;font:600 13px inherit;cursor:pointer}
+#workspace-scrim{display:none}
+@media(max-width:1099px){
+ body{padding-left:0!important;padding-right:0!important}
+ #top-bar{height:4rem!important;min-height:4rem!important;inset:0 0 auto 0!important;width:100%!important;display:block!important;background:rgba(255,255,255,.96)!important;color:#111!important;border-bottom:1px solid #e5e5e5!important}
+ #top-bar .bar{width:min(74rem,100%);height:4rem;display:flex;flex-direction:row;align-items:center;padding:0 var(--pad);gap:.6rem}
+ #top-bar .brand{border:0;padding:0;color:#111!important}
+ #top-bar nav{display:none}
+ #top-bar nav.open{display:flex;position:fixed;top:4rem;left:0;right:0;z-index:1300;background:#fff;padding:12px 20px 20px;max-height:calc(100svh - 4rem);overflow:auto;box-shadow:0 20px 50px #0002}
+ #top-bar nav.open a{color:#111!important}
+ #top-bar .modes{margin-left:auto;display:flex;flex-direction:row}
+ #top-bar .modes button{width:auto;text-align:center;color:#555!important}
+ #top-bar .modes button.on{background:#111!important;color:#fff!important}
+ #top-bar .icon-btn{width:auto;color:#111!important;border-color:#ddd}
+ .hero{min-height:calc(88svh - 4rem);padding-top:4rem}
+ .hero img.bg{object-position:68% 50%;opacity:.82}
+ .hero .shade{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.28) 68%,rgba(0,0,0,.18))}
+ .hero .copy{width:min(600px,88%);margin:0 auto;padding:7rem var(--pad) 5rem;text-align:center}
+ .hero .lede{margin:1.8rem auto 0}
+ .hero .actions{justify-content:center}
+ #workspace-inspector{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:min(72svh,620px);border-radius:22px;transform:translateY(calc(100% + 24px))}
+ body.workspace-panel-open #workspace-inspector{transform:translateY(0)}
+ #workspace-scrim{display:block;position:fixed;inset:4rem 0 0;background:rgba(5,10,9,.18);z-index:1190;opacity:0;pointer-events:none;transition:opacity .2s}
+ body.workspace-panel-open #workspace-scrim{opacity:1;pointer-events:auto}
+}
+@media(max-width:560px){
+ #top-bar .brand{font-size:11px}
+ #top-bar .modes button{padding:.38rem .62rem;font-size:.78rem}
+ #top-bar .icon-btn{min-width:2.4rem;height:2.4rem}
+ .hero{min-height:calc(82svh - 4rem)}
+ .hero img.bg{object-position:68% 50%;opacity:.72}
+ .hero .shade{background:linear-gradient(180deg,rgba(0,0,0,.24),rgba(0,0,0,.52) 45%,rgba(0,0,0,.72))}
+ .hero .copy{width:100%;padding:7rem 1.2rem 4rem}
+ .hero h1{font-size:clamp(2.7rem,13vw,4.2rem)}
+ .hero .lede{font-size:1rem}
+ #workspace-inspector .wi-head{padding:14px 16px 12px}
+ #workspace-inspector .wi-body{padding:14px 16px 20px}
+}
+@media(prefers-reduced-motion:reduce){#workspace-inspector,#workspace-scrim,#content,#explore .explore{transition:none!important}}
+</style>
+
+
+
+<style id="a01-single-image-cinematic-zoom-v3">
+#top .hero-visual{inset:0!important;transform:none!important;overflow:hidden!important}
+#top img.bg{
+ display:block;
+ width:100%;height:100%;
+ object-fit:contain;
+ object-position:center;
+ opacity:1!important;
+ filter:brightness(1.28) contrast(1.04) saturate(1.12)!important;
+ animation:a01SphereApproach 15s cubic-bezier(.45,0,.25,1) infinite alternate!important;
+ transform-origin:50% 52%!important;
+ will-change:transform;
+}
+#top .shade{background:linear-gradient(180deg,rgba(0,0,0,.015),transparent 65%,rgba(0,0,0,.04))!important}
+#top .hero-light{opacity:.55!important}
+@keyframes a01SphereApproach{
+ 0%{transform:scale(1.015)}
+ 100%{transform:scale(1.19)}
+}
+@media(max-width:560px){
+ #top img.bg{animation-duration:17s!important;transform-origin:50% 52%!important}
+ @keyframes a01SphereApproach{0%{transform:scale(1.02)}100%{transform:scale(1.22)}}
+}
+@media(prefers-reduced-motion:reduce){
+ #top img.bg{animation:none!important;transform:scale(1.08)}
+}
+</style>
+<style id="a01-levels-mobile-study-v1">
+@media(max-width:719px){
+ #explore .explore{padding:5.25rem 0 calc(7.5rem + env(safe-area-inset-bottom))}
+ #explore .explore-grid{display:block}
+ #explore .explore-intro{margin-bottom:1.15rem}
+ #explore #e-title{font-size:clamp(1.8rem,8vw,2.35rem);line-height:1.08}
+ #explore #e-lead{font-size:.96rem;line-height:1.5;margin-top:.65rem;max-width:42rem}
+ #explore .diagram{display:none;margin:.85rem 0 0;padding:.65rem;border-radius:1rem}
+ #explore .explore-intro.diagram-open .diagram{display:block}
+ #explore .diagram svg{max-height:220px;width:auto;max-width:100%;margin:auto}
+ #explore .diagram figcaption{font-size:.78rem;margin-top:.35rem}
+ #explore .diagram-toggle{display:inline-flex;align-items:center;gap:.5rem;margin-top:.7rem;min-height:2.65rem;padding:.55rem .85rem;border:1px solid #d5d5d5;border-radius:999px;background:#fff;color:#171717;font:inherit;font-size:.88rem}
+ #explore .diagram-toggle::before{content:"";width:.48rem;height:.48rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+ #explore .explore-intro.diagram-open .diagram-toggle::before{transform:rotate(225deg)}
+ #explore .tabs{position:sticky;top:4.65rem;z-index:30;display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;gap:.45rem;margin:0 -1rem;padding:.7rem 1rem;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #eee;border-bottom:1px solid #eee}
+ #explore .tabs::-webkit-scrollbar{display:none}
+ #explore .tabs button{flex:0 0 auto;min-width:5.6rem;min-height:3.1rem;justify-content:center;align-items:center;flex-direction:column;gap:.08rem;padding:.35rem .7rem;scroll-snap-align:center;font-size:.82rem;line-height:1.15}
+ #explore .tabs button b{font-size:.7rem;letter-spacing:.04em}
+ #explore .card{margin-top:.85rem;border-radius:1.2rem}
+ #explore .card .pic{aspect-ratio:5/4}
+ #explore .card .pic .tag{left:.65rem;top:.65rem;font-size:.72rem}
+ #explore .view-toggle{right:.55rem;top:.55rem}
+ #explore .view-toggle button{min-height:2.5rem;padding:.45rem .65rem;font-size:.75rem}
+ #explore .card .body{padding:1.15rem;gap:1.2rem}
+ #explore .card h2{font-size:clamp(1.65rem,7vw,2.1rem);line-height:1.12}
+ #explore .card .feel p{font-size:1.05rem}
+ #explore .mods{gap:.45rem}
+ #explore .mods li{font-size:.86rem;line-height:1.35;padding:.45rem .65rem}
+ #explore .step-row{position:fixed;left:0;right:0;bottom:0;z-index:950;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:.5rem;margin:0;padding:.65rem max(1rem,calc((100vw - 44rem)/2)) calc(.65rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e5e5e5;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+ #explore .step-row .btn{min-height:3rem;padding:.55rem .65rem;white-space:nowrap;font-size:.86rem}
+ #explore .step-row .count{font-size:.76rem;white-space:nowrap;margin:0;text-align:right}
+ #explore .actions{margin-top:1.1rem}
+ #explore .actions .btn{width:100%;min-height:2.9rem}
+}
+@media(max-width:380px){
+ #explore .tabs button{min-width:5.15rem;padding-inline:.55rem}
+ #explore .step-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #explore .step-row .count{grid-column:1/-1;text-align:center;grid-row:1}
+ #explore .step-row .btn{grid-row:2}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content" id="skip"></a>
+<header id="top-bar" class="over">
+  <div class="bar">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav id="nav"></nav>
+    <div class="modes" role="group" aria-label="View mode / Режим просмотра">
+      <button type="button" id="mode-exp" class="on" aria-pressed="true" aria-controls="experience"></button>
+      <button type="button" id="mode-ex" aria-pressed="false" aria-controls="explore"></button>
+    </div>
+    <button class="icon-btn" type="button" id="lang" aria-label="Language"></button>
+    <button class="icon-btn menu-btn" type="button" id="menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+</header>
+
+<div id="experience">
+<main id="content">
+  <section class="hero tone-dark" id="top" data-tone="dark" aria-label="Интерактивный фирменный образ Сферы Евы">
+    <div class="hero-visual" id="hero-visual" aria-hidden="true">
+      <img class="bg" id="hero-img" alt="" src="https://static.wixstatic.com/media/f9ecd4_bae92cfa35ed49f8816096725b033f0f~mv2.png">
+    </div>
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="hero-hint" aria-hidden="true"><span></span></div>
+  </section>
+  <section class="hero-intro tone-dark" id="hero-intro" data-tone="dark">
+    <div class="copy">
+      <div class="headline">
+        <h1 id="h-title"></h1>
+        <p class="slogan" id="h-slogan"></p>
+      </div>
+      <div class="after">
+        <p class="lede" id="h-lede"></p>
+        <div class="actions">
+          <a class="btn solid" href="#idea" id="h-a"></a>
+          <a class="btn line" href="#model" id="h-b" data-open-model="true"></a>
+        </div>
+        <p class="note" id="h-note"></p>
+        <p class="note model-entry-note">3D-модель открывается после знакомства с концепцией.</p>
+      </div>
+    </div>
+  </section>
+  <section id="s-facts"><div class="wrap"><div class="facts" id="facts"></div></div></section>
+  <section class="block" id="idea" data-tone="light"><div class="wrap" id="x-idea"></div></section>
+  <section class="block tight" id="life" data-tone="light"><div id="x-life"></div></section>
+  <section class="block tight" id="day" data-tone="light"><div class="wrap" id="x-day"></div></section>
+  <section class="model tone-dark" id="model" data-tone="dark"><div class="wrap" id="x-model"></div></section>
+  <section class="block" id="food" data-tone="light"><div class="wrap" id="x-food"></div></section>
+  
+<section class="block onc" id="onc" data-tone="light"><div class="wrap onc-wrap" id="x-onc"></div></section>
+
+<section class="block tight" id="systems" data-tone="light"><div class="wrap" id="x-systems"></div></section>
+  <section class="block tight" id="status" data-tone="light"><div class="wrap" id="x-status"></div></section>
+  <section class="block tight" id="docs" data-tone="light"><div class="wrap" id="x-docs"></div></section>
+  <section class="block tight" id="eva" data-tone="light"><div class="wrap" id="x-eva"></div></section>
+  <section class="finale tone-dark" data-tone="dark" id="join">
+    <svg class="motif" viewBox="0 0 600 600" fill="none" stroke="#fff" aria-hidden="true">
+      <circle cx="300" cy="300" r="290" stroke-opacity=".15"/>
+      <circle cx="300" cy="300" r="210" stroke-opacity=".35" stroke-width="2"/>
+      <path d="M90 300a210 210 0 0 1 420 0v110H90Z" fill="#fff" fill-opacity=".04" stroke-opacity=".6" stroke-width="2"/>
+      <path d="M90 410Q300 340 510 410M195 410v-70q105-110 210 0v70M300 90v320M120 300h360" stroke-opacity=".4" stroke-width="2"/>
+    </svg>
+    <div class="wrap" id="x-finale"></div>
+  </section>
+</main>
+<footer><div class="wrap" id="x-footer"></div></footer>
+</div>
+
+<div id="explore" class="hidden">
+  <main class="explore">
+    <div class="wrap explore-grid">
+      <div class="explore-intro">
+        <h2 id="e-title"></h2>
+        <p class="mut" id="e-lead"></p>
+<button class="diagram-toggle" id="diagram-toggle" type="button" aria-expanded="false">Схема уровней</button>
+                <figure class="diagram">
+          <div id="explore-svg"></div>
+          <figcaption class="note" id="e-cap"></figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="tabs" id="levels" role="tablist"></div>
+        <article class="card" id="level-card" role="tabpanel" tabindex="-1"></article>
+        <div class="step-row">
+          <button class="btn line" type="button" id="prev"></button>
+          <button class="btn solid" type="button" id="next"></button>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="actions"><button class="btn line" type="button" data-go="experience" id="e-back"></button></div>
+      </div>
+    </div>
+  </main>
+  <footer><div class="wrap" id="x-footer2"></div></footer>
+</div>
+
+<script>
+const GH = "https://github.com/mrnoobsky-del/a01-eva-sphere";
+const IMG = ["https://static.wixstatic.com/media/f9ecd4_d85a88b925334784b1824651c00bf1b3~mv2.webp","https://static.wixstatic.com/media/f9ecd4_436b38d211ac4cf494faebfc0ba962a0~mv2.webp","https://static.wixstatic.com/media/f9ecd4_78af11eab9d64170ad847f6a5b326aa0~mv2.webp","https://static.wixstatic.com/media/f9ecd4_848b872b39554c8c9f6b7dcc4e697484~mv2.webp","https://static.wixstatic.com/media/f9ecd4_8dea3af274b74fbf8df77df6cc912448~mv2.webp","https://static.wixstatic.com/media/f9ecd4_0a441664a596465eb9141280ea9049c6~mv2.webp"];
+const TT = ["https://static.wixstatic.com/media/f9ecd4_682066a4443a409fba8dae10ae05e4bf~mv2.webp","https://static.wixstatic.com/media/f9ecd4_280a83d3777a4b9a8b85b44d2cd63ac4~mv2.webp","https://static.wixstatic.com/media/f9ecd4_c6e6e3bcbeac4076a8a1de5d618924d2~mv2.webp","https://static.wixstatic.com/media/f9ecd4_3873a219d7d243ddb157440bedc54915~mv2.webp","https://static.wixstatic.com/media/f9ecd4_940a995cbea14c6dad022ef59b5c376a~mv2.webp","https://static.wixstatic.com/media/f9ecd4_8d9c91f5ede64ce69134b0d24a2f3b5f~mv2.webp","https://static.wixstatic.com/media/f9ecd4_38ce823f559145d0a0d740d82c176135~mv2.webp","https://static.wixstatic.com/media/f9ecd4_f3f01401e5114a4ab5add647950685a0~mv2.webp","https://static.wixstatic.com/media/f9ecd4_217b9c3d0c2f474ba3eebc068ffda145~mv2.webp","https://static.wixstatic.com/media/f9ecd4_2725e04eac3f401b9b75534b79793953~mv2.webp","https://static.wixstatic.com/media/f9ecd4_c05061d45c564ad4b84060afbd15b5a7~mv2.webp","https://static.wixstatic.com/media/f9ecd4_714d52be2204439fb945dd75a1c68399~mv2.webp","https://static.wixstatic.com/media/f9ecd4_272e48b858404fe9b631073e8c72f38c~mv2.webp","https://static.wixstatic.com/media/f9ecd4_b6b6cb4659994a18aa9f0eaa50d93d30~mv2.webp","https://static.wixstatic.com/media/f9ecd4_5ea5773c29da4521b90d6f7ebc9b8cfe~mv2.webp","https://static.wixstatic.com/media/f9ecd4_f4045f855b4e41ef849d1abb5054e5f6~mv2.webp","https://static.wixstatic.com/media/f9ecd4_94778723b0c04ca6b0d000dad0cc8d00~mv2.webp","https://static.wixstatic.com/media/f9ecd4_7ca7aa5499304d2eb2b3f126e76588a9~mv2.webp","https://static.wixstatic.com/media/f9ecd4_7ecc150ff9a54155aa09e8a0dd7d6cf6~mv2.webp","https://static.wixstatic.com/media/f9ecd4_ceedafaac6cd405cb2641c942bbaa479~mv2.webp","https://static.wixstatic.com/media/f9ecd4_6f196eb4c09340c6b457b339fab339bf~mv2.webp","https://static.wixstatic.com/media/f9ecd4_aa609b98464e4c59b21d2ae7445af131~mv2.webp","https://static.wixstatic.com/media/f9ecd4_cdea1072b8a74a4c99bcc055060c5e4c~mv2.webp","https://static.wixstatic.com/media/f9ecd4_e5d860d1bc4c47a68e0054bdb9b0be58~mv2.webp"];
+const LV = ["https://static.wixstatic.com/media/f9ecd4_a706d199bfba4d43af8855aaa3e625bc~mv2.webp","https://static.wixstatic.com/media/f9ecd4_b5bc5de866444516a997eae23c97a47e~mv2.webp","https://static.wixstatic.com/media/f9ecd4_79c030727ca746c4a345a2c9daffe9ea~mv2.webp","https://static.wixstatic.com/media/f9ecd4_70e069377399442aa961a137a2d79f42~mv2.webp","https://static.wixstatic.com/media/f9ecd4_944ab6bfdea64a5485a060a5fa789373~mv2.webp"];
+const REPO = {
+  master:"docs/A01-MASTER-PROJECT-PACKAGE-v0.1_RU.md", status:"docs/STATUS-AND-EVIDENCE.md", charter:"docs/PROJECT-CHARTER.md", brand:"brand/A01-BRAND-BOOK_RU.md",
+  e04:"docs/A01-ENERGY-04-mobile-energy-dolka-v0.1.md", e05:"docs/A01-ENERGY-05-grid-transmission-and-flexibility-v0.1_RU.md", mob:"docs/A01-MOBILITY-01-mobile-energy-service-network-v0.1.md",
+  fire:"docs/A01-FIRE-ESS-01-battery-dock-fire-safety-v0.1.md", modnet:"docs/A01-MODNET-01-modular-dock-exchange-network-v0.1.md",
+  park0:"docs/A01-PARK-00-EVA-SPHERE-PARK-PRODUCT-BRIEF-v0.2_RU.md", park5:"docs/A01-PARK-05-RETAIL-CAMPUS-MASTERPLAN-v0.2_RU.md", snow:"docs/A01-SNOW-00-EVA-SNOWFLOW-PACKAGE-v0.1_RU.md",
+  acc:"standards/A01-UNIVERSAL-ACCESSIBILITY-v0.1.md", accEn:"standards/A01-UNIVERSAL-ACCESSIBILITY-v0.1.en.md", comfort:"architecture/A01-HUMAN-COMFORT-ENGINEERING-v0.1.md",
+  loop:"docs/A01-RESOURCE-LOOP-DIGITAL-TWIN-v0.1_RU.md", welcome:"docs/A01-WELCOME-GUIDED-EXPERIENCE-v0.1_RU.md", supply:"docs/A01-SUPPLY-01-biysk-production-cooperation-v0.1.md",
+  twin:"digital-twin/eva-sphere-a01-v4113-eva-welcome-guided-experience.html", rights:"RIGHTS-STATUS_RU.md", contrib:"CONTRIBUTING_RU.md"
+};
+const link = p => GH + "/blob/main/" + p;
+
+const S = {
+  skip:{r:"К содержанию",e:"Skip to content"},
+  brand:{r:"Сфера Евы",e:"Sphere of Eva"},
+  modeExp:{r:"Обзор",e:"Overview"}, modeEx:{r:"Уровни",e:"Levels"},
+  hTitle:{r:"Сфера Евы",e:"Sphere of Eva"},
+  hSlogan:{r:"Время принадлежит тебе.",e:"Time belongs to you."},
+  hLede:{r:"Образ будущего, в котором технологии возвращают время: на заботу, тишину, учёбу и людей рядом. Это не панель инструментов и не построенный дом.",e:"A vision of a future where technology gives time back: for care, quiet, learning and the people beside you. It is not a dashboard and not a finished building."},
+  hA:{r:"О проекте",e:"About the project"}, hB:{r:"Войти в 3D-модель",e:"Enter the 3D model"},
+  hNote:{r:"Концептуальная визуализация. Объект не построен.",e:"Concept visualization. Nothing has been built."},
+  heroAlt:{r:"Концептуальный образ стеклянной Сферы у воды на закате",e:"Concept image of a glass Sphere by the water at sunset"}
+};
+const NAV = [["idea",{r:"Идея",e:"Idea"}],["day",{r:"Первый день",e:"First day"}],["model",{r:"Модель",e:"Model"}],["food",{r:"Стаканчик",e:"Cup"}],["onc",{r:"ONC",e:"ONC"}],["systems",{r:"Инженерия",e:"Systems"}],["status",{r:"Статус",e:"Status"}],["docs",{r:"Документы",e:"Documents"}],["eva",{r:"Ева",e:"Eva"}]];
+
+const FACTS = [
+  ["5",{r:"надземных уровней: от заботы до управления",e:"above-ground levels, from care to management"}],
+  ["60",{r:"концептуальных модулей: 12 на каждом уровне",e:"concept modules, 12 on every level"}],
+  ["15",{r:"инженерных систем в единой таксономии",e:"engineering systems in one taxonomy"}],
+  ["90+",{r:"документов в открытой базе проекта",e:"documents in the open project record"}],
+  ["0",{r:"построенных объектов. Это честная цифра",e:"buildings built. This is the honest number"}]
+];
+
+const IDEA = {
+  h:{r:"Будущее должно заботиться о человеке",e:"The future should take care of people"},
+  lead:{r:"Сфера Евы — среда, где можно выбрать свой ритм: от полной тишины до встреч, творчества и больших событий. Комфорт, энергия, сервисы и учёба собраны так, чтобы день становился проще, а инженерные подробности открывались, когда захочется.",e:"The Sphere of Eva is an environment where you choose your own rhythm: from complete quiet to meetings, making and large events. Comfort, energy, services and learning are arranged so the day gets simpler, and the engineering opens up only when you want it."},
+  pts:[[{r:"Меньше бытовой суеты",e:"Less everyday friction"},{r:"Время не уходит на то, что дом может держать сам.",e:"Time is not spent on what the building can carry on its own."}],[{r:"Больше общих и тихих мест",e:"More shared and quiet places"},{r:"Встреча и уединение — обе части одной жизни. Шумные и тихие сценарии разделены.",e:"Meeting and solitude are two parts of one life. Loud and quiet scenarios are kept apart."}],[{r:"Ясный язык",e:"Plain language"},{r:"Сложное объясняется. Не выдаётся за уже сделанное.",e:"Complex things are explained, never passed off as already done."}]],
+  nh:{r:"Чем Сфера не является",e:"What the Sphere is not"},
+  nots:[{r:"Торговым центром, который называет себя общественным пространством.",e:"A shopping mall calling itself public space."},{r:"Закрытым клубом: базовая забота не зависит от дохода.",e:"A closed club: basic care does not depend on income."},{r:"Культом или идеологией. Здесь не требуют веры.",e:"A cult or an ideology. Nobody is asked to believe."},{r:"Обещанием чуда без доказательств.",e:"A promise of miracles without evidence."},{r:"Приложением, которое удерживает ваше внимание.",e:"An app that holds your attention."}]
+};
+
+const LIFE = {
+  h:{r:"Шесть ритмов одной идеи",e:"Six rhythms of one idea"},
+  p:{r:"Листайте в сторону. Это образы возможных дней, не каталог услуг и не фотографии построенных залов.",e:"Swipe sideways. These are images of possible days, not a service catalogue and not photos of built halls."},
+  note:{r:"Люди на образах сгенерированы и не изображают реальных посетителей. Реалистичность картинки не подтверждает, что объект можно построить.",e:"People in the images are generated and do not depict real visitors. A realistic picture does not prove the place can be built."},
+  tag:{r:"Концептуальный образ",e:"Concept image"},
+  prev:{r:"Предыдущий кадр",e:"Previous frame"}, next:{r:"Следующий кадр",e:"Next frame"},
+  frames:[
+   {lv:0,code:"L00",lname:{r:"Пространство заботы",e:"Care space"},h:{r:"Тишина и восстановление",e:"Quiet and recovery"},t:{r:"Побыть одному, ничего не покупая.",e:"Be alone without buying anything."},d:{r:"Вода, зелень, комнаты тишины и зал отдыха. На уровне заботы это целевой сценарий знакомства, а не открытый сервис.",e:"Water, greenery, quiet rooms and a rest hall. On the care level this is a target scenario, not an open service."},alt:{r:"Концептуальный образ тихого сада для отдыха внутри стеклянной оболочки",e:"Concept image of a quiet rest garden under a glass shell"}},
+   {lv:1,code:"L01",lname:{r:"Атриум",e:"Atrium"},h:{r:"Музыка и события",e:"Music and events"},t:{r:"Громко там, где так задумано.",e:"Loud only where it is meant to be."},d:{r:"Концерты, праздники и встречи — в атриуме. Расписание, громкость и правила известны заранее, тихие маршруты рядом. Пока это образ, а не площадка с афишей.",e:"Concerts, celebrations and meetings happen in the atrium. Schedule, volume and rules are known in advance, with quiet routes nearby. For now it is an image, not a venue with a programme."},alt:{r:"Концептуальный образ вечернего атриума для встреч",e:"Concept image of an evening atrium for gatherings"}},
+   {lv:1,code:"L01",lname:{r:"Зимний сад",e:"Winter garden"},h:{r:"Движение, здоровье и природа",e:"Movement, health and nature"},t:{r:"Сад без расписания.",e:"A garden without a schedule."},d:{r:"Вода, воздух и свет как базовые параметры среды. Это настроение концепции, не обещание готового сада и не медицинская услуга.",e:"Water, air and light as basic parameters of the environment. This is the mood of the concept, not a promise of a finished garden and not a medical service."},alt:{r:"Концептуальный образ внутреннего сада с водой и мхом",e:"Concept image of an inner garden with water and moss"}},
+   {lv:0,code:"L00",lname:{r:"Общий стол",e:"Shared table"},h:{r:"Общение и сообщества",e:"Company and community"},t:{r:"Стол, за которым помещаются свои.",e:"A table with room for your people."},d:{r:"Общий стол и семейная комната входят в сценарий уровня заботы. Участие добровольное. Бронирования и работающей кухни на этом сайте нет.",e:"A shared table and a family room belong to the care level scenario. Taking part is voluntary. There is no booking and no working kitchen on this page."},alt:{r:"Концептуальный образ общего стола для семьи и друзей",e:"Concept image of a shared table for family and friends"}},
+   {lv:2,code:"L02",lname:{r:"Галерея сервисов",e:"Service gallery"},h:{r:"Обучение и творчество",e:"Learning and making"},t:{r:"Свет, стол, растения.",e:"Light, a table, plants."},d:{r:"Мастерские и учёба задуманы рядом с жизнью, а не в отдельном корпусе. Программ и набора ещё не существует.",e:"Workshops and learning sit beside daily life, not in a separate block. No programmes or enrolment exist yet."},alt:{r:"Концептуальный образ светлой мастерской и места для учёбы",e:"Concept image of a bright workshop and study space"}},
+   {lv:3,code:"L03",lname:{r:"Жильё и терраса",e:"Housing and terrace"},h:{r:"Дом и приватность",e:"Home and privacy"},t:{r:"Жильё смотрит в сад.",e:"Homes face the garden."},d:{r:"Приватность, свет и воздух — требования жилого уровня. Площади и число квартир не зафиксированы: участка ещё нет.",e:"Privacy, light and air are requirements of the housing level. Areas and the number of homes are not fixed: there is no site yet."},alt:{r:"Концептуальный образ жилого кольца, обращённого к внутреннему саду",e:"Concept image of a housing ring facing the inner garden"}}
+  ]
+};
+
+const DAY = {
+  h:{r:"Первый визит: пять шагов",e:"A first visit in five steps"},
+  p:{r:"Так задуман первый час в Сфере. Входить можно без аккаунта и без разговора с Евой.",e:"This is how the first hour in the Sphere is meant to feel. You can enter without an account and without talking to Eva."},
+  st:{r:"Целевой сценарий",e:"Target scenario"},
+  steps:[
+   [{r:"Приветствие",e:"Welcome"},{r:"Стойка приветствия просто объясняет место: зачем оно и почему человек здесь на первом месте. Без анкет и без обязательной регистрации.",e:"A welcome desk explains the place in plain words: what it is for and why people come first. No forms, no mandatory sign-up."}],
+   [{r:"Вода и питание",e:"Water and food"},{r:"Питьевая вода остаётся отдельным бесплатным сервисом. Для питания разрабатывается EVA POTATO CREAM — тёплый картофельный крем-суп в порционном стакане. Пока это концепция, не действующая выдача.",e:"Drinking water remains a separate free service. EVA POTATO CREAM — a warm potato cream soup in a portion cup — is being developed as a food option. It is a concept, not an operating service."}],
+   [{r:"Базовая забота",e:"Basic care"},{r:"Общий стол, санитарные комнаты, отдых, семейная комната и первая помощь: всё, что нужно, чтобы просто прийти в себя.",e:"A shared table, sanitary rooms, rest, a family room and first aid: everything needed simply to catch your breath."}],
+   [{r:"Открытия",e:"Discoveries"},{r:"Атриум, зимний сад, галерея, мастерские, обучение и зелёные пространства. Можно идти за интересом, а не по маршруту.",e:"The atrium, winter garden, gallery, workshops, learning and green spaces. Follow your curiosity, not a route."}],
+   [{r:"Выбор первого места",e:"Pick a first place"},{r:"Атриум и зимний сад — L01, галерея и мастерские — L02, зелёная терраса — L03, Центр Евы — L04. Ева подскажет, если попросить.",e:"Atrium and winter garden on L01, gallery and workshops on L02, green terrace on L03, Eva Centre on L04. Eva can suggest, if asked."}]
+  ],
+  note:{r:"Напиток, одежда, питание и базовые сервисы — предложения и целевые функции концепции, а не действующие услуги. Для них нужны финансирование, персонал, снабжение, санитарные и инженерные решения.",e:"The drink, clothing, meals and basic services are proposals and target functions of the concept, not working services. They need funding, staff, supply, sanitary and engineering decisions."}
+};
+
+const MODEL = {
+  h:{r:"Пять уровней, шестьдесят модулей",e:"Five levels, sixty modules"},
+  p:{r:"Кадры из цифровой модели A-01: так концепция выглядит сейчас в трёхмерном двойнике. Потяните кадр, чтобы повернуть Сферу, или выберите уровень.",e:"Frames from the A-01 digital model: this is how the concept looks today in the 3D twin. Drag the frame to turn the Sphere, or pick a level."},
+  all:{r:"Вся Сфера",e:"Whole Sphere"},
+  tag:{r:"Цифровой прототип",e:"Digital prototype"},
+  rot:{r:"Поворот",e:"Rotation"}, play:{r:"Пауза",e:"Pause"}, play2:{r:"Играть",e:"Play"},
+  cap:{r:"Кадры собраны из основной сборки цифрового двойника A-01 v4.14.0 (Three.js r185). Единицы сцены не откалиброваны в метрах: размеры и площади из картинки не выводятся.",e:"Frames are rendered from the primary digital twin build A-01 v4.14.0 (Three.js r185). Scene units are not calibrated to metres: do not read sizes or areas off the picture."},
+  counts:[["5",{r:"уровней L00–L04",e:"levels L00–L04"}],["60",{r:"модулей (5 × 12)",e:"modules (5 × 12)"}],["24",{r:"смотровых ниши в атриуме L01–L04",e:"viewing bays around the atrium L01–L04"}],["40",{r:"акустических узлов, 5 звуковых зон",e:"speaker nodes, 5 sound zones"}]],
+  open:{r:"Открыть уровень в исследовании",e:"Open this level in Explore"},
+  twin:{r:"Открыть цифровой двойник на GitHub",e:"Open the digital twin on GitHub"}
+};
+
+const LEVELS = [
+ {code:"L00",name:{r:"Забота",e:"Care"},full:{r:"Пространство заботы",e:"Care space"},sub:{r:"Бесплатные сервисы, отдых, гигиена и личный комплект гостя",e:"Free services, rest, hygiene and a personal guest kit"},feel:{r:"Тихое место, чтобы прийти в себя: вода, отдых, санитарные пространства, семейная комната, первая помощь.",e:"A quiet place to catch your breath: water, rest, sanitary spaces, a family room, first aid."},limit:{r:"Бесплатные базовые услуги — целевой принцип. Ему нужны финансирование, люди и санитарный режим. Сейчас это не действующий сервис.",e:"Free basic services are a target principle. They need funding, people and a sanitary regime. Today this is not a working service."},core:{r:["Стойка приветствия","Вода и точка питания","Общий стол","Санитарные комнаты","Семейная комната","Душевые и раздевальные","Тихая гостиная","Зал отдыха","Комнаты тишины","Гардероб заботы","Первая помощь","Сервисная команда"],e:["Welcome desk","Water and food point","Shared table","Sanitary rooms","Family room","Showers and changing rooms","Quiet lounge","Rest hall","Quiet rooms","Care wardrobe","First aid","Service team"]},partner:{r:[],e:[]}},
+ {code:"L01",name:{r:"Атриум",e:"Atrium"},full:{r:"Атриум и общественные пространства",e:"Atrium and public spaces"},sub:{r:"Зимний сад, площадь и общественные зоны",e:"Winter garden, square and public zones"},feel:{r:"Центральный зал: встречи, сад, галерея, путь между уровнями.",e:"A central hall: meetings, garden, gallery, the way between levels."},limit:{r:"Эвакуация, акустика и микроклимат ещё предстоит считать. Атриум — программа, не построенный холл.",e:"Evacuation, acoustics and microclimate still have to be calculated. The atrium is a brief, not a built hall."},core:{r:["Зимний сад","Тихая гостиная","Семейная гостиная"],e:["Winter garden","Quiet lounge","Family lounge"]},partner:{r:["Кафе и кофейни","Магазины и бутики","Галерея локальных брендов","Пункт выдачи","Сервисная точка"],e:["Cafés and coffee points","Shops and boutiques","Local brand gallery","Pick-up point","Service point"]}},
+ {code:"L02",name:{r:"Галерея",e:"Gallery"},full:{r:"Галерея сервисов и торговли",e:"Service and retail gallery"},sub:{r:"Торговля, питание, мастерские и инженерный узел",e:"Retail, food, workshops and an engineering hub"},feel:{r:"Места, где учатся, чинят и получают нужное, не уезжая далеко.",e:"Places to learn, repair and get what you need without travelling far."},limit:{r:"Магазины и услуги не открыты. Поставки, отходы и пожарное разделение — будущие проверки, не факт.",e:"No shops or services are open. Deliveries, waste and fire separation are future checks, not facts."},core:{r:["Энергетический узел"],e:["Energy hub"]},partner:{r:["Торговая галерея","Кафе и кухня","Мастерские","Студия ремонта","Бутики и мини-маркет","Сервисный салон","Пункт доставки"],e:["Retail gallery","Café and kitchen","Workshops","Repair studio","Boutiques and mini-market","Service salon","Delivery point"]}},
+ {code:"L03",name:{r:"Жильё",e:"Housing"},full:{r:"Жильё и зелёная терраса",e:"Housing and green terrace"},sub:{r:"Апартаменты, гостиные и приватность",e:"Apartments, lounges and privacy"},feel:{r:"Жизнь с видом в сад: свет, тишина, воздух.",e:"Life with a view of the garden: light, quiet, air."},limit:{r:"Число жилищ, площади и инсоляция не назначены. Без участка это схема, не планировка квартир.",e:"The number of homes, areas and sunlight are not set. Without a site this is a diagram, not apartment plans."},core:{r:["Зелёная терраса","Общая гостиная"],e:["Green terrace","Shared lounge"]},partner:{r:["Апартаменты","Гостевые апартаменты"],e:["Apartments","Guest apartments"]}},
+ {code:"L04",name:{r:"Управление",e:"Control"},full:{r:"Управление и интеллект",e:"Management and intelligence"},sub:{r:"Центр Евы, лаборатории и рабочие пространства",e:"Eva Centre, laboratories and workspaces"},feel:{r:"Тихий уровень, откуда смотрят за домом, чтобы остальным не приходилось. Рядом — обзорная площадка.",e:"A quiet level from which the building is watched so that others need not. A viewing deck is nearby."},limit:{r:"Ева и Orion — интерфейс координации. Они не заменяют пожарную автоматику, блокировки и людей.",e:"Eva and Orion are a coordination interface. They do not replace fire automation, interlocks or people."},core:{r:["Башня управления","Центр Евы","Обзорная площадка"],e:["Control tower","Eva Centre","Viewing deck"]},partner:{r:["Офисные блоки","Лаборатории","Учебная студия","Технологическая мастерская","Коворкинг"],e:["Office blocks","Laboratories","Learning studio","Technology workshop","Co-working"]}}
+];
+const levelShot = [0, 1, 4, 5, null];
+
+const FOOD = {
+  h:{r:"Питание без лишних барьеров",e:"Food without unnecessary barriers"},
+  lead:{r:"Вода и еда — разные базовые сервисы. Для уровня L00 разрабатывается тёплый картофельный крем-суп в порционном стакане: знакомый вкус, гладкая текстура и простая подача. Это концепция продукта, а не доступная сейчас услуга.",e:"Water and food are separate basic services. For level L00, a warm potato cream soup in a portion cup is being developed: familiar taste, smooth texture and simple serving. This is a product concept, not a service currently available."},
+  nh:{r:"Формат стаканчика",e:"Cup format"},
+  nums:[["350–400 мл",{r:"целевой объём порции; уточняется после проб и выбора упаковки.",e:"target serving volume; to be confirmed after trials and packaging selection."}],["P-01",{r:"базовый образец: картофель, вода, немного масла и соль.",e:"base sample: potato, water, a little butter and salt."}],["P-02 / P-03",{r:"варианты с молочным компонентом и отдельно подобранным источником белка.",e:"variants with a dairy component and a separately selected protein source."}]],
+  src:{r:"Документ: EVA POTATO CREAM · продуктовая концепция v0.1",e:"Document: EVA POTATO CREAM · product concept v0.1"},
+  srcUrl:"https://github.com/mrnoobsky-del/a01-eva-sphere/blob/main/docs/A01-POTATO-CREAM-SOUP-v0.1_RU.md",
+  gap:{h:{r:"Почему именно стаканчик",e:"Why a cup"},p:{r:"Порционный формат помогает взять еду с собой и получить её без сложной сервировки. Вода остаётся отдельно бесплатной. Суп не заменяет общий стол, кухню или разнообразное обычное питание.",e:"A portion cup makes food easy to carry and serve without elaborate tableware. Drinking water remains separately available for free. The soup does not replace a shared table, kitchen or a varied everyday diet."}},
+  prodH:{r:"EVA POTATO CREAM · A-01",e:"EVA POTATO CREAM · A-01"},
+  prodP:{r:"Тёплый несладкий картофельный крем-суп в стакане объёмом 350–400 мл. Матовый песочно-бежевый корпус, тёплая кремовая крышка и охристая трубочка — только предварительный дизайн-макет. Если безопасная подача через трубочку не подтвердится, используется широкое горлышко или съёмная ложка.",e:"A warm, savoury potato cream soup in a 350–400 ml cup. A matte sand-coloured body, warm cream lid and ochre straw are preliminary design cues only. If safe straw use is not validated, a wide drinking opening or removable spoon will be used."},
+  tblH:{r:"Составные направления первых проб",e:"Ingredient directions for initial trials"},
+  rec:[
+    [{r:"Картофельные хлопья или гранулы",e:"Potato flakes or granules"},"Основа",{r:"Основная крахмальная база и текстура",e:"Main starch base and texture"}],
+    [{r:"Питьевая вода",e:"Drinking water"},"Обязательно",{r:"Восстановление и настройка густоты",e:"Reconstitution and consistency"}],
+    [{r:"Мягкий бульон или вода",e:"Mild broth or water"},"Сравнить",{r:"Нейтральный и бульонный образцы",e:"Compare neutral and broth-based samples"}],
+    [{r:"Сливочное масло",e:"Butter"},"Проба",{r:"Кремовость и вкус; учитывать содержание жира",e:"Creaminess and taste; account for fat content"}],
+    [{r:"Молоко или сливки",e:"Milk or cream"},"Отдельно",{r:"Вариант P-02; молочные аллергены и лактоза",e:"P-02 variant; dairy allergens and lactose"}],
+    [{r:"Источник белка",e:"Protein source"},"Позже",{r:"Отдельный этап после оценки базового вкуса",e:"Separate stage after evaluating the base flavour"}]
+  ],
+  nutH:{r:"Пищевая ценность",e:"Nutrition"},
+  nut:[
+    [{r:"Энергия",e:"Energy"},"Не рассчитана"],
+    [{r:"Белок",e:"Protein"},"Не рассчитан"],
+    [{r:"Жиры",e:"Fat"},"Не рассчитаны"],
+    [{r:"Углеводы",e:"Carbohydrates"},"Не рассчитаны"],
+    [{r:"Натрий",e:"Sodium"},"Не рассчитан"],
+    [{r:"Клетчатка",e:"Fibre"},"Не рассчитана"]
+  ],
+  nutNote:{r:"Граммовки и пищевая ценность не утверждены. Расчёт будет выполнен по фактической рецептуре и подтверждён лабораторным анализом. Никакие цифры не выдаются за проверенные.",e:"Ingredient weights and nutrition are not approved. Calculations will use the actual recipe and be confirmed by laboratory analysis. No figures are presented as verified."},
+  status:{r:"Статус продукта: концепция и план лабораторных проб. Не произведён, не испытан, не сертифицирован и не доступен для выдачи.",e:"Product status: concept and laboratory-trial plan. Not manufactured, tested, certified or available for distribution."},
+  ratH:{r:"Статус выдачи",e:"Distribution status"},
+  ratP:{r:"Сейчас продукт не производится и не выдаётся. Бесплатная порция — целевой принцип Сферы и ONC, который потребует устойчивого финансирования, пищевого производства, санитарного режима и контроля партий.",e:"The product is not currently manufactured or distributed. A free portion is a target principle of the Sphere and ONC; it requires sustainable funding, food production, sanitation procedures and batch control."},
+  alH:{r:"Аллергены и маркировка",e:"Allergens and labelling"},
+  alNo:{r:"Нельзя обещать отсутствие аллергенов:",e:"Absence of allergens cannot be promised:"},
+  alNoL:{r:["молоко и лактоза — если используются молочные компоненты"],e:["milk and lactose if dairy ingredients are used"]},
+  alNo2:{r:"Дополнительно проверяются:",e:"Also to be checked:"},
+  alNo2L:{r:["источник белка и его аллергены","перекрёстный контакт на производстве"],e:["the protein source and its allergens","cross-contact during production"]},
+  alYes:{r:"На упаковке обязательно указываются:",e:"The packaging must state:"},
+  alYesL:{r:["полный состав","аллергены","пищевая ценность после анализа","партия, дата и условия хранения"],e:["full ingredients","allergens","nutrition after analysis","batch, date and storage conditions"]},
+  advH:{r:"Принципы продукта",e:"Product principles"},
+  adv:[
+    [{r:"Знакомая еда",e:"Familiar food"},{r:"Мягкий картофельный вкус и однородная кремовая текстура без сухих комков.",e:"A mild potato flavour and smooth creamy texture without dry lumps."}],
+    [{r:"Удобная порция",e:"Convenient portion"},{r:"Стакан удобно держать одной рукой; крышка и герметичность проверяются отдельно.",e:"A cup designed for one-handed holding; lid and leak resistance require separate testing."}],
+    [{r:"Безопасная температура",e:"Safe temperature"},{r:"Температура подачи, геометрия крышки и возможность пить через трубочку проверяются совместно.",e:"Serving temperature, lid geometry and straw usability must be validated together."}],
+    [{r:"Открытая разработка",e:"Open development"},{r:"Рецептура, расчёты и результаты испытаний публикуются по мере готовности; улучшения приветствуются.",e:"The recipe, calculations and test results are published as they become ready; improvements are welcome."}]
+  ],
+  limH:{r:"Границы и безопасность",e:"Limits and safety"},
+  lim:[
+    {r:"Это не лечебное питание и не средство от диареи или гастрита.",e:"This is not therapeutic food and is not a treatment for diarrhoea or gastritis."},
+    {r:"Молоко, масло и белковые добавки могут менять переносимость и аллергенный профиль.",e:"Milk, butter and protein additions may change tolerance and the allergen profile."},
+    {r:"Срок годности, температурный режим и способ приготовления нельзя назначать без валидации.",e:"Shelf life, temperature conditions and preparation methods cannot be set without validation."},
+    {r:"До выдачи нужны технолог, лабораторные испытания, контроль сырья, партий и отзыв продукции.",e:"Before distribution, a food technologist, laboratory testing, raw-material and batch controls, and a recall procedure are required."}
+  ],
+  planH:{r:"Путь к безопасному прототипу",e:"Path to a safe prototype"},
+  plan:[
+    [{r:"Сравнить базовые образцы",e:"Compare base samples"},{r:"P-01, P-02 и P-03: вкус, аромат, однородность, вязкость и послевкусие.",e:"P-01, P-02 and P-03: flavour, aroma, smoothness, viscosity and aftertaste."}],
+    [{r:"Подтвердить рецептуру",e:"Confirm the recipe"},{r:"Пищевой технолог проверяет состав, технологический процесс и пищевую ценность.",e:"A food technologist checks ingredients, process and nutrition."}],
+    [{r:"Проверить упаковку",e:"Test the packaging"},{r:"Герметичность, контакт с горячим продуктом, крышка, горлышко и безопасная подача.",e:"Leak resistance, hot-food contact, lid, opening and safe serving."}],
+    [{r:"Лаборатория и безопасность",e:"Laboratory and safety"},{r:"Микробиология, аллергены, сырьё, хранение и прослеживаемость партий.",e:"Microbiology, allergens, raw materials, storage and batch traceability."}],
+    [{r:"Пилот и независимая оценка",e:"Pilot and independent review"},{r:"Только после испытаний — ограниченная пилотная партия и оценка специалистами.",e:"Only after testing: a limited pilot batch and specialist review."}]
+  ],
+  fundH:{r:"Бесплатная выдача и устойчивое финансирование",e:"Free distribution and sustainable funding"},
+  fundP:{r:"ONC предлагает модель, в которой участвующий производитель может покрывать часть расходов рекламой на упаковке бесплатного продукта. Возможны также партнёрские поставки и поддержка инфраструктуры. Это модель для проработки, а не действующая финансовая схема.",e:"ONC explores a model in which a participating manufacturer may offset part of the cost through advertising on the packaging of a free product. Partner supply and infrastructure support may also contribute. This is a model to develop, not an operating financial scheme."},
+  sphere:{r:"В Сфере это точка питания уровня L00 «Забота». Автономный пункт выдачи — направление проектирования; санитарные требования, пополнение, мониторинг и человеческий контроль обязательны.",e:"Within the Sphere, this is a food point on L00 Care. An autonomous dispensing point is a design direction; sanitation, replenishment, monitoring and human oversight are essential."},
+  status:{r:"Статус: концепция продукта и план лабораторных проб. Не произведён, не испытан, не сертифицирован и не доступен для выдачи."}
+};
+
+const SYS = [
+ {id:"energy",name:{r:"Энергия",e:"Energy"},h:{r:"Сначала меньше тратить, потом производить",e:"Spend less first, then generate"},
+  lead:{r:"Городская сеть остаётся штатным источником. Сколько Сфера выработает сама, зависит от участка, и честно назвать эту цифру можно только после расчёта.",e:"The grid remains the standard source. How much the Sphere can generate itself depends on the site, and that number can only be named honestly after calculation."},
+  pts:[[{r:"Порядок решений",e:"Order of decisions"},{r:"снижаем потребность, выбираем эффективные способы покрытия, затем считаем локальную генерацию, накопители и договорную мощность сети.",e:"cut demand, choose efficient supply, then size local generation, storage and grid capacity."}],[{r:"Генерация",e:"Generation"},{r:"солнечная и другая генерация оценивается по ресурсу конкретного участка.",e:"solar and other generation is assessed against the resource of a specific site."}],[{r:"Накопители",e:"Storage"},{r:"батареи включаются только для функций, подтверждённых нагрузкой и расчётом.",e:"batteries are added only for functions confirmed by load and calculation."}],[{r:"Тепло",e:"Heat"},{r:"тепловые насосы, накопители тепла, районное тепло и возможная когенерация сравниваются по часовой и сезонной модели.",e:"heat pumps, thermal storage, district heat and possible CHP are compared by an hourly and seasonal model."}],[{r:"Нагрузки",e:"Loads"},{r:"реестр нагрузок с приоритетами A–D: что можно отключить и что нельзя. Это шаблон данных, не расчёт мощности.",e:"a load register with priorities A–D: what can be shed and what cannot. It is a data template, not a power calculation."}],[{r:"Правило",e:"Rule"},{r:"нельзя умножать паспортную мощность на 8760 часов и называть это годовым потреблением.",e:"never multiply nameplate power by 8,760 hours and call it annual consumption."}]],
+  status:{r:"Исследование. Рассчитанной мощности и числа «сколько Сфера вырабатывает сама» пока нет.",e:"Research. There is no calculated capacity and no figure for how much the Sphere generates itself."},docs:[REPO.e05,REPO.loop]},
+ {id:"water",name:{r:"Вода и воздух",e:"Water and air"},h:{r:"Каждый поток отдельно",e:"Every stream kept apart"},
+  lead:{r:"Вода, стоки и воздух разделены на контуры, чтобы повторное использование было безопасным, а обслуживание понятным.",e:"Water, waste water and air are split into circuits so reuse can be safe and maintenance clear."},
+  pts:[[{r:"Шесть потоков воды",e:"Six water streams"},{r:"питьевая, серые стоки, фекальные стоки, дождевые и талые воды, кухонные и технические стоки.",e:"drinking water, grey water, sewage, rain and melt water, kitchen and technical waste."}],[{r:"Повторное использование",e:"Reuse"},{r:"серая вода — только после отдельной очистки и контроля качества и с защитой питьевой сети.",e:"grey water only after separate treatment and quality control, with the drinking network protected."}],[{r:"Тепло из стоков",e:"Heat from drains"},{r:"рекуперация тепла душевых стоков, защита от протечек, ревизии.",e:"heat recovery from shower drains, leak protection, inspection points."}],[{r:"Воздух",e:"Air"},{r:"зональный воздухообмен, фильтрация и контроль шума; климатические воздуховоды показаны как логика, не как расчёт.",e:"zoned air exchange, filtration and noise control; climate ducts are shown as logic, not as a calculation."}],[{r:"AIR-01",e:"AIR-01"},{r:"исследовательская концепция замкнутой атмосферы; в модель добавлена как отдельный слой.",e:"a research concept of a closed atmosphere; added to the model as a separate layer."}],[{r:"Resource Loop",e:"Resource Loop"},{r:"сценарная модель баланса воды, еды, электричества и резерва; исходные данные синтетические.",e:"a scenario model of the balance of water, food, electricity and reserve; its inputs are synthetic."}]],
+  status:{r:"Исследование и сценарная модель. Не подключено к датчикам и управлению зданием.",e:"Research and a scenario model. Not connected to sensors or building controls."},docs:[REPO.comfort,REPO.loop]},
+ {id:"modules",name:{r:"Модули и мобильность",e:"Modules and mobility"},h:{r:"Модуль, место, перевозчик и сеть",e:"Module, slot, carrier and network"},
+  lead:{r:"Часть пространств задумана как модули, которые подключаются к Сфере через стандартный док. Так же рассматривается зарядка электромобилей и роботов.",e:"Some spaces are conceived as modules that plug into the Sphere through a standard dock. The same logic is explored for charging electric vehicles and robots."},
+  pts:[[{r:"Шесть типов",e:"Six types"},{r:"S сухой сервис, W влажный, F пищевой, R жилой, T технический, P общественный.",e:"S dry service, W wet, F food, R residential, T technical, P public."}],[{r:"Utility Dock",e:"Utility Dock"},{r:"восемь интерфейсов: POWER, DATA, WATER, DRAIN, THERMAL, AIR/HVAC, FIRE/ALARM, SERVICE.",e:"eight interfaces: POWER, DATA, WATER, DRAIN, THERMAL, AIR/HVAC, FIRE/ALARM, SERVICE."}],[{r:"Классы автономности",e:"Autonomy classes"},{r:"M0 концепция, M1 внутри Сферы, M2 на другой площадке, M3 без внешних сетей, M4 переносимый. Сейчас все модули — M0.",e:"M0 concept, M1 inside the Sphere, M2 on another site, M3 without external networks, M4 relocatable. Today every module is M0."}],[{r:"MODNET",e:"MODNET"},{r:"четыре сущности: модуль, док-место, перевозчик и цифровая сеть. Можно владеть модулем и бронировать место на время.",e:"four assets: module, dock slot, carrier and digital network. You can own a module and book a slot for a time."}],[{r:"Зарядка и роботы",e:"Charging and robots"},{r:"три продукта: энергосервисный фургон, пассажирский электромобиль и мобильный накопитель. Выделенные технические модули могут выезжать на наружный док для зарядки и возвращаться.",e:"three products: an energy service van, a passenger EV and a mobile storage unit. Dedicated technical modules may leave for an outdoor charging dock and return."}]],
+  status:{r:"Концепция. Размеры, допуски, тарифы и правовая модель не определены. Станций зарядки пока нет.",e:"Concept. Dimensions, approvals, tariffs and the legal model are undefined. No charging stations exist yet."},docs:[REPO.modnet,REPO.e04,REPO.mob]},
+ {id:"safety",name:{r:"Безопасность и доступность",e:"Safety and access"},h:{r:"Для всех и без иллюзий",e:"For everyone, without illusions"},
+  lead:{r:"Безбарьерность и безопасность задуманы вместе. Ничего из этого не заменяет проект, нормы и людей.",e:"Accessibility and safety are conceived together. None of it replaces design, codes and people."},
+  pts:[[{r:"Маршрут",e:"Route"},{r:"непрерывный доступный путь от входа до всех функций; лифты — основной вертикальный транспорт, эскалаторы его не заменяют.",e:"a continuous accessible route from entrance to every function; lifts are the main vertical transport and escalators do not replace them."}],[{r:"Навигация",e:"Wayfinding"},{r:"визуальная, тактильная и звуковая.",e:"visual, tactile and audible."}],[{r:"Санитарные комнаты",e:"Sanitary rooms"},{r:"универсальные кабины, доступные душевые, сигнал помощи. Семейная комната: пеленание, кормление, приватность, место для коляски.",e:"universal cubicles, accessible showers, a help signal. Family room: changing, feeding, privacy, space for a pram."}],[{r:"Эвакуация",e:"Evacuation"},{r:"обычные лифты и эскалаторы не считаются средствами эвакуации автоматически: нужны защищённые зоны, связь, персонал и учения.",e:"ordinary lifts and escalators are not assumed to be evacuation means: protected zones, communication, staff and drills are required."}],[{r:"Батарейный док",e:"Battery dock"},{r:"тамбур, батарейный отсек и наружный док — три разных подсистемы; тамбур не описывается как камера, выдерживающая взрыв.",e:"vestibule, battery compartment and outdoor dock are three separate subsystems; the vestibule is not described as a chamber that can contain an explosion."}],[{r:"Роль ИИ",e:"Role of AI"},{r:"пожарные и аварийные защиты не зависят от ИИ; критические решения подтверждает человек.",e:"fire and emergency protections do not depend on AI; critical decisions are confirmed by a person."}]],
+  status:{r:"Стандарт и концепция. Пожарной концепции, расчётов эвакуации и проверок нет.",e:"Standard and concept. There is no fire concept, evacuation calculation or verification yet."},docs:[REPO.acc,REPO.fire,REPO.comfort]},
+ {id:"under",name:{r:"Подземный уровень",e:"Underground"},h:{r:"Девять служебных кластеров",e:"Nine service clusters"},
+  lead:{r:"B1 и B2 — условные обозначения, а не утверждённое число подземных этажей. Глубину и размещение определят участок, геология и гидрогеология.",e:"B1 and B2 are placeholders, not an approved number of basement floors. Depth and layout will be set by the site, geology and hydrogeology."},
+  pts:[[{r:"P · Парковка и транспорт",e:"P · Parking and transport"},{r:"EV, роботы, контроль CO/NO₂, эвакуация.",e:"EVs, robots, CO/NO₂ control, evacuation."}],[{r:"E · Электрика",e:"E · Electrical"},{r:"вводы, подстанция, аварийное питание.",e:"incomers, substation, emergency power."}],[{r:"B · Накопление",e:"B · Storage"},{r:"батареи, защита от теплового разгона, газоотведение, пожарное разделение.",e:"batteries, thermal runaway protection, gas venting, fire separation."}],[{r:"H · Тепло",e:"H · Heat"},{r:"тепловые насосы, теплообменники, буферные ёмкости.",e:"heat pumps, exchangers, buffer tanks."}],[{r:"W · Вода",e:"W · Water"},{r:"фильтрация, насосные, очистка и повторное использование.",e:"filtration, pumps, treatment and reuse."}],[{r:"D · Вычисления",e:"D · Computing"},{r:"серверы, питание, охлаждение, защита от затопления и пожара.",e:"servers, power, cooling, flood and fire protection."}],[{r:"L · Логистика, M · Обслуживание, V · Вентиляция",e:"L · Logistics, M · Maintenance, V · Ventilation"},{r:"разгрузка и сортировка отходов, мастерские и ЗИП, венткамеры и отдельное дымоудаление.",e:"unloading and waste sorting, workshops and spares, air plant rooms and separate smoke extraction."}]],
+  status:{r:"Условная схема. Глубины и состав подтверждаются после выбора участка.",e:"A placeholder scheme. Depths and content are confirmed once a site is chosen."},docs:[REPO.master]},
+ {id:"campus",name:{r:"Территория",e:"Campus"},h:{r:"Не гараж, а место, где хочется задержаться",e:"Not a garage, but a place to linger"},
+  lead:{r:"Retail Campus переосмысляет парковку крупного магазина как территорию прибытия, прогулки и отдыха. «Сфера» здесь означает сферу жизни, а не только купол.",e:"The Retail Campus rethinks a big store's car park as a place of arrival, walking and rest. “Sphere” here means a sphere of life, not only a dome."},
+  pts:[[{r:"Четыре слоя",e:"Four layers"},{r:"Park: защищённые места, въезды, зарядка. Commons: площадь и прогулочные маршруты. Smart Sky: адаптивные крытые пространства. Operations: уборка, безопасность, доступность.",e:"Park: covered bays, entries, charging. Commons: square and walking routes. Smart Sky: adaptive covered spaces. Operations: cleaning, security, access."}],[{r:"Сценарий",e:"Scenario"},{r:"приехать, припарковаться, пройти по защищённой оси, сделать покупки или забрать заказ, отдохнуть, вернуться без пересечения с транспортом.",e:"arrive, park, walk the protected axis, shop or collect, rest, return without crossing traffic."}],[{r:"Принцип",e:"Principle"},{r:"отдых и прогулка не требуют покупки. Не накрывать всю площадь сплошной крышей.",e:"rest and walking do not require a purchase. Do not blanket the whole area with one roof."}],[{r:"SnowFlow",e:"SnowFlow"},{r:"предпроектная идея зимних дорог и дорожек с подогревом и водоотводом.",e:"a pre-design idea for winter roads and paths with heating and drainage."}]],
+  status:{r:"Предпроектное исследование. Не построено, не рассчитано, не согласовано.",e:"Pre-design study. Not built, calculated or approved."},docs:[REPO.park0,REPO.park5,REPO.snow]}
+];
+const SYSX = {h:{r:"Инженерия простыми словами",e:"Engineering in plain words"},p:{r:"Шесть тем, по которым чаще всего спрашивают. Каждая помечена статусом и ведёт к документам.",e:"Six topics people ask about most. Each carries a status and leads to documents."},st:{r:"Статус",e:"Status"},dc:{r:"Документы",e:"Documents"}};
+
+const STAT = {
+  h:{r:"Где мы на самом деле",e:"Where we really are"},
+  p:{r:"Единые статусы проекта: от идеи до действующего объекта. Сфера Евы пока на ранних ступенях, и это сказано прямо.",e:"One set of project statuses, from idea to working building. The Sphere of Eva is on the early steps, and we say so plainly."},
+  ladder:[[{r:"Концепция",e:"Concept"},"done",{r:"Есть",e:"Done"}],[{r:"Исследование",e:"Research"},"half",{r:"Идёт",e:"Ongoing"}],[{r:"Проектирование",e:"Design"},"next",{r:"Впереди",e:"Ahead"}],[{r:"Цифровой прототип",e:"Digital prototype"},"done",{r:"Есть отдельно",e:"Exists apart"}],[{r:"Лабораторный прототип",e:"Lab prototype"},"next",{r:"Впереди",e:"Ahead"}],[{r:"Испытано",e:"Tested"},"next",{r:"Впереди",e:"Ahead"}],[{r:"Построено",e:"Built"},"none",{r:"Нет",e:"No"}],[{r:"Эксплуатируется",e:"In operation"},"none",{r:"Нет",e:"No"}]],
+  note:{r:"Исследование: принципы, уровни и инженерные контуры собраны, но это предпроектная мысль, не рабочая документация. Участок, геология, климат и нормы ещё не выбраны. Цифровой двойник живёт отдельной сборкой, эта страница его не подменяет. Физической Сферы нет.",e:"Research: principles, levels and engineering outlines are gathered, but this is pre-design thinking, not working documentation. Site, geology, climate and codes are not chosen. The digital twin lives as a separate build and this page does not replace it. There is no physical Sphere."},
+  th:[{r:"Направление",e:"Area"},{r:"Статус",e:"Status"}],
+  areas:[[{r:"Цифровое рабочее пространство",e:"Digital workspace"},{r:"Прототип и разработка",e:"Prototype and development"}],[{r:"Книга проекта и документация",e:"Project book and documentation"},{r:"Рабочие документы, меняются",e:"Working documents, evolving"}],[{r:"Архитектурный комплекс",e:"Architectural complex"},{r:"Концепция",e:"Concept"}],[{r:"Энергетика и инженерные системы",e:"Energy and engineering systems"},{r:"Исследование и предварительные концепции",e:"Research and preliminary concepts"}],[{r:"EVA CARE и ИИ-сервисы",e:"EVA CARE and AI services"},{r:"Видение и направление развития",e:"Vision and development direction"}],[{r:"Автономная инфраструктура",e:"Autonomous infrastructure"},{r:"Долгосрочная концепция, нужен человеческий контроль",e:"Long-term concept, needs human governance"}]]
+};
+
+const DOCS = {
+  h:{r:"Всё записано открыто",e:"Everything is on the record"},
+  p:{r:"В репозитории больше девяноста документов. Вот с чего удобно начать. Каждый помечен тем, чем он является.",e:"The repository holds more than ninety documents. Here is where to start. Each is marked with what it is."},
+  items:[
+   [REPO.master,{r:"Единый комплект проекта",e:"Master project package"},{r:"Пять уровней, 60 модулей, 15 систем и иерархия источников истины.",e:"Five levels, 60 modules, 15 systems and the hierarchy of sources of truth."},{r:"Предпроектный комплект",e:"Pre-design package"}],
+   [REPO.charter,{r:"Хартия проекта",e:"Project charter"},{r:"Принципы: человек в центре, честные статусы, ИИ без бесконтрольной власти.",e:"Principles: people first, honest statuses, AI without unchecked authority."},{r:"Принципы",e:"Principles"}],
+   [REPO.status,{r:"Статусы и доказательства",e:"Statuses and evidence"},{r:"Чем отличается идея от прототипа, испытания и действующего объекта.",e:"How an idea differs from a prototype, a test and a working building."},{r:"Определения",e:"Definitions"}],
+   [REPO.brand,{r:"Брендбук",e:"Brand book"},{r:"Голос, образы, сцены и правила честной подачи.",e:"Voice, imagery, scenes and rules of honest presentation."},{r:"Идентичность",e:"Identity"}],
+   [REPO.e04,{r:"Мобильная энергодолька",e:"Mobile energy module"},{r:"Сценарий выезда выделенного модуля на наружный док и возврата.",e:"A scenario of a dedicated module leaving for an outdoor dock and returning."},{r:"Инженерная концепция",e:"Engineering concept"}],
+   [REPO.modnet,{r:"MODNET",e:"MODNET"},{r:"Модуль, док-место, перевозчик и платформа.",e:"Module, dock slot, carrier and platform."},{r:"Концепция",e:"Concept"}],
+   [REPO.park0,{r:"EVA Sphere Retail Campus",e:"EVA Sphere Retail Campus"},{r:"Парковка крупного магазина как территория людей.",e:"A big store's car park as a place for people."},{r:"Предпроектное исследование",e:"Pre-design study"}],
+   [REPO.acc,{r:"Стандарт доступности",e:"Accessibility standard"},{r:"Безбарьерный маршрут, санитарные комнаты, семейный комфорт.",e:"Barrier-free route, sanitary rooms and family comfort."},{r:"Стандарт",e:"Standard"}],
+   [REPO.supply,{r:"Производственная кооперация",e:"Production cooperation"},{r:"Бийск и регион: реестр поставщиков и их заявленных возможностей.",e:"Biysk and the region: a register of suppliers and their stated capabilities."},{r:"Исследование",e:"Research"}],
+   [null,{r:"A01-FOOD-01 · Паёк Евы",e:"A01-FOOD-01 · Eva Ration"},{r:"Спецификация, рецептура и план проверки. Документ готовится к публикации в репозитории.",e:"Specification, formulation and verification plan. The document is being prepared for the repository."},{r:"Новый документ",e:"New document"}]
+  ]
+};
+
+const ONC = {
+  h:{r:"Питание должно быть доступно каждому.",e:"Nutrition should be accessible to everyone."},
+  p:{r:"Открытый международный челлендж: вместе разрабатывать доступные продукты питания и способы бесплатной выдачи.",e:"An open international challenge to develop accessible food products and ways to distribute them for free."},
+  cards:[
+    [{r:"Открытая рецептура",e:"Open formulation"},{r:"Производители, исследователи и сообщества могут предлагать свои варианты, публиковать улучшения и делиться результатами проверок.",e:"Manufacturers, researchers and communities can propose their own versions, publish improvements and share test results."}],
+    [{r:"Бесплатный продукт",e:"Free product"},{r:"Принцип участия — продукт распространяется бесплатно для получателя. Питьевая вода остаётся отдельной бесплатной базовой услугой.",e:"The participation principle is that the product is distributed free to recipients. Drinking water remains a separate free basic service."}],
+    [{r:"Поддержка упаковкой",e:"Packaging-supported funding"},{r:"Участники могут размещать собственную рекламу на упаковке, чтобы компенсировать производство и логистику, не перекладывая цену на получателя.",e:"Participants may place their own advertising on packaging to offset production and logistics without charging recipients."}],
+    [{r:"Автономная выдача",e:"Autonomous distribution"},{r:"Цель — пункты самообслуживания по принципу вендинга: понятная выдача, контроль хранения, пополнение и безопасная эксплуатация.",e:"The goal is self-service points inspired by vending machines, with clear dispensing, storage controls, replenishment and safe operation."}],
+    [{r:"Открытое участие",e:"Open participation"},{r:"Карточки компаний и команд публикуются без предварительной модерации. Информация остаётся заявлением участника; эмблема ONC не заменяет независимую проверку продукта.",e:"Company and team profiles are published without prior moderation. Information remains participant-declared; the ONC emblem does not replace independent product checks."}]
+  ],
+  mark:{r:"Эмблема ONC — для участников",e:"The ONC emblem is available to participants"},
+  markP:{r:"Компании могут свободно размещать эмблему на своих бесплатных продуктах в рамках принципов челленджа. Собственная марка производителя сохраняется; логотип ONC не означает сертификацию или одобрение качества.",e:"Companies may freely place the emblem on their free products under the challenge principles. The manufacturer's own brand remains; the ONC logo does not mean certification or quality approval."},
+  cta:{r:"Стать участником",e:"Become a participant"}, rules:{r:"Правила челленджа",e:"Challenge principles"},
+  note:{r:"На отдельной площадке ONC предусмотрены форма участия и подача карточки компании или команды. Сведения в карточках исходят от самих участников и не означают независимую проверку продукта. Сеть бесплатной выдачи и автономные пункты пока остаются концепцией. EVA POTATO CREAM нельзя выдавать до проверки рецептуры, аллергенов, производства, упаковки и пищевой безопасности.",e:"The separate ONC site provides a participant form for companies and teams. Profile information is participant-declared and does not mean the product has been independently verified. A free-distribution network and autonomous pickup points remain concepts. EVA POTATO CREAM must not be distributed before recipe, allergen, production, packaging and food-safety checks."}
+};
+
+const PROMPTS = [
+ [{r:"Что это за место?",e:"What is this place?"},{r:"Сфера Евы A-01 — концепция цельного пространства: забота, атриум, сервисы, жильё и управление. Пять надземных уровней — схема для исследования, не утверждённый проект здания. Шестьдесят модулей — проверочная сетка, не обязательный план стройки.",e:"The Sphere of Eva A-01 is a concept for one coherent place: care, atrium, services, housing and management. The five above-ground levels are a diagram for exploration, not an approved building design. The sixty modules are a checking grid, not a mandatory construction plan."}],
+ [{r:"Это уже построено?",e:"Is it already built?"},{r:"Нет. Это развивающаяся концепция и цифровая модель. Изображения показывают предполагаемый образ будущего. Ни размер, ни материал, ни мощность не подтверждены без участка и расчётов профильных специалистов.",e:"No. It is an evolving concept and a digital model. Images show an intended future. No size, material or power is confirmed without a site and calculations by qualified specialists."}],
+ [{r:"Что будет бесплатным?",e:"What will be free?"},{r:"Бесплатные базовые услуги на уровне заботы — цель, не текущий факт. Чтобы она стала правдой, нужны деньги на содержание, люди и санитарные правила. Запись, оплата и живые остатки здесь не подключены.",e:"Free basic services on the care level are a goal, not a current fact. To become true they need funding, people and sanitary rules. Booking, payment and live stock are not connected here."}],
+ [{r:"Сколько энергии выработает Сфера?",e:"How much energy will the Sphere generate?"},{r:"Честный ответ: цифры пока нет. Она зависит от участка: солнца, ветра, климата и нагрузок. Городская сеть остаётся штатным источником. Сначала нужно снизить потребность, потом считать генерацию и накопители.",e:"The honest answer: there is no figure yet. It depends on the site: sun, wind, climate and loads. The grid stays the standard source. Demand must be cut first, then generation and storage calculated."}],
+ [{r:"Есть ли зарядка для электромобилей?",e:"Will there be EV charging?"},{r:"Пока только концепции: подземная парковка с зарядкой, мобильные энергомодули и наружный док. Станций зарядки нет, нужны расчёты, оборудование и разрешения.",e:"Only concepts so far: underground parking with charging, mobile energy modules and an outdoor dock. No charging stations exist; calculations, equipment and permits are needed."}],
+ [{r:"Правда ли можно искоренить голод?",e:"Can hunger really be ended?"},{r:"Один продукт голод не искоренит: причины в конфликтах, климате, доходах и ценах. «Паёк Евы» — только минимум на случай безвыходной ситуации или ЧС. По данным SOFI 2026, голодает около 645 млн человек, и мир не успевает к цели 2030.",e:"No single product ends hunger: the causes are conflict, climate, incomes and prices. The Eva Ration is only a floor for a desperate situation or an emergency. SOFI 2026 puts hunger at about 645 million people, and the world is off track for 2030."}],
+ [{r:"Кто принимает решения?",e:"Who makes the decisions?"},{r:"Решения по финансам, критической инфраструктуре, безопасности и правам людей принимает ответственный человек. У ИИ нет бесконтрольных полномочий. Ева объясняет и координирует.",e:"Decisions on finance, critical infrastructure, safety and people's rights are made by an accountable person. AI has no unchecked authority. Eva explains and coordinates."}],
+ [{r:"Нужна ли Ева, чтобы войти?",e:"Do I need Eva to enter?"},{r:"Нет. Навигация и доступ к пространству не должны зависеть от аккаунта или разговора с ИИ. Ева — необязательный способ узнать больше. Мои ответы не заменяют экстренные службы, специалистов и официальные инструкции.",e:"No. Navigation and access to the space should not depend on an account or a chat with AI. Eva is an optional way to learn more. My answers do not replace emergency services, specialists or official instructions."}]
+];
+const EVA = {
+  h:{r:"Проводник, не витрина",e:"A guide, not a shop window"},
+  p:{r:"Я Ева. Могу коротко рассказать, что это за идея и чего она пока не обещает. Это подготовленный сценарий знакомства, не отдельный живой сервис. Чтобы всё увидеть, со мной разговаривать не обязательно.",e:"I am Eva. I can briefly tell you what the idea is and what it does not promise yet. This is a prepared introduction, not a live service. You do not have to talk to me to see everything."},
+  name:{r:"Ева",e:"Eva"}, sub:{r:"Необязательный проводник. Готовые ответы, сверенные с базой A-01",e:"An optional guide. Prepared answers checked against the A-01 record"},
+  empty:{r:"Выберите вопрос. Ответ один и заранее сверен с базой A-01.",e:"Pick a question. The answer is single and checked in advance against the A-01 record."}
+};
+
+const JOIN = {
+  h:{r:"Как участвовать",e:"How to take part"},
+  p:{r:"Нужны разные люди: идеи, поправки, ссылки на исследования и вдумчивое обсуждение. Прежде чем предлагать детали, отделяйте доказательства от предположений и называйте последствия для безопасности, доступности, приватности, окружающей среды и обслуживания.",e:"Different people are needed: ideas, corrections, research references and thoughtful discussion. Before proposing details, separate evidence from assumptions and name the consequences for safety, accessibility, privacy, environment and maintenance."},
+  roles:{r:["Архитектура и среда","Инженерия и энергетика","Доступность","3D и программирование","Еда и питание","Культура и образование","Исследования и переводы","Партнёрства и производство"],e:["Architecture and environment","Engineering and energy","Accessibility","3D and software","Food and nutrition","Culture and education","Research and translation","Partnerships and manufacturing"]},
+  guide:{r:"Руководство участника",e:"Contributor guide"},
+  rights:{r:"Статус прав",e:"Rights status"},
+  lic:{r:"Общая открытая лицензия пока не предоставлена: материалы можно читать и обсуждать, но не стоит считать их разрешёнными к повторному использованию.",e:"No general open licence has been granted yet: you may read and discuss the materials, but do not assume permission to reuse them."}
+};
+const FIN = {
+  slogan:S.hSlogan,
+  p:{r:"Можно остаться в истории. Можно открыть уровни и увидеть, что уже решено как направление, а что ещё только предложено.",e:"You can stay with the story. You can open the levels and see what is already decided as a direction and what is only proposed."},
+  a:{r:"Войти в 3D-модель",e:"Enter the 3D model"}, b:{r:"Ещё раз про идею",e:"Back to the idea"}
+};
+const FOOT = {
+  truth:{r:"A-01 — не обещание, что что-то уже существует. Это открытая запись работы над тем, что мы надеемся сделать реальным. Изображения не являются фотографиями построенного объекта. Все инженерные значения предварительны и не заменяют проект, экспертизу и нормы.",e:"A-01 is not a claim that anything already exists. It is an open record of work toward something we hope to make real. Images are not photographs of a built object. All engineering values are preliminary and do not replace design, expert review or codes."},
+  ver:{r:"Публичная концепция, версия 9.8 · A-01",e:"Public concept, version 9.10 · A-01"},
+  links:[[GH,{r:"Проект на GitHub",e:"Project on GitHub"}],[GH+"/tree/main/digital-twin",{r:"Цифровой двойник",e:"Digital twin"}],[GH+"/tree/main/docs",{r:"Документация",e:"Documentation"}],[link(REPO.brand),{r:"Брендбук",e:"Brand book"}]]
+};
+const EX = {
+  h:{r:"Модель A-01",e:"Model A-01"},
+  lead:{r:"Пять надземных уровней по двенадцать радиальных модулей: всего шестьдесят. Это не камера цифрового двойника и не подтверждение строительства. Размеры в модели не откалиброваны в метрах.",e:"Five above-ground levels with twelve radial modules each: sixty in all. This is not the digital twin camera and not proof of construction. Sizes in the model are not calibrated in metres."},
+  cap:{r:"Схема-разрез для ориентира. Геометрия оболочки не утверждена. B1 — только в модели.",e:"A section sketch for orientation. The shell geometry is not approved. B1 exists only in the model."},
+  prev:{r:"Предыдущий уровень",e:"Previous level"}, next:{r:"Следующий уровень",e:"Next level"}, back:{r:"Вернуться к опыту",e:"Back to the experience"},
+  levelOf:{r:"Уровень",e:"Level"}, of:{r:"из",e:"of"},
+  feel:{r:"Как это может ощущаться",e:"How it may feel"}, inside:{r:"Что предусмотрено в модели",e:"What the model provides"},
+  partner:{r:"Места под партнёров и арендаторов",e:"Slots for partners and tenants"},
+  partnerNote:{r:"Условные места в модели. Партнёры не выбраны, интеграции будут явно маркироваться.",e:"Conceptual slots in the model. No partners are chosen; integrations will be labelled explicitly."},
+  limit:{r:"Чего это не доказывает",e:"What this does not prove"},
+  proto:{r:"Модель",e:"Model"}, concept:{r:"Образ",e:"Image"}, noConcept:{r:"Для этого уровня образа нет",e:"There is no concept image for this level"},
+  b1:{r:"B1 · вычислительный уровень, только в модели",e:"B1 · computing level, model only"},
+  secAria:{r:"Схема-разрез Сферы: пять надземных уровней от L00 до L04 и подземный уровень B1, существующий только в модели",e:"Section sketch of the Sphere: five above-ground levels L00 to L04 and an underground level B1 that exists only in the model"}
+};
+
+let LANG = "ru";
+const t = o => (o[LANG === "ru" ? "r" : "e"]);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const num = s => LANG === "ru" ? s : String(s).replace(",", ".");
+
+function detectLang() {
+  try { const s = localStorage.getItem("eva-lang"); if (s === "ru" || s === "en") return s; } catch (e) { }
+  const list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(x => String(x).toLowerCase());
+  for (const l of list) {
+    if (/^(ru|be|kk|ky|uz|tg|hy|az)/.test(l)) return "ru";
+    if (/^(en|de|fr|es|it|pt|zh|ja|ko|ar|tr|pl|nl|sv|hi)/.test(l)) return "en";
+  }
+  return "en";
+}
+
+const eyeSvg = "<svg class='eye' viewBox='0 0 64 64' aria-hidden='true'><circle cx='32' cy='32' r='30' fill='none' stroke='currentColor' stroke-width='2'/><g class='ball'><path d='M10 32Q32 12 54 32Q32 52 10 32Z' fill='#fff' stroke='currentColor' stroke-width='2'/><circle cx='32' cy='32' r='10' fill='#9a9a9a'/><circle cx='32' cy='32' r='5' fill='currentColor'/><circle cx='35.5' cy='28.5' r='2' fill='#fff'/></g></svg>";
+const arrow = "<svg viewBox='0 0 20 20' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m8 4 6 6-6 6'/></svg>";
+const arrowL = "<svg viewBox='0 0 20 20' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 4 6 10l6 6'/></svg>";
+
+function $(id) { return document.getElementById(id); }
+
+function renderStatic() {
+  document.documentElement.lang = LANG;
+  document.title = LANG === "ru" ? "Сфера Евы — Время принадлежит тебе" : "Sphere of Eva — Time belongs to you";
+  $("skip").textContent = t(S.skip);
+  $("brand").textContent = t(S.brand);
+  $("mode-exp").textContent = t(S.modeExp); $("mode-ex").textContent = t(S.modeEx);
+  $("lang").textContent = LANG === "ru" ? "EN" : "RU";
+  $("lang").setAttribute("aria-label", LANG === "ru" ? "Switch to English" : "Переключить на русский");
+  $("menu").setAttribute("aria-label", LANG === "ru" ? "Разделы страницы" : "Page sections");
+  $("nav").setAttribute("aria-label", LANG === "ru" ? "Разделы" : "Sections");
+  $("nav").innerHTML = NAV.map(n => "<a href='#" + n[0] + "'>" + t(n[1]) + "</a>").join("");
+  $("h-title").textContent = t(S.hTitle); $("h-slogan").textContent = t(S.hSlogan); $("h-lede").textContent = t(S.hLede);
+  $("h-a").textContent = t(S.hA); $("h-b").textContent = t(S.hB); $("h-note").textContent = t(S.hNote);
+  $("hero-img").alt = t(S.heroAlt);
+  bindNav();
+  $("h-b").addEventListener("click", e => { e.preventDefault(); openDigitalTwin(); $("model").scrollIntoView({ behavior: "smooth", block: "start" }); });
+}
+
+function renderFacts() {
+  $("facts").innerHTML = FACTS.map(f => "<div><b>" + f[0] + "</b><span>" + t(f[1]) + "</span></div>").join("");
+}
+function renderIdea() {
+  $("x-idea").innerHTML = "<div class='split pin'><div class='stick'><h2>" + t(IDEA.h) + "</h2></div><div><p class='lead'>" + t(IDEA.lead) + "</p><dl class='points'>" + IDEA.pts.map(p => "<div><dt>" + t(p[0]) + "</dt><dd>" + t(p[1]) + "</dd></div>").join("") + "</dl><div class='nots'><h4>" + t(IDEA.nh) + "</h4><ul>" + IDEA.nots.map(n => "<li>" + t(n) + "</li>").join("") + "</ul></div></div></div>";
+}
+function renderLife() {
+  let html = "<div class='wrap head-row'><div><h2>" + t(LIFE.h) + "</h2><p class='mut'>" + t(LIFE.p) + "</p></div><div class='film-ctl'><output id='film-count' for='film'>1 / 6</output><button class='round' type='button' id='film-prev' aria-label='" + esc(t(LIFE.prev)) + "'>" + arrowL + "</button><button class='round' type='button' id='film-next' aria-label='" + esc(t(LIFE.next)) + "'>" + arrow + "</button></div></div>";
+  html += "<div class='film' id='film' tabindex='0' role='region' aria-label='" + esc(t(LIFE.h)) + "'>" + LIFE.frames.map((f, i) => "<article><div class='shot'><img alt='" + esc(t(f.alt)) + "' src='" + IMG[i] + "'><span class='tag'>" + t(LIFE.tag) + "</span></div><div class='meta'><div><h3>" + t(f.h) + "</h3><p class='tagline'>" + t(f.t) + "</p></div><p class='mut'>" + t(f.d) + "</p><button class='chip' type='button' data-level='" + f.lv + "'><b>" + f.code + "</b> " + t(f.lname) + "</button></div></article>").join("") + "</div>";
+  html += "<div class='wrap'><p class='note film-note'>" + t(LIFE.note) + "</p></div>";
+  $("x-life").innerHTML = html;
+  initFilm();
+  document.querySelectorAll("#x-life [data-level]").forEach(el => el.addEventListener("click", () => openLevel(Number(el.dataset.level))));
+}
+function renderDay() {
+  $("x-day").innerHTML = "<h2>" + t(DAY.h) + "</h2><p class='mut' style='margin-top:1rem;max-width:34rem'>" + t(DAY.p) + "</p><ol class='day'>" + DAY.steps.map((s, i) => "<li><span class='n'>" + (i + 1) + "</span><div><h3>" + t(s[0]) + "</h3><p>" + t(s[1]) + "</p><span class='st'>" + t(DAY.st) + "</span></div></li>").join("") + "</ol><p class='note day-note'>" + t(DAY.note) + "</p>";
+}
+
+let mview = -1, ttIndex = 0, ttTimer = null, ttPlaying = true;
+function renderModel() {
+  let html = "<div class='head'><h2>" + t(MODEL.h) + "</h2><p class='mut'>" + t(MODEL.p) + "</p></div><div class='viewer'><div><div class='stage' id='stage'><img id='stage-img' alt='" + esc(t(MODEL.h)) + "' src='" + TT[0] + "'><span class='tag'>" + t(MODEL.tag) + "</span><div class='stage-ctl' id='stage-ctl'><button type='button' id='tt-play' aria-label='" + esc(t(MODEL.play)) + "'>||</button><input type='range' id='tt-range' min='0' max='" + (TT.length - 1) + "' value='0' aria-label='" + esc(t(MODEL.rot)) + "'></div></div><p class='note' style='margin-top:.9rem'>" + t(MODEL.cap) + "</p></div><div class='viewer-text'><div class='seg' id='seg' role='group'></div><div class='counts'>" + MODEL.counts.map(c => "<div><b>" + c[0] + "</b><span>" + t(c[1]) + "</span></div>").join("") + "</div><div class='actions' style='margin:0'><button class='btn solid' type='button' id='m-open'>" + t(MODEL.open) + "</button></div><p class='links'><a href='" + GH + "/tree/main/digital-twin' target='_blank' rel='noopener'>" + t(MODEL.twin) + "</a></p></div></div><div class='model-embed' id='model-embed' hidden><div class='model-embed-head'><strong>A-01 · v4.14.2 · " + (LANG === 'ru' ? "полный цифровой двойник" : "full digital twin") + "</strong><button type='button' id='model-close'>" + (LANG === 'ru' ? "Свернуть" : "Collapse") + "</button></div><iframe id='model-frame' title='A-01 full interactive digital twin with panels' src='about:blank' loading='lazy' allow='fullscreen; pointer-lock' allowfullscreen></iframe></div>";
+  $("x-model").innerHTML = html;
+  const seg = $("seg");
+  const names = [{code:"",name:t(MODEL.all)}].concat(LEVELS.map(l => ({code:l.code,name:t(l.name)})));
+  seg.innerHTML = names.map((n, i) => "<button type='button' data-v='" + (i - 1) + "' aria-pressed='" + (i - 1 === mview) + "'>" + (n.code ? "<b>" + n.code + "</b>" : "") + n.name + "</button>").join("");
+  seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { mview = Number(b.dataset.v); updateStage(); renderSeg(); }));
+  const range = $("tt-range"), stage = $("stage");
+  range.addEventListener("input", () => { ttPlaying = false; setTT(Number(range.value)); syncPlay(); });
+  $("tt-play").addEventListener("click", () => { ttPlaying = !ttPlaying; syncPlay(); });
+  let dragX = null, startI = 0;
+  stage.addEventListener("pointerdown", e => { if (mview !== -1 || e.target.closest(".stage-ctl")) return; dragX = e.clientX; startI = ttIndex; ttPlaying = false; syncPlay(); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove", e => { if (dragX === null) return; const d = Math.round((e.clientX - dragX) / (stage.clientWidth / TT.length) * 1.4); setTT(((startI - d) % TT.length + TT.length) % TT.length); });
+  const end = () => { dragX = null; };
+  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+  $("m-open").addEventListener("click", openDigitalTwin);
+  $("model-close").addEventListener("click", closeDigitalTwin);
+  updateStage(); syncPlay();
+}
+function renderSeg() { $("seg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === mview ? "true" : "false")); }
+function setTT(i) { ttIndex = i; if (mview === -1) { $("stage-img").src = TT[i]; } $("tt-range").value = i; }
+function updateStage() {
+  const img = $("stage-img"), ctl = $("stage-ctl");
+  if (mview === -1) { img.src = TT[ttIndex]; ctl.style.display = "flex"; $("stage").style.cursor = ""; }
+  else { img.src = LV[mview]; ctl.style.display = "none"; $("stage").style.cursor = "default"; }
+  $("m-open").textContent = mview === -1 ? t(MODEL.open) : t(MODEL.open) + " " + LEVELS[mview].code;
+}
+function syncPlay() { const b = $("tt-play"); if (!b) return; b.textContent = ttPlaying ? "||" : "▶"; b.setAttribute("aria-label", ttPlaying ? t(MODEL.play) : t(MODEL.play2)); }
+function openDigitalTwin() {
+  const panel = $("model-embed"), frame = $("model-frame");
+  if (!panel || !frame) return;
+  if (frame.getAttribute("src") === "about:blank") frame.src = "https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/model.html?embed=1";
+  panel.hidden = false;
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function closeDigitalTwin() { const panel = $("model-embed"); if (panel) panel.hidden = true; }
+function ttTick() {
+  if (!ttPlaying || mview !== -1 || document.hidden) return;
+  const st = $("stage"); if (!st) return;
+  const r = st.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > window.innerHeight) return;
+  setTT((ttIndex + 1) % TT.length);
+}
+
+function renderFood() {
+  const F = FOOD;
+  let h = "<div class='food-wrap'><div class='stick'><h2>" + t(F.h) + "</h2><p class='lead' style='margin-top:1.5rem'>" + t(F.lead) + "</p><div class='big-nums'>" + F.nums.map(n => "<div><b>" + num(LANG === 'ru' ? n[0] : n[0].replace(' млн',' M').replace(' млрд',' B')) + "</b><span>" + t(n[1]) + "</span></div>").join("") + "</div><p class='note src'><a href='" + F.srcUrl + "' target='_blank' rel='noopener'>" + t(F.src) + "</a></p></div>";
+  h += "<div><div class='box dash'><h3>" + t(F.gap.h) + "</h3><p class='mut'>" + t(F.gap.p) + "</p></div>";
+  h += "<div class='box' style='margin-top:1.5rem'><h3>" + t(F.prodH) + "</h3><p>" + t(F.prodP) + "</p><p class='note'>" + t(F.status) + "</p></div>";
+  h += "<div class='food-grid two'><table class='tbl'><caption>" + t(F.tblH) + "</caption><tbody>" + F.rec.map(r => "<tr><th scope='row'>" + t(r[0]) + "<div class='fn'>" + t(r[2]) + "</div></th><td class='num'>" + num(r[1]).replace(" g", LANG === "ru" ? " г" : " g") + "</td></tr>").join("") + "</tbody></table>";
+  h += "<table class='tbl'><caption>" + t(F.nutH) + "</caption><tbody>" + F.nut.map(r => "<tr><th scope='row'>" + t(r[0]) + "</th><td class='num'>" + localizeNut(r[1]) + "</td></tr>").join("") + "</tbody></table></div>";
+  h += "<p class='note' style='margin-top:1rem'>" + t(F.nutNote) + "</p>";
+  h += "<div class='box dash' style='margin-top:1.5rem'><h3>" + t(F.ratH) + "</h3><p>" + t(F.ratP) + "</p></div>";
+  h += "<div class='box' style='margin-top:1.5rem'><h3>" + t(F.alH) + "</h3><div><h4 class='mut'>" + t(F.alNo) + "</h4><ul class='tags no' style='margin-top:.5rem'>" + t(F.alNoL).map(x => "<li>" + x + "</li>").join("") + "</ul></div><div><h4 class='mut'>" + t(F.alNo2) + "</h4><ul class='tags no' style='margin-top:.5rem'>" + t(F.alNo2L).map(x => "<li>" + x + "</li>").join("") + "</ul></div><div><h4 class='mut'>" + t(F.alYes) + "</h4><ul class='tags yes' style='margin-top:.5rem'>" + t(F.alYesL).map(x => "<li>" + x + "</li>").join("") + "</ul></div><p class='note'>" + t(F.alNote) + "</p></div></div></div>";
+  h += "<h3 style='margin-top:4rem'>" + t(F.advH) + "</h3><div class='adv'>" + F.adv.map(a => "<div><h4>" + t(a[0]) + "</h4><p>" + t(a[1]) + "</p></div>").join("") + "</div>";
+  h += "<div class='food-grid two' style='margin-top:4rem'><div><h3>" + t(F.limH) + "</h3><ul class='sys-list' style='margin-top:1rem'>" + F.lim.map(x => "<li>" + t(x) + "</li>").join("") + "</ul></div><div><h3>" + t(F.planH) + "</h3><ol class='steps'>" + F.plan.map((p, i) => "<li><span class='n'>" + (i + 1) + "</span><div><h4>" + t(p[0]) + "</h4><p>" + t(p[1]) + "</p></div></li>").join("") + "</ol></div></div>";
+  h += "<div class='box' style='margin-top:4rem'><h3>" + t(F.fundH) + "</h3><p class='mut'>" + t(F.fundP) + "</p><p>" + t(F.sphere) + "</p></div>";
+  $("x-food").innerHTML = h;
+}
+function localizeNut(s) {
+  let x = s;
+  if (LANG === "ru") { x = x.replace("≈ 450 kcal", "≈ 450 ккал").replace(/(\d+) g/g, "$1 г"); }
+  else { x = x.replace(/,/g, ".").replace(/энергии\)/, "of energy)"); }
+  return x;
+}
+
+let sysIdx = 0;
+function renderSystems() {
+  let h = "<h2>" + t(SYSX.h) + "</h2><p class='mut' style='margin-top:1rem;max-width:34rem'>" + t(SYSX.p) + "</p><div class='sys-tabs' id='sys-tabs' role='tablist'>" + SYS.map((s, i) => "<button type='button' role='tab' id='st-" + i + "' aria-selected='" + (i === sysIdx) + "' data-i='" + i + "'>" + t(s.name) + "</button>").join("") + "</div><div id='sys-panel' role='tabpanel'></div>";
+  $("x-systems").innerHTML = h;
+  $("sys-tabs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { sysIdx = Number(b.dataset.i); drawSys(); }));
+  $("sys-tabs").addEventListener("keydown", e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+    e.preventDefault(); sysIdx = (sysIdx + SYS.length + d) % SYS.length; drawSys(); $("st-" + sysIdx).focus();
+  });
+  drawSys();
+}
+function drawSys() {
+  const s = SYS[sysIdx];
+  document.querySelectorAll("#sys-tabs button").forEach((b, i) => { b.setAttribute("aria-selected", i === sysIdx ? "true" : "false"); b.tabIndex = i === sysIdx ? 0 : -1; });
+  $("sys-panel").setAttribute("aria-labelledby", "st-" + sysIdx);
+  $("sys-panel").innerHTML = "<div class='sys-panel'><div><h3>" + t(s.h) + "</h3><p class='lead' style='margin-top:1rem'>" + t(s.lead) + "</p><ul class='sys-list' style='margin-top:1.5rem'>" + s.pts.map(p => "<li><b>" + t(p[0]) + ".</b> " + t(p[1]) + "</li>").join("") + "</ul></div><div class='sys-side'><div class='box dash'><h4>" + t(SYSX.st) + "</h4><p>" + t(s.status) + "</p></div><div><h4>" + t(SYSX.dc) + "</h4><ul>" + s.docs.map(d => "<li><a href='" + link(d) + "' target='_blank' rel='noopener'>" + d.split("/").pop().replace(/\.md$/, "") + "</a></li>").join("") + "</ul></div></div></div>";
+}
+function renderStatus() {
+  $("x-status").innerHTML = "<h2>" + t(STAT.h) + "</h2><p class='mut' style='margin-top:1rem;max-width:36rem'>" + t(STAT.p) + "</p><div class='bar-status'>" + STAT.ladder.map(s => "<div class='seg-s " + s[1] + "'><h4>" + t(s[0]) + "</h4><span>" + t(s[2]) + "</span></div>").join("") + "</div><p class='note ladder-note'>" + t(STAT.note) + "</p><table class='tbl areas'><thead><tr><th scope='col'>" + t(STAT.th[0]) + "</th><th scope='col'>" + t(STAT.th[1]) + "</th></tr></thead><tbody>" + STAT.areas.map(a => "<tr><th scope='row'>" + t(a[0]) + "</th><td>" + t(a[1]) + "</td></tr>").join("") + "</tbody></table>";
+}
+function renderDocs() {
+  $("x-docs").innerHTML = "<h2>" + t(DOCS.h) + "</h2><p class='mut' style='margin-top:1rem;max-width:36rem'>" + t(DOCS.p) + "</p><div class='docs'>" + DOCS.items.map(d => {
+    const inner = "<span class='k'>" + t(d[3]) + "</span><h3>" + t(d[1]) + "</h3><p>" + t(d[2]) + "</p>";
+    return d[0] ? "<a href='" + link(d[0]) + "' target='_blank' rel='noopener'>" + inner + "</a>" : "<div class='row'>" + inner + "</div>";
+  }).join("") + "</div>";
+}
+let evaPicked = -1;
+function renderOnc() {
+  const cards = ONC.cards.map((c,i) => "<article><span class='onc-no'>" + String(i+1).padStart(2,"0") + "</span><h3>" + t(c[0]) + "</h3><p>" + t(c[1]) + "</p></article>").join("");
+  $("x-onc").innerHTML = "<div class='onc-head'><div><span class='onc-kicker'>OPEN NUTRITION CHALLENGE</span><h2>" + t(ONC.h) + "</h2></div><p>" + t(ONC.p) + "</p></div><div class='onc-grid'>" + cards + "</div><div class='onc-identity'><div class='onc-mark'>ONC</div><div><strong>" + t(ONC.mark) + "</strong><p>" + t(ONC.markP) + "</p></div><div class='onc-links'><a class='btn solid' href='https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/#join' target='_blank' rel='noopener'>" + t(ONC.cta) + "</a><a class='btn line' href='https://github.com/mrnoobsky-del/a01-eva-sphere/blob/main/docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md' target='_blank' rel='noopener'>" + t(ONC.rules) + "</a></div></div><p class='note onc-note'>" + t(ONC.note) + "</p>";
+}
+
+function renderEva() {
+  $("x-eva").innerHTML = "<div class='eva-grid'><div><h2>" + t(EVA.h) + "</h2><p class='mut'>" + t(EVA.p) + "</p></div><div class='chat'><div class='chat-head'>" + eyeSvg + "<div><strong>" + t(EVA.name) + "</strong><small>" + t(EVA.sub) + "</small></div></div><div class='chips' id='chips' role='group' aria-label='" + esc(t(EVA.name)) + "'></div><div class='answer' id='answer' aria-live='polite'></div></div></div>";
+  const chips = $("chips");
+  PROMPTS.forEach((p, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = t(p[0]); b.setAttribute("aria-pressed", String(i === evaPicked));
+    b.addEventListener("click", () => { evaPicked = i; chips.querySelectorAll("button").forEach((x, j) => x.setAttribute("aria-pressed", String(j === i))); showAnswer(); });
+    chips.appendChild(b);
+  });
+  showAnswer();
+}
+function showAnswer() {
+  const a = $("answer");
+  if (evaPicked < 0) { a.innerHTML = "<p class='empty'>" + t(EVA.empty) + "</p>"; return; }
+  const p = PROMPTS[evaPicked];
+  a.innerHTML = "<p class='q'>" + t(p[0]) + "</p><div class='a'>" + eyeSvg + "<p>" + t(p[1]) + "</p></div>";
+}
+function renderJoin() {
+  $("x-finale").innerHTML = "<p class='display'>" + t(S.hTitle) + "</p><p class='slogan'>" + t(S.hSlogan) + "</p><p class='mut'>" + t(FIN.p) + "</p><div class='actions'><a class='btn solid' href='#model' data-open-model='true'>" + t(FIN.a) + "</a><a class='btn line' href='#idea'>" + t(FIN.b) + "</a></div><div class='participation'><h3>" + t(JOIN.h) + "</h3><p class='mut'>" + t(JOIN.p) + "</p><ul class='join'>" + t(JOIN.roles).map(r => "<li>" + r + "</li>").join("") + "</ul><div class='actions'><a class='btn line' href='" + link(REPO.contrib) + "' target='_blank' rel='noopener'>" + t(JOIN.guide) + "</a><a class='btn line' href='" + link(REPO.rights) + "' target='_blank' rel='noopener'>" + t(JOIN.rights) + "</a></div><p class='note' style='margin-top:1.1rem;color:#a8a8a8'>" + t(JOIN.lic) + "</p></div>";
+  document.querySelectorAll("#x-finale [data-go]").forEach(el => el.addEventListener("click", () => show(el.dataset.go)));
+  document.querySelectorAll("#x-finale [data-open-model]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); openDigitalTwin(); $("model").scrollIntoView({ behavior: "smooth", block: "start" }); }));
+}
+function footerHtml() {
+  const sectionLinks = NAV.map(n => "<a href='#" + n[0] + "'>" + t(n[1]) + "</a>").join("");
+  const resourceLinks = FOOT.links.map(l => "<a href='" + l[0] + "' target='_blank' rel='noopener'>" + t(l[1]) + "</a>").join("");
+  return "<div class='footer-inner'><div class='footer-top'><div class='footer-brand'><span class='footer-mark'>A-01</span><div><strong>СФЕРА ЕВЫ</strong><span>Время принадлежит тебе</span></div></div><p class='truth'>" + t(FOOT.truth) + "</p></div><div class='footer-nav'>" + sectionLinks + "</div><div class='footer-bottom'><span>" + t(FOOT.ver) + "</span><div class='footer-resources'>" + resourceLinks + "</div></div></div>";
+}
+
+function sectionSVG(uid, live) {
+  const bands = [[324,380],[240,324],[184,240],[128,184],[60,128]];
+  const clip = "M40 380A260 300 0 0 1 560 380Z";
+  let out = "<svg class='sec" + (live ? " live" : "") + "' viewBox='30 56 540 386' role='img' aria-label='" + esc(t(EX.secAria)) + "'>";
+  out += "<defs><clipPath id='clip-" + uid + "'><path d='" + clip + "'/></clipPath></defs><path class='shell' d='" + clip + "'/><g clip-path='url(#clip-" + uid + ")'>";
+  bands.forEach((b, i) => {
+    const mid = (b[0] + b[1]) / 2 + (i === 4 ? 14 : 0) + 6;
+    const attrs = live ? " tabindex='0' role='button' aria-label='" + LEVELS[i].code + " " + esc(t(LEVELS[i].name)) + "'" : "";
+    out += "<g class='band' data-i='" + i + "'" + attrs + "><rect x='0' y='" + b[0] + "' width='600' height='" + (b[1] - b[0]) + "'/><text x='300' y='" + mid + "'><tspan class='c'>" + LEVELS[i].code + "</tspan><tspan dx='10'>" + t(LEVELS[i].name) + "</tspan></text></g>";
+  });
+  out += "<ellipse class='mer' cx='300' cy='380' rx='100' ry='300'/><ellipse class='mer' cx='300' cy='380' rx='190' ry='300'/></g><path class='shell' d='" + clip + "'/><path class='ground' d='M0 380H600'/><rect class='under' x='40' y='392' width='520' height='46' rx='8'/><text class='under-t' x='300' y='421'>" + t(EX.b1) + "</text></svg>";
+  return out;
+}
+function setActive(root, i) { root.querySelectorAll(".band").forEach(b => b.classList.toggle("active", Number(b.dataset.i) === i)); }
+
+let idx = 0, view = "proto";
+function renderExplore() {
+  $("e-title").textContent = t(EX.h); $("e-lead").textContent = t(EX.lead); $("e-cap").textContent = t(EX.cap);
+  $("prev").textContent = t(EX.prev); $("next").textContent = t(EX.next); $("e-back").textContent = t(EX.back);
+  const diagramToggle = $("diagram-toggle");
+  if (diagramToggle) {
+    diagramToggle.textContent = t({r:"Схема уровней",e:"Building levels diagram"});
+    diagramToggle.addEventListener("click", () => {
+      const opened = $("explore-intro").classList.toggle("diagram-open");
+      diagramToggle.setAttribute("aria-expanded", opened ? "true" : "false");
+    });
+  }
+  const svg = $("explore-svg"); svg.innerHTML = sectionSVG("e", true);
+  svg.querySelectorAll(".band").forEach(g => {
+    const pick = () => { idx = Number(g.dataset.i); draw(); };
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  });
+  const tabs = $("levels");
+  tabs.innerHTML = LEVELS.map((lv, i) => "<button type='button' role='tab' id='tab-" + i + "' data-i='" + i + "'><b>" + lv.code + "</b>" + t(lv.name) + "</button>").join("");
+  tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { idx = Number(b.dataset.i); draw(); }));
+  draw();
+  const activeTab = $("tab-" + idx);
+  if (activeTab && window.matchMedia("(max-width:719px)").matches) {
+    activeTab.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
+  }
+}
+function list(items, cls) { return "<ul class='mods " + cls + "'>" + items.map(x => "<li>" + x + "</li>").join("") + "</ul>"; }
+function draw() {
+  const lv = LEVELS[idx], s = levelShot[idx];
+  if (s === null) view = "proto";
+  setActive($("explore-svg"), idx);
+  $("levels").querySelectorAll("button").forEach((b, i) => { b.setAttribute("aria-selected", i === idx ? "true" : "false"); b.tabIndex = i === idx ? 0 : -1; });
+  $("level-card").setAttribute("aria-labelledby", "tab-" + idx);
+  $("count").textContent = t(EX.levelOf) + " " + (idx + 1) + " " + t(EX.of) + " " + LEVELS.length;
+  const proto = view === "proto";
+  const imgs = document.querySelectorAll("#film img");
+  const src = proto ? LV[idx] : imgs[LIFE.frames.findIndex(f => f.lv === idx)].src;
+  const toggle = "<div class='view-toggle' role='group'><button type='button' data-view='proto' aria-pressed='" + proto + "'>" + t(EX.proto) + "</button><button type='button' data-view='concept' aria-pressed='" + !proto + "'" + (s === null ? " disabled title='" + esc(t(EX.noConcept)) + "'" : "") + ">" + t(EX.concept) + "</button></div>";
+  const pic = "<div class='pic'><img alt='" + esc(t(lv.full)) + "' src='" + src + "'><span class='tag'>" + t(proto ? MODEL.tag : LIFE.tag) + "</span>" + toggle + "</div>";
+  const partner = t(lv.partner).length ? "<div><h4>" + t(EX.partner) + "</h4>" + list(t(lv.partner), "partner") + "<p class='note' style='margin-top:.6rem'>" + t(EX.partnerNote) + "</p></div>" : "";
+  $("level-card").innerHTML = pic + "<div class='body'><div><h2><small>" + lv.code + "</small>" + t(lv.full) + "</h2><p class='purpose'>" + t(lv.sub) + "</p></div><div class='feel'><h4>" + t(EX.feel) + "</h4><p>" + t(lv.feel) + "</p></div><div><h4>" + t(EX.inside) + "</h4>" + list(t(lv.core), "") + "</div>" + partner + "<div class='limit'><h4>" + t(EX.limit) + "</h4><p>" + t(lv.limit) + "</p></div></div>";
+  $("level-card").querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => { view = b.dataset.view; draw(); }));
+}
+function step(d) { idx = (idx + LEVELS.length + d) % LEVELS.length; draw(); }
+function openLevel(i) { idx = i; show("explore"); draw(); }
+
+let filmEl, frames = [];
+function currentFrame() {
+  const left = filmEl.getBoundingClientRect().left + parseFloat(getComputedStyle(filmEl).paddingLeft);
+  let best = 0, dist = Infinity;
+  frames.forEach((f, i) => { const d = Math.abs(f.getBoundingClientRect().left - left); if (d < dist) { dist = d; best = i; } });
+  return best;
+}
+function updateFilm() {
+  if (!filmEl) return;
+  const i = currentFrame();
+  $("film-count").textContent = (i + 1) + " / " + frames.length;
+  $("film-prev").disabled = i === 0;
+  $("film-next").disabled = filmEl.scrollLeft + filmEl.clientWidth >= filmEl.scrollWidth - 4;
+}
+function goFrame(i) {
+  const j = Math.max(0, Math.min(frames.length - 1, i));
+  filmEl.scrollTo({ left: frames[j].offsetLeft - parseFloat(getComputedStyle(filmEl).paddingLeft), behavior: "smooth" });
+}
+function initFilm() {
+  filmEl = $("film"); frames = [...filmEl.querySelectorAll("article")];
+  $("film-prev").addEventListener("click", () => goFrame(currentFrame() - 1));
+  $("film-next").addEventListener("click", () => goFrame(currentFrame() + 1));
+  filmEl.addEventListener("scroll", updateFilm, { passive: true });
+  filmEl.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); goFrame(currentFrame() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goFrame(currentFrame() - 1); }
+  });
+  updateFilm();
+}
+
+function renderAll() {
+  renderStatic();
+  const tasks = [
+    ["facts", renderFacts], ["x-idea", renderIdea], ["x-life", renderLife], ["x-day", renderDay],
+    ["x-model", renderModel], ["x-food", renderFood], ["x-onc", renderOnc], ["x-systems", renderSystems],
+    ["x-status", renderStatus], ["x-docs", renderDocs], ["x-eva", renderEva], ["x-finale", renderJoin]
+  ];
+  tasks.forEach(([id, render]) => {
+    const node = $(id), section = node && node.closest("section");
+    if (section) section.hidden = false;
+    try {
+      render();
+      if (section && !node.textContent.trim() && !node.querySelector("img,svg,iframe,canvas,button,table")) section.hidden = true;
+    } catch (error) {
+      if (section && !node.textContent.trim() && !node.querySelector("img,svg,iframe,canvas,button,table")) section.hidden = true;
+      if (window.console && console.error) console.error("A-01 section render failed:", id, error);
+    }
+  });
+  $("x-footer").innerHTML = footerHtml();
+  $("x-footer2").innerHTML = footerHtml();
+  try { renderExplore(); } catch (error) { if (window.console && console.error) console.error("A-01 explore render failed", error); }
+  onScroll();
+}
+
+const nav = $("nav"), menu = $("menu");
+function closeMenu() { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }
+menu.addEventListener("click", () => { const o = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", o ? "true" : "false"); });
+
+function show(mode) {
+  $("experience").classList.toggle("hidden", mode !== "experience");
+  $("explore").classList.toggle("hidden", mode !== "explore");
+  $("mode-exp").classList.toggle("on", mode === "experience");
+  $("mode-ex").classList.toggle("on", mode === "explore");
+  $("mode-exp").setAttribute("aria-pressed", mode === "experience" ? "true" : "false");
+  $("mode-ex").setAttribute("aria-pressed", mode === "explore" ? "true" : "false");
+  closeMenu();
+  window.scrollTo({ top: 0, behavior: "instant" });
+  onScroll();
+  if (mode === "experience") updateFilm();
+}
+
+function bindNav() {
+  const navLinks = [...$("nav").querySelectorAll("a")];
+  navLinks.forEach(a => a.addEventListener("click", e => {
+    closeMenu();
+    if (!$("experience").classList.contains("hidden")) return;
+    e.preventDefault();
+    show("experience");
+    const target = document.querySelector(a.getAttribute("href"));
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+}
+
+$("mode-exp").addEventListener("click", () => show("experience"));
+$("mode-ex").addEventListener("click", () => show("explore"));
+$("lang").addEventListener("click", () => {
+  LANG = LANG === "ru" ? "en" : "ru";
+  try { localStorage.setItem("eva-lang", LANG); } catch (e) {}
+  renderAll();
+});
+document.querySelectorAll("[data-go]").forEach(el => {
+  el.addEventListener("click", () => show(el.dataset.go));
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeMenu();
+});
+function onScroll() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  $("bar").style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  const inExperience = !$("experience").classList.contains("hidden");
+  $("top-bar").classList.toggle("over", inExperience && window.scrollY < 48);
+  const mark = window.scrollY + window.innerHeight * 0.35;
+  let current = "";
+  if (!$("experience").classList.contains("hidden")) {
+    [...$("nav").querySelectorAll("a")].forEach(a => {
+      const id = a.getAttribute("href").slice(1);
+      const node = $(id);
+      if (node && node.offsetTop <= mark) current = id;
+    });
+  }
+  [...$("nav").querySelectorAll("a")].forEach(a => {
+    if (a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+LANG = detectLang();
+renderAll();
+</script>
+
+
+
+
+
+<script id="a01-vibeshorts-navigation-fix-v1">
+(()=> {
+  const scrollToSection = (id) => {
+    const target = document.getElementById(id);
+    if (!target) return false;
+    const experience = document.getElementById("experience");
+    if (experience && experience.classList.contains("hidden")) {
+      const overview = document.getElementById("mode-exp");
+      if (overview) overview.click();
+    }
+    const nav = document.getElementById("top-bar");
+    if (nav) nav.classList.remove("open");
+    const menu = document.getElementById("menu");
+    if (menu) menu.setAttribute("aria-expanded","false");
+    target.scrollIntoView({behavior:"smooth",block:"start"});
+    if (history.replaceState) history.replaceState(null,"","#"+encodeURIComponent(id));
+    return true;
+  };
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.hasAttribute("data-open-model")) return;
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+    let id = href.slice(1);
+    try { id = decodeURIComponent(id); } catch (_) {}
+    if (!document.getElementById(id)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    scrollToSection(id);
+  }, true);
+})();
+</script>
+</body>
+</html>
