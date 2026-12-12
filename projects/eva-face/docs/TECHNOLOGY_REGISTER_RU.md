@@ -13,8 +13,8 @@
 | MediaDevices API | Доступ к камере | Используется | Требует разрешения пользователя и secure context |
 | Web Speech API | Распознавание речи | Не используется в текущем UI после 0.4.2 | Предыдущая реализация могла зависеть от облака браузера |
 | speechSynthesis | Озвучивание текста | Подключено как переключаемая функция | Системные голоса и их доступность зависят от ОС; нет API-ключа |
-| Whisper Tiny ONNX | Локальное распознавание речи | Подключено через Transformers.js; требуется device QA | Модельный репозиторий ONNX Community ссылается на openai/whisper-tiny; проверить условия модели и ONNX-конвертации отдельно перед распространением |\n| sherpa-onnx Web | Альтернативный локальный STT/TTS | Исследовать | Проверить Apache-2.0 для кода и лицензию каждой модели отдельно |
-| WebLLM | Возможный локальный LLM runtime | Исследовать | Проверить Apache-2.0 и лицензию выбранных весов отдельно |
+| Whisper Tiny ONNX | Локальное распознавание речи | Подключено через Transformers.js; требуется device QA | Модельный репозиторий ONNX Community ссылается на openai/whisper-tiny; проверить условия модели и ONNX-конвертации отдельно перед распространением |\n| Qwen2.5-0.5B-Instruct ONNX | Локальная генерация текста | Подключена в версии 0.5.0; требуется end-to-end QA | Базовая модель Qwen/Qwen2.5-0.5B-Instruct — Apache-2.0; ONNX-конверсию и пакет весов проверять отдельно. q4f16 около 483 МБ, q4 около 786 МБ |\n| sherpa-onnx Web | Альтернативный локальный STT/TTS | Исследовать | Проверить Apache-2.0 для кода и лицензию каждой модели отдельно |
+| Transformers.js 4.3.1 | Локальная генерация, STT и VLM в браузере | Используется | Apache-2.0 для библиотеки; лицензии весов проверяются отдельно |\n| WebLLM | Альтернативный локальный LLM runtime | Исследовать | Проверить Apache-2.0 и лицензию выбранных весов отдельно |
 | Avatarz | Возможная аудио-driven анимация | Исследовать | MIT для кода репозитория; лицензии моделей и ассетов проверять отдельно |
 | MediaPipe | Трекинг лица/рук/жестов | Исследовать | Apache-2.0 для соответствующих библиотек; модели/ассеты проверять отдельно |
 
@@ -27,7 +27,7 @@
 
 ## Внешние первоисточники
 
-- Transformers.js: https://huggingface.co/docs/transformers.js
+- Transformers.js: https://huggingface.co/docs/transformers.js\n- Qwen2.5-0.5B-Instruct: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct\n- ONNX Community conversion: https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct
 - LFM2.5-VL model: https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX
 - WebGPU: https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API
 - MediaDevices: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia
