@@ -1,0 +1,31 @@
+# Eva Sphere (Сфера Евы) — A-01
+
+> A-01 is a long-term concept for a human-centred environment combining architecture, energy systems, digital infrastructure, knowledge preservation and AI-assisted services. The physical complex is not built; engineering figures and scenarios are preliminary unless explicitly marked otherwise.
+
+## Main pages
+- https://vibeshorts.ru/evasphere/ — main project website.
+- https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/ — published A-01 Public Experience.
+- https://github.com/mrnoobsky-del/a01-eva-sphere — source code and project documentation.
+
+## EVA-LINK — agent communication protocol
+- https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/ — independent EVA-LINK site.
+- https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/neuralese.html — interactive protocol and acoustic-transport demo.
+- https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/docs/protocol-v0.1.html — EVA-LINK v0.1 message grammar and dictionary.
+- https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/docs/security.html — threat model and required safeguards.
+- https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/docs/architecture.html — architecture and roadmap.
+- docs/A01-EVA-LINK-AGENT-PROTOCOL-v0.1_RU.md — repository specification (RU).
+- docs/A01-EVA-LINK-AGENT-PROTOCOL-v0.1.md — repository specification (EN).
+
+## EVA-LINK status and qualifications
+- EVA-LINK v0.1 is an experimental, human-readable text format for short messages between logical participants Eva (E) and Orion (O).
+- The published browser page is a demonstration. It does not connect live Eva and Orion AI runtimes.
+- ggwave is an acoustic data-transport library for small messages, not an AI language and not an encryption mechanism.
+- The v0.1 demo does not provide cryptographic identity, signatures, confidentiality, replay protection or an independently immutable server-side audit log.
+- Microphone access is requested only after explicit user interaction.
+- Do not use the current demo to carry secrets, personal data, financial instructions, physical-safety commands or critical-infrastructure control.
+
+## A-01 project principles
+- Distinguish concepts, research, simulations, prototypes, tests, measurements and deployments.
+- Do not present generated images or preliminary estimates as evidence of a built or operational facility.
+- Human approval and independently enforced permissions are required for consequential actions.
+- Publish evidence, limitations, sources and next verifiable milestones alongside technical claims.
