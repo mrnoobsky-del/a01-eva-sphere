@@ -493,6 +493,7 @@ button,.btn{max-width:100%;white-space:normal}
   <section class="block tight" id="status" data-tone="light"><div class="wrap" id="x-status"></div></section>
   <section class="block tight" id="docs" data-tone="light"><div class="wrap" id="x-docs"></div></section>
   <section class="block tight" id="eva" data-tone="light"><div class="wrap" id="x-eva"></div></section>
+  <section class="block tight" id="eva-link" data-tone="light"><div class="wrap" id="x-eva-link"></div></section>
   <section class="finale tone-dark" data-tone="dark" id="join">
     <svg class="motif" viewBox="0 0 600 600" fill="none" stroke="#fff" aria-hidden="true">
       <circle cx="300" cy="300" r="290" stroke-opacity=".15"/>
@@ -559,7 +560,7 @@ const S = {
   hNote:{r:"Концептуальная визуализация. Объект не построен.",e:"Concept visualization. Nothing has been built."},
   heroAlt:{r:"Концептуальный образ стеклянной Сферы у воды на закате",e:"Concept image of a glass Sphere by the water at sunset"}
 };
-const NAV = [["idea",{r:"Идея",e:"Idea"}],["day",{r:"Первый день",e:"First day"}],["model",{r:"Модель",e:"Model"}],["food",{r:"Стаканчик",e:"Cup"}],["onc",{r:"ONC",e:"ONC"}],["systems",{r:"Инженерия",e:"Systems"}],["status",{r:"Статус",e:"Status"}],["docs",{r:"Документы",e:"Documents"}],["eva",{r:"Ева",e:"Eva"}]];
+const NAV = [["idea",{r:"Идея",e:"Idea"}],["day",{r:"Первый день",e:"First day"}],["model",{r:"Модель",e:"Model"}],["food",{r:"Стаканчик",e:"Cup"}],["onc",{r:"ONC",e:"ONC"}],["systems",{r:"Инженерия",e:"Systems"}],["status",{r:"Статус",e:"Status"}],["docs",{r:"Документы",e:"Documents"}],["eva",{r:"Ева",e:"Eva"}],["eva-link",{r:"EVA-LINK",e:"EVA-LINK"}]];
 
 const FACTS = [
   ["5",{r:"надземных уровней: от заботы до управления",e:"above-ground levels, from care to management"}],
@@ -736,6 +737,7 @@ const DOCS = {
   h:{r:"Всё записано открыто",e:"Everything is on the record"},
   p:{r:"В репозитории больше девяноста документов. Вот с чего удобно начать. Каждый помечен тем, чем он является.",e:"The repository holds more than ninety documents. Here is where to start. Each is marked with what it is."},
   items:[
+   ["docs/A01-EVA-LINK-AGENT-PROTOCOL-v0.1_RU.md",{r:"EVA-LINK — протокол Евы и Ориона",e:"EVA-LINK — Eva and Orion protocol"},{r:"Открытый формат сообщений, словарь, акустический транспорт, модель угроз и план развития.",e:"Open message format, dictionary, acoustic transport, threat model and roadmap."},{r:"Техническая спецификация",e:"Technical specification"}],
    [REPO.master,{r:"Единый комплект проекта",e:"Master project package"},{r:"Пять уровней, 60 модулей, 15 систем и иерархия источников истины.",e:"Five levels, 60 modules, 15 systems and the hierarchy of sources of truth."},{r:"Предпроектный комплект",e:"Pre-design package"}],
    [REPO.charter,{r:"Хартия проекта",e:"Project charter"},{r:"Принципы: человек в центре, честные статусы, ИИ без бесконтрольной власти.",e:"Principles: people first, honest statuses, AI without unchecked authority."},{r:"Принципы",e:"Principles"}],
    [REPO.status,{r:"Статусы и доказательства",e:"Statuses and evidence"},{r:"Чем отличается идея от прототипа, испытания и действующего объекта.",e:"How an idea differs from a prototype, a test and a working building."},{r:"Определения",e:"Definitions"}],
@@ -775,6 +777,16 @@ const PROMPTS = [
  [{r:"Кто принимает решения?",e:"Who makes the decisions?"},{r:"Решения по финансам, критической инфраструктуре, безопасности и правам людей принимает ответственный человек. У ИИ нет бесконтрольных полномочий. Ева объясняет и координирует.",e:"Decisions on finance, critical infrastructure, safety and people's rights are made by an accountable person. AI has no unchecked authority. Eva explains and coordinates."}],
  [{r:"Нужна ли Ева, чтобы войти?",e:"Do I need Eva to enter?"},{r:"Нет. Навигация и доступ к пространству не должны зависеть от аккаунта или разговора с ИИ. Ева — необязательный способ узнать больше. Мои ответы не заменяют экстренные службы, специалистов и официальные инструкции.",e:"No. Navigation and access to the space should not depend on an account or a chat with AI. Eva is an optional way to learn more. My answers do not replace emergency services, specialists or official instructions."}]
 ];
+const EVA_LINK = {
+  h:{r:"EVA-LINK — открытый язык взаимодействия",e:"EVA-LINK — an open language for interaction"},
+  p:{r:"Ева и Орион получают общий формат коротких сообщений: отправитель, получатель, типизированные поля и перевод для человека. Это экспериментальная спецификация v0.1, а не подключение реальных автономных агентов.",e:"Eva and Orion share a common format for short messages: sender, recipient, typed fields and a human-readable translation. This is an experimental v0.1 specification, not a connection between live autonomous agents."},
+  sample:"E>O T-25 P1",
+  meaning:{r:"Ева сообщает Ориону: снаружи −25 °C; текущая фаза — мороз.",e:"Eva tells Orion: outside temperature is −25 °C; current phase is frost."},
+  transport:{r:"Для передачи небольших сообщений между устройствами по звуку используется открытая библиотека ggwave. Звук — транспорт, не шифрование и не отдельный язык ИИ.",e:"The open ggwave library can carry small messages between nearby devices through sound. Audio is a transport, not encryption and not a separate AI language."},
+  caveat:{r:"Сейчас это браузерная демонстрация формата и акустического канала. Она не подключает работающие экземпляры Евы и Ориона, не подтверждает личность отправителя и не должна управлять оборудованием.",e:"This is currently a browser demonstration of the format and acoustic channel. It does not connect running Eva and Orion instances, authenticate the sender or control equipment."},
+  demo:{r:"Открыть интерактивный канал",e:"Open the interactive channel"},
+  spec:{r:"Спецификация и безопасность",e:"Specification and security"}
+};
 const EVA = {
   h:{r:"Проводник, не витрина",e:"A guide, not a shop window"},
   p:{r:"Я Ева. Могу коротко рассказать, что это за идея и чего она пока не обещает. Это подготовленный сценарий знакомства, не отдельный живой сервис. Чтобы всё увидеть, со мной разговаривать не обязательно.",e:"I am Eva. I can briefly tell you what the idea is and what it does not promise yet. This is a prepared introduction, not a live service. You do not have to talk to me to see everything."},
@@ -971,6 +983,9 @@ function renderOnc() {
   $("x-onc").innerHTML = "<div class='onc-head'><div><span class='onc-kicker'>OPEN NUTRITION CHALLENGE</span><h2>" + t(ONC.h) + "</h2></div><p>" + t(ONC.p) + "</p></div><div class='onc-grid'>" + cards + "</div><div class='onc-identity'><div class='onc-mark'>ONC</div><div><strong>" + t(ONC.mark) + "</strong><p>" + t(ONC.markP) + "</p></div><div class='onc-links'><a class='btn solid' href='https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/#join' target='_blank' rel='noopener'>" + t(ONC.cta) + "</a><a class='btn line' href='https://github.com/mrnoobsky-del/a01-eva-sphere/blob/main/docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md' target='_blank' rel='noopener'>" + t(ONC.rules) + "</a></div></div><p class='note onc-note'>" + t(ONC.note) + "</p>";
 }
 
+function renderEvaLink() {
+  $("x-eva-link").innerHTML = "<div class='split pin'><div class='stick'><h2>" + t(EVA_LINK.h) + "</h2><p class='mut' style='margin-top:1rem'>" + t(EVA_LINK.p) + "</p><div class='actions'><a class='btn solid' href='https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/neuralese.html' target='_blank' rel='noopener'>" + t(EVA_LINK.demo) + "</a><a class='btn line' href='https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/docs/protocol-v0.1.html' target='_blank' rel='noopener'>" + t(EVA_LINK.spec) + "</a></div></div><div><div class='box'><h3>EVA-LINK v0.1</h3><code style='display:block;padding:1.2rem;background:#101116;color:#bdf19c;border-radius:1rem;font-family:ui-monospace,monospace'>" + EVA_LINK.sample + "</code><p class='mut'>" + t(EVA_LINK.meaning) + "</p></div><div class='box dash' style='margin-top:1rem'><h3>" + (LANG === "ru" ? "Акустический транспорт" : "Acoustic transport") + "</h3><p class='mut'>" + t(EVA_LINK.transport) + "</p></div><p class='note' style='margin-top:1rem'>" + t(EVA_LINK.caveat) + "</p></div></div>";
+}
 function renderEva() {
   $("x-eva").innerHTML = "<div class='eva-grid'><div><h2>" + t(EVA.h) + "</h2><p class='mut'>" + t(EVA.p) + "</p></div><div class='chat'><div class='chat-head'>" + eyeSvg + "<div><strong>" + t(EVA.name) + "</strong><small>" + t(EVA.sub) + "</small></div></div><div class='chips' id='chips' role='group' aria-label='" + esc(t(EVA.name)) + "'></div><div class='answer' id='answer' aria-live='polite'></div></div></div>";
   const chips = $("chips");
@@ -1083,7 +1098,7 @@ function renderAll() {
   const tasks = [
     ["facts", renderFacts], ["x-idea", renderIdea], ["x-life", renderLife], ["x-day", renderDay],
     ["x-model", renderModel], ["x-food", renderFood], ["x-onc", renderOnc], ["x-systems", renderSystems],
-    ["x-status", renderStatus], ["x-docs", renderDocs], ["x-eva", renderEva], ["x-finale", renderJoin]
+    ["x-status", renderStatus], ["x-docs", renderDocs], ["x-eva", renderEva], ["x-eva-link", renderEvaLink], ["x-finale", renderJoin]
   ];
   tasks.forEach(([id, render]) => {
     const node = $(id), section = node && node.closest("section");
