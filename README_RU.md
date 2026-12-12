@@ -58,7 +58,7 @@ A-01 — открытая история развития долгосрочно
 
 - [История изменений (RU)](CHANGELOG_RU.md) · [Changelog (EN)](CHANGELOG.md)
 - [Исходник публичного лендинга v9.9](digital-twin/eva-sphere-public-experience-9.html)
-- [Заметки Public Experience 9.9 / Workspace 4.14.6 (RU)](releases/2026-12-12/PUBLIC-EXPERIENCE-9.9-WORKSPACE-4.14.6_RU.md) · [EN](releases/v9.8/RELEASE-NOTES.md)
+- [Заметки Public Experience 9.9 / Workspace 4.14.6 (RU)](releases/2026-12-12/PUBLIC-EXPERIENCE-9.9-WORKSPACE-4.14.6_RU.md)
 - [Спецификация навигации и композиции первого экрана (RU)](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0_RU.md) · [EN](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0.md)
 - [Спецификация интеграции лендинга и 3D (RU)](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0_RU.md) · [EN](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0.md)
 - [Открыть опубликованный лендинг Wix v9.9](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
@@ -66,7 +66,7 @@ A-01 — открытая история развития долгосрочно
 - [Исходник 3D-модели v4.14.6](digital-twin/model.html)
 - [R-01 / Genkan Living — интерьер жилой дольки](digital-twin/eva-dolka-genkan-living-v01.html)
 - [Паспорт R-01 (RU)](docs/A01-RESIDENTIAL-DOLKA-GENKAN-v0.1_RU.md) · [Engineering note](docs/A01-RESIDENTIAL-DOLKA-ENGINEERING-v0.1_RU.md)
-- [Release Notes v4.14.6](releases/v4.14.5/RELEASE-NOTES_RU.md)
+- [Release Notes v4.14.6](releases/2026-12-12/PUBLIC-EXPERIENCE-9.9-WORKSPACE-4.14.6_RU.md)
 - [Хартия OPEN NUTRITION CHALLENGE](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
 - [EVA POTATO CREAM — продуктовая концепция](docs/A01-POTATO-CREAM-SOUP-v0.1_RU.md)
 
@@ -74,7 +74,7 @@ A-01 — открытая история развития долгосрочно
 
 Лендинг и модель остаются отдельными HTML-документами одного Wix-сайта. Полная 3D-среда загружается по требованию во встроенном режиме через `/model.html?embed=1`: повторное приветственное окно отключается только при встраивании. При прямом открытии `/model.html` кинематографическое приветствие сохраняется; его можно повторно запустить через настройки. Сам рендерер и сцена не переписывались.
 
-Коммит в GitHub `main` не публикует автоматически Wix или uCoz. Опубликованный Wix-лендинг пока остаётся v9.7, пока исходник v9.8 не будет отдельно загружен на площадку. Ручная приёмка мыши, сенсорного управления и производительности на реальных устройствах ещё требуется; измерения FPS не заявляются. Страница uCoz https://vibeshorts.ru/evasphere/ нуждается в отдельной синхронизации.
+Изменения Public Experience 9.9 и Workspace 4.14.6 отдельно опубликованы на Wix. Проверка получения актуальных HTML-файлов подтверждает новые версии. Ручная приёмка мыши, сенсорного управления, клавиатурных сценариев и поведения на реальных устройствах остаётся открытой; измерения FPS не заявляются. Страница uCoz https://vibeshorts.ru/evasphere/ нуждается в отдельной синхронизации.
 
 ## Единый комплект проекта A-01
 
