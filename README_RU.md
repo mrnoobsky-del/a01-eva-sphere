@@ -54,14 +54,14 @@ A-01 — открытая история развития долгосрочно
 
 В цифровом кампусе представлены концептуальные макеты Eva Mobility, Eva Shuttle, Eva Hub, Eva Energy и Eva Habitat. Это процедурные 3D-прототипы, а не инженерные CAD-модели или физически построенные объекты.
 
-## Актуальная цифровая сборка — A-01 v4.14.6 / Public Experience 9.9
+## Актуальная цифровая сборка — A-01 v4.14.6 / Public Experience 9.10
 
 - [История изменений (RU)](CHANGELOG_RU.md) · [Changelog (EN)](CHANGELOG.md)
-- [Исходник публичного лендинга v9.9](digital-twin/eva-sphere-public-experience-9.html)
-- [Заметки Public Experience 9.9 / Workspace 4.14.6 (RU)](releases/2026-12-12/PUBLIC-EXPERIENCE-9.9-WORKSPACE-4.14.6_RU.md)
+- [Исходник публичного лендинга v9.10](digital-twin/eva-sphere-public-experience-9.html)
+- [Заметки Public Experience 9.10 / Workspace 4.14.6 (RU)](releases/2026-12-12/PUBLIC-EXPERIENCE-9.9-WORKSPACE-4.14.6_RU.md)
 - [Спецификация навигации и композиции первого экрана (RU)](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0_RU.md) · [EN](docs/A01-PUBLIC-EXPERIENCE-RESPONSIVE-NAVIGATION-v1.0.md)
 - [Спецификация интеграции лендинга и 3D (RU)](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0_RU.md) · [EN](docs/A01-PUBLIC-EXPERIENCE-AND-3D-INTEGRATION-v1.0.md)
-- [Открыть опубликованный лендинг Wix v9.9](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
+- [Открыть опубликованный лендинг Wix v9.10](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/)
 - [Открыть опубликованную 3D-модель Wix A-01 v4.14.6](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/model.html)
 - [Исходник 3D-модели v4.14.6](digital-twin/model.html)
 - [R-01 / Genkan Living — интерьер жилой дольки](digital-twin/eva-dolka-genkan-living-v01.html)
@@ -70,7 +70,7 @@ A-01 — открытая история развития долгосрочно
 - [Хартия OPEN NUTRITION CHALLENGE](docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md)
 - [EVA POTATO CREAM — продуктовая концепция](docs/A01-POTATO-CREAM-SOUP-v0.1_RU.md)
 
-Основной исходник лендинга в GitHub обновлён до Public Experience 9.9. Изображение Сферы теперь показано без затемнения, а заголовок, описание и действия находятся под ним. Меню разделов раскрывается на ширинах до 1199 px; 3D Workspace обновлён до v4.14.6 с улучшенным клавиатурным управлением боковыми панелями.
+Основной исходник лендинга в GitHub обновлён до Public Experience 9.10. Изображение Сферы показано без затемнения, заголовок и действия находятся под ним. Шапка получила постоянный светлый фон, знак A-01, сегментированный переключатель, язык и раскрываемое меню разделов. Меню разделов раскрывается на ширинах до 1199 px; 3D Workspace обновлён до v4.14.6 с улучшенным клавиатурным управлением боковыми панелями.
 
 Лендинг и модель остаются отдельными HTML-документами одного Wix-сайта. Полная 3D-среда загружается по требованию во встроенном режиме через `/model.html?embed=1`: повторное приветственное окно отключается только при встраивании. При прямом открытии `/model.html` кинематографическое приветствие сохраняется; его можно повторно запустить через настройки. Сам рендерер и сцена не переписывались.
 
