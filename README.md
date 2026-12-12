@@ -5,6 +5,7 @@
 - [Стандарт v1.0 — RU](docs/A01-BUILD-MEASURE-EXPLAIN-SHARE-STANDARD-v1.0_RU.md)
 - [Standard v1.0 — EN](docs/A01-BUILD-MEASURE-EXPLAIN-SHARE-STANDARD-v1.0.md)
 - [Public bilingual explainer](https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/build-measure-explain-share.html)
+- [EVA-LINK protocol and security specification](docs/A01-EVA-LINK-AGENT-PROTOCOL-v0.1.md) · [Standalone EVA-LINK site](https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/)
 
 Every significant development should document its problem, architecture, maturity, evidence, limitations, human impact, sources and next verifiable milestone. Concepts, simulations, prototypes, tests, measurements and deployments must be labelled distinctly.
 
