@@ -2413,7 +2413,7 @@ html[data-theme="dark"] .sky-screen-service-btn{background:#3b3325!important;col
   appearance:{title:'Настройки интерфейса',show:['panelAppearance']}
  };
  function closeNav(){navRail.classList.remove('mobile-open');navScrim.classList.remove('open');mobileMenuBtn?.setAttribute('aria-expanded','false');}
- const isModalDrawer=()=>false;
+ const isModalDrawer=()=>window.matchMedia('(max-width:780px)').matches;
  function closePanel(){
   const restoreFocus=drawer.contains(document.activeElement);
   drawer.inert=true;drawer.classList.remove('open');drawerScrim.classList.remove('open');
@@ -7489,7 +7489,76 @@ const frame=document.getElementById('integratedFrame');
 `;
   html=html.replace('</head>',css+readableType+'</head>');
   const bridge=makeBridge(key);
-  html=html.replace('</body>','<script>'+bridge+'</scr'+'ipt></body>');
+  html=html.replace('
+<style id="a01-v415-drawer-state-fix">
+/* v4.15: one final, authoritative drawer state layer. */
+#contextDrawer.side{
+ position:fixed!important;z-index:10050!important;top:84px!important;right:18px!important;bottom:18px!important;left:auto!important;
+ width:min(390px,calc(100vw - 112px))!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:calc(100dvh - 102px)!important;
+ display:flex!important;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ padding:0 12px 16px!important;border:1px solid var(--line)!important;border-radius:22px!important;background:var(--panel)!important;color:var(--text)!important;
+ transform:translate3d(calc(100% + 28px),0,0)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .18s ease,visibility .18s ease!important;
+}
+#contextDrawer.side.open{
+ display:flex!important;transform:translate3d(0,0,0)!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+}
+#contextDrawer .drawer-head{flex:0 0 auto!important;position:sticky!important;top:0!important;z-index:9!important;background:var(--panel)!important}
+#contextDrawer>.card{flex:0 0 auto!important;min-height:max-content!important}
+#drawerScrim{position:fixed!important;inset:0!important;z-index:10040!important;display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;background:rgba(5,12,16,.22)!important;transition:opacity .18s ease,visibility .18s ease!important}
+#drawerScrim.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+@media(max-width:780px){
+ #contextDrawer.side{top:auto!important;right:0!important;bottom:0!important;left:0!important;width:100vw!important;max-width:none!important;height:auto!important;max-height:78dvh!important;
+  padding:0 12px max(18px,env(safe-area-inset-bottom))!important;border-radius:26px 26px 0 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;
+  transform:translate3d(0,calc(100% + 18px),0)!important}
+ #contextDrawer.side.open{transform:translate3d(0,0,0)!important}
+ #contextDrawer .drawer-head{margin:0 -12px 10px!important;padding:10px 14px 12px!important;border-radius:26px 26px 0 0!important}
+ #drawerScrim.open{background:rgba(5,12,16,.24)!important}
+}
+@media(prefers-reduced-motion:reduce){#contextDrawer.side,#drawerScrim{transition:none!important}}
+</style>
+<script id="a01-v415-drawer-state-fix-js">
+(()=>{
+ const drawer=document.getElementById('contextDrawer');
+ const close=document.getElementById('closeDrawer');
+ const toggle=document.getElementById('panelToggle');
+ const scrim=document.getElementById('drawerScrim');
+ if(!drawer||!close||!toggle)return;
+ const setClosed=()=>{
+  const restore=drawer.contains(document.activeElement);
+  drawer.classList.remove('open');
+  drawer.inert=true;
+  drawer.setAttribute('aria-hidden','true');
+  drawer.removeAttribute('aria-modal');
+  drawer.setAttribute('role','complementary');
+  scrim?.classList.remove('open');
+  toggle.setAttribute('aria-expanded','false');
+  document.body.classList.remove('drawer-open');
+  if(restore)toggle.focus({preventScroll:true});
+ };
+ const setOpen=()=>{
+  drawer.inert=false;
+  drawer.classList.add('open');
+  drawer.setAttribute('aria-hidden','false');
+  const modal=window.matchMedia('(max-width:780px)').matches;
+  drawer.setAttribute('role',modal?'dialog':'complementary');
+  if(modal)drawer.setAttribute('aria-modal','true');else drawer.removeAttribute('aria-modal');
+  scrim?.classList.toggle('open',modal);
+  toggle.setAttribute('aria-expanded','true');
+  document.body.classList.add('drawer-open');
+ };
+ close.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();setClosed();},true);
+ scrim?.addEventListener('click',event=>{event.preventDefault();setClosed();},true);
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&drawer.classList.contains('open')){event.preventDefault();event.stopImmediatePropagation();setClosed();}
+ },true);
+ toggle.addEventListener('click',()=>{if(drawer.classList.contains('open'))setClosed();else setOpen();},true);
+ drawer.inert=!drawer.classList.contains('open');
+ if(drawer.classList.contains('open'))setOpen();else setClosed();
+})();
+</script>
+
+</body>','<script>'+bridge+'</scr'+'ipt></body>');
   return html;
  }
  function syncTheme(){
