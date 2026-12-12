@@ -81,6 +81,13 @@ W-01 remains M0 / proposed / not calculated. Fixture quantities, flows, pressure
 
 # Documentation index
 
+## Авторство и история проекта
+
+- [Александр Владимирович Пономарёв — профиль основателя A-01](A01-FOUNDER-PROFILE-v0.1_RU.md)
+
+Профиль фиксирует подтверждённое авторство, исходную идею и принципы преемственности; личные биографические сведения добавляются только после подтверждения основателем.
+
+
 ## OPEN NUTRITION CHALLENGE (ONC) — питание как доступная инфраструктура
 
 - [Хартия ONC v0.1](ONC-CHALLENGE-CHARTER-v0.1_RU.md)
