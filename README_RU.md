@@ -23,6 +23,8 @@ A-01 — открытая история развития долгосрочно
 </p>
 
 **Сайт проекта:** https://vibeshorts.ru/evasphere/  
+**EVA-LINK — отдельный сайт протокола:** https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/  
+**Спецификация EVA-LINK (RU):** [A01-EVA-LINK-AGENT-PROTOCOL-v0.1_RU.md](docs/A01-EVA-LINK-AGENT-PROTOCOL-v0.1_RU.md) · [EN](docs/A01-EVA-LINK-AGENT-PROTOCOL-v0.1.md)  
 **Опубликованный сайт A-01 (Wix):** https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/  
 **Рабочее пространство Сферы Евы:** https://evasphere.usite.pro/  
 **Исходный код и документация:** https://github.com/mrnoobsky-del/a01-eva-sphere  
