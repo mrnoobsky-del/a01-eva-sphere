@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.9</title>
+<title>Сфера Евы A-01 — Время принадлежит тебе · Public Experience 9.10</title>
 <meta name="description" content="Сфера Евы A-01 — открытая концепция заботы, питания и цифровой модели. Физический объект не построен.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000'/%3E%3Cpath d='M10 32Q32 12 54 32Q32 52 10 32Z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23fff'/%3E%3C/svg%3E">
@@ -477,6 +477,50 @@ nav.open a:last-child{border-bottom:0}
   }
 </style>
 
+
+<style id="a01-header-v9-10">
+/* A-01 header v9.10 — stable light masthead over the image-first landing */
+#top-bar,#top-bar.over,#top-bar:not(.over){
+  --hf:#111;--hm:#555;--hbg:rgba(255,255,255,.97);
+  height:4.35rem;min-height:4.35rem;background:var(--hbg)!important;color:#111!important;
+  border-bottom:1px solid rgba(0,0,0,.09)!important;box-shadow:0 3px 18px rgba(0,0,0,.045)!important;
+  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+}
+#top-bar .bar{width:100%!important;max-width:none!important;min-height:4.35rem;padding:0 clamp(1rem,3vw,2.75rem)!important;gap:clamp(.35rem,1vw,.8rem)!important;}
+#top-bar .brand{display:flex!important;align-items:center;gap:.7rem;flex:0 0 auto;color:#111!important;font-size:.82rem;letter-spacing:.09em;font-weight:700;}
+#top-bar .brand::before{content:"A-01";width:2.45rem;height:2.45rem;flex:0 0 2.45rem;display:grid;place-items:center;border:1px solid #222;border-radius:50%;font-size:.68rem;letter-spacing:-.02em;font-weight:600;}
+#top-bar nav{display:none!important;}
+#top-bar nav.open{display:flex!important;position:fixed!important;top:4.35rem!important;left:auto!important;right:clamp(.75rem,2.5vw,2rem)!important;width:min(23rem,calc(100vw - 1.5rem))!important;max-height:calc(100dvh - 5rem)!important;overflow:auto!important;margin:0!important;padding:.65rem 1.25rem 1rem!important;gap:0!important;background:rgba(255,255,255,.985)!important;color:#111!important;border:1px solid #e6e6e6!important;border-top:0!important;border-radius:0 0 1rem 1rem!important;box-shadow:0 18px 48px rgba(0,0,0,.14)!important;backdrop-filter:blur(20px)!important;z-index:1100!important;}
+#top-bar nav.open a{display:flex!important;align-items:center;min-height:3rem;padding:.65rem .15rem!important;color:#222!important;font-size:.94rem!important;border-bottom:1px solid #ededed!important;text-decoration:none!important;white-space:normal!important;}
+#top-bar nav.open a:last-child{border-bottom:0!important;}
+#top-bar nav.open a[aria-current="true"]{color:#000!important;font-weight:700;border-bottom-color:#222!important;}
+#top-bar .modes{margin-left:auto!important;display:flex!important;flex:0 0 auto!important;min-width:max-content!important;flex-wrap:nowrap!important;border:1px solid #c9c9c9!important;background:#fff!important;padding:.18rem!important;gap:.1rem!important;}
+#top-bar .modes button{display:inline-flex!important;align-items:center;justify-content:center;min-width:max-content!important;min-height:2.35rem!important;padding:.4rem .85rem!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#555!important;font-size:.84rem!important;line-height:1!important;font-weight:600!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;}
+#top-bar .modes button.on{background:#111!important;color:#fff!important;}
+#top-bar .icon-btn{display:grid!important;place-items:center;flex:0 0 2.55rem!important;width:2.55rem!important;min-width:2.55rem!important;height:2.55rem!important;padding:0!important;border:1px solid #c9c9c9!important;background:#fff!important;color:#111!important;font-size:.78rem!important;}
+#top-bar .menu-btn{display:grid!important;}
+#top-bar .menu-btn[aria-expanded="true"]{background:#111!important;color:#fff!important;border-color:#111!important;}
+#top-bar .brand:focus-visible,#top-bar button:focus-visible,#top-bar nav a:focus-visible{outline:2px solid #555!important;outline-offset:3px!important;}
+#top-bar .progress span{background:#111!important;}
+html{scroll-padding-top:5rem!important;}
+@media(max-width:620px){
+ #top-bar,#top-bar.over,#top-bar:not(.over),#top-bar .bar{height:4rem;min-height:4rem;}
+ #top-bar .bar{padding:0 .85rem!important;gap:.35rem!important;}
+ #top-bar .brand{gap:.45rem;font-size:.72rem;letter-spacing:.055em;}
+ #top-bar .brand::before{width:2.15rem;height:2.15rem;flex-basis:2.15rem;font-size:.62rem;}
+ #top-bar nav.open{top:4rem!important;right:.65rem!important;}
+ #top-bar .modes button{min-height:2.15rem!important;padding:.34rem .55rem!important;font-size:.74rem!important;}
+ #top-bar .icon-btn{width:2.3rem!important;min-width:2.3rem!important;height:2.3rem!important;flex-basis:2.3rem!important;}
+}
+@media(max-width:370px){
+ #top-bar .bar{padding:0 .55rem!important;gap:.25rem!important;}
+ #top-bar .brand{font-size:.66rem;gap:.35rem;letter-spacing:.025em;}
+ #top-bar .brand::before{width:1.95rem;height:1.95rem;flex-basis:1.95rem;}
+ #top-bar .modes button{padding:.3rem .4rem!important;font-size:.68rem!important;}
+ #top-bar .icon-btn{width:2.1rem!important;min-width:2.1rem!important;height:2.1rem!important;flex-basis:2.1rem!important;}
+}
+@media(prefers-reduced-motion:reduce){#top-bar{transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#content" id="skip"></a>
@@ -863,7 +907,7 @@ const FIN = {
 };
 const FOOT = {
   truth:{r:"A-01 — не обещание, что что-то уже существует. Это открытая запись работы над тем, что мы надеемся сделать реальным. Изображения не являются фотографиями построенного объекта. Все инженерные значения предварительны и не заменяют проект, экспертизу и нормы.",e:"A-01 is not a claim that anything already exists. It is an open record of work toward something we hope to make real. Images are not photographs of a built object. All engineering values are preliminary and do not replace design, expert review or codes."},
-  ver:{r:"Публичная концепция, версия 9.8 · A-01",e:"Public concept, version 9.9 · A-01"},
+  ver:{r:"Публичная концепция, версия 9.8 · A-01",e:"Public concept, version 9.10 · A-01"},
   links:[[GH,{r:"Проект на GitHub",e:"Project on GitHub"}],[GH+"/tree/main/digital-twin",{r:"Цифровой двойник",e:"Digital twin"}],[GH+"/tree/main/docs",{r:"Документация",e:"Documentation"}],[link(REPO.brand),{r:"Брендбук",e:"Brand book"}]]
 };
 const EX = {
@@ -1216,7 +1260,12 @@ document.querySelectorAll("[data-go]").forEach(el => {
   el.addEventListener("click", () => show(el.dataset.go));
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeMenu();
+  if (e.key === "Escape") { closeMenu(); $("menu").focus({preventScroll:true}); }
+});
+document.addEventListener("click", e => {
+  if (!$("nav").classList.contains("open")) return;
+  if ($("nav").contains(e.target) || $("menu").contains(e.target)) return;
+  closeMenu();
 });
 function onScroll() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
