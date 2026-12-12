@@ -28,6 +28,7 @@ A-01 — открытая история развития долгосрочно
 **Опубликованный сайт A-01 (Wix):** https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/  
 **Рабочее пространство Сферы Евы:** https://evasphere.usite.pro/  
 **Исходный код и документация:** https://github.com/mrnoobsky-del/a01-eva-sphere  
+**Основатель и история проекта:** [Александр Владимирович Пономарёв — профиль основателя](docs/A01-FOUNDER-PROFILE-v0.1_RU.md)  
 **Поддержать проект:** [Добровольная поддержка](https://yoomoney.ru/to/410015357551847)
 
 **Языки:** [English](README.md) · [Русский](README_RU.md) · [简体中文](README_ZH.md)
