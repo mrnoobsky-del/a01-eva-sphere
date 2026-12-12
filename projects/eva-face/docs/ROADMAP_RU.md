@@ -2,7 +2,7 @@
 
 **Версия документа:** 0.1  
 **Дата:** 2026-12-12  
-**Базовая версия:** 0.5.0 — Local Conversation Core + Local Vision + Local Whisper STT
+**Базовая версия:** 0.5.1 — Arrival Experience + Local Conversation Core + Local Vision + Local Whisper STT
 
 ## Принцип
 
@@ -14,6 +14,7 @@
 - [x] Выбранный кадр анализируется отдельно от UI в Web Worker.
 - [x] Локальная VLM с WebGPU/WASM fallback подключена.
 - [x] Обновлены страницы технологии и приватности на Wix.
+- [x] Добавлена вступительная сцена EVA FACE 0.5.1 с портретом, плавным раскрытием, пропуском и reduced-motion fallback.
 - [ ] Проверить фактический инференс в актуальном Chrome и Edge.
 - [ ] Проверить end-to-end Whisper STT на Chrome/Edge desktop и мобильных устройствах.
 - [ ] Проверить MediaRecorder MIME/декодирование WebM/Opus и Safari audio/mp4.
