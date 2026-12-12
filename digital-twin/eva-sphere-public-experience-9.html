@@ -431,6 +431,11 @@ button,.btn{max-width:100%;white-space:normal}
   .onc-identity{grid-template-columns:minmax(0,1fr)}
   .onc-mark{margin-bottom:.15rem}
 }
+
+.author-grid{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.author-photo-wrap{position:relative;max-width:390px}.author-photo{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 28%;border-radius:1.2rem;background:var(--surf)}.author-photo-caption{display:block;margin-top:.8rem;color:var(--mut);font-size:.86rem}
+.author-copy h2{margin:.7rem 0 1.2rem}.author-copy>p{max-width:54rem}.author-quote{margin:2rem 0;padding:1.2rem 1.4rem;border-left:3px solid var(--fg);font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.45}.author-links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}.cup-preview{border:1px solid var(--line);border-radius:1.2rem;padding:1rem;overflow:hidden}.cup-preview-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem}.cup-preview-head h3{margin:.35rem 0}.cup-preview-frame{display:block;width:100%;height:620px;border:0;border-radius:.8rem;background:#f4f2ee}.text-link{font-weight:600;white-space:nowrap}
+@media(max-width:760px){.author-grid{grid-template-columns:1fr;gap:1.5rem}.author-photo-wrap{max-width:100%;width:min(100%,340px)}.cup-preview{padding:.7rem}.cup-preview-head{display:block}.cup-preview-frame{height:560px}}
 </style>
 
 <style id="a01-responsive-header-v9-8">
@@ -492,6 +497,7 @@ button,.btn{max-width:100%;white-space:normal}
 <section class="block tight" id="systems" data-tone="light"><div class="wrap" id="x-systems"></div></section>
   <section class="block tight" id="status" data-tone="light"><div class="wrap" id="x-status"></div></section>
   <section class="block tight" id="docs" data-tone="light"><div class="wrap" id="x-docs"></div></section>
+  <section class="block tight" id="author" data-tone="light"><div class="wrap" id="x-author"></div></section>
   <section class="block tight" id="eva" data-tone="light"><div class="wrap" id="x-eva"></div></section>
   <section class="block tight" id="eva-link" data-tone="light"><div class="wrap" id="x-eva-link"></div></section>
   <section class="finale tone-dark" data-tone="dark" id="join">
@@ -560,7 +566,22 @@ const S = {
   hNote:{r:"Концептуальная визуализация. Объект не построен.",e:"Concept visualization. Nothing has been built."},
   heroAlt:{r:"Концептуальный образ стеклянной Сферы у воды на закате",e:"Concept image of a glass Sphere by the water at sunset"}
 };
-const NAV = [["idea",{r:"Идея",e:"Idea"}],["day",{r:"Первый день",e:"First day"}],["model",{r:"Модель",e:"Model"}],["food",{r:"Стаканчик",e:"Cup"}],["onc",{r:"ONC",e:"ONC"}],["systems",{r:"Инженерия",e:"Systems"}],["status",{r:"Статус",e:"Status"}],["docs",{r:"Документы",e:"Documents"}],["eva",{r:"Ева",e:"Eva"}],["eva-link",{r:"EVA-LINK",e:"EVA-LINK"}]];
+const AUTHOR = {
+  kicker:{r:"ОСНОВАТЕЛЬ ПРОЕКТА A-01",e:"FOUNDER OF THE A-01 PROJECT"},
+  h:{r:"Александр Владимирович Пономарёв",e:"Alexander Vladimirovich Ponomarev"},
+  alt:{r:"Портрет Александра Пономарёва, основателя проекта A-01",e:"Portrait of Alexander Ponomarev, founder of A-01"},
+  caption:{r:"Основатель и автор исходной идеи A-01",e:"Founder and originator of the A-01 concept"},
+  lead:{r:"Сфера Евы началась как долгосрочная идея человекоориентированной среды — места, где архитектура, энергия, цифровые технологии и забота соединяются ради человеческого времени.",e:"Eva Sphere began as a long-term vision for a human-centred environment — a place where architecture, energy, digital technology and care come together to give people more control over their time."},
+  story:{r:"Александр ведёт A-01 как открытую историю разработки: фиксирует идеи, проектные решения, исследования, цифровые прототипы и ограничения. Важная часть этой работы — не только создавать технологии, но и объяснять их понятным языком, показывать подтверждённые результаты и сохранять знания в документации, чтобы проект мог развиваться и после своего основателя.",e:"Alexander maintains A-01 as an open project record: documenting ideas, design decisions, research, digital prototypes and limitations. An essential part of the work is not only to create technology, but to explain it clearly, show verifiable results and preserve knowledge so the project can continue beyond its founder."},
+  quote:{r:"«Создавать технологии, проекты, инфраструктуру и знания, которые останутся после меня и будут вдохновлять другие поколения и формы интеллекта творить».",e:"“Create technologies, projects, infrastructure and knowledge that outlive me and inspire future generations and forms of intelligence to create.”"},
+  repoLabel:{r:"Открытый архив проекта",e:"Open project archive"},
+  docLabel:{r:"История основателя",e:"Founder profile"},
+  note:{r:"Биографические сведения здесь ограничены подтверждённой информацией об авторстве и развитии проекта. Личные даты, образование и профессиональные регалии не добавляются без отдельного подтверждения.",e:"This profile is limited to verified information about authorship and the development of the project. Personal dates, education and professional credentials are not added without confirmation."},
+  photo:"https://raw.githubusercontent.com/mrnoobsky-del/a01-eva-sphere/main/media/founder-alexander-ponomarev.webp",
+  repo:"https://github.com/mrnoobsky-del/a01-eva-sphere",
+  doc:"https://github.com/mrnoobsky-del/a01-eva-sphere/blob/main/docs/A01-FOUNDER-PROFILE-v0.1_RU.md"
+};
+const NAV = [["idea",{r:"Идея",e:"Idea"}],["day",{r:"Первый день",e:"First day"}],["model",{r:"Модель",e:"Model"}],["food",{r:"Стаканчик",e:"Cup"}],["onc",{r:"ONC",e:"ONC"}],["systems",{r:"Инженерия",e:"Systems"}],["status",{r:"Статус",e:"Status"}],["docs",{r:"Документы",e:"Documents"}],["author",{r:"Автор",e:"Founder"}],["eva",{r:"Ева",e:"Eva"}],["eva-link",{r:"EVA-LINK",e:"EVA-LINK"}]];
 
 const FACTS = [
   ["5",{r:"надземных уровней: от заботы до управления",e:"above-ground levels, from care to management"}],
@@ -638,7 +659,7 @@ const FOOD = {
   srcUrl:"https://github.com/mrnoobsky-del/a01-eva-sphere/blob/main/docs/A01-POTATO-CREAM-SOUP-v0.1_RU.md",
   gap:{h:{r:"Почему именно стаканчик",e:"Why a cup"},p:{r:"Порционный формат помогает взять еду с собой и получить её без сложной сервировки. Вода остаётся отдельно бесплатной. Суп не заменяет общий стол, кухню или разнообразное обычное питание.",e:"A portion cup makes food easy to carry and serve without elaborate tableware. Drinking water remains separately available for free. The soup does not replace a shared table, kitchen or a varied everyday diet."}},
   prodH:{r:"EVA POTATO CREAM · A-01",e:"EVA POTATO CREAM · A-01"},
-  prodP:{r:"Тёплый несладкий картофельный крем-суп в стакане объёмом 350–400 мл. Матовый песочно-бежевый корпус, тёплая кремовая крышка и охристая трубочка — только предварительный дизайн-макет. Если безопасная подача через трубочку не подтвердится, используется широкое горлышко или съёмная ложка.",e:"A warm, savoury potato cream soup in a 350–400 ml cup. A matte sand-coloured body, warm cream lid and ochre straw are preliminary design cues only. If safe straw use is not validated, a wide drinking opening or removable spoon will be used."},
+  prodP:{r:"Тёплый несладкий картофельный крем-суп. Целевой формат — 350–400 мл; на текущем 3D-макете показан объём 350 мл*. Матовый песочно-бежевый корпус, синяя полоса #3D3BDC с белой надписью «СТАКАНЧИК», тёплая кремовая крышка и охристая широкая трубочка. Если безопасная подача через трубочку не подтвердится, используется широкое горлышко или съёмная ложка.",e:"A warm, savoury potato cream soup. The target format is 350–400 ml; the current 3D mock-up shows 350 ml*. The matte sand-coloured body carries a blue #3D3BDC band with the white word “СТАКАНЧИК”, plus a warm cream lid and wide ochre straw. If safe straw use is not validated, a wide drinking opening or removable spoon will be used."},
   tblH:{r:"Составные направления первых проб",e:"Ingredient directions for initial trials"},
   rec:[
     [{r:"Картофельные хлопья или гранулы",e:"Potato flakes or granules"},"Основа",{r:"Основная крахмальная база и текстура",e:"Main starch base and texture"}],
@@ -934,6 +955,7 @@ function renderFood() {
   let h = "<div class='food-wrap'><div class='stick'><h2>" + t(F.h) + "</h2><p class='lead' style='margin-top:1.5rem'>" + t(F.lead) + "</p><div class='big-nums'>" + F.nums.map(n => "<div><b>" + num(LANG === 'ru' ? n[0] : n[0].replace(' млн',' M').replace(' млрд',' B')) + "</b><span>" + t(n[1]) + "</span></div>").join("") + "</div><p class='note src'><a href='" + F.srcUrl + "' target='_blank' rel='noopener'>" + t(F.src) + "</a></p></div>";
   h += "<div><div class='box dash'><h3>" + t(F.gap.h) + "</h3><p class='mut'>" + t(F.gap.p) + "</p></div>";
   h += "<div class='box' style='margin-top:1.5rem'><h3>" + t(F.prodH) + "</h3><p>" + t(F.prodP) + "</p><p class='note'>" + t(F.status) + "</p></div>";
+  h += "<div class='cup-preview' style='margin-top:1.5rem'><div class='cup-preview-head'><div><span class='eyebrow'>A-01 · EVA CARE</span><h3>" + (LANG === "ru" ? "Интерактивный стаканчик" : "Interactive cup") + "</h3><p class='mut'>" + (LANG === "ru" ? "Поверните модель, чтобы рассмотреть лицевую и оборотную стороны маркировки." : "Rotate the model to inspect the front and back label.") + "</p></div><a class='text-link' href='https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/eva-potato-cream-3d.html' target='_blank' rel='noopener'>" + (LANG === "ru" ? "Открыть отдельно ↗" : "Open separately ↗") + "</a></div><iframe class='cup-preview-frame' src='https://headless-dozcbvursgh-storypad9-1409.wix-site-host.com/eva-potato-cream-3d.html' title='" + (LANG === "ru" ? "Интерактивная 3D-модель стаканчика EVA POTATO CREAM" : "Interactive EVA POTATO CREAM cup 3D model") + "' loading='lazy' referrerpolicy='strict-origin-when-cross-origin'></iframe><p class='note'>" + (LANG === "ru" ? "Макет упаковки. «[1 из 13*]» — демонстрационный ориентир, не фактическая калорийность и не рекомендация по числу порций." : "Packaging mock-up. “[1 of 13*]” is an illustrative reference, not measured calories or a serving recommendation.") + "</p></div>";
   h += "<div class='food-grid two'><table class='tbl'><caption>" + t(F.tblH) + "</caption><tbody>" + F.rec.map(r => "<tr><th scope='row'>" + t(r[0]) + "<div class='fn'>" + t(r[2]) + "</div></th><td class='num'>" + num(r[1]).replace(" g", LANG === "ru" ? " г" : " g") + "</td></tr>").join("") + "</tbody></table>";
   h += "<table class='tbl'><caption>" + t(F.nutH) + "</caption><tbody>" + F.nut.map(r => "<tr><th scope='row'>" + t(r[0]) + "</th><td class='num'>" + localizeNut(r[1]) + "</td></tr>").join("") + "</tbody></table></div>";
   h += "<p class='note' style='margin-top:1rem'>" + t(F.nutNote) + "</p>";
@@ -983,6 +1005,10 @@ function renderOnc() {
   $("x-onc").innerHTML = "<div class='onc-head'><div><span class='onc-kicker'>OPEN NUTRITION CHALLENGE</span><h2>" + t(ONC.h) + "</h2></div><p>" + t(ONC.p) + "</p></div><div class='onc-grid'>" + cards + "</div><div class='onc-identity'><div class='onc-mark'>ONC</div><div><strong>" + t(ONC.mark) + "</strong><p>" + t(ONC.markP) + "</p></div><div class='onc-links'><a class='btn solid' href='https://headless-gmtoiwnbaoz-storypad9-1409.wix-site-host.com/#join' target='_blank' rel='noopener'>" + t(ONC.cta) + "</a><a class='btn line' href='https://github.com/mrnoobsky-del/a01-eva-sphere/blob/main/docs/ONC-CHALLENGE-CHARTER-v0.1_RU.md' target='_blank' rel='noopener'>" + t(ONC.rules) + "</a></div></div><p class='note onc-note'>" + t(ONC.note) + "</p>";
 }
 
+function renderAuthor() {
+  const A = AUTHOR;
+  $("x-author").innerHTML = "<div class='author-grid'><div class='author-photo-wrap'><img class='author-photo' src='" + A.photo + "' alt='" + esc(t(A.alt)) + "' loading='lazy'><span class='author-photo-caption'>" + t(A.caption) + "</span></div><div class='author-copy'><span class='eyebrow'>" + t(A.kicker) + "</span><h2>" + t(A.h) + "</h2><p class='lead'>" + t(A.lead) + "</p><p>" + t(A.story) + "</p><blockquote class='author-quote'>" + t(A.quote) + "</blockquote><div class='author-links'><a class='btn solid' href='" + A.repo + "' target='_blank' rel='noopener'>" + t(A.repoLabel) + "</a><a class='btn line' href='" + A.doc + "' target='_blank' rel='noopener'>" + t(A.docLabel) + "</a></div><p class='note'>" + t(A.note) + "</p></div></div>";
+}
 function renderEvaLink() {
   $("x-eva-link").innerHTML = "<div class='split pin'><div class='stick'><h2>" + t(EVA_LINK.h) + "</h2><p class='mut' style='margin-top:1rem'>" + t(EVA_LINK.p) + "</p><div class='actions'><a class='btn solid' href='https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/neuralese.html' target='_blank' rel='noopener'>" + t(EVA_LINK.demo) + "</a><a class='btn line' href='https://headless-gvaschqttbh-storypad9-1409.wix-site-host.com/docs/protocol-v0.1.html' target='_blank' rel='noopener'>" + t(EVA_LINK.spec) + "</a></div></div><div><div class='box'><h3>EVA-LINK v0.1</h3><code style='display:block;padding:1.2rem;background:#101116;color:#bdf19c;border-radius:1rem;font-family:ui-monospace,monospace'>" + EVA_LINK.sample + "</code><p class='mut'>" + t(EVA_LINK.meaning) + "</p></div><div class='box dash' style='margin-top:1rem'><h3>" + (LANG === "ru" ? "Акустический транспорт" : "Acoustic transport") + "</h3><p class='mut'>" + t(EVA_LINK.transport) + "</p></div><p class='note' style='margin-top:1rem'>" + t(EVA_LINK.caveat) + "</p></div></div>";
 }
@@ -1098,7 +1124,7 @@ function renderAll() {
   const tasks = [
     ["facts", renderFacts], ["x-idea", renderIdea], ["x-life", renderLife], ["x-day", renderDay],
     ["x-model", renderModel], ["x-food", renderFood], ["x-onc", renderOnc], ["x-systems", renderSystems],
-    ["x-status", renderStatus], ["x-docs", renderDocs], ["x-eva", renderEva], ["x-eva-link", renderEvaLink], ["x-finale", renderJoin]
+    ["x-status", renderStatus], ["x-docs", renderDocs], ["x-author", renderAuthor], ["x-eva", renderEva], ["x-eva-link", renderEvaLink], ["x-finale", renderJoin]
   ];
   tasks.forEach(([id, render]) => {
     const node = $(id), section = node && node.closest("section");
