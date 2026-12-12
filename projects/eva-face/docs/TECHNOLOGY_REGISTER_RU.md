@@ -18,7 +18,8 @@
 | sherpa-onnx Web | Альтернативный локальный STT/TTS | Исследовать | Проверить Apache-2.0 для кода и лицензию каждой модели отдельно |
 | Transformers.js 4.3.1 | Локальная генерация, STT и VLM в браузере | Используется | Apache-2.0 для библиотеки; лицензии весов проверяются отдельно |
 | WebLLM | Альтернативный локальный LLM runtime | Исследовать | Проверить Apache-2.0 и лицензию выбранных весов отдельно |
-| Avatarz | Возможная аудио-driven анимация | Исследовать | MIT для кода репозитория; лицензии моделей и ассетов проверять отдельно |
+| Avatarz | Browser-only audio-driven talking head | Первый кандидат для лабораторного прототипа | MIT для кода; lip-sync модель указана Apache-2.0; sample heads не считать production-ready без подтверждения лицензии конкретного ассета. Мобильные браузеры не проверены в опубликованных тестах |
+| Talking Avatar | Локальный lip-sync для 3D-персонажа | Альтернативный кандидат для rigged GLB | Репозиторий указывает MIT для SDK, модели и встроенных аватаров; собственный GLB и все его материалы проверять отдельно |
 | MediaPipe | Трекинг лица/рук/жестов | Исследовать | Apache-2.0 для соответствующих библиотек; модели/ассеты проверять отдельно |
 
 ## Запреты
@@ -40,3 +41,6 @@
 - sherpa-onnx: https://github.com/k2-fsa/sherpa-onnx
 - WebLLM: https://github.com/mlc-ai/web-llm
 - Avatarz: https://github.com/payner35/avatarz
+- Talking Avatar: https://github.com/InterviewFlowAI/talking-avatar
+- MediaPipe Face Landmarker: https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker
+- Подробное сравнение: [FACE_ANIMATION_RESEARCH_RU.md](FACE_ANIMATION_RESEARCH_RU.md)
