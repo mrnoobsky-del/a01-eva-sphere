@@ -4,13 +4,14 @@ env.allowRemoteModels = true;
 env.allowLocalModels = false;
 env.useBrowserCache = true;
 let transcriberPromise = null;
+let forceWasm = false;
 function send(data){self.postMessage(data);}
 function progress(info){if(info&&info.status==="progress"&&typeof info.file==="string")send({type:"progress",file:info.file,progress:typeof info.progress==="number"?info.progress:null});}
 async function loadTranscriber(){
  if(transcriberPromise)return transcriberPromise;
  transcriberPromise=(async()=>{
   let device="wasm";
-  try{if(navigator.gpu){const adapter=await navigator.gpu.requestAdapter();if(adapter)device="webgpu";}}catch(_){}
+  try{if(!forceWasm&&navigator.gpu){const adapter=await navigator.gpu.requestAdapter();if(adapter)device="webgpu";}}catch(_){}
   send({type:"status",text:"Подготовка локальной модели Whisper…"});
   try{
    const model=await pipeline("automatic-speech-recognition",MODEL_ID,{device,dtype:"q8",progress_callback:progress});
@@ -29,9 +30,19 @@ async function loadTranscriber(){
 async function transcribe(data){
  try{
   if(!(data.audio instanceof Float32Array)||!data.audio.length)throw new Error("Аудиозапись пустая.");
-  const engine=await loadTranscriber();
+  let engine=await loadTranscriber();
   send({type:"status",text:"Распознаю русскую речь локально…"});
-  const result=await engine.model({raw:data.audio,sampling_rate:data.samplingRate||16000},{language:"russian",task:"transcribe"});
+  let result;
+  try{
+   result=await engine.model({raw:data.audio,sampling_rate:data.samplingRate||16000},{language:"russian",task:"transcribe"});
+  }catch(error){
+   if(engine.device!=="webgpu")throw error;
+   forceWasm=true;
+   transcriberPromise=null;
+   send({type:"status",text:"Эта операция не поддержалась WebGPU. Повторяю локально через WASM / CPU…"});
+   engine=await loadTranscriber();
+   result=await engine.model({raw:data.audio,sampling_rate:data.samplingRate||16000},{language:"russian",task:"transcribe"});
+  }
   send({type:"complete",text:(result&&result.text||"").trim(),device:engine.device});
  }catch(error){send({type:"error",message:error instanceof Error?error.message:String(error)});}
 }
