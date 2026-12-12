@@ -1,7 +1,7 @@
 # EVA FACE
 
 **Статус:** активный самостоятельный проект  
-**Текущая опубликованная версия:** 0.5.0 — Local Conversation Core + Local Vision + Local Whisper STT  
+**Текущая опубликованная версия:** 0.5.1 — Arrival Experience + Local Conversation Core + Local Vision + Local Whisper STT  
 **Платформа прототипа:** Wix Headless  
 **Публичный адрес:** https://headless-fcnsqtbwzsv-storypad9-1409.wix-site-host.com/
 
@@ -11,7 +11,7 @@ EVA FACE — цифровое лицо и интерфейс общения с �
 
 ## Исходный код
 
-Опубликованный Wix source snapshot синхронизируется в [site/](site/): главная страница, conversation worker, vision worker, speech worker и страницы технологии/приватности.
+Опубликованный Wix source snapshot синхронизируется в [site/](site/): главная страница с вступительной сценой, conversation worker, vision worker, speech worker и страницы технологии/приватности.
 
 ## Документы
 
@@ -32,7 +32,7 @@ EVA FACE — цифровое лицо и интерфейс общения с �
 | Голосовой ввод | Локальный Whisper Tiny в Web Worker; требуется проверка на устройствах |
 | Голосовой ответ | Подключён через системный speechSynthesis, переключаемый пользователем |
 | 3D-лицо и lip-sync | Не подключены |
-| Память диалога | Не подключена |
+| Память диалога | Временная история в памяти Worker; постоянная память не подключена |
 
 ## Принципы разработки
 
