@@ -7552,7 +7552,6 @@ const frame=document.getElementById('integratedFrame');
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&drawer.classList.contains('open')){event.preventDefault();event.stopImmediatePropagation();setClosed();}
  },true);
- toggle.addEventListener('click',()=>{if(drawer.classList.contains('open'))setClosed();else setOpen();},true);
  drawer.inert=!drawer.classList.contains('open');
  if(drawer.classList.contains('open'))setOpen();else setClosed();
 })();
