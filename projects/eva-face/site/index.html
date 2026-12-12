@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d0b">
+<meta name="description" content="EVA FACE — пространство общения с Евой. Текст, голос и визуальный режим в одном диалоге.">
+<title>EVA FACE — Ева рядом</title>
+<style>
+:root{color-scheme:dark;--bg:#090d0b;--panel:#111814;--panel2:#151e18;--ink:#f1f5f1;--muted:#9aa79e;--dim:#68766d;--line:#26332b;--green:#83d5a1;--green2:#173d29;--white:#fff;--shadow:0 30px 90px #0009}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 18%,#183023 0,transparent 34%),radial-gradient(ellipse at 15% 65%,#111d16 0,transparent 32%),var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;padding:0 34px}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:750;letter-spacing:.16em}.brand-mark{width:34px;height:34px;border:1px solid #47785a;border-radius:50%;display:grid;place-items:center;color:var(--green);font-family:Georgia,serif;font-size:18px}.topnav{display:flex;align-items:center;gap:28px}.topnav a{font-size:12px;color:var(--muted);text-decoration:none}.topnav a:hover{color:var(--green)}.status{border:1px solid #365541;border-radius:99px;padding:9px 13px;color:var(--green);font-size:10px;letter-spacing:.12em}
+.hero{display:grid;grid-template-columns:1.04fr .96fr;gap:40px;align-items:center;min-height:660px;padding:58px 0 64px}.eyebrow{display:flex;align-items:center;gap:11px;color:var(--green);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}.eyebrow:before{content:"";width:26px;height:1px;background:var(--green)}h1{font-size:clamp(58px,7.6vw,96px);font-weight:570;line-height:.94;letter-spacing:-.075em;margin:25px 0 24px}.hero-copy{max-width:530px;color:#a4b0a7;font-size:16px;line-height:1.75;margin:0 0 30px}.entry-card{max-width:570px;background:linear-gradient(145deg,#17221b,#101612);border:1px solid #33473a;border-radius:22px;padding:10px;box-shadow:0 18px 60px #0005}.entry-card textarea{width:100%;min-height:72px;resize:vertical;border:0;outline:0;background:transparent;color:var(--ink);padding:15px 15px 8px;font-size:15px}.entry-card textarea::placeholder,.composer textarea::placeholder{color:#718077}.entry-bottom{display:flex;justify-content:space-between;align-items:center;padding:8px 7px 7px 14px}.entry-hint{color:#819087;font-size:11px}.primary{border:0;border-radius:13px;padding:14px 19px;background:var(--green);color:#0a170e;font-size:12px;font-weight:750;transition:.2s}.primary:hover{background:#a1e8b7;transform:translateY(-1px)}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.quick button{border:1px solid #344239;background:#111813;border-radius:99px;padding:9px 13px;color:#aab6ad;font-size:11px}.quick button:hover{border-color:#75b58a;color:var(--green)}
+.portrait-wrap{min-height:510px;position:relative;display:flex;align-items:center;justify-content:center}.halo{position:absolute;width:min(94%,500px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#244c34 0,#173322 37%,#0d1711 65%,transparent 72%);filter:blur(2px)}.portrait{position:relative;z-index:1;width:min(76%,385px);aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:190px 190px 34px 34px;border:1px solid #7ca58a55;box-shadow:0 30px 100px #000b,0 0 70px #4c9a6530}.orbit{position:absolute;z-index:2;left:4%;top:16%;width:48px;height:48px;border:1px solid #4c7559;border-radius:50%;display:grid;place-items:center;color:var(--green);background:#0b130eaa;box-shadow:0 0 28px #68c78720}.portrait-note{position:absolute;z-index:2;right:0;bottom:47px;padding:15px 19px;border:1px solid #3a5141;background:#111a14dd;backdrop-filter:blur(18px);border-radius:16px;box-shadow:var(--shadow)}.portrait-note strong{display:block;font-size:13px}.portrait-note span{display:block;color:#91a096;font-size:10px;margin-top:5px}
+.chat-section{padding:30px 0 88px;scroll-margin-top:20px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}.section-head h2{font-size:26px;letter-spacing:-.04em;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:8px 0 0}.demo-tag{font-size:9px;letter-spacing:.13em;color:#d4b477;border:1px solid #685536;background:#211b11;padding:8px 11px;border-radius:99px}.chat-card{display:grid;grid-template-columns:1fr 250px;min-height:450px;border:1px solid #2c3a31;border-radius:25px;overflow:hidden;background:#101712;box-shadow:var(--shadow)}.conversation{padding:27px;display:flex;flex-direction:column;min-width:0}.messages{flex:1;display:flex;flex-direction:column;gap:15px;padding-bottom:22px}.message{max-width:78%;padding:15px 17px;border-radius:17px;font-size:13px;line-height:1.7}.message.eva{align-self:flex-start;background:#1b2820;color:#dce6de;border:1px solid #2b3b30;border-bottom-left-radius:5px}.message.user{align-self:flex-end;background:#244a32;color:#effaf1;border:1px solid #376648;border-bottom-right-radius:5px}.message small{display:block;color:#8cb99a;font-size:9px;letter-spacing:.13em;margin-bottom:6px}.composer{display:flex;align-items:end;gap:8px;border:1px solid #34443a;background:#0c120e;border-radius:16px;padding:8px}.composer textarea{flex:1;min-width:0;min-height:44px;max-height:130px;resize:vertical;border:0;outline:0;background:transparent;color:var(--ink);padding:12px 9px;font-size:13px}.icon-btn{width:42px;height:42px;flex:0 0 42px;border:1px solid #344239;border-radius:12px;background:#141d17;color:#a8b7ac;font-size:17px}.icon-btn:hover,.icon-btn.active{color:var(--green);border-color:#5a946b;background:#1b3022}.send{width:46px;height:42px;border:0;border-radius:12px;background:var(--green);color:#0b170e;font-size:18px;font-weight:700}.side{padding:24px 19px;border-left:1px solid #2b392f;background:#0d140f}.side h3{font-size:11px;letter-spacing:.12em;color:#c5d1c8;margin:3px 0 16px}.mode{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #26332a}.mode-icon{width:34px;height:34px;border:1px solid #344c3a;border-radius:11px;background:#17251b;color:var(--green);display:grid;place-items:center}.mode strong{display:block;font-size:11px}.mode span{display:block;color:#819087;font-size:9px;margin-top:4px}.side-note{font-size:10px;line-height:1.7;color:#819087;margin-top:18px}.camera-box{display:none;margin-top:14px;border-radius:13px;overflow:hidden;background:#050705;border:1px solid #334238}.camera-box video{display:block;width:100%;max-height:180px;object-fit:cover}.camera-box button{width:100%;padding:10px;border:0;background:#203729;color:#dcefe1;font-size:10px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:85px}.feature{border:1px solid #28372d;background:linear-gradient(145deg,#121a15,#0d130f);border-radius:19px;padding:22px}.feature .num{font-size:9px;letter-spacing:.17em;color:var(--green)}.feature h3{font-size:15px;margin:14px 0 8px}.feature p{font-size:11px;line-height:1.75;color:#95a198;margin:0}.footer{border-top:1px solid #ffffff16;padding:23px 0 32px;display:flex;justify-content:space-between;gap:18px;color:#758178;font-size:10px}.footer a{color:#a1afa5;text-decoration:none;margin-left:18px}.footer a:hover{color:var(--green)}
+@media(max-width:800px){.shell{padding:0 19px}.topbar{height:68px}.topnav{gap:14px}.topnav a{font-size:10px}.status{display:none}.hero{grid-template-columns:1fr;gap:0;padding:38px 0 45px;min-height:0}.portrait-wrap{grid-row:1;min-height:350px}.portrait{width:min(66%,300px);max-height:355px}.halo{width:340px}.portrait-note{right:2%;bottom:20px}.orbit{left:8%;top:12%}.hero-content{grid-row:2}.hero-copy{font-size:14px}.chat-card{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid #2b392f;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:15px}.side h3,.side-note,.camera-box{grid-column:1/-1}.mode{border:0;padding:4px;gap:7px}.mode-icon{width:30px;height:30px}.mode strong{font-size:10px}.mode span{font-size:9px}.conversation{padding:16px}.message{max-width:92%}.features{grid-template-columns:1fr;padding-bottom:54px}.footer{flex-direction:column}}
+@media(max-width:430px){h1{font-size:60px}.topnav a:first-child{display:none}.portrait-wrap{min-height:315px}.portrait{width:68%}.entry-hint{max-width:115px;line-height:1.4}.section-head{align-items:start;flex-direction:column;gap:12px}.side{grid-template-columns:repeat(3,1fr)}.mode{flex-direction:column;text-align:center}.mode span{display:none}}
+
+.vision-controls{padding:13px;background:#0d140f;border-top:1px solid #26352b}
+.vision-status{display:flex;justify-content:space-between;gap:10px;color:#9bb4a0;font-size:10px;line-height:1.5;margin-bottom:10px}
+.vision-controls textarea{display:block;width:100%;min-height:58px;resize:vertical;border:1px solid #34443a;border-radius:11px;background:#101812;color:#edf5ef;padding:11px;font:12px/1.5 inherit;outline:none}
+.vision-controls textarea:focus{border-color:#70b989}
+.vision-actions{display:flex;gap:8px;margin-top:9px}
+.vision-actions button{flex:1;border:1px solid #477353;border-radius:10px;background:#1d3825;color:#dff2e3;padding:11px 8px;font-size:11px;font-weight:700}
+.vision-actions button:disabled{opacity:.45;cursor:wait}
+.vision-progress{min-height:16px;margin-top:8px;color:#86bd96;font-size:10px;line-height:1.5}
+.vision-answer{display:none;margin-top:8px;padding:12px;border:1px solid #344c39;border-radius:12px;background:#142019;color:#e0ebe2;font-size:12px;line-height:1.65;white-space:pre-wrap}
+.vision-answer.visible{display:block}
+
+#speakToggle{font-size:12px;letter-spacing:-2px}
+#speakToggle.active{color:#a8edbd;border-color:#70b989;background:#1b3824;box-shadow:0 0 0 2px #70b98922}
+#speakToggle:disabled{opacity:.35;cursor:not-allowed}
+
+.voice-status{min-height:18px;padding:7px 8px 0;color:#8da697;font-size:10px;line-height:1.5}
+#voiceBtn.active{background:#3a211d;border-color:#a76b5d;color:#ffd5ca}
+</style>
+</head>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">e</span><span>EVA FACE</span></a><nav class="topnav"><a href="#dialog">Диалог</a><a href="#about">Возможности</a><a href="#dialog">Зрение Евы</a><a href="technology.html">Технология</a><a href="https://github.com/mrnoobsky-del/a01-eva-sphere/tree/eva-face/projects/eva-face">Документация</a></nav><span class="status">ПРОСТРАНСТВО ЕВЫ</span></header>
+<main>
+<section class="hero">
+<div class="hero-content"><div class="eyebrow">ТВОЁ ПРОСТРАНСТВО ОБЩЕНИЯ</div><h1>Ева.<br>Рядом.</h1><p class="hero-copy">Можно просто поговорить. Напиши, что у тебя на уме, — или начни с голоса. Текст, голос и визуальный режим объединены в одном разговоре.</p>
+<div class="entry-card"><textarea id="firstMessage" aria-label="Сообщение Еве" placeholder="Напиши Еве что-нибудь…"></textarea><div class="entry-bottom"><span class="entry-hint">Начни с любого вопроса или мысли</span><button class="primary" id="startBtn">Начать разговор ↗</button></div></div>
+<div class="quick"><button data-prompt="Привет, Ева. Давай познакомимся.">Познакомиться</button><button data-prompt="Помоги мне разобраться с одной идеей.">Обсудить идею</button><button data-prompt="Мне хочется просто поговорить.">Просто поговорить</button></div></div>
+<div class="portrait-wrap"><div class="halo"></div><div class="orbit">✳</div><img class="portrait" src="https://static.wixstatic.com/media/f9ecd4_38214b3100e74aea945bfed1dfc7fbaa~mv2.jpg" alt="Портрет Евы"><div class="portrait-note"><strong>Ева</strong><span>Твой цифровой собеседник</span></div></div>
+</section>
+<section class="chat-section" id="dialog"><div class="section-head"><div><h2>Ваш разговор</h2><p>Одно пространство — несколько способов общения.</p></div><span class="demo-tag">ПРОТОТИП · ДЕМО-РЕЖИМ</span></div>
+<div class="chat-card"><div class="conversation"><div class="messages" id="messages" aria-live="polite"><div class="message eva"><small>ЕВА · ПРИВЕТСТВИЕ</small>Привет. Я Ева. Здесь можно начать с любой темы — написать сообщение, попробовать голосовой ввод или включить камеру. Сейчас я работаю в демонстрационном режиме: настоящий ИИ-канал ещё предстоит подключить.</div></div>
+<div class="composer"><button class="icon-btn" id="voiceBtn" title="Записать голосовое сообщение" aria-label="Записать голосовое сообщение" aria-pressed="false">⌁</button><button class="icon-btn" id="speakToggle" title="Озвучивать ответы Евы" aria-label="Озвучивать ответы Евы" aria-pressed="false">◖))</button><textarea id="chatInput" placeholder="Напиши сообщение…" aria-label="Сообщение"></textarea><button class="icon-btn" id="cameraBtn" title="Включить камеру" aria-label="Включить камеру">◉</button><button class="send" id="sendBtn" aria-label="Отправить">↑</button></div><div id="voiceStatus" class="voice-status" role="status" aria-live="polite">Голосовой ввод: локальная модель загружается при первом использовании.</div><div class="camera-box" id="cameraBox"><video id="cameraVideo" autoplay muted playsinline></video><div class="vision-controls"><div class="vision-status"><span id="visionStatus">Камера включена. Анализ запускается вручную.</span><span id="visionDevice"></span></div><textarea id="visionQuestion" aria-label="Вопрос о изображении" placeholder="Например: что находится передо мной?">Опиши, что ты видишь на изображении.</textarea><div class="vision-actions"><button id="visionDescribe" type="button">Описать кадр</button><button id="visionAsk" type="button">Задать вопрос</button></div><div id="visionProgress" class="vision-progress" aria-live="polite"></div><div id="visionAnswer" class="vision-answer" aria-live="polite"></div></div><button id="stopCamera">Выключить камеру</button></div></div>
+<aside class="side"><h3>КАК МОЖНО ОБЩАТЬСЯ</h3><div class="mode"><div class="mode-icon">✎</div><div><strong>Текст</strong><span>Всегда доступен</span></div></div><div class="mode"><div class="mode-icon">⌁</div><div><strong>Голос</strong><span>Ввод и озвучивание</span></div></div><div class="mode"><div class="mode-icon">◉</div><div><strong>Визуальный режим</strong><span>Камера по запросу</span></div></div><p class="side-note">Это ранний интерфейсный прототип. Сообщения пока обрабатываются локальными демонстрационными сценариями. Камера показывает предпросмотр только на этом устройстве. Визуальный анализ выполняется локально в браузере после отдельного нажатия.</p></aside></div></section>
+<section class="features" id="about"><article class="feature"><span class="num">01 / TEXT</span><h3>Начинай с текста</h3><p>Не нужно разбираться в режимах. Просто напиши первую фразу — это основной и всегда доступный способ общения.</p></article><article class="feature"><span class="num">02 / VOICE</span><h3>Продолжай голосом</h3><p>Голосовой ввод и озвучивание ответа доступны там, где это поддерживает браузер. Текстовый диалог остаётся рядом.</p></article><article class="feature"><span class="num">03 / VISION</span><h3>Покажи, если нужно</h3><p>Камера включается вручную. Ева может описывать кадр и отвечать на вопросы с помощью локальной модели без API-ключей и отправки видео на сервер.</p></article></section>
+</main><footer class="footer"><span>EVA FACE · Версия 0.4.1 · Local Vision + Voice</span><span><a href="technology.html">Технология</a><a href="privacy.html">Конфиденциальность</a></span></footer></div>
+<script>
+const $=id=>document.getElementById(id),messages=$('messages'),chatInput=$('chatInput');
+let autoSpeak=false;let currentUtterance=null;function speakEva(text){if(!window.speechSynthesis||!text)return;speechSynthesis.cancel();currentUtterance=new SpeechSynthesisUtterance(text);currentUtterance.lang='ru-RU';const voices=speechSynthesis.getVoices();const russian=voices.find(v=>/^ru(-|_)/i.test(v.lang));if(russian)currentUtterance.voice=russian;currentUtterance.rate=1;currentUtterance.pitch=1;speechSynthesis.speak(currentUtterance);}function addMessage(text,who){const el=document.createElement('div');el.className='message '+who;const label=document.createElement('small');label.textContent=who==='user'?'ВЫ':'ЕВА · ДЕМО';el.append(label,document.createTextNode(text));messages.appendChild(el);el.scrollIntoView({block:'nearest',behavior:'smooth'});if(who==='eva'&&autoSpeak)speakEva(text);}
+function replyFor(text){const t=text.toLowerCase();if(/привет|здравствуй|познаком/.test(t))return 'Привет! Рада знакомству. Можем поговорить о чём угодно — с чего начнём?';if(/иде|проект|созда|придум/.test(t))return 'Давай разберём идею вместе. Расскажи, что уже придумано и какой результат ты хочешь получить.';if(/поговор|груст|устал|сложно/.test(t))return 'Я здесь и могу тебя выслушать. Расскажи немного подробнее — что сейчас занимает твои мысли?';return 'Я получила твоё сообщение. В этой версии ответы работают в демонстрационном режиме. Когда подключим защищённый ИИ-канал, здесь появится полноценный диалог с сохранением контекста.';}
+function send(text){const value=(text??chatInput.value).trim();if(!value)return;addMessage(value,'user');chatInput.value='';setTimeout(()=>addMessage(replyFor(value),'eva'),400);}
+$('sendBtn').addEventListener('click',()=>send());chatInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});$('speakToggle').addEventListener('click',()=>{autoSpeak=!autoSpeak;$('speakToggle').classList.toggle('active',autoSpeak);$('speakToggle').setAttribute('aria-pressed',String(autoSpeak));if(!autoSpeak&&window.speechSynthesis)speechSynthesis.cancel();if(autoSpeak)addMessage('Голосовой ответ включён. Доступный русский голос выбирается из голосов устройства.','eva');});
+$('startBtn').addEventListener('click',()=>{document.querySelector('#dialog').scrollIntoView({behavior:'smooth'});const value=$('firstMessage').value.trim();setTimeout(()=>value?send(value):chatInput.focus(),350);});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{$('firstMessage').value=b.dataset.prompt;$('firstMessage').focus();}));
+let speechWorker=null;let speechStream=null;let mediaRecorder=null;let recordedChunks=[];let voiceBusy=false;let voiceMaxTimer=null;
+ function voiceStatus(text){const el=$('voiceStatus');if(el)el.textContent=text;}
+ function setVoiceButton(recording){$('voiceBtn').classList.toggle('active',recording);$('voiceBtn').textContent=recording?'■':'⌁';$('voiceBtn').setAttribute('aria-pressed',String(recording));$('voiceBtn').title=recording?'Остановить запись':'Записать голосовое сообщение';$('voiceBtn').setAttribute('aria-label',$('voiceBtn').title);}
+ function getSpeechWorker(){if(speechWorker)return speechWorker;speechWorker=new Worker('./speech-worker.js',{type:'module'});speechWorker.onmessage=e=>{const d=e.data||{};if(d.type==='status')voiceStatus(d.text);if(d.type==='progress'){const p=typeof d.progress==='number'?' · '+Math.round(d.progress)+'%':'';voiceStatus('Загрузка локальной модели: '+(d.file||'файл модели')+p);}if(d.type==='ready')voiceStatus(d.message);if(d.type==='complete'){voiceBusy=false;$('voiceBtn').disabled=false;const text=(d.text||'').trim();if(text){chatInput.value=(chatInput.value+' '+text).trim();chatInput.focus();voiceStatus('Распознано локально. Проверь текст и нажми отправить.');}else voiceStatus('Речь не распознана. Попробуй ещё раз или напиши текстом.');}if(d.type==='error'){voiceBusy=false;$('voiceBtn').disabled=false;voiceStatus('Ошибка локального распознавания: '+d.message);}};speechWorker.onerror=e=>{voiceBusy=false;$('voiceBtn').disabled=false;voiceStatus('Ошибка модуля речи: '+(e.message||'не удалось загрузить worker'));};return speechWorker;}
+ function resampleMono(audioBuffer,targetRate=16000){const channels=audioBuffer.numberOfChannels;const length=audioBuffer.length;const mono=new Float32Array(length);for(let c=0;c<channels;c++){const data=audioBuffer.getChannelData(c);for(let i=0;i<length;i++)mono[i]+=data[i]/channels;}if(audioBuffer.sampleRate===targetRate)return mono;const outLength=Math.max(1,Math.round(mono.length*targetRate/audioBuffer.sampleRate));const out=new Float32Array(outLength);const ratio=audioBuffer.sampleRate/targetRate;for(let i=0;i<outLength;i++){const pos=i*ratio;const left=Math.floor(pos);const right=Math.min(left+1,mono.length-1);const mix=pos-left;out[i]=mono[left]*(1-mix)+mono[right]*mix;}return out;}
+ async function finishVoiceRecording(){if(!recordedChunks.length){voiceStatus('Не удалось получить аудиозапись.');return;}voiceBusy=true;$('voiceBtn').disabled=true;voiceStatus('Подготавливаю звук для локального распознавания…');let context;try{const blob=new Blob(recordedChunks,{type:recordedChunks[0]?.type||'audio/webm'});recordedChunks=[];context=new (window.AudioContext||window.webkitAudioContext)();const decoded=await context.decodeAudioData(await blob.arrayBuffer());const audio=resampleMono(decoded,16000);await context.close();context=null;voiceStatus('Распознаю русскую речь на этом устройстве…');getSpeechWorker().postMessage({type:'transcribe',audio,samplingRate:16000},[audio.buffer]);}catch(error){if(context)try{await context.close();}catch(_){}voiceBusy=false;$('voiceBtn').disabled=false;voiceStatus('Не удалось обработать аудио: '+(error.message||String(error)));}}
+ async function startVoiceRecording(){if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){voiceStatus('Запись аудио не поддерживается этим браузером.');return;}try{speechStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});recordedChunks=[];const options={};if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))options.mimeType='audio/webm;codecs=opus';mediaRecorder=new MediaRecorder(speechStream,options);mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size)recordedChunks.push(e.data);};mediaRecorder.onerror=e=>{voiceStatus('Ошибка записи: '+(e.error?.message||'неизвестная ошибка'));};mediaRecorder.onstop=()=>{if(speechStream){speechStream.getTracks().forEach(t=>t.stop());speechStream=null;}setVoiceButton(false);finishVoiceRecording();};mediaRecorder.start(250);setVoiceButton(true);voiceStatus('Запись идёт. Нажми ■, чтобы закончить. Обработка будет локальной.');voiceMaxTimer=setTimeout(()=>{if(mediaRecorder&&mediaRecorder.state==='recording')mediaRecorder.stop();},25000);}catch(error){if(speechStream){speechStream.getTracks().forEach(t=>t.stop());speechStream=null;}setVoiceButton(false);voiceStatus('Нет доступа к микрофону. Разреши его в браузере и попробуй снова.');}}
+ $('voiceBtn').addEventListener('click',()=>{if(mediaRecorder&&mediaRecorder.state==='recording'){clearTimeout(voiceMaxTimer);mediaRecorder.stop();return;}if(voiceBusy)return;void startVoiceRecording();});
+ if(!('speechSynthesis' in window))$('speakToggle').disabled=true;
+let stream=null;
+let visionWorker=null;
+let visionBusy=false;
+let visionReady=false;
+let visionRequestQuestion="";
+function setVisionStatus(text){const el=$('visionStatus');if(el)el.textContent=text;}
+function setVisionBusy(value){visionBusy=value;$('visionDescribe').disabled=value;$('visionAsk').disabled=value;}
+function ensureVisionWorker(){
+  if(visionWorker)return visionWorker;
+  visionWorker=new Worker('./vision-worker.js',{type:'module'});
+  visionWorker.onmessage=event=>{
+    const data=event.data||{};
+    if(data.type==='status'){setVisionStatus(data.text);}
+    if(data.type==='progress'){
+      const p=typeof data.progress==='number'?' · '+Math.round(data.progress)+'%':'';
+      $('visionProgress').textContent='Загрузка модели: '+data.file+p;
+    }
+    if(data.type==='ready'){
+      visionReady=true;
+      $('visionDevice').textContent=data.device==='webgpu'?'WEBGPU':'WASM / CPU';
+      setVisionStatus(data.message);
+      $('visionProgress').textContent='Модель загружена и будет повторно использоваться в этой вкладке.';
+    }
+    if(data.type==='complete'){
+      setVisionBusy(false);
+      $('visionProgress').textContent='Анализ завершён · '+(data.device==='webgpu'?'WebGPU':'CPU/WASM');
+      $('visionAnswer').textContent=data.answer||'Не удалось получить описание.';
+      $('visionAnswer').classList.add('visible');
+      setVisionStatus('Ева проанализировала выбранный кадр.');
+      if(data.answer)addMessage(data.answer,'eva');
+    }
+    if(data.type==='error'){
+      setVisionBusy(false);
+      setVisionStatus('Не удалось выполнить анализ.');
+      $('visionProgress').textContent=data.message||'Неизвестная ошибка модели.';
+      addMessage('Не получилось проанализировать изображение: '+(data.message||'ошибка модели'),'eva');
+    }
+  };
+  visionWorker.onerror=event=>{
+    setVisionBusy(false);
+    setVisionStatus('Ошибка загрузки модуля зрения.');
+    $('visionProgress').textContent=event.message||'Проверь соединение и поддержку браузера.';
+  };
+  return visionWorker;
+}
+async function analyzeCameraFrame(question){
+  if(!stream||visionBusy)return;
+  const video=$('cameraVideo');
+  if(!video.videoWidth||!video.videoHeight){setVisionStatus('Камера ещё готовит изображение. Попробуй через секунду.');return;}
+  const canvas=document.createElement('canvas');
+  const scale=Math.min(1,768/video.videoWidth);
+  canvas.width=Math.round(video.videoWidth*scale);
+  canvas.height=Math.round(video.videoHeight*scale);
+  canvas.getContext('2d',{alpha:false}).drawImage(video,0,0,canvas.width,canvas.height);
+  const image=canvas.toDataURL('image/jpeg',0.82);
+  const prompt=(question||'Опиши, что видно на изображении.').trim();
+  visionRequestQuestion=prompt;
+  $('visionAnswer').classList.remove('visible');
+  $('visionAnswer').textContent='';
+  $('visionProgress').textContent='Подготовка локального анализа…';
+  setVisionBusy(true);
+  setVisionStatus('Кадр передан локальной модели в браузере.');
+  addMessage('Посмотри на изображение с камеры. '+prompt,'user');
+  ensureVisionWorker().postMessage({type:'analyze',image,question:prompt});
+}
+$('visionDescribe').addEventListener('click',()=>analyzeCameraFrame('Опиши, что видно на изображении. Отметь основные объекты и происходящее.'));
+$('visionAsk').addEventListener('click',()=>analyzeCameraFrame($('visionQuestion').value));
+$('cameraBtn').addEventListener('click',async()=>{if(!navigator.mediaDevices?.getUserMedia){addMessage('Камера недоступна в этом браузере или соединении.','eva');return;}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('cameraVideo').srcObject=stream;$('cameraBox').style.display='block';$('cameraBtn').classList.add('active');setVisionStatus('Камера включена. Нажми «Описать кадр» или задай вопрос.');}catch(e){addMessage('Не удалось включить камеру. Проверь разрешение браузера.','eva');}});
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$('cameraVideo').srcObject=null;$('cameraBox').style.display='none';$('cameraBtn').classList.remove('active');}
+$('stopCamera').addEventListener('click',stopCamera);
+window.addEventListener('pagehide',()=>{stopCamera();if(visionWorker){visionWorker.terminate();visionWorker=null;}});
+
+</script></body></html>
