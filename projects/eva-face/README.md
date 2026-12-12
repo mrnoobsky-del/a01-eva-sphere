@@ -20,6 +20,7 @@ EVA FACE — цифровое лицо и интерфейс общения с �
 - [Журнал изменений](docs/CHANGELOG.md)
 - [Реестр технологий и лицензий](docs/TECHNOLOGY_REGISTER_RU.md)
 - [Принципы приватности](docs/PRIVACY_RU.md)
+- [Исследование анимации лица](docs/FACE_ANIMATION_RESEARCH_RU.md)
 
 ## Текущее состояние
 
