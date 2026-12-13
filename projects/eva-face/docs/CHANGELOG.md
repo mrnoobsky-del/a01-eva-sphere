@@ -1,5 +1,12 @@
 # Журнал изменений EVA FACE
 
+## 2026-12-13 — EVA MOTION v0.5 Character Production Brief
+
+- Создан полный технический brief оригинальной 3D-Евы: внешность, геометрия, humanoid skeleton, facial rig, visemes, жесты и требования к skinning.
+- Зафиксированы VRM 1.0 как целевой runtime-формат, структура поставки исходников и Definition of Done.
+- Добавлена дорожная карта создания модели. Геометрия, rig и VRM ещё не созданы; v0.5 — этап подготовки производства, не готовый персонаж.
+
+
 ## 2026-12-13 — EVA MOTION LAB v0.4
 
 - Добавлена диагностика загруженных VRM/GLB: meshes, skinned meshes, vertex count, skeleton, humanoid bone coverage и facial blendshape/expression channels.
