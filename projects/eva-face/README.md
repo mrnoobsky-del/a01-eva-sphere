@@ -15,6 +15,9 @@ EVA FACE — цифровое лицо и интерфейс общения с �
 
 ## Документы
 
+- [EVA MOTION LAB — персонаж, мимика, взгляд и жесты](site/eva-motion-lab.html)
+- [Архитектура EVA MOTION LAB (RU)](docs/EVA-MOTION-LAB-v0.1_RU.md)
+
 - [Архитектура](docs/ARCHITECTURE_RU.md)
 - [Дорожная карта](docs/ROADMAP_RU.md)
 - [Журнал изменений](docs/CHANGELOG.md)
