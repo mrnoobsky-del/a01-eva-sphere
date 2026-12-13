@@ -15,7 +15,7 @@ main{max-width:1440px;margin:auto;padding:26px;display:grid;grid-template-column
 .reference{max-width:1440px;margin:0 auto 40px;padding:0 26px}.reference-card{border:1px solid var(--line);background:#0d1510;border-radius:20px;padding:20px}.reference-card h2{font-size:12px;letter-spacing:.14em;margin:0 0 7px}.reference-card p{color:var(--muted);font-size:11px;margin:0 0 16px}.reference-card img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #ffffff18}@media(max-width:560px){.reference{padding:0 14px}.reference-card{padding:13px}.panel{display:flex}.stage{height:56vh;min-height:390px}.top small{display:none}.stage-foot{font-size:9px;flex-direction:column}.stage-head{padding:13px}}
 </style>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.6.1/lib/three-vrm.module.min.js"}}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.6.1/lib/three-vrm.module.min.js"}}
 </script>
 </head>
 <body>
@@ -43,6 +43,7 @@ main{max-width:1440px;margin:auto;padding:26px;display:grid;grid-template-column
   <div class="row"><button class="btn" id="lookUser">Смотреть на собеседника</button><button class="btn" id="lookAround">Осмотреться</button></div>
  </section>
  <section class="group"><h2>ЖЕСТЫ И ПОЗЫ</h2><div class="row" id="gestures"><button class="btn" data-gesture="idle">Спокойно</button><button class="btn" data-gesture="wave">Помахать</button><button class="btn" data-gesture="welcome">Приветствие</button><button class="btn" data-gesture="explain">Объяснение</button><button class="btn" data-gesture="point">Указать</button><button class="btn" data-gesture="think">Задуматься</button><button class="btn" data-gesture="hands">Руки перед собой</button></div><p class="note">Жесты используют кости плеч, рук и кистей, если они есть в загруженной модели. Реалистичность зависит от качества скелета и исходной позы.</p></section>
+ <section class="group"><h2>РЕЧЬ / VISeme PREVIEW</h2><div class="row" id="visemes"><button class="btn" data-viseme="sil">Пауза</button><button class="btn" data-viseme="aa">А</button><button class="btn" data-viseme="ee">Э / И</button><button class="btn" data-viseme="oh">О</button><button class="btn" data-viseme="ou">У</button></div><p class="note">Это ручной тест форм рта. Реальная синхронизация с аудио TTS требует передачи временных меток фонем от голосового движка.</p></section>
  <section class="group"><h2>ЕСТЕСТВЕННОСТЬ</h2><div class="row"><button class="btn active" id="autoBlink">Автоморгание: вкл.</button><button class="btn active" id="breathing">Дыхание: вкл.</button><button class="btn" id="motionOff">Остановить</button></div><div class="range"><label for="motionSpeed">Скорость переходов</label><input id="motionSpeed" type="range" min=".5" max="2" step=".1" value="1"><output>1.0×</output></div></section>
  <section class="group"><h2>СОВМЕСТИМОСТЬ</h2><div><span class="tag">VRM 0.x / 1.0</span><span class="tag">GLB / glTF</span><span class="tag">WebGL</span><span class="tag">локальные файлы</span></div><p class="note">Это лабораторный контроллер, а не готовая цифровая копия Евы. Фотореалистичную голову, волосы, тело и facial rig ещё нужно создать и проверить отдельно.</p></section>
 </aside>
@@ -67,6 +68,11 @@ let avatar=null,vrm=null,root=null,modelUrl=null,mode="full",autoBlink=true,brea
 let head=null,upperL=null,lowerL=null,handL=null,upperR=null,lowerR=null,handR=null;
 const baseRot=new Map(),targets=new Map(),current=new Map();
 const state={yaw:0,pitch:0,roll:0,eyeX:0,eyeY:0,gesture:"idle",speed:1,emotion:"neutral"};
+const expressionNames=["happy","relaxed","sad","surprised","angry","aa","oh","blink"];
+const expressionCurrent=Object.fromEntries(expressionNames.map(k=>[k,0]));
+const expressionTarget=Object.fromEntries(expressionNames.map(k=>[k,0]));
+let viseme="sil",saccadeX=0,saccadeY=0,nextSaccade=performance.now()+900,speakingPreview=false;
+const visemeMap={sil:{aa:0,oh:0},aa:{aa:1,oh:0},ee:{aa:.25,oh:0},oh:{aa:0,oh:1},ou:{aa:0,oh:.8}};
 const rad=v=>v*Math.PI/180;
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
@@ -74,7 +80,7 @@ function bone(name){if(vrm?.humanoid){const names={head:"Head",upperL:"LeftUpper
 function captureBones(){head=bone("head");upperL=bone("upperL");lowerL=bone("lowerL");handL=bone("handL");upperR=bone("upperR");lowerR=bone("lowerR");handR=bone("handR");[head,upperL,lowerL,handL,upperR,lowerR,handR].filter(Boolean).forEach(b=>{baseRot.set(b,b.rotation.clone());targets.set(b,b.rotation.clone());current.set(b,b.rotation.clone())})}
 function setBone(b,x=0,y=0,z=0){if(!b)return;const base=baseRot.get(b)||new THREE.Euler();targets.set(b,new THREE.Euler(base.x+x,base.y+y,base.z+z,b.rotation.order))}
 function poseGesture(g){state.gesture=g;[upperL,lowerL,handL,upperR,lowerR,handR].forEach(b=>setBone(b));const p={wave:[[0,0,-1.05],[0,0,-1.8],[0,0,-.25],[0,0,1.0],[0,0,1.5],[0,0,.2]],welcome:[[0,0,-.8],[0,0,-.25],[0,0,0],[0,0,.8],[0,0,.25],[0,0,0]],explain:[[0,0,-.65],[0,0,-.8],[0,0,-.2],[0,0,.55],[0,0,.8],[0,0,.2]],point:[[0,0,-.25],[0,0,-1.25],[0,0,-.2],[0,0,.25],[0,0,.1],[0,0,0]],think:[[.15,0,-.5],[0,0,-1.0],[0,0,-.3],[0,0,.15],[0,0,.1],[0,0,0]],hands:[[0,0,-.45],[0,0,-.55],[0,0,-.15],[0,0,.45],[0,0,.55],[0,0,.15]]}[g];if(p)[upperL,lowerL,handL,upperR,lowerR,handR].forEach((b,i)=>setBone(b,...p[i]));document.querySelectorAll("[data-gesture]").forEach(x=>x.classList.toggle("active",x.dataset.gesture===g))}
-function emotion(name){state.emotion=name;const aliases={neutral:null,happy:"happy",relaxed:"relaxed",sad:"sad",surprised:"surprised",angry:"angry",aa:"aa",oh:"oh"};if(vrm?.expressionManager){["happy","relaxed","sad","surprised","angry","aa","oh","blink"].forEach(k=>{try{vrm.expressionManager.setValue(k,k===aliases[name]?1:0)}catch{}})}document.querySelectorAll("[data-emotion]").forEach(x=>x.classList.toggle("active",x.dataset.emotion===name))}
+function emotion(name){state.emotion=name;const aliases={neutral:null,happy:"happy",relaxed:"relaxed",sad:"sad",surprised:"surprised",angry:"angry",aa:null,oh:null};for(const k of expressionNames)expressionTarget[k]=k===aliases[name]?1:0;document.querySelectorAll("[data-emotion]").forEach(x=>x.classList.toggle("active",x.dataset.emotion===name))}
 function fitModel(){if(!root)return;const box=new THREE.Box3().setFromObject(root);const size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());root.position.x-=center.x;root.position.z-=center.z;root.position.y-=box.min.y;const max=Math.max(size.x,size.y,size.z)||1;root.scale.setScalar(2.15/max);baseScale.copy(root.scale);setView(mode)}
 function setView(v){mode=v;const d={full:3.55,half:2.7,face:1.65}[v];camera.position.set(0,v==="full"?1.1:v==="half"?1.35:1.55,d);camera.lookAt(0,v==="full"?.95:v==="half"?1.2:1.55,0);document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v))}
 async function loadModel(file){if(!file)return;const status=document.querySelector("#loadStatus");status.textContent="Загрузка модели…";if(avatar){scene.remove(avatar);if(vrm)VRMUtils.deepDispose(vrm.scene);else root?.traverse(o=>{o.geometry?.dispose?.();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose?.());else o.material?.dispose?.()})}if(modelUrl)URL.revokeObjectURL(modelUrl);modelUrl=URL.createObjectURL(file);vrm=null;root=null;head=upperL=lowerL=handL=upperR=lowerR=handR=null;baseRot.clear();targets.clear();current.clear();
@@ -85,6 +91,7 @@ document.querySelector("#modelFile").addEventListener("change",e=>loadModel(e.ta
 document.querySelectorAll("[data-emotion]").forEach(b=>b.addEventListener("click",()=>emotion(b.dataset.emotion)));
 document.querySelectorAll("[data-gesture]").forEach(b=>b.addEventListener("click",()=>poseGesture(b.dataset.gesture)));
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.querySelectorAll("[data-viseme]").forEach(b=>b.addEventListener("click",()=>{viseme=b.dataset.viseme;const m=visemeMap[viseme]||visemeMap.sil;expressionTarget.aa=m.aa;expressionTarget.oh=m.oh;document.querySelectorAll("[data-viseme]").forEach(x=>x.classList.toggle("active",x===b))}));
 function range(id,key,mult=1){const el=document.getElementById(id),out=el.parentElement.querySelector("output");el.addEventListener("input",()=>{state[key]=Number(el.value)*mult;out.value=el.value+(id==="yaw"||id==="pitch"||id==="roll"?"°":"")})}
 range("yaw","yaw",1);range("pitch","pitch",1);range("roll","roll",1);range("eyeX","eyeX");range("eyeY","eyeY");
 document.querySelector("#lookUser").onclick=()=>{["eyeX","eyeY","yaw","pitch","roll"].forEach((id)=>{document.getElementById(id).value=0;document.getElementById(id).dispatchEvent(new Event("input"))})};
@@ -95,13 +102,25 @@ document.querySelector("#motionOff").onclick=()=>{stopped=true;state.yaw=state.p
 document.querySelector("#reset").onclick=()=>{stopped=false;["yaw","pitch","roll","eyeX","eyeY"].forEach(id=>{const el=document.getElementById(id);el.value=0;el.dispatchEvent(new Event("input"))});emotion("neutral");poseGesture("idle")};
 document.querySelector("#motionSpeed").addEventListener("input",e=>{state.speed=Number(e.target.value);e.target.parentElement.querySelector("output").value=state.speed.toFixed(1)+"×"});
 let last=performance.now();
-function animate(now){const dt=Math.min((now-last)/1000,.05);last=now;const t=now/1000;if(vrm&&!stopped){if(autoBlink&&now>blinkAt&&!blinkStart)blinkStart=now;if(blinkStart){const q=(now-blinkStart)/145;blinkValue=q<.5?q*2:(1-q)*2;if(q>=1){blinkValue=0;blinkStart=0;blinkAt=now+1800+Math.random()*3200}}try{vrm.expressionManager?.setValue("blink",Math.max(0,blinkValue))}catch{}}
+function animate(now){const dt=Math.min((now-last)/1000,.05);last=now;const t=now/1000;if(vrm&&!stopped){if(now>nextSaccade){saccadeX=(Math.random()-.5)*.12;saccadeY=(Math.random()-.5)*.07;nextSaccade=now+700+Math.random()*1900}if(autoBlink&&now>blinkAt&&!blinkStart)blinkStart=now;if(blinkStart){const q=(now-blinkStart)/145;blinkValue=q<.5?q*2:(1-q)*2;if(q>=1){blinkValue=0;blinkStart=0;blinkAt=now+1800+Math.random()*3200}}try{vrm.expressionManager?.setValue("blink",Math.max(0,blinkValue))}catch{}}
+ if(vrm?.expressionManager){const blend=Math.min(1,dt*10*state.speed);for(const k of expressionNames){expressionCurrent[k]=THREE.MathUtils.lerp(expressionCurrent[k],expressionTarget[k],blend);try{vrm.expressionManager.setValue(k,Math.max(0,Math.min(1,expressionCurrent[k]))) }catch{}}}
  if(root&&!stopped){const ease=Math.min(1,dt*7*state.speed);for(const [b,target] of targets){const cur=current.get(b)||b.rotation;cur.x=THREE.MathUtils.lerp(cur.x,target.x,ease);cur.y=THREE.MathUtils.lerp(cur.y,target.y,ease);cur.z=THREE.MathUtils.lerp(cur.z,target.z,ease);b.rotation.copy(cur)}
  if(head){const base=baseRot.get(head);head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,base.x+rad(state.pitch)+(breathing?Math.sin(t*1.4)*.008:0),ease);head.rotation.y=THREE.MathUtils.lerp(head.rotation.y,base.y+rad(state.yaw),ease);head.rotation.z=THREE.MathUtils.lerp(head.rotation.z,base.z+rad(state.roll),ease)}
  if(root){root.scale.y=THREE.MathUtils.lerp(root.scale.y,baseScale.y*(breathing?1+Math.sin(t*1.35)*.002:1),dt*2)}
  }
- gazeTarget.position.set(state.eyeX*.55,1.35+state.eyeY*.35,2);if(vrm){vrm.update(dt)}
+ const idleGaze=stopped?0:1;
+ gazeTarget.position.set((state.eyeX+saccadeX*idleGaze)*.55,1.35+(state.eyeY+saccadeY*idleGaze)*.35,2);if(vrm){vrm.update(dt)}
  renderer.render(scene,camera);requestAnimationFrame(animate)}
+window.EVAMotion={
+ version:"0.2.0",
+ setEmotion:emotion,
+ setGesture:poseGesture,
+ setHead:(yaw=0,pitch=0,roll=0)=>{state.yaw=yaw;state.pitch=pitch;state.roll=roll},
+ setGaze:(x=0,y=0)=>{state.eyeX=THREE.MathUtils.clamp(x,-1,1);state.eyeY=THREE.MathUtils.clamp(y,-1,1)},
+ setViseme:(name)=>{const m=visemeMap[name]||visemeMap.sil;viseme=name;expressionTarget.aa=m.aa;expressionTarget.oh=m.oh},
+ stop:()=>{stopped=true},
+ resume:()=>{stopped=false}
+};
 requestAnimationFrame(animate);
 </script>
 </body></html>
