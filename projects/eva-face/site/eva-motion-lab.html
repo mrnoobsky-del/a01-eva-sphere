@@ -68,10 +68,10 @@ let avatar=null,vrm=null,root=null,modelUrl=null,mode="full",autoBlink=true,brea
 let head=null,upperL=null,lowerL=null,handL=null,upperR=null,lowerR=null,handR=null;
 const baseRot=new Map(),targets=new Map(),current=new Map();
 const state={yaw:0,pitch:0,roll:0,eyeX:0,eyeY:0,gesture:"idle",speed:1,emotion:"neutral"};
-const expressionNames=["happy","relaxed","sad","surprised","angry","aa","oh","blink"];
+const expressionNames=["happy","relaxed","sad","surprised","angry","aa","oh"];
 const expressionCurrent=Object.fromEntries(expressionNames.map(k=>[k,0]));
 const expressionTarget=Object.fromEntries(expressionNames.map(k=>[k,0]));
-let viseme="sil",saccadeX=0,saccadeY=0,nextSaccade=performance.now()+900,speakingPreview=false;
+let viseme="sil",saccadeX=0,saccadeY=0,nextSaccade=performance.now()+900;
 const visemeMap={sil:{aa:0,oh:0},aa:{aa:1,oh:0},ee:{aa:.25,oh:0},oh:{aa:0,oh:1},ou:{aa:0,oh:.8}};
 const rad=v=>v*Math.PI/180;
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
@@ -105,7 +105,7 @@ let last=performance.now();
 function animate(now){const dt=Math.min((now-last)/1000,.05);last=now;const t=now/1000;if(vrm&&!stopped){if(now>nextSaccade){saccadeX=(Math.random()-.5)*.12;saccadeY=(Math.random()-.5)*.07;nextSaccade=now+700+Math.random()*1900}if(autoBlink&&now>blinkAt&&!blinkStart)blinkStart=now;if(blinkStart){const q=(now-blinkStart)/145;blinkValue=q<.5?q*2:(1-q)*2;if(q>=1){blinkValue=0;blinkStart=0;blinkAt=now+1800+Math.random()*3200}}try{vrm.expressionManager?.setValue("blink",Math.max(0,blinkValue))}catch{}}
  if(vrm?.expressionManager){const blend=Math.min(1,dt*10*state.speed);for(const k of expressionNames){expressionCurrent[k]=THREE.MathUtils.lerp(expressionCurrent[k],expressionTarget[k],blend);try{vrm.expressionManager.setValue(k,Math.max(0,Math.min(1,expressionCurrent[k]))) }catch{}}}
  if(root&&!stopped){const ease=Math.min(1,dt*7*state.speed);for(const [b,target] of targets){const cur=current.get(b)||b.rotation;cur.x=THREE.MathUtils.lerp(cur.x,target.x,ease);cur.y=THREE.MathUtils.lerp(cur.y,target.y,ease);cur.z=THREE.MathUtils.lerp(cur.z,target.z,ease);b.rotation.copy(cur)}
- if(head){const base=baseRot.get(head);head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,base.x+rad(state.pitch)+(breathing?Math.sin(t*1.4)*.008:0),ease);head.rotation.y=THREE.MathUtils.lerp(head.rotation.y,base.y+rad(state.yaw),ease);head.rotation.z=THREE.MathUtils.lerp(head.rotation.z,base.z+rad(state.roll),ease)}
+ if(head){const base=baseRot.get(head);head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,base.x+rad(state.pitch)+(breathing?Math.sin(t*1.4)*.008:0)+Math.sin(t*.47)*.004,ease);head.rotation.y=THREE.MathUtils.lerp(head.rotation.y,base.y+rad(state.yaw)+Math.sin(t*.31)*.006,ease);head.rotation.z=THREE.MathUtils.lerp(head.rotation.z,base.z+rad(state.roll),ease)}
  if(root){root.scale.y=THREE.MathUtils.lerp(root.scale.y,baseScale.y*(breathing?1+Math.sin(t*1.35)*.002:1),dt*2)}
  }
  const idleGaze=stopped?0:1;
