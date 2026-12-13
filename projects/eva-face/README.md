@@ -15,7 +15,7 @@ EVA FACE — цифровое лицо и интерфейс общения с �
 
 ## Документы
 
-- [EVA MOTION LAB — персонаж, мимика, взгляд и жесты](site/eva-motion-lab.html)
+- [EVA MOTION LAB — персонаж, мимика, взгляд и жесты](site/eva-motion-lab.html) — v0.4 rig diagnostics
 - [Архитектура EVA MOTION LAB (RU)](docs/EVA-MOTION-LAB-v0.1_RU.md)
 
 - [Архитектура](docs/ARCHITECTURE_RU.md)
@@ -35,7 +35,7 @@ EVA FACE — цифровое лицо и интерфейс общения с �
 | Текстовый диалог | Локальная Qwen2.5-0.5B-Instruct в Worker; требуется end-to-end проверка |
 | Голосовой ввод | Локальный Whisper Tiny в Web Worker; требуется проверка на устройствах |
 | Голосовой ответ | Подключён через системный speechSynthesis, переключаемый пользователем |
-| 3D-лицо и lip-sync | Не подключены |
+| 3D-лицо и lip-sync | Не подключены; EVA MOTION LAB принимает VRM/GLB и проверяет rig |
 | Память диалога | Временная история в памяти Worker; постоянная память не подключена |
 
 ## Принципы разработки
