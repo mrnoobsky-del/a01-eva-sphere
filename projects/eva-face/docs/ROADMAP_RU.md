@@ -154,3 +154,18 @@ Hunyuan3D 2.1 — открытая image-to-3D система Tencent для ф�
 - [ ] Только после приёмки подключить модель в EVA FACE; сохранить статичный портрет fallback.
 
 **Текущий статус v0.5:** production brief и технический контракт готовы. Модель и файл VRM не созданы. Для перехода к моделированию нужен 3D-asset production этап; документация сама по себе не создаёт геометрию.
+
+
+## Этап 3D — EVA MOTION v0.6: Local 3D generation without cloud login
+
+- [x] Найти локальный open-source кандидат image-to-3D + auto-rig: AssetFurnace / image-to-3dlab.
+- [x] Зафиксировать ограничения Windows (limited testing), GPU/VRAM, диска, gated TRELLIS DINOv3 и лицензий backend.
+- [x] Описать путь: image-to-3D → retopology → auto-rig → Blender correction → facial rig → VRM 1.0.
+- [ ] Проверить фактическую видеокарту, VRAM и свободное место на рабочей станции.
+- [ ] Установить локальный pipeline и проверить выбранный backend без gated login.
+- [ ] Создать тестовую голову Евы и проверить сходство с референсами.
+- [ ] Создать full-body mesh и проверить авто-риг.
+- [ ] Создать facial rig отдельно от body auto-rig.
+- [ ] Экспортировать VRM и пройти EVA MOTION LAB.
+
+**Статус:** исследование и документация готовы; установка и генерация не выполнены. Локальный кандидат не считается проверенным на машине пользователя.
