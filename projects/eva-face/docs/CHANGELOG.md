@@ -1,5 +1,16 @@
 # Журнал изменений EVA FACE
 
+## 2026-12-13 — EVA MOTION LAB v0.3
+
+- Расширен humanoid bone adapter: torso, shoulders, arms, hands, finger bones для VRM и типовых GLB-имен.
+- Пересобраны процедурные жесты wave / welcome / explain / point / think / hands / idle с плавным переходом.
+- Добавлены небольшие не накапливающиеся микродвижения корпуса и плеч.
+- Full-body framing теперь рассчитывает масштаб по высоте модели.
+- Motion API получил версию 0.3.0 и getState().
+- Документация содержит список обязательных проверок на настоящем риге.
+- Статус: изменения записаны в GitHub; браузерная QA и проверка на реальном VRM/GLB не выполнены.
+
+
 ## 2026-12-13 — EVA MOTION LAB v0.2
 
 - Синхронизированы Three.js r186 и addons r186.
