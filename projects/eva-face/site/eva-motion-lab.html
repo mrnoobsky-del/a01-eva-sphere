@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d0a">
+<title>EVA MOTION LAB — EVA FACE</title>
+<style>
+:root{color-scheme:dark;--bg:#080d0a;--panel:#111a14;--panel2:#17231a;--line:#2b3c30;--ink:#edf5ef;--muted:#9aa99e;--green:#8cdaa4;--green2:#21432d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% 12%,#1b3b27 0,transparent 45%),var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--green);text-decoration:none}.top{height:68px;padding:0 26px;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;font-weight:800;letter-spacing:.18em}.brand span{color:var(--green)}.top small{color:var(--muted);font-size:11px}
+main{max-width:1440px;margin:auto;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}.stage-card,.panel{border:1px solid var(--line);background:#0d1510d9;border-radius:20px;overflow:hidden}.stage-head{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.stage-head strong{font-size:12px;letter-spacing:.12em}.state{font-size:10px;color:var(--green);border:1px solid #42664b;border-radius:99px;padding:6px 10px}.stage{position:relative;min-height:660px;height:calc(100vh - 160px);max-height:900px;background:radial-gradient(ellipse at 50% 42%,#274a32 0,#122319 35%,#0a110c 72%)}canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.empty{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;pointer-events:none}.empty-box{max-width:420px}.empty-mark{width:66px;height:66px;border:1px solid #588063;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;color:var(--green);font:30px Georgia}.empty h1{font-size:26px;letter-spacing:-.04em;margin:0 0 10px}.empty p{color:var(--muted);font-size:12px;line-height:1.8}.drop{display:inline-flex;align-items:center;gap:9px;margin-top:10px;padding:12px 15px;border:1px solid #5d936a;border-radius:12px;background:#173322;color:#e8f5eb;pointer-events:auto;cursor:pointer}.drop input{display:none}.stage-foot{padding:12px 17px;border-top:1px solid #ffffff12;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:12px}
+.panel{padding:18px;display:flex;flex-direction:column;gap:18px;max-height:calc(100vh - 120px);overflow:auto}.panel h2{font-size:11px;letter-spacing:.16em;color:#c7d7cb;margin:0 0 10px}.group{border-bottom:1px solid #ffffff12;padding-bottom:15px}.group:last-child{border:0}.row{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #3a5140;background:#17231a;color:#dcebe0;border-radius:10px;padding:9px 11px;font:inherit;font-size:11px;cursor:pointer}.btn:hover,.btn.active{border-color:#86d49b;background:#1d3a26;color:#fff}.btn.primary{background:var(--green);color:#07130a;border-color:var(--green);font-weight:800}.btn:disabled{opacity:.4;cursor:not-allowed}.range{display:grid;grid-template-columns:1fr 42px;gap:8px;align-items:center;margin:9px 0}.range label{font-size:11px;color:var(--muted);grid-column:1/-1}.range input{width:100%;accent-color:var(--green)}.range output{text-align:right;color:var(--green);font-size:10px;font-variant-numeric:tabular-nums}.note{color:#8fa194;font-size:10px;line-height:1.7}.select{width:100%;background:#111b14;color:var(--ink);border:1px solid #3a5140;border-radius:10px;padding:10px;font:inherit;font-size:11px}.statusline{font-size:10px;color:var(--green);min-height:16px}.tag{display:inline-block;border:1px solid #3b5942;border-radius:99px;padding:4px 8px;font-size:9px;color:#b7d8bf;margin:2px}
+@media(max-width:980px){main{grid-template-columns:1fr;padding:14px}.stage{height:65vh;min-height:460px}.panel{max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.panel .group{min-width:0}.panel .group:first-child{grid-column:1/-1}.top{padding:0 16px}}
+@media(max-width:560px){.panel{display:flex}.stage{height:56vh;min-height:390px}.top small{display:none}.stage-foot{font-size:9px;flex-direction:column}.stage-head{padding:13px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.4.2/lib/three-vrm.module.js"}}
+</script>
+</head>
+<body>
+<header class="top"><div class="brand">EVA <span>FACE</span> / MOTION LAB</div><small><a href="./index.html">Вернуться в EVA FACE</a> · экспериментальная лаборатория</small></header>
+<main>
+<section class="stage-card">
+ <div class="stage-head"><strong>ПРОСТРАНСТВО ПЕРСОНАЖА</strong><span class="state" id="renderState">ОЖИДАНИЕ МОДЕЛИ</span></div>
+ <div class="stage" id="stage">
+  <canvas id="view"></canvas>
+  <div class="empty" id="empty">
+   <div class="empty-box"><div class="empty-mark">E</div><h1>Ева готова к движению</h1><p>Загрузи VRM-персонажа или GLB-модель с компьютера. Файл обрабатывается локально в браузере и не отправляется на сервер.</p><label class="drop">＋ Загрузить модель<input id="modelFile" type="file" accept=".vrm,.glb,.gltf"></label></div>
+  </div>
+ </div>
+ <div class="stage-foot"><span id="assetInfo">Модель не загружена · поддерживаются VRM и GLB</span><span>Локальный просмотр · без API-ключей</span></div>
+</section>
+<aside class="panel">
+ <section class="group"><h2>МОДЕЛЬ И РЕЖИМ</h2><div class="row"><label class="btn primary">Загрузить VRM / GLB<input id="modelFile2" type="file" accept=".vrm,.glb,.gltf" hidden></label><button class="btn" id="reset">Сбросить позу</button></div><div class="row" style="margin-top:9px"><button class="btn active" data-view="full">Полный рост</button><button class="btn" data-view="half">По пояс</button><button class="btn" data-view="face">Портрет</button></div><div class="statusline" id="loadStatus">Ожидается файл модели.</div><p class="note">Для полноценной мимики нужен VRM с facial expressions/blendshapes. GLB без рига можно только осматривать; доступные кости определяются автоматически.</p></section>
+ <section class="group"><h2>ЭМОЦИИ</h2><div class="row" id="emotions"><button class="btn active" data-emotion="neutral">Нейтральная</button><button class="btn" data-emotion="happy">Радость</button><button class="btn" data-emotion="relaxed">Спокойствие</button><button class="btn" data-emotion="sad">Грусть</button><button class="btn" data-emotion="surprised">Удивление</button><button class="btn" data-emotion="angry">Недовольство</button><button class="btn" data-emotion="aa">Речь A</button><button class="btn" data-emotion="oh">Речь O</button></div></section>
+ <section class="group"><h2>ГОЛОВА И ВЗГЛЯД</h2>
+  <div class="range"><label for="yaw">Поворот головы</label><input id="yaw" type="range" min="-35" max="35" value="0"><output>0°</output></div>
+  <div class="range"><label for="pitch">Наклон вверх / вниз</label><input id="pitch" type="range" min="-22" max="22" value="0"><output>0°</output></div>
+  <div class="range"><label for="roll">Наклон к плечу</label><input id="roll" type="range" min="-18" max="18" value="0"><output>0°</output></div>
+  <div class="range"><label for="eyeX">Взгляд влево / вправо</label><input id="eyeX" type="range" min="-1" max="1" step=".01" value="0"><output>0</output></div>
+  <div class="range"><label for="eyeY">Взгляд вверх / вниз</label><input id="eyeY" type="range" min="-1" max="1" step=".01" value="0"><output>0</output></div>
+  <div class="row"><button class="btn" id="lookUser">Смотреть на собеседника</button><button class="btn" id="lookAround">Осмотреться</button></div>
+ </section>
+ <section class="group"><h2>ЖЕСТЫ И ПОЗЫ</h2><div class="row" id="gestures"><button class="btn" data-gesture="idle">Спокойно</button><button class="btn" data-gesture="wave">Помахать</button><button class="btn" data-gesture="welcome">Приветствие</button><button class="btn" data-gesture="explain">Объяснение</button><button class="btn" data-gesture="point">Указать</button><button class="btn" data-gesture="think">Задуматься</button><button class="btn" data-gesture="hands">Руки перед собой</button></div><p class="note">Жесты используют кости плеч, рук и кистей, если они есть в загруженной модели. Реалистичность зависит от качества скелета и исходной позы.</p></section>
+ <section class="group"><h2>ЕСТЕСТВЕННОСТЬ</h2><div class="row"><button class="btn active" id="autoBlink">Автоморгание: вкл.</button><button class="btn active" id="breathing">Дыхание: вкл.</button><button class="btn" id="motionOff">Остановить</button></div><div class="range"><label for="motionSpeed">Скорость переходов</label><input id="motionSpeed" type="range" min=".5" max="2" step=".1" value="1"><output>1.0×</output></div></section>
+ <section class="group"><h2>СОВМЕСТИМОСТЬ</h2><div><span class="tag">VRM 0.x / 1.0</span><span class="tag">GLB / glTF</span><span class="tag">WebGL</span><span class="tag">локальные файлы</span></div><p class="note">Это лабораторный контроллер, а не готовая цифровая копия Евы. Фотореалистичную голову, волосы, тело и facial rig ещё нужно создать и проверить отдельно.</p></section>
+</aside>
+</main>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { VRMLoaderPlugin, VRMUtils, VRMHumanBoneName } from "@pixiv/three-vrm";
+
+const canvas=document.querySelector("#view"),stage=document.querySelector("#stage");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(30,1,.1,100);camera.position.set(0,1.35,4.4);
+scene.add(new THREE.HemisphereLight(0xdff5e4,0x1a251c,2.1));
+const key=new THREE.DirectionalLight(0xfff1df,3.0);key.position.set(-2,4,4);scene.add(key);
+const rim=new THREE.DirectionalLight(0x83dca0,2.2);rim.position.set(3,2,-3);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(2.8,64),new THREE.MeshBasicMaterial({color:0x14251a,transparent:true,opacity:.5}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;scene.add(floor);
+const gazeTarget=new THREE.Object3D();scene.add(gazeTarget);
+let avatar=null,vrm=null,root=null,modelUrl=null,mode="full",autoBlink=true,breathing=true,stopped=false,blinkValue=0,blinkAt=performance.now()+1800,blinkStart=0;
+let head=null,upperL=null,lowerL=null,handL=null,upperR=null,lowerR=null,handR=null;
+const baseRot=new Map(),targets=new Map(),current=new Map();
+const state={yaw:0,pitch:0,roll:0,eyeX:0,eyeY:0,gesture:"idle",speed:1,emotion:"neutral"};
+const rad=v=>v*Math.PI/180;
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+function bone(name){if(vrm?.humanoid){try{return vrm.humanoid.getNormalizedBoneNode(VRMHumanBoneName[name])}catch{}}if(!root)return null;const keys={head:["head"],upperL:["leftupperarm","leftarm"],lowerL:["leftlowerarm","leftforearm"],handL:["lefthand"],upperR:["rightupperarm","rightarm"],lowerR:["rightlowerarm","rightforearm"],handR:["righthand"]};return root.getObjectByName(name)||root.getObjectByName(keys[name]?.[0])||root.getObjectByName(keys[name]?.[1])||root.getObjectByName((keys[name]?.[0]||"").replace(/^./,c=>c.toUpperCase()))||null}
+function captureBones(){head=bone("head");upperL=bone("upperL");lowerL=bone("lowerL");handL=bone("handL");upperR=bone("upperR");lowerR=bone("lowerR");handR=bone("handR");[head,upperL,lowerL,handL,upperR,lowerR,handR].filter(Boolean).forEach(b=>{baseRot.set(b,b.rotation.clone());targets.set(b,b.rotation.clone());current.set(b,b.rotation.clone())})}
+function setBone(b,x=0,y=0,z=0){if(!b)return;const base=baseRot.get(b)||new THREE.Euler();targets.set(b,new THREE.Euler(base.x+x,base.y+y,base.z+z,b.rotation.order))}
+function poseGesture(g){state.gesture=g;[upperL,lowerL,handL,upperR,lowerR,handR].forEach(b=>setBone(b));const p={wave:[[0,0,-1.05],[0,0,-1.8],[0,0,-.25],[0,0,1.0],[0,0,1.5],[0,0,.2]],welcome:[[0,0,-.8],[0,0,-.25],[0,0,0],[0,0,.8],[0,0,.25],[0,0,0]],explain:[[0,0,-.65],[0,0,-.8],[0,0,-.2],[0,0,.55],[0,0,.8],[0,0,.2]],point:[[0,0,-.25],[0,0,-1.25],[0,0,-.2],[0,0,.25],[0,0,.1],[0,0,0]],think:[[.15,0,-.5],[0,0,-1.0],[0,0,-.3],[0,0,.15],[0,0,.1],[0,0,0]],hands:[[0,0,-.45],[0,0,-.55],[0,0,-.15],[0,0,.45],[0,0,.55],[0,0,.15]]}[g];if(p)[upperL,lowerL,handL,upperR,lowerR,handR].forEach((b,i)=>setBone(b,...p[i]));document.querySelectorAll("[data-gesture]").forEach(x=>x.classList.toggle("active",x.dataset.gesture===g))}
+function emotion(name){state.emotion=name;const aliases={neutral:null,happy:"happy",relaxed:"relaxed",sad:"sad",surprised:"surprised",angry:"angry",aa:"aa",oh:"oh"};if(vrm?.expressionManager){["happy","relaxed","sad","surprised","angry","aa","oh","blink"].forEach(k=>{try{vrm.expressionManager.setValue(k,k===aliases[name]?1:0)}catch{}})}document.querySelectorAll("[data-emotion]").forEach(x=>x.classList.toggle("active",x.dataset.emotion===name))}
+function fitModel(){if(!root)return;const box=new THREE.Box3().setFromObject(root);const size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());root.position.x-=center.x;root.position.z-=center.z;root.position.y-=box.min.y;const max=Math.max(size.x,size.y,size.z)||1;root.scale.setScalar(2.15/max);setView(mode)}
+function setView(v){mode=v;const d={full:3.55,half:2.7,face:1.65}[v];camera.position.set(0,v==="full"?1.1:v==="half"?1.35:1.55,d);camera.lookAt(0,v==="full"?.95:v==="half"?1.2:1.55,0);document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v))}
+async function loadModel(file){if(!file)return;const status=document.querySelector("#loadStatus");status.textContent="Загрузка модели…";if(avatar){scene.remove(avatar);if(vrm)VRMUtils.deepDispose(vrm.scene);else root?.traverse(o=>{o.geometry?.dispose?.();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose?.());else o.material?.dispose?.()})}if(modelUrl)URL.revokeObjectURL(modelUrl);modelUrl=URL.createObjectURL(file);vrm=null;root=null;head=upperL=lowerL=handL=upperR=lowerR=handR=null;baseRot.clear();targets.clear();current.clear();
+ const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
+ try{const gltf=await loader.loadAsync(modelUrl);vrm=gltf.userData.vrm||null;if(vrm){VRMUtils.removeUnnecessaryVertices(gltf.scene);VRMUtils.combineSkeletons(gltf.scene);root=vrm.scene;root.rotation.y=Math.PI;scene.add(root);avatar=root;vrm.lookAt&&(vrm.lookAt.target=gazeTarget)}else{root=gltf.scene;root.rotation.y=Math.PI;scene.add(root);avatar=root}captureBones();fitModel();document.querySelector("#empty").style.display="none";document.querySelector("#renderState").textContent=vrm?"VRM ЗАГРУЖЕН":"GLB ЗАГРУЖЕН";document.querySelector("#assetInfo").textContent=file.name+" · "+(vrm?"VRM facial rig":"GLB / доступные кости");status.textContent=vrm?"VRM найден. Доступные эмоции и движения включены.":"GLB загружен. Выражения лица зависят от наличия morph targets.";emotion("neutral");poseGesture("idle")}
+ catch(err){console.error(err);status.textContent="Не удалось загрузить файл: "+(err?.message||"ошибка формата");document.querySelector("#renderState").textContent="ОШИБКА ЗАГРУЗКИ"}}
+document.querySelector("#modelFile").addEventListener("change",e=>loadModel(e.target.files[0]));document.querySelector("#modelFile2").addEventListener("change",e=>loadModel(e.target.files[0]));
+document.querySelectorAll("[data-emotion]").forEach(b=>b.addEventListener("click",()=>emotion(b.dataset.emotion)));
+document.querySelectorAll("[data-gesture]").forEach(b=>b.addEventListener("click",()=>poseGesture(b.dataset.gesture)));
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+function range(id,key,mult=1){const el=document.getElementById(id),out=el.parentElement.querySelector("output");el.addEventListener("input",()=>{state[key]=Number(el.value)*mult;out.value=el.value+(id==="yaw"||id==="pitch"||id==="roll"?"°":"")})}
+range("yaw","yaw",1);range("pitch","pitch",1);range("roll","roll",1);range("eyeX","eyeX");range("eyeY","eyeY");
+document.querySelector("#lookUser").onclick=()=>{["eyeX","eyeY","yaw","pitch","roll"].forEach((id)=>{document.getElementById(id).value=0;document.getElementById(id).dispatchEvent(new Event("input"))})};
+document.querySelector("#lookAround").onclick=()=>{const x=(Math.random()-.5)*.8,y=(Math.random()-.5)*.35;for(const [id,val] of [["eyeX",x],["eyeY",y],["yaw",x*25],["pitch",y*35]]){const el=document.getElementById(id);el.value=val;el.dispatchEvent(new Event("input"))}};
+document.querySelector("#autoBlink").onclick=e=>{autoBlink=!autoBlink;e.target.classList.toggle("active",autoBlink);e.target.textContent="Автоморгание: "+(autoBlink?"вкл.":"выкл.")};
+document.querySelector("#breathing").onclick=e=>{breathing=!breathing;e.target.classList.toggle("active",breathing);e.target.textContent="Дыхание: "+(breathing?"вкл.":"выкл.")};
+document.querySelector("#motionOff").onclick=()=>{stopped=true;state.yaw=state.pitch=state.roll=state.eyeX=state.eyeY=0;poseGesture("idle")};
+document.querySelector("#reset").onclick=()=>{stopped=false;["yaw","pitch","roll","eyeX","eyeY"].forEach(id=>{const el=document.getElementById(id);el.value=0;el.dispatchEvent(new Event("input"))});emotion("neutral");poseGesture("idle")};
+document.querySelector("#motionSpeed").addEventListener("input",e=>{state.speed=Number(e.target.value);e.target.parentElement.querySelector("output").value=state.speed.toFixed(1)+"×"});
+let last=performance.now();
+function animate(now){const dt=Math.min((now-last)/1000,.05);last=now;const t=now/1000;if(vrm&&!stopped){if(autoBlink&&now>blinkAt&&!blinkStart)blinkStart=now;if(blinkStart){const q=(now-blinkStart)/145;blinkValue=q<.5?q*2:(1-q)*2;if(q>=1){blinkValue=0;blinkStart=0;blinkAt=now+1800+Math.random()*3200}}try{vrm.expressionManager?.setValue("blink",Math.max(0,blinkValue))}catch{}}
+ if(root&&!stopped){const ease=Math.min(1,dt*7*state.speed);for(const [b,target] of targets){const cur=current.get(b)||b.rotation;cur.x=THREE.MathUtils.lerp(cur.x,target.x,ease);cur.y=THREE.MathUtils.lerp(cur.y,target.y,ease);cur.z=THREE.MathUtils.lerp(cur.z,target.z,ease);b.rotation.copy(cur)}
+ if(head){const base=baseRot.get(head);head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,base.x+rad(state.pitch)+(breathing?Math.sin(t*1.4)*.008:0),ease);head.rotation.y=THREE.MathUtils.lerp(head.rotation.y,base.y+rad(state.yaw),ease);head.rotation.z=THREE.MathUtils.lerp(head.rotation.z,base.z+rad(state.roll),ease)}
+ if(breathing&&root){const pulse=1+Math.sin(t*1.35)*.003;root.scale.y=THREE.MathUtils.lerp(root.scale.y,2.15/(new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3()).y||2.15)*pulse,dt*1.5)}
+ }
+ gazeTarget.position.set(state.eyeX*.55,1.35+state.eyeY*.35,2);if(vrm){vrm.update(dt)}
+ renderer.render(scene,camera);requestAnimationFrame(animate)}
+requestAnimationFrame(animate);
+</script>
+</body></html>
