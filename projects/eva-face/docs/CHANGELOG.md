@@ -1,5 +1,13 @@
 # Журнал изменений EVA FACE
 
+## 2026-12-13 — EVA MOTION v0.6 Local Pipeline
+
+- Higgsfield исключён как обязательная зависимость: описан локальный open-source кандидат AssetFurnace / image-to-3dlab.
+- Зафиксированы требования по GPU/VRAM, ограничения Windows, gated TRELLIS DINOv3 и лицензии backend.
+- Описан процесс от image-to-3D к retopology, авто-ригу, facial rig и VRM 1.0.
+- Установка и генерация на рабочей станции не выполнялись; нужен hardware check.
+
+
 ## 2026-12-13 — EVA MOTION v0.5 Character Production Brief
 
 - Создан полный технический brief оригинальной 3D-Евы: внешность, геометрия, humanoid skeleton, facial rig, visemes, жесты и требования к skinning.
