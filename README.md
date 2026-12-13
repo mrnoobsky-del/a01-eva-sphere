@@ -62,6 +62,17 @@ A-01 is a developing concept and digital-twin project. Some interface elements a
 | EVA CARE and AI services | Vision / development direction |
 | Autonomous infrastructure | Long-term concept; requires human governance |
 
+## EVA FACE — real-time neural face renderer
+
+- [Architecture and integration plan (RU)](docs/EVA-FACE-REALTIME-NEURAL-RENDERER-v0.1_RU.md)
+- [AvatarZ runtime bridge v0.2 (RU)](docs/EVA-FACE-AVATARZ-RUNTIME-BRIDGE-v0.2_RU.md)
+- [Motion output contract](docs/EVA-FACE-MOTION-CONTRACT-v0.1.json)
+- [QA report 0.9.1 (RU)](docs/EVA-FACE-QA-0.9.1_RU.md) · [Changelog](docs/EVA-FACE-CHANGELOG-0.9.1_RU.md)
+- [Runtime bridge source](digital-twin/eva-face/eva-avatarz-motion-bridge.js)
+- [AvatarZ upstream](https://github.com/payner35/avatarz)
+
+EVA FACE separates intent generation from face rendering. The current 0.9.1 bridge is an experimental adapter for AvatarZ's concrete GLB/Splat renderers. It is not yet a visually accepted production integration; the 2D face remains the fallback. A rights-cleared Eva head asset, real-browser visual tests, latency/FPS and mobile acceptance are still required.
+
 ## Brand identity
 
 - [Eva Sphere Brand Book v1.1 (Russian)](brand/A01-BRAND-BOOK_RU.md)
