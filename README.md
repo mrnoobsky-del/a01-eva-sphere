@@ -363,3 +363,16 @@ A reusable runtime scaffold is being developed alongside the primary A-01 digita
 - [Roadmap (RU)](platform/docs/ROADMAP_RU.md)
 
 The current release is an initial scaffold, not yet the extracted production engine. Browser/WebGL and device acceptance remain pending.
+
+
+## EVA FACE — Real-Time Neural Renderer
+
+The EVA FACE work separates the motion/interaction engine from the real-time face renderer. The first renderer candidate is AvatarZ, pending an explicit external-motion extension, a rights-cleared Eva head asset, and browser/device QA.
+
+- [Real-time neural renderer architecture (RU)](docs/EVA-FACE-REALTIME-NEURAL-RENDERER-v0.1_RU.md)
+- [Motion output contract (JSON)](docs/EVA-FACE-MOTION-CONTRACT-v0.1.json)
+- [AvatarZ adoption decision v0.2 (RU)](docs/AVATARZ-ADOPTION-DECISION-v0.2_RU.md)
+- [EVA FACE 0.9.0 change log](docs/EVA-FACE-CHANGELOG-0.9.0.md)
+- [Guarded AvatarZ motion bridge](eva-face/eva-avatarz-motion-bridge.js)
+
+AvatarZ is an experimental candidate, not yet the production renderer. Its upstream public API currently lacks external per-frame motion injection. The current 2D face remains the fallback. See the architecture note for measured upstream limitations and acceptance gates.
