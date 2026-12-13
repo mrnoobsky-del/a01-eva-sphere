@@ -1,5 +1,16 @@
 # Журнал изменений EVA FACE
 
+## 2026-12-13 — EVA MOTION LAB v0.4
+
+- Добавлена диагностика загруженных VRM/GLB: meshes, skinned meshes, vertex count, skeleton, humanoid bone coverage и facial blendshape/expression channels.
+- Добавлен экспорт локального JSON-отчёта `eva-rig-report.json`; исходная модель остаётся в браузере.
+- Уточнён статус: структурная проверка не равна анатомической/художественной приёмке.
+- Motion API обновлён до 0.4.0.
+- Проверен синтаксис JS; браузерный QA и тест на оригинальном персонаже ещё не выполнены.
+- Документирован asset pipeline: Blender → retopology/UV → humanoid rig → facial blendshapes → VRM/GLB → rig audit → визуальная приёмка.
+- Hunyuan3D 2.1 отмечен как вспомогательный image-to-3D вариант, не как готовое решение для rigged human avatar.
+
+
 ## 2026-12-13 — EVA MOTION LAB v0.3
 
 - Создан и опубликован новый визуальный лист Евы в полный рост: фронт, 3/4, профиль, вид сзади и жесты. Встроен в лабораторию как ориентир для будущей 3D-модели.
