@@ -117,7 +117,8 @@ function poseGesture(g){
  };
  const p=poses[g]||poses.idle;
  setBone(neck,0,0,0);setBone(spine,...p.torso);setBone(chest,p.torso[0]*.5,0,0);setBone(hips,0,0,0);
- [shoulderL,upperL,lowerL,handL,shoulderR,upperR,lowerR,handR].forEach((b,i)=>{const ix=i<4?i:i-2;setBone(b,...p.arms[ix])});
+ setBone(shoulderL);setBone(shoulderR);
+ [upperL,lowerL,handL,upperR,lowerR,handR].forEach((b,i)=>setBone(b,...p.arms[i]));
  fingerBones.forEach((b,i)=>{const side=/left/i.test(b.name) ? -1 : 1;setBone(b,0,0,side*.08)});
  document.querySelectorAll("[data-gesture]").forEach(x=>x.classList.toggle("active",x.dataset.gesture===g));
 }
@@ -146,9 +147,9 @@ let last=performance.now();
 function animate(now){const dt=Math.min((now-last)/1000,.05);last=now;const t=now/1000;if(vrm&&!stopped){if(now>nextSaccade){saccadeX=(Math.random()-.5)*.12;saccadeY=(Math.random()-.5)*.07;nextSaccade=now+700+Math.random()*1900}if(autoBlink&&now>blinkAt&&!blinkStart)blinkStart=now;if(blinkStart){const q=(now-blinkStart)/145;blinkValue=q<.5?q*2:(1-q)*2;if(q>=1){blinkValue=0;blinkStart=0;blinkAt=now+1800+Math.random()*3200}}try{vrm.expressionManager?.setValue("blink",Math.max(0,blinkValue))}catch{}}
  if(vrm?.expressionManager){const blend=Math.min(1,dt*10*state.speed);for(const k of expressionNames){expressionCurrent[k]=THREE.MathUtils.lerp(expressionCurrent[k],expressionTarget[k],blend);try{vrm.expressionManager.setValue(k,Math.max(0,Math.min(1,expressionCurrent[k]))) }catch{}}}
  if(root&&!stopped){const ease=Math.min(1,dt*7*state.speed);const idle=Math.sin(t*1.05+idlePhase);for(const [b,target] of targets){const cur=current.get(b)||b.rotation;cur.x=THREE.MathUtils.lerp(cur.x,target.x,ease);cur.y=THREE.MathUtils.lerp(cur.y,target.y,ease);cur.z=THREE.MathUtils.lerp(cur.z,target.z,ease);b.rotation.copy(cur)}
- if(spine){const base=baseRot.get(spine);spine.rotation.x+=breathing?Math.sin(t*1.05+idlePhase)*.006:0;spine.rotation.y+=idle*.004}
- if(chest){const base=baseRot.get(chest);chest.rotation.x+=(breathing?Math.sin(t*1.35+idlePhase)*.008:0)}
- if(shoulderL&&shoulderR){shoulderL.rotation.z+=Math.sin(t*.8)*.004;shoulderR.rotation.z-=Math.sin(t*.8)*.004}
+ if(spine){const q=current.get(spine)||baseRot.get(spine);spine.rotation.x=q.x+(breathing?Math.sin(t*1.05+idlePhase)*.006:0);spine.rotation.y=q.y+idle*.004}
+ if(chest){const q=current.get(chest)||baseRot.get(chest);chest.rotation.x=q.x+(breathing?Math.sin(t*1.35+idlePhase)*.008:0)}
+ if(shoulderL&&shoulderR){const l=current.get(shoulderL)||baseRot.get(shoulderL),r=current.get(shoulderR)||baseRot.get(shoulderR);shoulderL.rotation.z=l.z+Math.sin(t*.8)*.004;shoulderR.rotation.z=r.z-Math.sin(t*.8)*.004}
  if(head){const base=baseRot.get(head);head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,base.x+rad(state.pitch)+(breathing?Math.sin(t*1.4)*.008:0)+Math.sin(t*.47)*.004,ease);head.rotation.y=THREE.MathUtils.lerp(head.rotation.y,base.y+rad(state.yaw)+Math.sin(t*.31)*.006,ease);head.rotation.z=THREE.MathUtils.lerp(head.rotation.z,base.z+rad(state.roll),ease)}
  if(root){root.scale.y=THREE.MathUtils.lerp(root.scale.y,baseScale.y*(breathing?1+Math.sin(t*1.35)*.002:1),dt*2)}
  }
