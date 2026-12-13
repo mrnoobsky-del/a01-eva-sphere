@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "0.1.0",
+  "producer": "EVA FACE Motion Engine 0.9.0",
+  "timestampUnit": "performance.now milliseconds",
+  "channelRange": [
+    0,
+    1
+  ],
+  "validChannels": [
+    "jawOpen",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthFunnel",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthLeft",
+    "mouthRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "browDownLeft",
+    "browDownRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "noseSneerLeft",
+    "noseSneerRight"
+  ],
+  "gaze": {
+    "x": {
+      "min": -1,
+      "max": 1
+    },
+    "y": {
+      "min": -1,
+      "max": 1
+    }
+  },
+  "headPose": {
+    "yaw": {
+      "min": -0.12,
+      "max": 0.12
+    },
+    "pitch": {
+      "min": -0.1,
+      "max": 0.1
+    },
+    "roll": {
+      "min": -2.5,
+      "max": 2.5
+    }
+  },
+  "state": [
+    "idle",
+    "active",
+    "listening",
+    "speaking",
+    "thinking"
+  ],
+  "notes": [
+    "Only validChannels are produced by this prototype.",
+    "AvatarZ compatibility requires an external-frame extension; upstream public API does not currently expose one.",
+    "All motion processing is local to the browser."
+  ]
+}
