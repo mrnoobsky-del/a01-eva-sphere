@@ -137,8 +137,11 @@ function inspectRig(gltf){
   }
  });
  const humanoidRequired=["hips","spine","chest","neck","head","leftUpperArm","rightUpperArm","leftLowerArm","rightLowerArm","leftHand","rightHand","leftUpperLeg","rightUpperLeg","leftLowerLeg","rightLowerLeg","leftFoot","rightFoot"];
- let humanoid=[];
- if(vrm?.humanoid){humanoid=humanoidRequired.filter(k=>{try{const n=VRMHumanBoneName[k[0].toUpperCase()+k.slice(1)];return !!(n&&vrm.humanoid.getNormalizedBoneNode(n))}catch{return false}})}
+ const aliases={hips:["hips","pelvis"],spine:["spine"],chest:["chest","upperchest"],neck:["neck"],head:["head"],leftUpperArm:["leftupperarm","leftarm"],rightUpperArm:["rightupperarm","rightarm"],leftLowerArm:["leftlowerarm","leftforearm"],rightLowerArm:["rightlowerarm","rightforearm"],leftHand:["lefthand"],rightHand:["righthand"],leftUpperLeg:["leftupperleg","leftthigh"],rightUpperLeg:["rightupperleg","rightthigh"],leftLowerLeg:["leftlowerleg","leftcalf"],rightLowerLeg:["rightlowerleg","rightcalf"],leftFoot:["leftfoot"],rightFoot:["rightfoot"]};
+ const normalize=x=>(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ let humanoid=humanoidRequired.filter(k=>{if(vrm?.humanoid){try{const n=VRMHumanBoneName[k[0].toUpperCase()+k.slice(1)];if(n&&vrm.humanoid.getNormalizedBoneNode(n))return true}catch{}}
+  const names=aliases[k]||[normalize(k)];return bones.some(b=>names.some(n=>normalize(b)===n||normalize(b).endsWith(n)))});
+
  const expressions=vrm?.expressionManager?.expressionMap?Object.keys(vrm.expressionManager.expressionMap):[];
  const facial=["happy","sad","angry","relaxed","surprised","blink","aa","ih","ou","ee","oh"];
  const facialFound=facial.filter(k=>expressions.includes(k)||[...morphs].some(m=>m.toLowerCase()===k));
@@ -148,17 +151,17 @@ function inspectRig(gltf){
   geometry:{meshCount,skinnedMeshes,vertexCount},skeleton:{boneCount:bones.length,bones},
   humanoid:{detected:!!vrm?.humanoid,required:humanoidRequired,found:humanoid,missing:vrm?.humanoid?missingHumanoid:humanoidRequired},
   face:{vrmExpressionCount:expressions.length,vrmExpressions:expressions,morphTargets:[...morphs],expectedChannels:facial,foundChannels:facialFound,missingChannels:facial.filter(k=>!facialFound.includes(k))},
-  assessment:{bodyRig:skinnedMeshes>0&&bones.length>0,fullBody:vrm?.humanoid?missingHumanoid.length===0:false,facialRig:facialFound.length>=6,readyForEvaProduction:false}
+  assessment:{bodyRig:skinnedMeshes>0&&bones.length>0,fullBody:vrm?.humanoid?missingHumanoid.length===0:false,facialRig:facialFound.length>=6,structurallyComplete:false}
  };
- report.assessment.readyForEvaProduction=report.assessment.bodyRig&&report.assessment.fullBody&&report.assessment.facialRig;
+ report.assessment.structurallyComplete=report.assessment.bodyRig&&report.assessment.fullBody&&report.assessment.facialRig;
  lastRigReport=report;
  const grade=document.querySelector("#rigGrade"),box=document.querySelector("#rigReport"),btn=document.querySelector("#exportRigReport");
- if(grade)grade.textContent=report.assessment.readyForEvaProduction?"Риг прошёл базовые структурные проверки":"Нужна доработка модели / рига";
+ if(grade)grade.textContent=report.assessment.structurallyComplete?"Базовая структура рига обнаружена — требуется визуальная приёмка":"Нужна доработка модели / рига";
  if(box)box.innerHTML=[
   "<b>"+(vrm?"VRM":"GLB / glTF")+"</b> · "+bones.length+" костей · "+skinnedMeshes+" skinned mesh · "+morphs.size+" morph targets",
   "Humanoid: "+(vrm?humanoid.length+"/"+humanoidRequired.length:"не подтверждён"),
   "Лицевые каналы: "+facialFound.length+"/"+facial.length,
-  "Отсутствует: "+(report.assessment.fullBody&&report.assessment.facialRig?"нет":([...missingHumanoid,...facial.filter(k=>!facialFound.includes(k))].join(", ")||"требуется ручная проверка"))
+  "Отсутствует: "+([...missingHumanoid,...facial.filter(k=>!facialFound.includes(k))].join(", ")||"требуется ручная проверка"),"Автоматический отчёт не заменяет визуальную проверку анатомии, весов skinning и движений."
  ].join("<br>");
  if(btn)btn.disabled=false;
  return report;
