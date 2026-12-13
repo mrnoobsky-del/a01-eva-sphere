@@ -527,3 +527,15 @@ HTML product page: [A01-ARC-001 — EVA Walk Gallery Module](digital-twin/catalo
 - [EVA SAFE ENVIRONMENT — архитектура и реестр решений](docs/A01-ENV-00-SAFE-ENVIRONMENT-ARCHITECTURE-v0.1_RU.md)
 
 Включены виртуальные каналы, тренды, инспектор, схема LAB-01, журнал событий и сценарии отказов/отклонений. Все данные имеют метку SIMULATED; физические датчики и safety-контроллеры не подключены. Проверка браузеров и устройств ещё требуется.
+
+
+## EVA MAGIC SPHERE — Modular Habitat Network
+
+EMS explores a network of docking locations for independently owned modular spaces. EMS provides the site and infrastructure; owners choose compatible modules and manufacturers.
+
+- [EMS documentation index](ems/README_RU.md)
+- [Modular Habitat Network specification (RU)](ems/EMS-MODNET-01-MODULAR-HABITAT-NETWORK_RU.md)
+- [Modular Habitat Network specification (EN)](ems/EMS-MODNET-01-MODULAR-HABITAT-NETWORK_EN.md)
+- [EDS-01 preliminary docking interface profile (RU)](ems/EDS-01-DOCKING-INTERFACE-STANDARD_RU.md)
+
+This is a concept direction. The platform is optional, occupied-module movement is not allowed in the baseline, and physical engineering, code review and approvals remain outstanding.
