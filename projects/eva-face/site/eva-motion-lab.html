@@ -159,7 +159,8 @@ function animate(now){const dt=Math.min((now-last)/1000,.05);last=now;const t=no
 window.EVAMotion={
  version:"0.3.0",
  setEmotion:emotion,
- setGesture:poseGesture,\n getState:()=>({version:"0.3.0",loaded:!!root,vrm:!!vrm,gesture:state.gesture,emotion:state.emotion}),
+ setGesture:poseGesture,
+ getState:()=>({version:"0.3.0",loaded:!!root,vrm:!!vrm,gesture:state.gesture,emotion:state.emotion}),
  setHead:(yaw=0,pitch=0,roll=0)=>{state.yaw=yaw;state.pitch=pitch;state.roll=roll},
  setGaze:(x=0,y=0)=>{state.eyeX=THREE.MathUtils.clamp(x,-1,1);state.eyeY=THREE.MathUtils.clamp(y,-1,1)},
  setViseme:(name)=>{const m=visemeMap[name]||visemeMap.sil;viseme=name;expressionTarget.aa=m.aa;expressionTarget.oh=m.oh},
