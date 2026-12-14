@@ -48,15 +48,17 @@ test("maps VRM 0.x expression groups onto the shared mesh without creating a sec
       json: { extensions: { VRM: { blendShapeMaster: { blendShapeGroups: [
         { name: "A", presetName: "a", binds: [{ mesh: 0, index: 3, weight: 100 }] },
         { name: "Blink", presetName: "blink", binds: [{ mesh: 0, index: 13, weight: 100 }] },
-        { name: "Blink_L", presetName: "blink_l", binds: [{ mesh: 0, index: 13, weight: 100 }] }
+        { name: "Blink_L", presetName: "blink_l", binds: [{ mesh: 0, index: 13, weight: 100 }] },
+        { name: "Surprised", presetName: "unknown", binds: [{ mesh: 0, index: 14, weight: 100 }] }
       ] } } } }
     }
   };
   runtime._indexVrm0Expressions(gltf);
-  runtime.setMotionFrame({ expressions: { a: 1, blink: 0.4, blink_l: 0.8 } });
+  runtime.setMotionFrame({ expressions: { a: 1, blink: 0.4, blink_l: 0.8, surprised: 0.6 } });
   runtime.update(0.1);
   assert.ok(influences[3] > 0.7);
   assert.ok(influences[13] > 0.5);
-  assert.deepEqual(runtime.getDiagnostics().mappedVrmExpressions, ["a", "blink", "blink_l"]);
+  assert.ok(influences[14] > 0.4);
+  assert.deepEqual(runtime.getDiagnostics().mappedVrmExpressions, ["a", "blink", "blink_l", "surprised"]);
   runtime.dispose();
 });
