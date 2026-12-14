@@ -3,6 +3,12 @@ import { EVA_FACE_CHANNELS } from "../../platform/src/character-runtime.js";
 
 const GLB_MAGIC = 0x46546c67;
 const JSON_CHUNK = 0x4e4f534a;
+const REQUIRED_HUMANOID = ["hips", "spine", "chest", "neck", "head", "leftUpperArm", "rightUpperArm", "leftUpperLeg", "rightUpperLeg"];
+const CANONICAL_BONE_NAMES = {
+  hips: ["Hips"], spine: ["Spine"], chest: ["Chest"], neck: ["Neck"], head: ["Head"],
+  leftUpperArm: ["LeftUpperArm"], rightUpperArm: ["RightUpperArm"],
+  leftUpperLeg: ["LeftUpperLeg"], rightUpperLeg: ["RightUpperLeg"]
+};
 
 export function parseGlbJson(buffer) {
   if (!Buffer.isBuffer(buffer) || buffer.length < 20) throw new Error("GLB is too small or is not a Buffer");
@@ -28,6 +34,23 @@ export function parseGlbJson(buffer) {
   throw new Error("GLB JSON chunk was not found");
 }
 
+function collectVrmHumanoidNodes(gltf) {
+  const mapped = new Map();
+  const vrm0 = gltf.extensions?.VRM?.humanoid?.humanBones;
+  if (Array.isArray(vrm0)) {
+    for (const entry of vrm0) {
+      if (entry?.bone && Number.isInteger(entry.node)) mapped.set(entry.bone, entry.node);
+    }
+  }
+  const vrm1 = gltf.extensions?.VRMC_vrm?.humanoid?.humanBones;
+  if (vrm1 && typeof vrm1 === "object") {
+    for (const [bone, entry] of Object.entries(vrm1)) {
+      if (Number.isInteger(entry?.node)) mapped.set(bone, entry.node);
+    }
+  }
+  return mapped;
+}
+
 export function validateEvaGlbDocument(gltf) {
   const errors = [];
   const warnings = [];
@@ -38,17 +61,27 @@ export function validateEvaGlbDocument(gltf) {
   const skins = Array.isArray(gltf.skins) ? gltf.skins : [];
   if (!skins.length) errors.push("No skin/armature found");
 
+  const skinnedJointIndices = new Set();
   const skinnedJointNames = new Set();
   for (const skin of skins) {
     for (const index of skin.joints || []) {
+      skinnedJointIndices.add(index);
       const name = nodes[index]?.name;
       if (name) skinnedJointNames.add(name);
     }
   }
-  const requiredBones = ["Hips", "Spine", "Chest", "Neck", "Head", "LeftUpperArm", "RightUpperArm", "LeftUpperLeg", "RightUpperLeg"];
-  for (const bone of requiredBones) {
-    if (!skinnedJointNames.has(bone)) errors.push(`Required humanoid joint missing from skin: ${bone}`);
+
+  const vrmHumanoidNodes = collectVrmHumanoidNodes(gltf);
+  for (const semantic of REQUIRED_HUMANOID) {
+    const mappedNode = vrmHumanoidNodes.get(semantic);
+    const canonicalNames = CANONICAL_BONE_NAMES[semantic];
+    const canonicalNodeIndex = nodes.findIndex(node => canonicalNames.includes(node.name));
+    const nodeIndex = Number.isInteger(mappedNode) ? mappedNode : canonicalNodeIndex;
+    if (nodeIndex < 0 || !skinnedJointIndices.has(nodeIndex)) {
+      errors.push(`Required humanoid joint missing from skin or VRM humanoid map: ${semantic}`);
+    }
   }
+
   if (!nodeNames.has("Eyes") && !nodeNames.has("LeftEye") && !nodeNames.has("RightEye")) {
     warnings.push("No Eyes/LeftEye/RightEye helper node found; configure gaze mapping or add eye helpers");
   }
@@ -65,7 +98,7 @@ export function validateEvaGlbDocument(gltf) {
   const missingClips = requiredClips.filter(name => !clips.has(name));
   if (missingClips.length) warnings.push(`Missing recommended animation clips: ${missingClips.join(", ")}`);
 
-  const result = {
+  return {
     valid: errors.length === 0,
     errors,
     warnings,
@@ -73,13 +106,13 @@ export function validateEvaGlbDocument(gltf) {
       nodes: nodes.length,
       skins: skins.length,
       joints: skinnedJointNames.size,
+      humanoidMappings: vrmHumanoidNodes.size,
       meshes: (gltf.meshes || []).length,
       morphTargets: morphNames.size,
       animations: clips.size,
       animationNames: [...clips]
     }
   };
-  return result;
 }
 
 async function main() {
