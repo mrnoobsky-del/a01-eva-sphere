@@ -316,3 +316,20 @@ AvatarZ остаётся экспериментальной browser renderer в�
 Публичная upstream-страница проекта midiviz также документирует Base Female как модель без волос (scalp cap) и в школьной форме. Следовательно, она годится только как технический донор скелета/тела. Волосы, одежда, лицо и материалы приводятся к утверждённому образу Евы в одном Blender master.
 
 Файл пока не перенесён в EVA-репозиторий: GitHub коннектор подтвердил доступность и прочитал его содержимое, но бинарник не был сохранён в рабочем файловом окружении для Blender/браузерной приёмки. Статус не повышать до `production` до локального открытия, полного SHA-256, проверки лицензии в самом файле, экспорта и runtime-теста.
+
+
+## 19. Структурный аудит VRoid Base Female · 14 декабря 2026
+
+Получен и разобран конкретный бинарник `vroid-base-female.vrm` из публичного upstream `zz85/midiviz`. Отдельный отчёт: [VRM-BASE-FEMALE-AUDIT_RU.md](../character/rig/VRM-BASE-FEMALE-AUDIT_RU.md).
+
+Фактические данные из GLB/VRM JSON:
+- 87 nodes; 54 humanoid mappings; 2 skin objects по 83 joints.
+- Face: 10 primitives по 56 morph target slots; Body: 9 primitives без morph targets.
+- 15 VRM expression groups: neutral, пять vowel visemes, три blink-группы, angry/fun/joy/sorrow, surprised и extra.
+- 0 body animation clips.
+
+A-01 runtime уже содержит VRM 0.x expression indexer и тест, который проверяет применение expression groups к нескольким mesh primitives через GLTFLoader associations. Это даёт техническую совместимость с VRM preset expressions, но не превращает их в 25 независимых EVA channels. Также не реализует MToon, SpringBone или полноценный VRM look-at.
+
+Идентификатор upstream Git blob: `1bdb2cafb3076523eed1890c66343a7e6a825bbc`. Размер: 16 323 872 байта. Опубликованный upstream SHA-256 prefix `1995f174f6c8f221` — только 16 символов; полный digest нужно вычислить после локального скачивания.
+
+**Решение:** сохранить Base Female как проверенный технический донор и fixture для VRM 0.x adapter. Не выдавать его за финальную Еву и не подключать в production до Blender inspection, проверки полного хеша, визуальной оценки skin weights/materials и browser acceptance. Production-персонаж остаётся одним оригинальным Blender master с 25 независимыми facial channels и собственными body clips.
