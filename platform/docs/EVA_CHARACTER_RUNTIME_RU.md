@@ -89,3 +89,26 @@ platform.start();
 
 **Готово:** базовый адаптер добавлен в общий 3D-пакет и экспортируется из его публичного index.  
 **Не готово:** rigged master asset, фактическая привязка имён костей/morph targets, browser acceptance и подключение к публичной EVA FACE странице.
+
+
+## VRM 0.x expression bridge · 14 декабря 2026
+
+Runtime дополнен адаптером стандартных `VRM.blendShapeMaster.blendShapeGroups`:
+
+- При загрузке GLB/VRM-контейнера читает VRM 0.x extension из `gltf.parser.json`.
+- Через `gltf.parser.associations` сопоставляет VRM `bind.mesh` с реальным Three.js mesh и применяет `bind.index` / `bind.weight` к `morphTargetInfluences`.
+- Motion frame может передавать `expressions: { a, i, u, e, o, blink, blink_l, blink_r, joy, angry, sorrow, fun, surprised }` с весами 0–1.
+- При одновременном включении групп, которые ссылаются на один morph index, применяется максимальный вес, чтобы общий blink и отдельный blink_l/blink_r не складывались выше 1.
+- Диагностика сообщает список реально найденных VRM expression groups.
+
+Пример:
+
+```js
+character.setMotionFrame({
+  expressions: { a: 0.65, blink_l: 0.8, joy: 0.25 }
+});
+```
+
+Это дополнительный путь для VRoid donor, а не подмена EVA FACE contract. VRM preset expressions не равны 25 независимым EVA channels; для финального лица всё равно нужны свои shape keys. Также этот bridge сам по себе не реализует MToon, SpringBone или VRM look-at — визуальная совместимость материалов и физики волос требует отдельного loader/plugin и браузерной проверки. Он использует уже существующие scene/renderer/render loop и не создаёт вторую модель.
+
+Добавлен unit test на mesh association, expression weights и совместное использование blink morph index. Пока не заявлять прохождение CI или browser acceptance, пока GitHub Actions и реальная модель не проверены.
