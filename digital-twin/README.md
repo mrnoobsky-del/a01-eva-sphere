@@ -72,3 +72,13 @@ The two user-supplied GLB files have been structurally inspected offline. Derive
 v4.0.0 remains the preserved architectural reference for radial modules, entrance openings, vestibules and the human circulation path. Earlier companion studies remain available in the historical archive.
 
 **Deployment:** GitHub changes do not automatically deploy to Wix or uCoz. Each platform's own HTML file must be uploaded to its matching destination.
+
+
+## EMS Modular Habitat Network — digital twin layer v0.2
+
+- [Открыть EMS Digital Twin](ems/index.html)
+- [Спецификация цифрового двойника EMS (RU)](../ems/EMS-DT-01-DIGITAL-TWIN-SPEC_RU.md)
+- [Modular Habitat Network — концепция и роли (RU)](../ems/EMS-MODNET-01-MODULAR-HABITAT-NETWORK_RU.md)
+- [EDS-01 — предварительный интерфейс совместимости (RU)](../ems/EDS-01-DOCKING-INTERFACE-STANDARD_RU.md)
+
+В EMS Digital Twin добавлен отдельный слой из восьми синтетических Dock Bay и восьми демонстрационных Habitat Module, инспектор объектов и визуальный переключатель выдвижной платформы. Это демонстрация интерфейса, а не реестр реальных объектов, инженерная модель или управление физическим механизмом. Все значения и статусы помечены как demo/concept.
