@@ -1,7 +1,7 @@
 {
   "characterId": "eva-character-main",
-  "assetVersion": "0.3.0",
-  "status": "base-candidate-selected; production-model-not-yet-built",
+  "assetVersion": "0.3.1",
+  "status": "technical-donor-binary-verified; production-EVA-master-not-yet-built",
   "authoringSource": "character/eva_master.blend",
   "exports": {
     "glb": "character/eva_master.glb",
@@ -34,28 +34,48 @@
     "characterDesign": "project-owned original design based on user-provided reference",
     "baseModel": {
       "name": "VRoid Base Female",
-      "status": "technical donor candidate; not the final EVA appearance",
-      "source": "https://shapeweld.com/free-vrm-models/vroid-base-female",
+      "status": "technical donor binary verified; not the final EVA appearance",
+      "source": "https://github.com/zz85/midiviz/blob/gh-pages/pianist/assets/models/vroid-base-female.vrm",
       "originalPublisher": "pixiv / VRoid Project",
-      "license": "CC0 1.0 confirmed by pixiv's official VRoid sample-model licensing page",
+      "license": "CC0 1.0; embedded VRM metadata inspected: licenseName=CC0, commercialUsageName=Allow, modification and redistribution allowed; pixiv official sample-model FAQ independently lists VRoid base models as CC0",
       "format": "VRM 0.x",
+      "fileSizeBytes": 16323872,
+      "sha256Prefix": "1995f174f6c8f221",
       "reportedSpecs": {
         "triangles": 14804,
         "bones": 54,
         "expressions": [
-          "lip sync a/i/u/e/o",
+          "A/I/U/E/O vowel visemes",
           "blink",
-          "joy",
+          "blink_l",
+          "blink_r",
           "angry",
+          "fun",
+          "joy",
           "sorrow",
-          "fun"
+          "surprised",
+          "extra"
         ]
       },
-      "notes": "Third-party mirror is used only as a convenient download source; preserve the original pixiv CC0 provenance. Downloaded binary is not yet included in this repository and its embedded metadata has not yet been independently inspected."
+      "structureVerified": {
+        "exporter": "VRoidStudio-0.14.0",
+        "title": "Base_Female",
+        "humanoid": "VRM 0.x humanBones map present",
+        "face": "blendShapeMaster groups present"
+      },
+      "limitations": [
+        "No authored hair mesh; scalp cap only",
+        "School-uniform outfit does not match EVA design",
+        "VRM expression presets are not equivalent to the 25 independent EVA/ARKit facial channels",
+        "VRM 0.x MToon and spring-bone behavior require a dedicated compatible loader or a controlled Blender conversion"
+      ],
+      "notes": "Binary is available in the upstream midiviz repository and its header plus VRM metadata were inspected through the GitHub file response. The binary has not been committed to the EVA repository, loaded in Blender, or validated in the A-01 browser runtime. SHA-256 value is recorded only as the independently published 16-character prefix, not a full digest."
     },
     "thirdPartyAssets": []
   },
   "validation": {
+    "donorBinaryRetrieved": true,
+    "donorMetadataInspected": true,
     "blenderBuild": false,
     "gltfValidator": false,
     "vrmValidator": false,
