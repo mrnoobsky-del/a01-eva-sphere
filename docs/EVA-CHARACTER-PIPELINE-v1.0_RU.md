@@ -305,3 +305,14 @@ AvatarZ остаётся экспериментальной browser renderer в�
 - VRM 1.0 `extensions.VRMC_vrm.humanoid.humanBones`.
 
 Добавлены тесты VRM semantic mapping и проверки, что назначенные humanoid nodes действительно входят в skin. Это важно, поскольку VRoid использует собственные имена костей вроде `J_Bip_*`; их ещё нужно сопоставить через `boneMap` для runtime.
+
+
+## 18. Проверка конкретного VRM-бинарника · 14 декабря 2026
+
+Получен бинарник `vroid-base-female.vrm` из публичного upstream `zz85/midiviz` (ветка `gh-pages`, `pianist/assets/models/`). В ответе GitHub коннектора прочитаны GLB/VRM заголовок и JSON metadata chunk. Проверены `Base_Female`, VRoid Studio 0.14.0, VRM 0.x, встроенный `licenseName=CC0`, `commercialUsageName=Allow`, humanoid mapping и blendShapeMaster. Опубликованные размер и SHA-256 prefix: 16 323 872 байта и `1995f174f6c8f221`.
+
+Ключевой вывод по лицу: модель имеет vowel visemes `a/i/u/e/o`, blink и эмоции angry/fun/joy/sorrow/surprised/extra. Это полезная исходная база, но не 25 независимых каналов `EVA_FACE_CHANNELS`; для точной мимики нужен собственный набор shape keys / лицевой rig на мастер-модели. Поэтому не подменяем EVA face contract готовыми VRoid presets.
+
+Публичная upstream-страница проекта midiviz также документирует Base Female как модель без волос (scalp cap) и в школьной форме. Следовательно, она годится только как технический донор скелета/тела. Волосы, одежда, лицо и материалы приводятся к утверждённому образу Евы в одном Blender master.
+
+Файл пока не перенесён в EVA-репозиторий: GitHub коннектор подтвердил доступность и прочитал его содержимое, но бинарник не был сохранён в рабочем файловом окружении для Blender/браузерной приёмки. Статус не повышать до `production` до локального открытия, полного SHA-256, проверки лицензии в самом файле, экспорта и runtime-теста.
