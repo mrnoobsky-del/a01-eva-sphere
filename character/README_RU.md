@@ -8,4 +8,4 @@
 - Character ID: `eva-character-main`.
 - Status: `blockout_not_rigged`. This is not yet a production-quality anime model, humanoid rig, VRM, facial blendshape set or production animation system.
 
-The local v0.1 package contains the GLB blockout, Python/trimesh generator, manifest and standalone preview. The next stage is one quality mesh + humanoid skeleton + facial rig + reusable clips, all on this same character. Emotions must not create new models.
+The local v0.1 package contains the GLB blockout, Python/trimesh generator, manifest and standalone preview. The shared A-01 runtime adapter is now available at `platform/src/character-runtime.js` and documented in `platform/docs/EVA_CHARACTER_RUNTIME_RU.md`. The next asset stage is one quality mesh + humanoid skeleton + facial rig + reusable clips, all on this same character. Emotions must not create new models.
