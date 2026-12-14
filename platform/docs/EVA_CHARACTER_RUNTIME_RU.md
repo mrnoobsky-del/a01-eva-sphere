@@ -135,3 +135,15 @@ const character = new EvaCharacterRuntime({
 ```
 
 Если задан общий `eyes` helper, он имеет приоритет. Иначе gaze offset применяется отдельно к `leftEye` и `rightEye`. Это проверка соответствия имён/узлов; реальное направление взгляда и локальные оси ещё требуется проверить визуально на загруженном файле.
+
+
+## CI verification · 14 декабря 2026
+
+GitHub Actions run #71 для commit `cbaf306112175c22e48b7de2c5f1c59fa7b83d1e` завершился успешно. Workflow `.github/workflows/a01-platform-check.yml` выполнил:
+- `npm run check` — JavaScript syntax checks;
+- `npm test` — platform tests, включая VRM expression mapping, VRoid head/eye mapping и GLB validator tests;
+- `npm run build` — сборка web entry points.
+
+Run: https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/49225454413
+
+Это подтверждает автоматические unit/build проверки программного адаптера. Это **не** подтверждает загрузку реального VRM/GLB в браузере, Blender inspection, качество skin weights или визуальную приёмку.
