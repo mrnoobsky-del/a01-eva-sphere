@@ -126,3 +126,19 @@ Candidate recorded in `character/manifest.json`:
 **Role:** technical donor for testing humanoid mapping, facial animation and a replaceable base mesh. It is not the final EVA appearance: its current hair/wardrobe do not match the approved Eva design. We will replace/adapt hair, materials and clothing in one Blender master. The model is not yet imported into the repository; its embedded metadata and exact downloaded file hash still need verification.
 
 The validator was extended to understand VRM 0.x and VRM 1.0 humanoid maps. Automated tests now cover canonical A-01 bone names, VRM semantic mappings, missing bones and invalid skin references.
+
+
+## Проверенный VRoid Base Female binary · 14 декабря 2026
+
+Для точной проверки кандидата найден и получен через GitHub коннектор исходный VRM-файл в публичном репозитории `zz85/midiviz`, ветка `gh-pages`:
+
+- Файл: `pianist/assets/models/vroid-base-female.vrm`.
+- Размер: 16 323 872 байта.
+- Опубликованный SHA-256 prefix: `1995f174f6c8f221` (только первые 16 hex-символов; полный хэш не заявляется).
+- Встроенный VRM metadata: `title=Base_Female`, `exporterVersion=VRoidStudio-0.14.0`, `specVersion=0.0`, `licenseName=CC0`, `commercialUsageName=Allow`.
+- VRM 0.x `humanoid.humanBones` map присутствует; `blendShapeMaster.blendShapeGroups` содержит vowel visemes `a/i/u/e/o`, blink и пресеты angry/fun/joy/sorrow/surprised/extra.
+- Независимый разбор структуры описывает 14 804 треугольника и 54 кости.
+
+Источники: https://github.com/zz85/midiviz/blob/gh-pages/pianist/assets/models/vroid-base-female.vrm и https://zz85.github.io/midiviz/pianist/assets/models/CREDITS.html. Лицензия сверена с официальным списком pixiv: https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use.
+
+**Важное ограничение:** VRM blendshape groups — это группы привязок к морфам, а не 25 независимых EVA/ARKit каналов. Vowel visemes и четыре эмоции не заменяют полный лицевой rig. У Base Female нет полноценной причёски; виден scalp cap, одежда — форма. Это проверенный технический donor, но не финальная внешность Евы. Файл пока не добавлен в EVA-репозиторий, не открыт в Blender и не проверен в A-01 браузере.
