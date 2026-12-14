@@ -231,3 +231,13 @@ AvatarZ остаётся экспериментальной browser renderer в�
 - EVA FACE motion contract: ../docs/EVA-FACE-MOTION-CONTRACT-v0.1.json
 - EVA FACE renderer architecture: ../docs/EVA-FACE-REALTIME-NEURAL-RENDERER-v0.1_RU.md
 - EVA FACE AvatarZ bridge: ../docs/EVA-FACE-AVATARZ-RUNTIME-BRIDGE-v0.2_RU.md
+
+## 12. Реализация общего runtime · 14 декабря 2026
+
+В A-01 3D Platform добавлен первый адаптер постоянного персонажа: `platform/src/character-runtime.js`. Он принимает существующий Three.js namespace, GLTFLoader и сцену платформы; загружает один GLB, индексирует клипы и кости, принимает EVA FACE Motion Contract и применяет morph channels, head pose и gaze. Адаптер не создаёт отдельный renderer или render loop.
+
+- [Спецификация EVA Character Runtime](../platform/docs/EVA_CHARACTER_RUNTIME_RU.md)
+- [Публичный экспорт платформы](../platform/src/index.js)
+- [Тесты контракта адаптера](../platform/tests/character-runtime.test.js)
+
+Это программная интеграционная граница, а не подтверждение готовности модели: текущий blockout v0.1 всё ещё не имеет production skeleton, skin weights, facial morph targets и набора анимационных клипов. Следующий этап — создать rigged master asset и проверить фактическое сопоставление каналов/костей.
