@@ -88,7 +88,7 @@ test("maps VRoid head and independent eye helper nodes for gaze", () => {
   const head = makeNode("J_Bip_C_Head");
   const leftEye = makeNode("J_Adj_L_FaceEye");
   const rightEye = makeNode("J_Adj_R_FaceEye");
-  runtime.model = { traverse(callback) { callback(head); callback(leftEye); callback(rightEye); } };
+  runtime.model = { traverse(callback) { callback({}); callback(head); callback(leftEye); callback(rightEye); } };
   runtime._indexModel();
   runtime.setMotionFrame({ gaze: { x: 0.5, y: -0.25 } });
   runtime.update(0.1);
