@@ -1,0 +1,45 @@
+{
+  "characterId": "eva-character-main",
+  "assetVersion": "0.2.0",
+  "status": "rig-contract-defined; production-model-not-yet-built",
+  "authoringSource": "character/eva_master.blend",
+  "exports": {
+    "glb": "character/eva_master.glb",
+    "vrm": "character/eva_master.vrm"
+  },
+  "visualIdentity": {
+    "hair": "short, softly wavy, light blonde",
+    "eyes": "blue",
+    "outfit": "pink-and-black striped sweater over a light shirt, black choker, black skirt, dark tights, black shoes"
+  },
+  "targetHeightMeters": 1.65,
+  "restPose": "A-pose",
+  "skeletonContract": "character/rig/README.md",
+  "faceChannels": "platform/src/character-runtime.js#EVA_FACE_CHANNELS",
+  "animationClips": [
+    "idle",
+    "breathing",
+    "wave",
+    "point",
+    "open-palms",
+    "nod",
+    "shake",
+    "listening",
+    "thinking",
+    "speaking",
+    "laugh",
+    "supportive"
+  ],
+  "license": {
+    "characterDesign": "project-owned original design based on user-provided reference",
+    "baseModel": "not selected",
+    "thirdPartyAssets": []
+  },
+  "validation": {
+    "blenderBuild": false,
+    "gltfValidator": false,
+    "vrmValidator": false,
+    "runtimeLoad": false,
+    "desktopMobileAcceptance": false
+  }
+}
