@@ -285,3 +285,23 @@ AvatarZ остаётся экспериментальной browser renderer в�
 - `platform/package.json` — тесты валидатора включены в общий `npm test`; добавлена команда `npm run validate:eva`.
 
 Валидатор не заменяет визуальную проверку в Blender, проверку весов/деформаций и Khronos glTF Validator. На данный момент production GLB ещё не существует, поэтому успешный результат проверки реальной модели не заявляется.
+
+
+## 17. Выбор технического donor base и VRM mapping · 14 декабря 2026
+
+Для первого технического donor-кандидата выбран **VRoid Base Female** (не финальная внешность Евы):
+- VRM 0.x, заявлено 14 804 triangles и 54 bones;
+- присутствуют vowel lip-sync, blink и четыре expression preset;
+- pixiv официально включает base models VRoid Studio в список CC0 sample assets;
+- удобная копия для скачивания: https://shapeweld.com/free-vrm-models/vroid-base-female.
+
+Официальные условия pixiv: https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use. Описание файла и ссылка на скачивание: https://shapeweld.com/free-vrm-models/vroid-base-female.
+
+Важно: это техническая основа для проверки скелета/мимики, а не готовая Ева. Волосы и одежду нужно заменить в одном Blender master на утверждённый образ. Бинарный VRM пока не включён в репозиторий: загрузка из текущей среды не удалась, поэтому embedded metadata, фактическая структура и SHA-256 ещё не проверены. Manifest фиксирует кандидата и эти ограничения.
+
+Валидатор GLB теперь принимает:
+- канонические кости A-01;
+- VRM 0.x `extensions.VRM.humanoid.humanBones`;
+- VRM 1.0 `extensions.VRMC_vrm.humanoid.humanBones`.
+
+Добавлены тесты VRM semantic mapping и проверки, что назначенные humanoid nodes действительно входят в skin. Это важно, поскольку VRoid использует собственные имена костей вроде `J_Bip_*`; их ещё нужно сопоставить через `boneMap` для runtime.
