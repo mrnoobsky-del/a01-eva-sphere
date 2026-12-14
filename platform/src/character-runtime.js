@@ -136,7 +136,11 @@ export class EvaCharacterRuntime {
     this.model.traverse(node => {
       if (!node.isMesh || !node.morphTargetInfluences) return;
       const association = gltf.parser?.associations?.get?.(node);
-      if (Number.isInteger(association?.meshes)) meshesByIndex.set(association.meshes, node);
+      if (Number.isInteger(association?.meshes)) {
+        const entries = meshesByIndex.get(association.meshes) || [];
+        entries.push(node);
+        meshesByIndex.set(association.meshes, entries);
+      }
     });
     for (const group of groups) {
       const preset = String(group.presetName || "").trim().toLowerCase();
@@ -144,9 +148,12 @@ export class EvaCharacterRuntime {
       if (!key || key === "neutral") continue;
       const bindings = [];
       for (const bind of group.binds || []) {
-        const mesh = meshesByIndex.get(bind.mesh);
-        if (!mesh || !Number.isInteger(bind.index) || bind.index < 0 || bind.index >= mesh.morphTargetInfluences.length) continue;
-        bindings.push({ influences: mesh.morphTargetInfluences, index: bind.index, weight: clamp(Number(bind.weight) / 100) });
+        const meshes = meshesByIndex.get(bind.mesh) || [];
+        if (!Number.isInteger(bind.index) || bind.index < 0) continue;
+        for (const mesh of meshes) {
+          if (!mesh.morphTargetInfluences || bind.index >= mesh.morphTargetInfluences.length) continue;
+          bindings.push({ influences: mesh.morphTargetInfluences, index: bind.index, weight: clamp(Number(bind.weight) / 100) });
+        }
       }
       if (bindings.length) {
         this.vrmExpressionBindings.set(key, bindings);
