@@ -350,3 +350,11 @@ HTML-интерфейс каталога: [A01-ARC-001 Gallery Module](../digita
 - [Формат сцен и API](../platform/docs/SCENE_BUILDER_RU.md)
 - [Архитектура](../platform/docs/ARCHITECTURE_RU.md)
 - [Дорожная карта](../platform/docs/ROADMAP_RU.md)
+
+## EVA Character Master / Rig Contract
+
+- [EVA Character Pipeline](EVA-CHARACTER-PIPELINE-v1.0_RU.md)
+- [Canonical rig contract](../character/rig/README.md)
+- [Canonical asset manifest](../character/manifest.json)
+- [Shared A-01 runtime adapter](../platform/docs/EVA_CHARACTER_RUNTIME_RU.md)
+
