@@ -74,3 +74,10 @@ runtime.setMotionFrame({
 ## Ограничение проверки
 
 JSON chunk бинарника был прочитан через GitHub file response и структурно разобран. Файл не был открыт в Blender и не был загружен в браузерный A-01 runtime. Геометрические деформации, skin weights, внешний вид материалов и физика волос/одежды визуально не принимались.
+
+
+## Полная карта humanoid bones
+
+54 семантических VRM humanoid entries сопоставлены с фактическими именами glTF nodes. Полная машиночитаемая карта хранится в `character/manifest.json` → `license.baseModel.humanoidNodeMap`. Ключи соответствуют semantic names VRM; значения — точные node names из бинарника.
+
+Карта включает hips/spine/chest/upperChest/neck/head, плечи/руки/кисти, ноги/ступни/пальцы обеих рук и отдельные leftEye/rightEye. Она предназначена для будущего retarget/import pipeline и не означает, что все эти кости уже анимируются в браузере.
