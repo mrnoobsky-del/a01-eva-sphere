@@ -121,8 +121,11 @@ export class EvaCharacterRuntime {
           }
         }
       }
-      for (const [key, name] of Object.entries(this.boneMap)) {
-        if (node.name === name || node.name.toLowerCase() === String(name).toLowerCase()) this.bones.set(key, node);
+      const nodeName = String(node.name || "").toLowerCase();
+      if (nodeName) {
+        for (const [key, name] of Object.entries(this.boneMap)) {
+          if (nodeName === String(name).toLowerCase()) this.bones.set(key, node);
+        }
       }
     });
   }
