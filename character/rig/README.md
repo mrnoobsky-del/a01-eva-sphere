@@ -78,9 +78,23 @@ Use these exact clip names in the GLB where practical:
 
 Clip naming aliases belong in `clipMap`, not in separately exported character models. Facial expression and gaze channels remain independently controllable during body clips.
 
-## Required asset validation
+## Automated GLB structure check
 
-Before updating the canonical asset pointer:
+From the `platform` directory, run:
+
+```bash
+npm run validate:eva
+```
+
+Or validate an exported file directly:
+
+```bash
+node character/rig/validate_asset.mjs path/to/eva.glb
+```
+
+The validator reads the GLB v2 JSON chunk without installing dependencies and checks for a skin, core humanoid joints, the 25 named facial morph targets and the recommended animation clips. Missing clips are warnings; missing skin, required joints or facial channels fail validation. This is a structural check, not a substitute for Blender visual inspection or the Khronos glTF Validator.
+
+## Required asset validation before release
 
 1. Confirm the file opens in Blender and exports without warnings.
 2. Confirm one armature, expected humanoid bones, valid skin weights and no detached mesh parts.
