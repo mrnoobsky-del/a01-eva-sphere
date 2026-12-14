@@ -69,6 +69,9 @@ export class EvaCharacterRuntime {
     this.mixer = null;
     this.actions = new Map();
     this.morphBindings = new Map();
+    this.vrmExpressionBindings = new Map();
+    this.expressionTargets = new Map();
+    this.expressionValues = new Map();
     this.bones = new Map();
     this.currentAction = null;
     this.currentState = "idle";
@@ -89,6 +92,7 @@ export class EvaCharacterRuntime {
       this.model.scale.setScalar(this.scale);
       this.model.position.set(...this.position);
       this._indexModel();
+      this._indexVrm0Expressions(gltf);
       this.scene.add(this.model);
       this.mixer = new this.THREE.AnimationMixer(this.model);
       for (const clip of gltf.animations || []) this.actions.set(clip.name, this.mixer.clipAction(clip));
@@ -125,7 +129,38 @@ export class EvaCharacterRuntime {
     });
   }
 
+  _indexVrm0Expressions(gltf) {
+    const groups = gltf?.parser?.json?.extensions?.VRM?.blendShapeMaster?.blendShapeGroups || [];
+    if (!groups.length) return;
+    const meshesByIndex = new Map();
+    this.model.traverse(node => {
+      if (!node.isMesh || !node.morphTargetInfluences) return;
+      const association = gltf.parser?.associations?.get?.(node);
+      if (Number.isInteger(association?.meshes)) meshesByIndex.set(association.meshes, node);
+    });
+    for (const group of groups) {
+      const key = String(group.presetName || group.name || "").trim().toLowerCase();
+      if (!key || key === "neutral") continue;
+      const bindings = [];
+      for (const bind of group.binds || []) {
+        const mesh = meshesByIndex.get(bind.mesh);
+        if (!mesh || !Number.isInteger(bind.index) || bind.index < 0 || bind.index >= mesh.morphTargetInfluences.length) continue;
+        bindings.push({ influences: mesh.morphTargetInfluences, index: bind.index, weight: clamp(Number(bind.weight) / 100) });
+      }
+      if (bindings.length) {
+        this.vrmExpressionBindings.set(key, bindings);
+        this.expressionTargets.set(key, 0);
+        this.expressionValues.set(key, 0);
+      }
+    }
+  }
+
   setMotionFrame(frame = {}) {
+    const expressions = frame.expressions || {};
+    for (const [name, weight] of Object.entries(expressions)) {
+      const key = String(name).toLowerCase();
+      if (this.vrmExpressionBindings.has(key)) this.expressionTargets.set(key, clamp(weight));
+    }
     const channels = frame.channels || {};
     const valid = Array.isArray(frame.validChannels) ? new Set(frame.validChannels) : null;
     for (const name of EVA_FACE_CHANNELS) {
@@ -172,6 +207,22 @@ export class EvaCharacterRuntime {
       this.values[name] += (this.targets[name] - this.values[name]) * alpha;
       for (const binding of this.morphBindings.get(name) || []) binding.influences[binding.index] = this.values[name];
     }
+    const expressionMix = new Map();
+    for (const [name, bindings] of this.vrmExpressionBindings) {
+      const previous = this.expressionValues.get(name) || 0;
+      const target = this.expressionTargets.get(name) || 0;
+      const value = previous + (target - previous) * alpha;
+      this.expressionValues.set(name, value);
+      for (const binding of bindings) {
+        let byIndex = expressionMix.get(binding.influences);
+        if (!byIndex) expressionMix.set(binding.influences, byIndex = new Map());
+        const weight = value * binding.weight;
+        byIndex.set(binding.index, Math.max(byIndex.get(binding.index) || 0, weight));
+      }
+    }
+    for (const [influences, byIndex] of expressionMix) {
+      for (const [index, weight] of byIndex) influences[index] = weight;
+    }
     const head = this.bones.get("head");
     if (head) {
       const offset = [this.pose.pitch, this.pose.yaw, this.pose.roll];
@@ -192,6 +243,7 @@ export class EvaCharacterRuntime {
       loaded: Boolean(this.model),
       clips: [...this.actions.keys()],
       mappedMorphChannels: [...this.morphBindings.keys()],
+      mappedVrmExpressions: [...this.vrmExpressionBindings.keys()],
       mappedBones: [...this.bones.keys()],
       state: this.currentState
     };
@@ -215,6 +267,9 @@ export class EvaCharacterRuntime {
     }
     this.actions.clear();
     this.morphBindings.clear();
+    this.vrmExpressionBindings.clear();
+    this.expressionTargets.clear();
+    this.expressionValues.clear();
     this.bones.clear();
     this.model = null;
     this.mixer = null;
