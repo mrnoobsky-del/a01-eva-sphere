@@ -112,3 +112,26 @@ character.setMotionFrame({
 Это дополнительный путь для VRoid donor, а не подмена EVA FACE contract. VRM preset expressions не равны 25 независимым EVA channels; для финального лица всё равно нужны свои shape keys. Также этот bridge сам по себе не реализует MToon, SpringBone или VRM look-at — визуальная совместимость материалов и физики волос требует отдельного loader/plugin и браузерной проверки. Он использует уже существующие scene/renderer/render loop и не создаёт вторую модель.
 
 Добавлен unit test на mesh association, expression weights и совместное использование blink morph index. Пока не заявлять прохождение CI или browser acceptance, пока GitHub Actions и реальная модель не проверены.
+
+
+## VRoid eye-helper mapping · 14 декабря 2026
+
+В проверенном VRoid Base Female humanoid map глаза ссылаются на отдельные nodes `J_Adj_L_FaceEye` и `J_Adj_R_FaceEye`, а голова — на `J_Bip_C_Head`. Runtime теперь индексирует настроенные transform nodes по имени, даже если конкретный node не помечен Three.js как `isBone`.
+
+Для технического VRoid donor:
+
+```js
+const character = new EvaCharacterRuntime({
+  THREE,
+  loader: new GLTFLoader(),
+  scene: platform.scene,
+  url: "/assets/eva/vroid-base-female.vrm",
+  boneMap: {
+    head: "J_Bip_C_Head",
+    leftEye: "J_Adj_L_FaceEye",
+    rightEye: "J_Adj_R_FaceEye"
+  }
+});
+```
+
+Если задан общий `eyes` helper, он имеет приоритет. Иначе gaze offset применяется отдельно к `leftEye` и `rightEye`. Это проверка соответствия имён/узлов; реальное направление взгляда и локальные оси ещё требуется проверить визуально на загруженном файле.
