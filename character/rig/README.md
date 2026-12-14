@@ -146,7 +146,7 @@ The validator was extended to understand VRM 0.x and VRM 1.0 humanoid maps. Auto
 
 ## Binary audit of the VRoid Base Female donor
 
-The exact upstream binary was retrieved and its GLB/VRM JSON chunk parsed. See [VRM-BASE-FEMALE-AUDIT_RU.md](./VRM-BASE-FEMALE-AUDIT_RU.md) for source, metadata, Git blob SHA, structure and limitations.
+The exact upstream binary was retrieved and its GLB/VRM JSON chunk parsed. See [VRM-BASE-FEMALE-AUDIT_RU.md](./VRM-BASE-FEMALE-AUDIT_RU.md) for source, metadata, Git blob SHA, structure and limitations. The complete 54-entry semantic-to-node map is stored in `character/manifest.json` at `license.baseModel.humanoidNodeMap`.
 
 Verified structure:
 - 87 nodes; 54 VRM humanoid mappings; 2 skins with 83 joints each.
