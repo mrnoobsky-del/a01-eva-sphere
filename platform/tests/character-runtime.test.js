@@ -40,8 +40,10 @@ test("maps VRM 0.x expression groups onto the shared mesh without creating a sec
   });
   const influences = new Array(16).fill(0);
   const mesh = { isMesh: true, morphTargetInfluences: influences };
-  runtime.model = { traverse(callback) { callback(mesh); } };
-  const associations = new Map([[mesh, { meshes: 0 }]]);
+  const secondInfluences = new Array(16).fill(0);
+  const secondPrimitive = { isMesh: true, morphTargetInfluences: secondInfluences };
+  runtime.model = { traverse(callback) { callback(mesh); callback(secondPrimitive); } };
+  const associations = new Map([[mesh, { meshes: 0, primitives: 0 }], [secondPrimitive, { meshes: 0, primitives: 1 }]]);
   const gltf = {
     parser: {
       associations,
@@ -59,6 +61,8 @@ test("maps VRM 0.x expression groups onto the shared mesh without creating a sec
   assert.ok(influences[3] > 0.7);
   assert.ok(influences[13] > 0.5);
   assert.ok(influences[14] > 0.4);
+  assert.ok(secondInfluences[3] > 0.7);
+  assert.ok(secondInfluences[13] > 0.5);
   assert.deepEqual(runtime.getDiagnostics().mappedVrmExpressions, ["a", "blink", "blink_l", "surprised"]);
   runtime.dispose();
 });
