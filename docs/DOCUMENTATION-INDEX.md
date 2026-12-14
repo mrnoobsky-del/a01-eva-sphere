@@ -324,6 +324,17 @@ EVA Sphere Park — отдельное прикладное семейство A
 HTML-интерфейс каталога: [A01-ARC-001 Gallery Module](../digital-twin/catalog/A01-ARC-001-gallery-module.html)
 
 
+## EVA Character Lab — единый 3D-персонаж
+
+- [EVA Character Pipeline v1.0 — единая модель, Blender master и motion pipeline](EVA-CHARACTER-PIPELINE-v1.0_RU.md)
+- [EVA Character Blockout v0.1 — текущая зрелость модели](EVA-CHARACTER-BLOCKOUT-v0.1_RU.md)
+- [EVA Character Runtime — подключение к общей A-01 3D Platform](../platform/docs/EVA_CHARACTER_RUNTIME_RU.md)
+- [Открыть браузерный preview blockout](../digital-twin/eva-face/eva-character-preview.html)
+- [EVA FACE motion contract](EVA-FACE-MOTION-CONTRACT-v0.1.json)
+- [EVA FACE real-time renderer research](EVA-FACE-REALTIME-NEURAL-RENDERER-v0.1_RU.md)
+
+Один постоянный персонаж `eva-character-main`; эмоции, жесты и ракурсы реализуются через morph targets, animation clips и камеру. Blockout v0.1 не является production rigged model.
+
 ## A-01 3D Platform
 
 - [Обзор платформы](../platform/README_RU.md)
