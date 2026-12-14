@@ -268,3 +268,20 @@ AvatarZ остаётся экспериментальной browser renderer в�
 5. Только после автоматических проверок обновить GLB URL, подключить asset к runtime и выполнить браузерную приёмку.
 
 **Статус:** архитектура, runtime adapter и rig contract готовы. Production rigged mesh пока не создан и не прошёл Blender/GLB/VRM validation. Не выдавать blockout v0.1 за финальную модель.
+
+
+## 16. Проверка лицензий базовых VRoid-моделей и GLB validator · 14 декабря 2026
+
+Проверены официальные условия pixiv/VRoid:
+- [VRoid sample model licensing](https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use): pixiv явно разделяет модели с индивидуальными условиями и отдельные CC0-модели; CC0 список включает base models, HairSample_Male/Female и β Ver AvatarSample_1–4.
+- [β Ver AvatarSample_1](https://vroid.pixiv.help/hc/en-us/articles/360012381793): конкретная модель официально указана как CC0.
+- [How to use sample models](https://vroid.pixiv.help/hc/en-us/articles/31627266179865-How-to-use-sample-models): скачивание sample через VRoid Studio; само наличие модели в приложении не означает CC0.
+
+**Вывод для EVA:** нельзя считать все VRoid samples свободными автоматически. Для дальнейшей сборки предпочтительнее нейтральный женский CC0 base mesh, а не использовать готового персонажа как личность Евы. Внешность, причёска и одежда должны быть приведены к нашему character sheet. До импорта конкретного бинарного файла фиксировать точное имя модели, официальный URL и лицензию; не брать случайные модели из VRoid Hub без проверки условий конкретной модели.
+
+Добавлен бесплатный структурный валидатор GLB:
+- `character/rig/validate_asset.mjs` — проверяет GLB v2, skin, основные humanoid joints, 25 facial morph targets и рекомендуемые animation clips.
+- `character/rig/validate_asset.test.mjs` — тесты корректного и неполного GLB.
+- `platform/package.json` — тесты валидатора включены в общий `npm test`; добавлена команда `npm run validate:eva`.
+
+Валидатор не заменяет визуальную проверку в Blender, проверку весов/деформаций и Khronos glTF Validator. На данный момент production GLB ещё не существует, поэтому успешный результат проверки реальной модели не заявляется.
