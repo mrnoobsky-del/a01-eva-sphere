@@ -139,7 +139,8 @@ export class EvaCharacterRuntime {
       if (Number.isInteger(association?.meshes)) meshesByIndex.set(association.meshes, node);
     });
     for (const group of groups) {
-      const key = String(group.presetName || group.name || "").trim().toLowerCase();
+      const preset = String(group.presetName || "").trim().toLowerCase();
+      const key = !preset || preset === "unknown" ? String(group.name || "").trim().toLowerCase() : preset;
       if (!key || key === "neutral") continue;
       const bindings = [];
       for (const bind of group.binds || []) {
