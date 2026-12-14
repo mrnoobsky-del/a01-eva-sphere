@@ -142,3 +142,18 @@ The validator was extended to understand VRM 0.x and VRM 1.0 humanoid maps. Auto
 Источники: https://github.com/zz85/midiviz/blob/gh-pages/pianist/assets/models/vroid-base-female.vrm и https://zz85.github.io/midiviz/pianist/assets/models/CREDITS.html. Лицензия сверена с официальным списком pixiv: https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use.
 
 **Важное ограничение:** VRM blendshape groups — это группы привязок к морфам, а не 25 независимых EVA/ARKit каналов. Vowel visemes и четыре эмоции не заменяют полный лицевой rig. У Base Female нет полноценной причёски; виден scalp cap, одежда — форма. Это проверенный технический donor, но не финальная внешность Евы. Файл пока не добавлен в EVA-репозиторий, не открыт в Blender и не проверен в A-01 браузере.
+
+
+## Binary audit of the VRoid Base Female donor
+
+The exact upstream binary was retrieved and its GLB/VRM JSON chunk parsed. See [VRM-BASE-FEMALE-AUDIT_RU.md](./VRM-BASE-FEMALE-AUDIT_RU.md) for source, metadata, Git blob SHA, structure and limitations.
+
+Verified structure:
+- 87 nodes; 54 VRM humanoid mappings; 2 skins with 83 joints each.
+- Face mesh: 10 primitives, each with 56 morph target slots; Body mesh: 9 primitives without morph targets.
+- 15 VRM 0.x expression groups: neutral, a/i/u/e/o, blink/blink_l/blink_r, angry/fun/joy/sorrow, surprised and extra.
+- No embedded animation clips.
+
+A-01 runtime now indexes VRM 0.x `blendShapeMaster.blendShapeGroups` using GLTFLoader associations. Expression presets are passed through `setMotionFrame({ expressions: { blink: 0.7, joy: 0.35 } })`. This is a compatibility bridge for preset expressions, not a replacement for the 25 independent EVA facial channels.
+
+The ordinary GLTFLoader path does not by itself implement VRM MToon, SpringBone or complete look-at behavior. A dedicated VRM loader or a controlled Blender conversion is still required for faithful VRM rendering. The donor has not yet passed Blender or browser acceptance.
