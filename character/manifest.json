@@ -1,7 +1,7 @@
 {
   "characterId": "eva-character-main",
-  "assetVersion": "0.2.0",
-  "status": "rig-contract-defined; production-model-not-yet-built",
+  "assetVersion": "0.3.0",
+  "status": "base-candidate-selected; production-model-not-yet-built",
   "authoringSource": "character/eva_master.blend",
   "exports": {
     "glb": "character/eva_master.glb",
@@ -32,7 +32,27 @@
   ],
   "license": {
     "characterDesign": "project-owned original design based on user-provided reference",
-    "baseModel": "not selected",
+    "baseModel": {
+      "name": "VRoid Base Female",
+      "status": "technical donor candidate; not the final EVA appearance",
+      "source": "https://shapeweld.com/free-vrm-models/vroid-base-female",
+      "originalPublisher": "pixiv / VRoid Project",
+      "license": "CC0 1.0 confirmed by pixiv's official VRoid sample-model licensing page",
+      "format": "VRM 0.x",
+      "reportedSpecs": {
+        "triangles": 14804,
+        "bones": 54,
+        "expressions": [
+          "lip sync a/i/u/e/o",
+          "blink",
+          "joy",
+          "angry",
+          "sorrow",
+          "fun"
+        ]
+      },
+      "notes": "Third-party mirror is used only as a convenient download source; preserve the original pixiv CC0 provenance. Downloaded binary is not yet included in this repository and its embedded metadata has not yet been independently inspected."
+    },
     "thirdPartyAssets": []
   },
   "validation": {
