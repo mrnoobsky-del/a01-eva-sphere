@@ -96,7 +96,7 @@ platform.start();
 Runtime дополнен адаптером стандартных `VRM.blendShapeMaster.blendShapeGroups`:
 
 - При загрузке GLB/VRM-контейнера читает VRM 0.x extension из `gltf.parser.json`.
-- Через `gltf.parser.associations` сопоставляет VRM `bind.mesh` с реальным Three.js mesh и применяет `bind.index` / `bind.weight` к `morphTargetInfluences`.
+- Через `gltf.parser.associations` сопоставляет VRM `bind.mesh` со всеми Three.js primitives соответствующего glTF mesh и применяет `bind.index` / `bind.weight` к каждому подходящему `morphTargetInfluences`.
 - Motion frame может передавать `expressions: { a, i, u, e, o, blink, blink_l, blink_r, joy, angry, sorrow, fun, surprised }` с весами 0–1.
 - При одновременном включении групп, которые ссылаются на один morph index, применяется максимальный вес, чтобы общий blink и отдельный blink_l/blink_r не складывались выше 1.
 - Диагностика сообщает список реально найденных VRM expression groups.
