@@ -59,7 +59,7 @@ export class EvaCharacterRuntime {
     this.scale = scale;
     this.position = position;
     this.morphMap = { ...DEFAULT_MORPH_MAP, ...morphMap };
-    this.boneMap = { head: "Head", eyes: "Eyes", ...boneMap };
+    this.boneMap = { head: "Head", eyes: "Eyes", leftEye: "LeftEye", rightEye: "RightEye", ...boneMap };
     this.clipMap = { ...clipMap };
     this.smoothing = Math.max(1, Number(smoothing) || 14);
     this.onLoad = onLoad;
@@ -78,7 +78,7 @@ export class EvaCharacterRuntime {
     this.targets = Object.fromEntries(EVA_FACE_CHANNELS.map(name => [name, 0]));
     this.values = { ...this.targets };
     this.pose = { yaw: 0, pitch: 0, roll: 0, gazeX: 0, gazeY: 0 };
-    this.lastAppliedPose = { head: [0, 0, 0], eyes: [0, 0, 0] };
+    this.lastAppliedPose = { head: [0, 0, 0], eyes: [0, 0, 0], leftEye: [0, 0, 0], rightEye: [0, 0, 0] };
     this.disposed = false;
   }
 
@@ -121,10 +121,8 @@ export class EvaCharacterRuntime {
           }
         }
       }
-      if (node.isBone) {
-        for (const [key, name] of Object.entries(this.boneMap)) {
-          if (node.name === name || node.name.toLowerCase() === String(name).toLowerCase()) this.bones.set(key, node);
-        }
+      for (const [key, name] of Object.entries(this.boneMap)) {
+        if (node.name === name || node.name.toLowerCase() === String(name).toLowerCase()) this.bones.set(key, node);
       }
     });
   }
@@ -203,7 +201,7 @@ export class EvaCharacterRuntime {
   update(deltaSeconds = 0) {
     if (!this.model || this.disposed) return;
     const dt = Math.max(0, Math.min(Number(deltaSeconds) || 0, 0.1));
-    for (const key of ["head", "eyes"]) {
+    for (const key of ["head", "eyes", "leftEye", "rightEye"]) {
       const bone = this.bones.get(key);
       const previous = this.lastAppliedPose[key];
       if (bone) bone.rotation.set(bone.rotation.x - previous[0], bone.rotation.y - previous[1], bone.rotation.z - previous[2], bone.rotation.order);
@@ -237,11 +235,18 @@ export class EvaCharacterRuntime {
       head.rotation.set(head.rotation.x + offset[0], head.rotation.y + offset[1], head.rotation.z + offset[2], head.rotation.order);
       this.lastAppliedPose.head = offset;
     }
+    const eyeOffset = [-this.pose.gazeY * 0.22, this.pose.gazeX * 0.32, 0];
     const eyes = this.bones.get("eyes");
     if (eyes) {
-      const offset = [-this.pose.gazeY * 0.22, this.pose.gazeX * 0.32, 0];
-      eyes.rotation.set(eyes.rotation.x + offset[0], eyes.rotation.y + offset[1], eyes.rotation.z + offset[2], eyes.rotation.order);
-      this.lastAppliedPose.eyes = offset;
+      eyes.rotation.set(eyes.rotation.x + eyeOffset[0], eyes.rotation.y + eyeOffset[1], eyes.rotation.z + eyeOffset[2], eyes.rotation.order);
+      this.lastAppliedPose.eyes = eyeOffset;
+    } else {
+      for (const key of ["leftEye", "rightEye"]) {
+        const eye = this.bones.get(key);
+        if (!eye) continue;
+        eye.rotation.set(eye.rotation.x + eyeOffset[0], eye.rotation.y + eyeOffset[1], eye.rotation.z + eyeOffset[2], eye.rotation.order);
+        this.lastAppliedPose[key] = eyeOffset;
+      }
     }
   }
 
