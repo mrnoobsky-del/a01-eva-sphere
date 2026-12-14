@@ -66,3 +66,36 @@ test("maps VRM 0.x expression groups onto the shared mesh without creating a sec
   assert.deepEqual(runtime.getDiagnostics().mappedVrmExpressions, ["a", "blink", "blink_l", "surprised"]);
   runtime.dispose();
 });
+
+
+test("maps VRoid head and independent eye helper nodes for gaze", () => {
+  const runtime = new EvaCharacterRuntime({
+    THREE: {}, loader: { loadAsync() {} }, scene: { add() {}, remove() {} },
+    url: "/assets/eva/eva_master.glb",
+    boneMap: {
+      head: "J_Bip_C_Head",
+      leftEye: "J_Adj_L_FaceEye",
+      rightEye: "J_Adj_R_FaceEye"
+    }
+  });
+  const makeNode = name => ({
+    name,
+    rotation: {
+      x: 0, y: 0, z: 0, order: "XYZ",
+      set(x, y, z, order) { this.x = x; this.y = y; this.z = z; this.order = order; }
+    }
+  });
+  const head = makeNode("J_Bip_C_Head");
+  const leftEye = makeNode("J_Adj_L_FaceEye");
+  const rightEye = makeNode("J_Adj_R_FaceEye");
+  runtime.model = { traverse(callback) { callback(head); callback(leftEye); callback(rightEye); } };
+  runtime._indexModel();
+  runtime.setMotionFrame({ gaze: { x: 0.5, y: -0.25 } });
+  runtime.update(0.1);
+  assert.equal(runtime.getDiagnostics().mappedBones.includes("head"), true);
+  assert.equal(runtime.getDiagnostics().mappedBones.includes("leftEye"), true);
+  assert.equal(runtime.getDiagnostics().mappedBones.includes("rightEye"), true);
+  assert.ok(leftEye.rotation.y > 0);
+  assert.ok(rightEye.rotation.y > 0);
+  runtime.dispose();
+});
