@@ -69,7 +69,7 @@
         "VRM expression presets are not equivalent to the 25 independent EVA/ARKit facial channels",
         "VRM 0.x MToon and spring-bone behavior require a dedicated compatible loader or a controlled Blender conversion"
       ],
-      "notes": "Binary is available in the upstream midiviz repository and its header plus VRM metadata were inspected through the GitHub file response. The binary has not been committed to the EVA repository, loaded in Blender, or validated in the A-01 browser runtime. SHA-256 value is recorded only as the independently published 16-character prefix, not a full digest.",
+      "notes": "Binary is available in the upstream midiviz repository and its header plus VRM metadata were inspected through the GitHub file response. The binary has not been committed to the EVA repository, loaded in Blender, or validated in the A-01 browser runtime. SHA-256 value is recorded only as the independently published 16-character prefix, not a full digest. Runtime supports these VRoid head/eye helper node names through configurable boneMap; actual gaze orientation still requires browser visual acceptance.",
       "gitBlobSha": "1bdb2cafb3076523eed1890c66343a7e6a825bbc",
       "verifiedStructure": {
         "nodes": 87,
@@ -82,7 +82,12 @@
         "vrmExpressionGroups": 15,
         "animationClips": 0
       },
-      "auditDocument": "character/rig/VRM-BASE-FEMALE-AUDIT_RU.md"
+      "auditDocument": "character/rig/VRM-BASE-FEMALE-AUDIT_RU.md",
+      "runtimeBoneMap": {
+        "head": "J_Bip_C_Head",
+        "leftEye": "J_Adj_L_FaceEye",
+        "rightEye": "J_Adj_R_FaceEye"
+      }
     },
     "thirdPartyAssets": []
   },
