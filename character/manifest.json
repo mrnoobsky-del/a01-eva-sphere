@@ -45,7 +45,7 @@
         "triangles": 14804,
         "bones": 54,
         "expressions": [
-          "A/I/U/E/O vowel visemes",
+          "a/i/u/e/o vowel visemes",
           "blink",
           "blink_l",
           "blink_r",
@@ -69,7 +69,20 @@
         "VRM expression presets are not equivalent to the 25 independent EVA/ARKit facial channels",
         "VRM 0.x MToon and spring-bone behavior require a dedicated compatible loader or a controlled Blender conversion"
       ],
-      "notes": "Binary is available in the upstream midiviz repository and its header plus VRM metadata were inspected through the GitHub file response. The binary has not been committed to the EVA repository, loaded in Blender, or validated in the A-01 browser runtime. SHA-256 value is recorded only as the independently published 16-character prefix, not a full digest."
+      "notes": "Binary is available in the upstream midiviz repository and its header plus VRM metadata were inspected through the GitHub file response. The binary has not been committed to the EVA repository, loaded in Blender, or validated in the A-01 browser runtime. SHA-256 value is recorded only as the independently published 16-character prefix, not a full digest.",
+      "gitBlobSha": "1bdb2cafb3076523eed1890c66343a7e6a825bbc",
+      "verifiedStructure": {
+        "nodes": 87,
+        "humanoidMappings": 54,
+        "skinObjects": 2,
+        "jointsPerSkin": 83,
+        "facePrimitives": 10,
+        "morphTargetsPerFacePrimitive": 56,
+        "bodyPrimitives": 9,
+        "vrmExpressionGroups": 15,
+        "animationClips": 0
+      },
+      "auditDocument": "character/rig/VRM-BASE-FEMALE-AUDIT_RU.md"
     },
     "thirdPartyAssets": []
   },
