@@ -98,6 +98,9 @@
     "gltfValidator": false,
     "vrmValidator": false,
     "runtimeLoad": false,
-    "desktopMobileAcceptance": false
+    "desktopMobileAcceptance": false,
+    "runtimeAdapterUnitTests": true,
+    "githubActionsRun": 71,
+    "githubActionsRunUrl": "https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/49225454413"
   }
 }
