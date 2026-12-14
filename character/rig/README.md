@@ -107,3 +107,22 @@ The validator reads the GLB v2 JSON chunk without installing dependencies and ch
 9. Record version, file size, triangle count, texture budget, licence and SHA-256 in the asset manifest.
 
 A file that merely contains a mesh or a skeleton is not a production-ready EVA master.
+
+
+## VRM 0.x / VRM 1.0 base-model compatibility
+
+The validator accepts either canonical A-01 bone names or semantic humanoid mappings stored in the VRM 0.x `extensions.VRM.humanoid.humanBones` / VRM 1.0 `extensions.VRMC_vrm.humanoid.humanBones` structures. A mapped humanoid joint must also be present in the glTF skin. This allows a VRoid donor to be checked before its bones are renamed/remapped into the EVA master contract.
+
+The runtime must still receive an explicit `boneMap` for donor-specific names such as VRoid's `J_Bip_*`; passing structural validation does not automatically make the rig compatible with the current runtime.
+
+## Current free donor candidate — VRoid Base Female
+
+Candidate recorded in `character/manifest.json`:
+- Official pixiv source/licensing: https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use
+- Convenient VRM download mirror: https://shapeweld.com/free-vrm-models/vroid-base-female
+- Reported format/specs: VRM 0.x, 14,804 triangles, 54 bones, vowel lip-sync, blink and four expression presets.
+- License: pixiv explicitly lists VRoid base models among its CC0 sample assets. The mirror states CC0 1.0 and links back to pixiv's official terms.
+
+**Role:** technical donor for testing humanoid mapping, facial animation and a replaceable base mesh. It is not the final EVA appearance: its current hair/wardrobe do not match the approved Eva design. We will replace/adapt hair, materials and clothing in one Blender master. The model is not yet imported into the repository; its embedded metadata and exact downloaded file hash still need verification.
+
+The validator was extended to understand VRM 0.x and VRM 1.0 humanoid maps. Automated tests now cover canonical A-01 bone names, VRM semantic mappings, missing bones and invalid skin references.
