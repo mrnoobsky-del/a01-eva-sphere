@@ -67,6 +67,16 @@ Production-сборка: `npm run build`. Результат находится 
 
 Откройте `builder.html` через Vite (`npm run dev`, затем адрес `/builder.html`). Можно добавлять блоки, сферы, цилиндры, конусы и кольца; выбирать объекты кликом в 3D или в списке; менять название, цвет, положение и масштаб; удалять объекты; импортировать и экспортировать JSON. Конфигурации проходят валидацию до создания геометрии. Ограничения: импорт JSON до 2 МБ, базовые примитивы без GLTF, физики и иерархических групп. Desktop и mobile-эмуляция проверены в headless Chromium: добавление, выбор, изменение, удаление, JSON-экспорт; ошибок JavaScript не обнаружено. Физические смартфоны и браузеры пока не проходили приёмку.
 
+## EVA Character Runtime — единый персонаж на общем ядре
+
+- Адаптер: `src/character-runtime.js`.
+- Контракт интеграции: `docs/EVA_CHARACTER_RUNTIME_RU.md`.
+- Экспорт: `EvaCharacterRuntime` из `src/index.js`.
+
+Адаптер загружает один GLB в уже созданную сцену A-01, принимает кадры EVA FACE Motion Contract, смешивает morph channels, head pose, gaze и клипы AnimationMixer. Он не создаёт renderer, canvas или собственный render loop. Three.js и GLTFLoader передаются приложением.
+
+Текущий персонаж v0.1 — blockout без production rig и facial morph targets. Адаптер готов как программная граница, но фактическая мимика и full-body animation ждут rigged master asset и browser/device acceptance.
+
 ## Текущий статус
 
 Реализован начальный каркас общего runtime, реестр взаимодействий и независимая демонстрационная сцена. Это ещё не извлечённый из A-01 production-движок: перед переносом существующих функций требуется аудит исходного HTML и тестирование поведения. Визуальный редактор проверен в headless Chromium на desktop и mobile viewport с WebGL/SwiftShader: базовые операции прошли, ошибок JavaScript нет. Это не заменяет проверку на реальных устройствах. Измерения FPS и полная browser/device acceptance ещё не выполнены.
