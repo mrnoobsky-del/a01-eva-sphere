@@ -333,3 +333,12 @@ A-01 runtime уже содержит VRM 0.x expression indexer и тест, к�
 Идентификатор upstream Git blob: `1bdb2cafb3076523eed1890c66343a7e6a825bbc`. Размер: 16 323 872 байта. Опубликованный upstream SHA-256 prefix `1995f174f6c8f221` — только 16 символов; полный digest нужно вычислить после локального скачивания.
 
 **Решение:** сохранить Base Female как проверенный технический донор и fixture для VRM 0.x adapter. Не выдавать его за финальную Еву и не подключать в production до Blender inspection, проверки полного хеша, визуальной оценки skin weights/materials и browser acceptance. Production-персонаж остаётся одним оригинальным Blender master с 25 независимыми facial channels и собственными body clips.
+
+
+## 20. CI-проверка VRM expression и eye mapping · 14 декабря 2026
+
+GitHub Actions run #71 для commit `cbaf306112175c22e48b7de2c5f1c59fa7b83d1e` завершился со статусом **success**. Выполнены `npm run check`, `npm test` и `npm run build`. В тестовый набор входят проверки VRM 0.x expression groups, mapping головы/двух глаз VRoid, GLB structural validator и A-01 platform tests.
+
+[GitHub Actions run #71](https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/49225454413).
+
+Граница результата: CI подтверждает синтаксис, unit tests и web build. Он не подтверждает реальный browser load donor-файла, Blender inspection, skin-weight deformation, MToon/SpringBone или качество финальной анимации.
