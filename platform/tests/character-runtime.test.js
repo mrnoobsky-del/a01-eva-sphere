@@ -31,3 +31,32 @@ test("does not create its own renderer or animation loop", () => {
   runtime.dispose();
   assert.equal(runtime.disposed, true);
 });
+
+
+test("maps VRM 0.x expression groups onto the shared mesh without creating a second character", () => {
+  const runtime = new EvaCharacterRuntime({
+    THREE: {}, loader: { loadAsync() {} }, scene: { add() {}, remove() {} },
+    url: "/assets/eva/eva_master.glb"
+  });
+  const influences = new Array(16).fill(0);
+  const mesh = { isMesh: true, morphTargetInfluences: influences };
+  runtime.model = { traverse(callback) { callback(mesh); } };
+  const associations = new Map([[mesh, { meshes: 0 }]]);
+  const gltf = {
+    parser: {
+      associations,
+      json: { extensions: { VRM: { blendShapeMaster: { blendShapeGroups: [
+        { name: "A", presetName: "a", binds: [{ mesh: 0, index: 3, weight: 100 }] },
+        { name: "Blink", presetName: "blink", binds: [{ mesh: 0, index: 13, weight: 100 }] },
+        { name: "Blink_L", presetName: "blink_l", binds: [{ mesh: 0, index: 13, weight: 100 }] }
+      ] } } } }
+    }
+  };
+  runtime._indexVrm0Expressions(gltf);
+  runtime.setMotionFrame({ expressions: { a: 1, blink: 0.4, blink_l: 0.8 } });
+  runtime.update(0.1);
+  assert.ok(influences[3] > 0.7);
+  assert.ok(influences[13] > 0.5);
+  assert.deepEqual(runtime.getDiagnostics().mappedVrmExpressions, ["a", "blink", "blink_l"]);
+  runtime.dispose();
+});
