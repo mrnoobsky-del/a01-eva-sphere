@@ -11,7 +11,13 @@ from mathutils import Vector
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
 OUT=os.path.join(ROOT,"character","eva_blockout.blend")
 def mat(n,c,r=.62):
- m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.roughness=r;return m
+ m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.roughness=r
+ m.use_nodes=True
+ bsdf=m.node_tree.nodes.get("Principled BSDF")
+ if bsdf:
+  bsdf.inputs["Base Color"].default_value=(*c,1)
+  bsdf.inputs["Roughness"].default_value=r
+ return m
 SKIN=mat("EVA_Skin_Warm",(.83,.63,.55));HAIR=mat("EVA_Hair_LightBlonde",(.78,.57,.39));HILITE=mat("EVA_Hair_Highlights",(.92,.73,.55));BLUE=mat("EVA_Iris_Blue",(.12,.38,.62),.28);BLACK=mat("EVA_Black",(.025,.022,.028));TIGHTS=mat("EVA_Tights",(.045,.04,.05),.36);PINK=mat("EVA_Sweater_Pink",(.72,.29,.39));DARK=mat("EVA_Sweater_Black",(.045,.04,.05));SHOE=mat("EVA_Shoe",(.025,.022,.028),.3);WHITE=mat("EVA_EyeWhite",(.94,.9,.86),.3)
 def finish(o,n,m,b=None):
  o.name=n
@@ -59,12 +65,12 @@ def build():
  bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False);bpy.context.scene.unit_settings.system="METRIC";rig=make_rig();parts=[]
  for s,x,bu,bl,bf in [("L",-.11,"LeftUpperLeg","LeftLowerLeg","LeftFoot"),("R",.11,"RightUpperLeg","RightLowerLeg","RightFoot")]:
   parts += [uv("EVA_"+s+"_Thigh",(x,0,.68),(.085,.09,.22),TIGHTS,bu),uv("EVA_"+s+"_Knee",(x,0,.47),(.067,.075,.075),TIGHTS,bl),uv("EVA_"+s+"_Calf",(x,0,.29),(.06,.07,.19),TIGHTS,bl),uv("EVA_"+s+"_Ankle",(x,0,.105),(.052,.06,.07),TIGHTS,bf),uv("EVA_"+s+"_Shoe",(x,-.085,.065),(.075,.16,.065),SHOE,bf)]
- parts.append(loft("EVA_OffShoulder_Sweater",[(1.13,.18,.105,0,0),(1.18,.205,.115,0,0),(1.39,.235,.12,0,0),(1.42,.18,.105,0,0)],PINK,"Chest",48,[(1.19,1.235),(1.275,1.315),(1.355,1.395)]))
+ parts.append(loft("EVA_Torso_Base",[(.88,.105,.075,0,0),(1.02,.12,.082,0,0),(1.22,.145,.09,0,0),(1.39,.13,.082,0,0)],SKIN,"Spine",48))\n parts.append(loft("EVA_OffShoulder_Sweater",[(1.13,.18,.105,0,0),(1.18,.205,.115,0,0),(1.39,.235,.12,0,0),(1.42,.18,.105,0,0)],PINK,"Chest",48,[(1.19,1.235),(1.275,1.315),(1.355,1.395)]))
  parts.append(loft("EVA_Skirt_Pleated_Blockout",[(.88,.12,.09,0,0),(.91,.16,.115,0,0),(1.06,.245,.15,0,0)],BLACK,"Hips",48))
  parts += [uv("EVA_Neck",(0,0,1.435),(.052,.055,.075),SKIN,"Neck"),uv("EVA_Head",(0,-.006,1.535),(.105,.095,.125),SKIN,"Head"),uv("EVA_Ear_L",(-.106,0,1.54),(.022,.018,.032),SKIN,"Head"),uv("EVA_Ear_R",(.106,0,1.54),(.022,.018,.032),SKIN,"Head")]
  for s,x in [("L",-.043),("R",.043)]:
   parts += [uv("EVA_"+s+"_EyeWhite",(x,-.094,1.55),(.027,.012,.017),WHITE,"Head"),uv("EVA_"+s+"_Iris",(x,-.105,1.55),(.011,.006,.012),BLUE,"Head"),uv("EVA_"+s+"_Pupil",(x,-.110,1.55),(.004,.003,.006),BLACK,"Head")]
- parts.append(uv("EVA_Hair_Cap",(0,.005,1.615),(.12,.108,.105),HAIR,"Head"))
+ parts += [curve("EVA_Brow_L",[(-.068,-.099,1.579),(-.043,-.108,1.586),(-.02,-.099,1.579)],.004,HAIR,"Head"),curve("EVA_Brow_R",[(.02,-.099,1.579),(.043,-.108,1.586),(.068,-.099,1.579)],.004,HAIR,"Head"),curve("EVA_Mouth", [(-.018,-.103,1.505),(0,-.108,1.501),(.018,-.103,1.505)],.0025,BLACK,"Head")]\n parts.append(uv("EVA_Hair_Cap",(0,.005,1.615),(.12,.108,.105),HAIR,"Head"))
  for i in range(15):
   x=-.11+i*.015;y=-.035+.018*math.cos(i*.45);z=1.60+.008*math.sin(i*.6)
   parts.append(curve("EVA_Bob_Lock_%02d"%i,[(x,y,z),(x*1.04,y-.006,1.53),(x*.95,y+.006,1.47+.012*math.sin(i))],.012,HILITE if i%3==0 else HAIR,"Head"))
