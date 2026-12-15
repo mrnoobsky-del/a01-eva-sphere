@@ -1,35 +1,67 @@
-# EVA A-01 — reference look implementation status
+# EVA A-01 — визуальный эталон и критерии приёмки
 
-## Applied in EVA STUDIO
-- VRM 0.x import through `@pixiv/three-vrm`.
-- VRM runtime update on every render frame.
-- VRM expression presets are routed to supported VRM expressions.
-- An optional EVA material palette preview recolors materials only when their material/object names identify hair, skin, eyes, clothing or accessories.
-- The palette action reports how many materials were matched; it does not pretend that missing geometry has been created.
+## Главный источник внешности
+Единственный основной визуальный эталон — пользовательский лист «Референс-лист Евы A-01.png». Все последующие модели, материалы, ракурсы и анимации сверяются с ним. Процедурный манекен и случайный VRM-донор не заменяют этот образ.
 
-## Visual target
-The user-provided EVA A-01 reference sheet defines:
-- short, softly wavy light-blonde bob;
-- blue eyes and soft facial proportions;
-- 1.65 m target height;
-- pink/black striped off-shoulder sweater;
-- black pleated skirt, dark tights and black shoes;
-- black choker;
-- front, rear, profile and three-quarter views;
-- ten facial expression targets and a small pose/gesture library.
+## Паспорт персонажа
+- Имя: Ева.
+- Модель: A-01.
+- Рост: 165 см.
+- Телосложение: стройное, естественные взрослые пропорции, без гипертрофированных аниме-пропорций.
+- Лицо: мягкие пропорции, голубые глаза, аккуратный нос, естественные розовые губы.
+- Волосы: короткое светло-русое/блонд каре до подбородка, объёмное, мягко волнистое, с чёлкой и отдельными прядями.
+- Главный костюм: розово-чёрный горизонтально полосатый свитер с открытой линией плеч; чёрная короткая плиссированная юбка; тёмные полупрозрачные колготки; чёрные туфли/ботинки на платформе; чёрное тонкое колье-чокер.
+- Не добавлять под свитер отдельную белую рубашку: в эталоне её нет.
 
-## Donor limitations
-The audited VRoid Base Female is a technical donor only. It has a scalp cap rather than the target bob hairstyle, a school-uniform outfit rather than the EVA outfit, and a limited expression set rather than the complete EVA face contract. The palette preview cannot change these mesh shapes or create garment stripes.
+## Обязательные ракурсы и листы проверки
+1. Полный рост спереди.
+2. Полный рост сзади.
+3. Профиль головы и тела.
+4. Три четверти.
+5. Крупный план лица.
+6. Отдельные детали: глаз, текстура волос, губы.
+7. Одежда отдельными предметами и в собранном виде.
+8. Набор поз: приветственный жест рукой, наклон вперёд с руками вместе, стоячая поза с руками у груди, сидячие позы.
 
-## Required production work
-1. Create and fit the EVA bob hair mesh and groomed strand layers.
-2. Model the sweater with its neckline, sleeve shape and pink/black stripe topology.
-3. Model the pleated skirt, tights, shoes and choker as separate rigged meshes.
-4. Refine face proportions, eye shape and blue iris material against the reference.
-5. Bind all meshes to one canonical 1.65 m humanoid rig.
-6. Author the full facial shape-key set and body animation clips.
-7. Validate deformation, silhouettes and materials in front/back/profile/three-quarter views.
-8. Only then mark the GLB/VRM as the production master.
+## Эмоции — десять целевых состояний
+1. Нейтральная.
+2. Довольная.
+3. Смеётся.
+4. Удивлённая.
+5. Задумчивая.
+6. Грустная.
+7. Сердитая.
+8. Улыбчивая.
+9. Спокойная.
+10. Кокетливая.
 
-## Acceptance rule
-A donor preview or recolored donor is never labelled as the final EVA character. The production asset remains pending until the actual EVA geometry has been authored and visually accepted.
+Это отдельные настраиваемые состояния мимики, а не десять статичных картинок. Для каждого состояния требуются согласованные движения бровей, век, глаз, щёк и рта. Моргание и направление взгляда должны работать независимо от выбранной эмоции.
+
+## Технический контракт
+- Единый humanoid-скелет, рост модели в нейтральной стойке — 1.65 м.
+- Отдельные деформируемые меши головы/тела/волос/одежды и обуви.
+- Корректные skin weights и деформация плеч, локтей, кистей, таза, коленей и шеи.
+- Детализированные кисти с пальцами.
+- Blendshapes/shape keys для мимики, моргания, взгляда и речи; названия каналов согласовать с `platform/src/character-runtime.js#EVA_FACE_CHANNELS`.
+- Анимации: idle, дыхание, моргание, поворот головы, взгляд, приветствие, указание, открытые ладони, кивок, отрицательное покачивание, слушание, размышление, речь, смех и поддерживающая реакция.
+- Экспорт GLB для веб-сцены и VRM для совместимых аватарных сред.
+
+## Текущий статус реализации
+- VRM 0.x донор подключён в EVA STUDIO как временный технический источник для проверки загрузчика и управления выражениями.
+- Процедурный Blender blockout создан как тест пропорций и конвейера. Он не соответствует качеству эталона и не считается готовой моделью.
+- Ранее успешно прошёл GitHub Actions run #6, но последующие изменения генератора вызвали ошибки в run #8 и #9. Исправления отправлены в рабочую ветку; успешный повторный рендер ещё требуется подтвердить.
+- Производственная геометрия, полноценная мимика, качественный риг и финальные экспорты пока не приняты.
+
+## Порядок производства
+1. Добиться успешной воспроизводимой Blender-сборки.
+2. Создать анатомически цельную базовую сетку тела и головы, сверяя силуэт с эталоном.
+3. Сделать лицо и глаза узнаваемыми; затем создать стрижку с объёмом и прядями.
+4. Сшить свитер с открытыми плечами и чередующимися полосами, плиссированную юбку и отдельные аксессуары.
+5. Добавить обувь, колготки, чокер и мелкие детали.
+6. Создать полноценный риг, пальцы и skin weights.
+7. Реализовать десять эмоций, независимый взгляд/моргание и библиотеку поз.
+8. Проверить все ракурсы, деформации и браузерную производительность.
+9. Экспортировать GLB/VRM и только после визуальной приёмки назначить их мастер-ассетом.
+
+## Критерий готовности
+Ева считается готовой только если один и тот же персонаж узнаваемо совпадает с эталоном во всех обязательных ракурсах, сохраняет внешний вид в движении, корректно выражает все десять эмоций и проходит проверку GLB/VRM в целевых сценах. Донор, перекрашенный манекен или один красивый рендер этим критериям не соответствуют.
