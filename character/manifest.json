@@ -1,7 +1,7 @@
 {
   "characterId": "eva-character-main",
   "assetVersion": "0.3.1",
-  "status": "technical-donor-binary-verified; production-EVA-master-not-yet-built",
+  "status": "VRM-donor-runtime-integrated; production-EVA-master-not-yet-built",
   "authoringSource": "character/eva_master.blend",
   "exports": {
     "glb": "character/eva_master.glb",
@@ -157,6 +157,8 @@
     "desktopMobileAcceptance": false,
     "runtimeAdapterUnitTests": true,
     "githubActionsRun": 71,
-    "githubActionsRunUrl": "https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/49225454413"
+    "githubActionsRunUrl": "https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/49225454413",
+    "donorRuntimeLoaderIntegrated": true,
+    "donorRuntimeBrowserAcceptance": false
   }
 }
