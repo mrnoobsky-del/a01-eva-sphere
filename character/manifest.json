@@ -8,9 +8,11 @@
     "vrm": "character/eva_master.vrm"
   },
   "visualIdentity": {
-    "hair": "short, softly wavy, light blonde",
+    "hair": "short chin-length softly wavy light-blonde bob with airy fringe and layered strands",
     "eyes": "blue",
-    "outfit": "pink-and-black striped sweater over a light shirt, black choker, black skirt, dark tights, black shoes"
+    "face": "soft adult facial proportions, natural pink lips",
+    "outfit": "pink-and-black horizontally striped off-shoulder sweater (no white shirt underneath), black pleated skirt, dark sheer tights, black platform shoes, slim black choker",
+    "reference": "Референс-лист Евы A-01.png"
   },
   "targetHeightMeters": 1.65,
   "restPose": "A-pose",
@@ -169,6 +171,19 @@
     "renderPreviewGenerated": true,
     "renderPreviewReviewed": true,
     "lastVerifiedBlockoutRun": 6,
-    "lastVerifiedBlockoutRunUrl": "https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/49454907186"
-  }
+    "lastVerifiedBlockoutRunUrl": "https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/49454907186",
+    "referenceSheetAcceptanceSpecDocumented": true
+  },
+  "emotionTargets": [
+    "neutral",
+    "pleased",
+    "laughing",
+    "surprised",
+    "thoughtful",
+    "sad",
+    "angry",
+    "smiling",
+    "calm",
+    "flirtatious"
+  ]
 }
