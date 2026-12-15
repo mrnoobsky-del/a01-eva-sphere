@@ -1,0 +1,43 @@
+name: EVA A-01 Blender Blockout
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/eva-studio-a01-reference
+    paths:
+      - "character/tools/build_eva_blockout.py"
+      - ".github/workflows/eva-blockout.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-blockout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender libegl1 libgl1
+
+      - name: Build editable EVA blockout
+        run: |
+          blender --background --factory-startup --python character/tools/build_eva_blockout.py
+          test -s character/eva_blockout.blend
+
+      - name: Render preview
+        run: |
+          blender --background character/eva_blockout.blend --python-expr "import bpy; s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.device='CPU'; s.cycles.samples=16; s.render.resolution_x=800; s.render.resolution_y=800; import os; s.render.filepath=os.path.abspath('eva-a01-blockout.png'); bpy.ops.render.render(write_still=True)"
+          test -s eva-a01-blockout.png
+
+      - name: Upload Blender scene and preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: eva-a01-blockout
+          path: |
+            character/eva_blockout.blend
+            eva-a01-blockout.png
+          if-no-files-found: error
