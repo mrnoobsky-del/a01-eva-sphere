@@ -1,7 +1,7 @@
 {
   "characterId": "eva-character-main",
   "assetVersion": "0.3.1",
-  "status": "Procedural Blender blockout generator committed; execution and production sculpt/retopology pending",
+  "status": "Blender blockout generated and rendered in GitHub Actions; visual review found material and silhouette improvements in progress; production sculpt/retopology pending",
   "authoringSource": "character/eva_master.blend",
   "exports": {
     "glb": "character/eva_master.glb",
@@ -150,7 +150,7 @@
   "validation": {
     "donorBinaryRetrieved": true,
     "donorMetadataInspected": true,
-    "blenderBuild": false,
+    "blenderBuild": true,
     "gltfValidator": false,
     "vrmValidator": false,
     "runtimeLoad": false,
@@ -165,6 +165,10 @@
     "productionGeometryAuthored": false,
     "productionEvaVisualAcceptance": false,
     "proceduralBlockoutGeneratorCommitted": true,
-    "blenderBlockoutExecuted": false
+    "blenderBlockoutExecuted": true,
+    "renderPreviewGenerated": true,
+    "renderPreviewReviewed": true,
+    "lastVerifiedBlockoutRun": 6,
+    "lastVerifiedBlockoutRunUrl": "https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/49454907186"
   }
 }
