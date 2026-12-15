@@ -53,7 +53,7 @@ def make_rig():
   if p:bone.parent=d.edit_bones[p]
  bpy.ops.object.mode_set(mode="OBJECT");r.show_in_front=True;return r
 def bind(o,r):
- if o.type!="MESH":return
+ if o.type!="MESH":o.parent=r;return
  b=o.get("eva_rigid_bone","Head");g=o.vertex_groups.new(name=b);g.add(list(range(len(o.data.vertices))),1,"REPLACE");mod=o.modifiers.new("EVA_Rig","ARMATURE");mod.object=r;o.parent=r
 def build():
  bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False);bpy.context.scene.unit_settings.system="METRIC";rig=make_rig();parts=[]
