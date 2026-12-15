@@ -1,7 +1,7 @@
 {
   "characterId": "eva-character-main",
   "assetVersion": "0.3.1",
-  "status": "VRM donor loader and EVA material-palette preview integrated; production geometry and final visual acceptance pending",
+  "status": "Procedural Blender blockout generator committed; execution and production sculpt/retopology pending",
   "authoringSource": "character/eva_master.blend",
   "exports": {
     "glb": "character/eva_master.glb",
@@ -163,6 +163,8 @@
     "evaPalettePreviewIntegrated": true,
     "evaPalettePreviewBrowserTest": false,
     "productionGeometryAuthored": false,
-    "productionEvaVisualAcceptance": false
+    "productionEvaVisualAcceptance": false,
+    "proceduralBlockoutGeneratorCommitted": true,
+    "blenderBlockoutExecuted": false
   }
 }
