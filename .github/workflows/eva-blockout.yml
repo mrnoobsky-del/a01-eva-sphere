@@ -30,7 +30,7 @@ jobs:
 
       - name: Render preview
         run: |
-          blender --background character/eva_blockout.blend --python-expr "import bpy; s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.device='CPU'; s.cycles.samples=16; s.render.resolution_x=800; s.render.resolution_y=800; s.render.filepath='eva-a01-blockout.png'; bpy.ops.render.render(write_still=True)"
+          blender --background character/eva_blockout.blend --python-expr "import bpy; s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.device='CPU'; s.cycles.samples=16; s.render.resolution_x=800; s.render.resolution_y=800; import os; s.render.filepath=os.path.abspath('eva-a01-blockout.png'); bpy.ops.render.render(write_still=True)"
           test -s eva-a01-blockout.png
 
       - name: Upload Blender scene and preview
