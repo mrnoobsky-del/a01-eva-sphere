@@ -60,11 +60,14 @@ def make_rig():
  bpy.ops.object.mode_set(mode="OBJECT");r.show_in_front=True;return r
 def bind(o,r):
  if o.type!="MESH":
-  o.parent=r
-  o.parent_type="BONE"
-  o.parent_bone=o.get("eva_rigid_bone","Head")
-  return
- b=o.get("eva_rigid_bone","Head");g=o.vertex_groups.new(name=b);g.add(list(range(len(o.data.vertices))),1,"REPLACE");mod=o.modifiers.new("EVA_Rig","ARMATURE");mod.object=r;o.parent=r
+  bpy.ops.object.select_all(action="DESELECT")
+  o.select_set(True);bpy.context.view_layer.objects.active=o
+  bpy.ops.object.convert(target="MESH")
+  o=bpy.context.object
+ b=o.get("eva_rigid_bone","Head")
+ g=o.vertex_groups.new(name=b);g.add(list(range(len(o.data.vertices))),1,"REPLACE")
+ mod=o.modifiers.new("EVA_Rig","ARMATURE");mod.object=r;o.parent=r
+ return o
 def build():
  bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False);bpy.context.scene.unit_settings.system="METRIC";rig=make_rig();parts=[]
  for s,x,bu,bl,bf in [("L",-.11,"LeftUpperLeg","LeftLowerLeg","LeftFoot"),("R",.11,"RightUpperLeg","RightLowerLeg","RightFoot")]:
@@ -88,6 +91,6 @@ def build():
  for loc,power,size in [((2,-3,3),650,3),((-2,-1,2),400,2),((0,2,2.5),500,2)]:
   bpy.ops.object.light_add(type="AREA",location=loc);l=bpy.context.object;l.data.energy=power;l.data.shape="DISK";l.data.size=size;l.rotation_euler=(Vector((0,0,.9))-l.location).to_track_quat("-Z","Y").to_euler()
  bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,0));bpy.context.object.name="EVA_Studio_Ground"
- sc=bpy.context.scene;available={item.identifier for item in sc.render.bl_rna.properties["engine"].enum_items};sc.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in available else "BLENDER_EEVEE" if "BLENDER_EEVEE" in available else "BLENDER_WORKBENCH";sc.render.resolution_x=1200;sc.render.resolution_y=1200;sc.render.resolution_percentage=100;sc["eva_asset_status"]="BLOCKOUT_ONLY_NOT_PRODUCTION";sc["eva_target_height_m"]=1.65
+ sc=bpy.context.scene;available={item.identifier for item in sc.render.bl_rna.properties["engine"].enum_items};sc.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in available else "BLENDER_EEVEE" if "BLENDER_EEVEE" in available else "BLENDER_WORKBENCH";sc.render.resolution_x=1200;sc.render.resolution_y=1200;sc.render.resolution_percentage=100;sc.view_settings.view_transform="Standard";sc.view_settings.look="Medium High Contrast";sc.view_settings.exposure=0;sc.view_settings.gamma=1;sc["eva_asset_status"]="BLOCKOUT_ONLY_NOT_PRODUCTION";sc["eva_target_height_m"]=1.65
  os.makedirs(os.path.dirname(OUT),exist_ok=True);bpy.ops.wm.save_as_mainfile(filepath=OUT);print("EVA_BLOCKOUT_CREATED",OUT,"mesh_parts",len(parts))
 if __name__=="__main__":build()
