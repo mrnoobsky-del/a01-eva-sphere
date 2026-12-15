@@ -76,6 +76,6 @@ def build():
  for loc,power,size in [((2,-3,3),650,3),((-2,-1,2),400,2),((0,2,2.5),500,2)]:
   bpy.ops.object.light_add(type="AREA",location=loc);l=bpy.context.object;l.data.energy=power;l.data.shape="DISK";l.data.size=size;l.rotation_euler=(Vector((0,0,.9))-l.location).to_track_quat("-Z","Y").to_euler()
  bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,0));bpy.context.object.name="EVA_Studio_Ground"
- sc=bpy.context.scene;sc.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items else "BLENDER_EEVEE";sc.render.resolution_x=1200;sc.render.resolution_y=1200;sc.render.resolution_percentage=100;sc["eva_asset_status"]="BLOCKOUT_ONLY_NOT_PRODUCTION";sc["eva_target_height_m"]=1.65
+ sc=bpy.context.scene;available={item.identifier for item in sc.render.bl_rna.properties["engine"].enum_items};sc.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in available else "BLENDER_EEVEE" if "BLENDER_EEVEE" in available else "BLENDER_WORKBENCH";sc.render.resolution_x=1200;sc.render.resolution_y=1200;sc.render.resolution_percentage=100;sc["eva_asset_status"]="BLOCKOUT_ONLY_NOT_PRODUCTION";sc["eva_target_height_m"]=1.65
  os.makedirs(os.path.dirname(OUT),exist_ok=True);bpy.ops.wm.save_as_mainfile(filepath=OUT);print("EVA_BLOCKOUT_CREATED",OUT,"mesh_parts",len(parts))
 if __name__=="__main__":build()
