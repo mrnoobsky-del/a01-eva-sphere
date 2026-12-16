@@ -22,6 +22,7 @@ floor.rotation.x=-Math.PI/2; floor.position.y=-.025; platform.scene.add(floor);
 
 let runtime=null, objectUrl=null, recognition=null, callActive=false, speaking=false, history=[], currentExpression="relaxed", modelDiagnostics=null;
 const DEFAULT_API_ENDPOINT="https://offvibe-bot.mrnoobsky.workers.dev/site";
+const DEFAULT_MODEL_URL="/eva-master.glb";
 let apiEndpoint=localStorage.getItem("eva-studio-api-endpoint")||DEFAULT_API_ENDPOINT;
 let apiUserId=localStorage.getItem("eva-studio-user-id")||"0";
 const DB_NAME="eva-character-studio", DB_STORE="assets";
@@ -93,7 +94,22 @@ async function loadModel(file,persist=true){
   }catch(error){runtime?.dispose();runtime=null;$("#empty-state").classList.remove("hidden");$("#model-status").textContent="МОДЕЛЬ НЕ ЗАГРУЖЕНА";$("#stage-hint").textContent=error.message;addMessage("eva","Не удалось загрузить модель: "+error.message);}
 }
 $("#vrm-file").addEventListener("change",event=>loadModel(event.target.files?.[0]));
-async function restoreCanonicalModel(){try{const file=await getCanonicalModel();if(file)await loadModel(file,false);}catch(error){$("#stage-hint").textContent="Не удалось восстановить модель из локального хранилища.";}}
+async function restoreCanonicalModel(){
+  try{
+    const saved=await getCanonicalModel();
+    if(saved){await loadModel(saved,false);return;}
+    $("#stage-hint").textContent="Загрузка канонической модели Евы…";
+    const response=await fetch(DEFAULT_MODEL_URL,{cache:"no-cache"});
+    if(!response.ok)throw new Error("Мастер-модель недоступна: HTTP "+response.status);
+    const blob=await response.blob();
+    if(!blob.size)throw new Error("Файл мастер-модели пуст.");
+    const file=new File([blob],"Eva.vrm",{type:"model/gltf-binary",lastModified:Date.now()});
+    await loadModel(file,false);
+  }catch(error){
+    $("#stage-hint").textContent=error.message||"Не удалось автоматически загрузить мастер-модель.";
+    addMessage("eva","Не удалось автоматически загрузить мастер-модель. "+(error.message||""));
+  }
+}
 platform.setUpdate(delta=>runtime?.update(delta));platform.start();restoreCanonicalModel();
 
 function showEditor(name){
