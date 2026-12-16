@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef2ef">
+  <meta name="description" content="A-01 — концептуальная 3D-анимация преобразования двора по адресу Бийск, Советская, 201.">
+  <title>A-01 · Двор будущего · Советская, 201</title>
+</head>
+<body>
+  <main class="yard-app">
+    <header class="yard-top">
+      <a class="yard-brand" href="./index.html"><span class="yard-mark">A</span><span><b>A-01</b><small>URBAN LIFE SYSTEM</small></span></a>
+      <div class="yard-address"><b>Двор будущего</b><span>Бийск · Советская, 201</span></div>
+      <div class="yard-status"><i></i> КОНЦЕПТ · 3D DEMO</div>
+    </header>
+    <section class="yard-layout">
+      <div class="yard-stage" id="yard-viewport">
+        <div class="yard-hud"><span>СЦЕНАРИЙ 001</span><b id="phase-title">Существующий двор</b></div>
+        <div class="yard-caption">КОНЦЕПТУАЛЬНАЯ МОДЕЛЬ · НЕ ГЕОДЕЗИЧЕСКАЯ СЪЁМКА</div>
+        <div class="yard-toast" id="yard-toast">Перетащите для обзора · колесо или pinch для масштаба</div>
+        <div class="yard-loading" id="yard-loading">Загружаем 3D-сцену A-01…</div>
+      </div>
+      <aside class="yard-panel">
+        <div class="yard-panel-head"><span class="eyebrow">A-01 · URBAN TRANSFORMATION</span><span class="concept-tag">КОНЦЕПТ</span></div>
+        <h1>От обычного двора — к инфраструктуре жизни.</h1>
+        <p class="yard-lead">Покадровое преобразование типового двора: безопасные маршруты, еда рядом, чистая среда, энергия и доступное общественное пространство.</p>
+        <div class="yard-progress-label"><span id="progress-label">0% · Исходное состояние</span><span>0—100%</span></div>
+        <input id="yard-progress" class="yard-range" type="range" min="0" max="1000" value="0" aria-label="Ход преобразования двора">
+        <div class="yard-controls">
+          <button id="yard-play" class="primary" type="button">▶ Преобразовать двор</button>
+          <button id="yard-reset" type="button" aria-label="Сбросить анимацию">↺</button>
+        </div>
+        <div class="yard-modules">
+          <h2>Слои A-01</h2>
+          <button class="yard-module" data-module="safety"><span class="module-icon">01</span><span><b>Безопасность и доступность</b><small>Освещённые пути, безбарьерная среда</small></span><i>↗</i></button>
+          <button class="yard-module" data-module="food"><span class="module-icon">02</span><span><b>Еда и выращивание</b><small>Теплица, зелень, локальная выдача</small></span><i>↗</i></button>
+          <button class="yard-module" data-module="energy"><span class="module-icon">03</span><span><b>Энергия и мобильность</b><small>Солнечный навес, зарядка, велопарковка</small></span><i>↗</i></button>
+          <button class="yard-module" data-module="environment"><span class="module-icon">04</span><span><b>Качество среды</b><small>Датчики, деревья, дождевые сады</small></span><i>↗</i></button>
+          <button class="yard-module" data-module="community"><span class="module-icon">05</span><span><b>Пространство для людей</b><small>Тихие зоны, игра, отдых и сервисы</small></span><i>↗</i></button>
+        </div>
+        <div class="yard-note"><b>Принцип проекта</b><span>Технологии должны делать повседневную жизнь спокойнее, здоровее и доступнее. Все объекты и показатели на этой сцене — проектные предложения, не подтверждённые инженерные решения.</span></div>
+      </aside>
+    </section>
+    <footer class="yard-footer"><span>EVA SPHERE A-01 · URBAN YARD</span><span>THREE.JS R185 · SHARED A-01 RUNTIME</span></footer>
+  </main>
+  <script type="module" src="/demo/yard-sovetskaya-201.js"></script>
+</body>
+</html>
