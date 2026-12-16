@@ -55,3 +55,15 @@
 ## Статус качества
 
 Код подготовлен в экспериментальной ветке. До ручного теста не заявлять, что кадрирование, мобильная компоновка и голосовое распознавание прошли production-приёмку.
+
+
+## Production build and Wix deployment · 16 December 2026
+
+- Added isolated Vite configuration `platform/vite.eva.config.js`; command: `npm run build:eva`.
+- GitHub Actions now builds the standalone entry `eva-studio.html` and stores the deployable `dist-eva/` bundle as artifact `eva-studio-wix`.
+- The standalone build excludes the site's existing root `index.html`, so deploying it does not overwrite the EVA FACE home page.
+- Wix deployment target: `https://headless-fcnsqtbwzsv-storypad9-1409.wix-site-host.com/eva-studio.html`.
+- Existing Wix file `/eva-master.glb` is now fetched automatically when IndexedDB has no saved character. The response bytes are wrapped as a VRM-named File for the existing VRM runtime; local saved character remains the first choice.
+- Uploads update only the standalone page and its bundled assets; unrelated Wix files are preserved.
+- CI run #146 completed its syntax, tests, main build, isolated Studio build, URL-wiring check and artifact upload successfully.
+- Wix upload succeeded. The URL and static files are published. Actual in-browser model decode/render and physical mobile acceptance remain unverified; verify network fetch of `/eva-master.glb`, VRM plugin parsing, portrait crop, touch scrolling and chat keyboard behavior before production sign-off.
