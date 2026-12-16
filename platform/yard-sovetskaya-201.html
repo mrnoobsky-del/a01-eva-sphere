@@ -52,10 +52,10 @@ function run(action){
  if(!ready)return;
  const actions={
   exterior:()=>insideClick('exteriorBtn'),
-  sky:()=>insideClick('smartSkyQuickBtn')||insideClick('skyPanelCollapse'),
+  sky:()=>insideClick('smartSkyToggle'),
   shell:()=>insideClick('openShellPanel'),
-  energy:()=>{insideClick('exteriorBtn');insideClick('openDataCenter');},
-  food:()=>insideClick('openNutritionChallenge'),
+  energy:()=>insideClick('energyToggle'),
+  food:()=>insideClick('panelResources'),
   waste:()=>insideClick('openWasteSystem')
  };
  actions[action]?.();
