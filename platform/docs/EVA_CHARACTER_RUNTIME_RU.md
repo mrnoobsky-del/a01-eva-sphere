@@ -147,3 +147,69 @@ GitHub Actions run #71 для commit `cbaf306112175c22e48b7de2c5f1c59fa7b83d1e` 
 Run: https://github.com/mrnoobsky-del/a01-eva-sphere/actions/runs/49225454413
 
 Это подтверждает автоматические unit/build проверки программного адаптера. Это **не** подтверждает загрузку реального VRM/GLB в браузере, Blender inspection, качество skin weights или визуальную приёмку.
+
+
+## VRM adapter spike · 16 декабря 2026
+
+Отдельный адаптер добавлен в `platform/src/vrm-character-runtime.js` и экспортирован из `platform/src/index.js` как `EvaVrmRuntime`. Он не заменяет основной GLB runtime `EvaCharacterRuntime`.
+
+### Подключение
+
+```js
+import * as THREE from "three";
+import { A01Platform, EvaVrmRuntime } from "./src/index.js";
+import { createEvaVrmLoader } from "./src/vrm-character-runtime.js";
+
+const platform = new A01Platform({
+  THREE,
+  mount: document.querySelector("#viewport")
+});
+
+const character = new EvaVrmRuntime({
+  THREE,
+  scene: platform.scene,
+  loader: createEvaVrmLoader(),
+  url: "/assets/eva/eva_master.vrm"
+});
+
+await character.load();
+platform.setUpdate(delta => character.update(delta));
+platform.start();
+```
+
+### Возможности прототипа
+
+- VRM loader plugin подключается к GLTFLoader; VRM instance берётся из `gltf.userData.vrm`.
+- VRM 0.x orientation normalization выполняется через `VRMUtils.rotateVRM0`.
+- Humanoid, expressions, look-at, spring bones и VRM materials обновляются через единый `vrm.update(delta)`.
+- Взгляд управляется через объект-цель `vrm.lookAt.target`.
+- Доступные animation clips проигрываются через Three.js AnimationMixer с cross-fade состояний.
+- `getDiagnostics()` возвращает фактически обнаруженные expressions, humanoid bones, clips, look-at и spring bone manager.
+- `dispose()` останавливает mixer, удаляет target и VRM scene, освобождает ресурсы через `VRMUtils.deepDispose`.
+
+### Ограниченная карта EVA FACE → VRM
+
+VRM presets не дают эквивалент всех 25 EVA facial channels. Начальная карта ограничена:
+- `jawOpen` → `aa`;
+- `mouthSmileLeft/Right` → `happy` (максимум из сторон);
+- `mouthFrownLeft/Right` → `sad`;
+- `eyeBlinkLeft/Right` → `blink_l/blink_r`, если эти выражения есть, иначе общий `blink`.
+
+Все прочие каналы остаются в исходном EVA FACE contract и не имитируются неподходящими VRM presets. Прямые VRM expression values можно передавать через `setMotionFrame({ expressions })` или `setExpression(name, weight)`.
+
+### Browser lab
+
+`platform/vrm-lab.html` — отдельный ручной стенд. Пользователь выбирает локальный `.vrm`; файл не загружается на сервер. Стенд проверяет загрузку, presets, mouth `aa`, gaze и наличие компонентов/клипов.
+
+### Версии и compatibility gate
+
+- Three.js: `0.186.0`.
+- `@pixiv/three-vrm`: `3.6.1`.
+- Используется одна npm-копия Three.js из общего пакета.
+- Эти версии находятся только в экспериментальной ветке. Не переносить их в основную ветку до CI и браузерного теста.
+
+### Ограничения
+
+Наличие SpringBone manager не гарантирует, что конкретная модель содержит корректно настроенные волосы. Наличие LookAt не гарантирует естественное направление глаз. Наличие клипов не гарантирует правильный retarget или отсутствие конфликтов с rig. Это проверяется на реальном VRM-файле визуально.
+
+**Статус:** код и браузерная лаборатория добавлены в экспериментальную ветку; автоматические тесты и production browser acceptance ещё должны быть выполнены.
