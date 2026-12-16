@@ -62,9 +62,10 @@ const oldParking=box(oldLot,38,.08,26,mats.asphalt,0,.01,-1);
 for(let i=0;i<4;i++){const car=box(oldLot,3.8,.9,1.8,new THREE.MeshStandardMaterial({color:[0x777b79,0x46545b,0x8a8175,0x56665d][i]}),-13+i*8,.55,-8);car.userData.car=true}
 for(let i=0;i<5;i++)pathSegment(oldLot,-16+i*7,-16,-16+i*7,-5,.12);
 
+const lighting=[];
 const safety=feature("safety","Безопасные и доступные маршруты","Безбарьерные пешеходные связи, контрастные края, освещение и обзорность. Параметры требуют проверки по нормам и обследованию участка.","safety");
 pathSegment(safety,-17,-20,17,-20,2.5);pathSegment(safety,-17,-20,-17,14,2.5);pathSegment(safety,17,-20,17,14,2.5);pathSegment(safety,-17,0,17,0,2.1);pathSegment(safety,0,-20,0,14,2.1);
-for(const [x,z] of [[-15,-17],[-15,-3],[-15,11],[15,-17],[15,-3],[15,11],[-2,-17],[2,11]]){const l=lamp(safety,x,z);l.light.intensity=0;lighting.push(l.light)}
+for(const [x,z] of [[-15,-17],[-15,-3],[-15,11],[15,-17],[15,-3],[15,11],[-2,-17],[2,11]]){const l=lamp(safety,x,z);lighting.push(l.light)}
 function makeBench(parent,x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;parent.add(g);box(g,2.3,.14,.65,mats.wood,0,.55,0);for(const dx of [-.8,.8])box(g,.12,.55,.5,mats.dark,dx,.27,0);box(g,2.3,.16,.12,mats.wood,0,.88,-.24);return g}
 const community=feature("community","Общественное пространство","Зоны отдыха, тихие места, детская площадка, питьевая вода и общественный павильон.","community");
 const pavilion=new THREE.Group();community.add(pavilion);box(pavilion,8,.22,5,mats.dark,-10,.15,10);for(const x of [-13.5,-6.5])for(const z of [8,12])box(pavilion,.14,3,.14,mats.dark,x,1.6,z);box(pavilion,8,.18,5,mats.white,-10,3.2,10);box(pavilion,7.5,.08,.08,mats.amber,-10,3.05,7.55);
@@ -81,15 +82,13 @@ for(let x=-12;x<=4;x+=2.2){const stripe=box(canopy,.035,.035,8,mats.white,x,4.13
 for(let i=0;i<5;i++){const wheel=cylinder(energy,.42,.42,.12,mats.dark,-14+i*2.1,.55,15,20);wheel.rotation.z=Math.PI/2;box(energy,.8,.8,.08,mats.dark,-14+i*2.1,1,15)}
 box(energy,2.2,2.6,1.3,mats.white,17,1.3,17);box(energy,1.7,.4,.08,mats.green,17,1.7,16.3);
 const environment=feature("environment","Качество среды","Дождевые сады, деревья, раздельный сбор и демонстрационные датчики воздуха, шума и освещённости. Показания не являются реальными измерениями.","environment");
-for(const [x,z] of [[-15,7],[-11,-10],[-6,13],[3,8],[7,-4],[15,8],[18,-12],[-20,-2],[20,3]]){const bed=new THREE.Group();environment.add(bed);cylinder(bed,1.8,1.8,.35,mats.wood,x,.18,z,28);cylinder(bed,1.55,1.55,.14,mats.green,x,.4,z,28);tree(bed,x*.0,z*.0,.7);const t=tree(bed,0,0,.85);t.position.y=.45;for(let i=0;i<4;i++){const flower=cylinder(bed,.08,.08,.3,mats.amber,x-1+i*.5,.6,z+.8,8)}}
+for(const [x,z] of [[-15,7],[-11,-10],[-6,13],[3,8],[7,-4],[15,8],[18,-12],[-20,-2],[20,3]]){const bed=new THREE.Group();environment.add(bed);cylinder(bed,1.8,1.8,.35,mats.wood,x,.18,z,28);cylinder(bed,1.55,1.55,.14,mats.green,x,.4,z,28);const t=tree(bed,0,0,.85);t.position.y=.45;for(let i=0;i<4;i++){const flower=cylinder(bed,.08,.08,.3,mats.amber,x-1+i*.5,.6,z+.8,8)}}
 for(const [x,z] of [[-18,15],[-2,-11],[19,1]]){const t=tree(environment,x,z,1.35);t.scale.setScalar(.001);t.userData.grow=true}
 const bins=new THREE.Group();environment.add(bins);for(let i=0;i<4;i++){box(bins,.85,1.3,.85,[mats.green,mats.solar,mats.amber,mats.dark][i],15+i,-0+ .65,-19)}
 const sensor=box(environment,.5,2,.5,mats.white,20,1,10);box(environment,.22,.3,.22,mats.green,20,2.15,10);
 const rover=feature("rover","Микромобильность и сервис","Небольшой автономный курьерский робот показан как сценарный элемент, не как готовое сертифицированное устройство.","energy");
 const robot=new THREE.Group();rover.add(robot);box(robot,1.3,.65,.95,mats.white,-20,.7,7);box(robot,.7,.2,.04,mats.dark,-20,1.02,7.49);for(const x of [-20.4,-19.6])for(const z of [6.55,7.45]){const w=cylinder(robot,.18,.18,.12,mats.dark,x,.35,z,14);w.rotation.z=Math.PI/2}const eye=new THREE.Mesh(new THREE.CircleGeometry(.09,16),mats.green);eye.position.set(-20,1.03,7.52);robot.add(eye);
 
-const lighting=[];
-for(const [x,z] of [[-15,-17],[-15,-3],[-15,11],[15,-17],[15,-3],[15,11],[-2,-17],[2,11]]){const l=lamp(safety,x,z);lighting.push(l.light)}
 const allNew=[safety,community,food,energy,environment,rover];
 function smooth(a,b,x){const t=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
 let progress=0,playing=false,elapsed=0;
