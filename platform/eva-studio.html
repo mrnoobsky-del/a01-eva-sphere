@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f6f5">
+  <meta name="theme-color" content="#000000">
   <title>Ева · Character Studio</title>
   <link rel="stylesheet" href="./demo/eva-studio.css">
 </head>
@@ -12,8 +12,8 @@
     <section class="stage">
       <header class="topbar">
         <a class="brand" href="./index.html"><span class="brand-eye"></span><span><b>EVA</b><small>CHARACTER STUDIO</small></span></a>
-        <div class="top-status"><i></i><span id="model-status">Модель не загружена</span></div>
-        <label class="upload" for="vrm-file">Загрузить Eva.vrm</label>
+        <div class="top-status"><i></i><span id="model-status">Модель Евы не загружена</span></div>
+        <label class="upload" for="vrm-file">Выбрать единственную модель Евы</label>
         <input id="vrm-file" type="file" accept=".vrm,.glb,.gltf">
       </header>
       <div id="viewport" class="viewport"></div>
@@ -27,7 +27,7 @@
     </section>
     <aside class="conversation">
       <header class="chat-header">
-        <div><span class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</span><h1>Ева</h1><p><i></i> <span id="connection-status">Готова к настройке</span></p></div>
+        <div><span class="eyebrow">EVA · ЛИЧНЫЙ ДИАЛОГ</span><h1>Ева</h1><p><i></i> <span id="connection-status">ОЖИДАНИЕ ПОДКЛЮЧЕНИЯ</span></p></div>
         <button id="settings-toggle" class="icon-button" aria-label="Настройки">⚙</button>
       </header>
       <section id="settings" class="settings hidden">
@@ -40,12 +40,12 @@
         <div class="message eva"><div class="avatar">E</div><div><small>ЕВА</small><p>Я на связи. Загрузи мою 3D-модель, чтобы увидеть меня в пространстве. Можно написать сообщение или начать голосовой разговор.</p></div></div>
       </div>
       <div class="call-panel">
-        <div class="call-copy"><b>Голосовой разговор</b><span id="call-status">Нажми на кнопку, чтобы начать звонок</span></div>
+        <div class="call-copy"><b>Голосовой вызов</b><span id="call-status">Нажмите, чтобы начать разговор</span></div>
         <button id="call-button" class="call-button" aria-label="Начать голосовой разговор"><span>●</span></button>
       </div>
       <form id="composer" class="composer">
         <button type="button" id="mic-button" class="mic-button" title="Надиктовать сообщение">⌁</button>
-        <input id="message-input" autocomplete="off" placeholder="Написать Еве…" aria-label="Сообщение">
+        <input id="message-input" autocomplete="off" placeholder="Сообщение…" aria-label="Сообщение">
         <button type="submit" class="send-button" aria-label="Отправить">↑</button>
       </form>
       <footer class="privacy-note">Голосовой ввод и озвучивание выполняются средствами браузера. Для ответов ИИ укажите API Евы в настройках.</footer>
