@@ -83,6 +83,19 @@
       "geometrySource": "platform-prototype-js",
       "migrationStatus": "simplified-platform-prototype",
       "sourceReference": "digital-twin/campus/urban-comfort-typologies.json"
+    },
+    {
+      "id": "yard-sovetskaya-201",
+      "title": "A-01 Urban Yard — Советская, 201",
+      "description": "Анимированный концепт преобразования двора жилого дома в безопасную, зелёную и ресурсно-ориентированную среду.",
+      "status": "concept",
+      "adapter": "platform/demo/yard-sovetskaya-201.js",
+      "geometrySource": "procedural-threejs-concept",
+      "migrationStatus": "interactive-demo",
+      "features": ["safe-accessible-routes", "urban-food-greenhouse", "solar-canopy", "bike-mobility", "rain-gardens", "community-space", "environment-sensor-markers"],
+      "referenceAddress": "Советская ул., 201, Бийск, Алтайский край, Россия",
+      "surveyStatus": "not-surveyed",
+      "sourceReference": "docs/A01-URBAN-YARD-SOVETSKAYA-201-v0.1_RU.md"
     }
   ],
   "objectStatusVocabulary": [
