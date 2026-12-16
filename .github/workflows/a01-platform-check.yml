@@ -35,6 +35,8 @@ jobs:
       - name: Build standalone EVA Studio for Wix
         working-directory: platform
         run: npm run build:eva
+      - name: Confirm canonical Wix model URL wiring
+        run: grep -q 'DEFAULT_MODEL_URL="/eva-master.glb"' platform/demo/eva-studio.js
       - name: Upload EVA Studio Wix bundle
         uses: actions/upload-artifact@v4
         with:
