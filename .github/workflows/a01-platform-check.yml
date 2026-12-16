@@ -30,6 +30,8 @@ jobs:
       - name: Build all web entry points
         working-directory: platform
         run: npm run build
+      - name: Confirm isolated EVA Studio entry point
+        run: test -f platform/eva-studio.html && test -f platform/vite.eva.config.js
       - name: Build standalone EVA Studio for Wix
         working-directory: platform
         run: npm run build:eva
