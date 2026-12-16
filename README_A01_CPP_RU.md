@@ -1,4 +1,8 @@
 # EVA SPHERE A-01 — единое C++ ядро
+
+- [Единый индекс проекта](A01-UNIFIED-INDEX_RU.md)
+- [Полный реестр разработок](docs/A01-UNIFIED-DEVELOPMENT-REGISTER-v0.1_RU.md)
+- [Машиночитаемый системный манифест](a01-system-manifest.json)
 Рабочая ветка интеграции C++20 domain core в существующую платформу EVA SPHERE A-01.
 
 - [Архитектура Unified Core](docs/A01-CPP-UNIFIED-CORE-v0.1_RU.md)
