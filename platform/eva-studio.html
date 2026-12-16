@@ -13,11 +13,11 @@
       <header class="topbar">
         <a class="brand" href="./index.html"><span class="brand-eye"></span><span><b>EVA</b><small>CHARACTER STUDIO</small></span></a>
         <div class="top-status"><i></i><span id="model-status">Модель Евы не загружена</span></div>
-        <label class="upload" for="vrm-file">Выбрать единственную модель Евы</label>
-        <input id="vrm-file" type="file" accept=".vrm,.glb,.gltf">
+        <label class="upload" for="vrm-file">Загрузить Eva.vrm</label>
+        <input id="vrm-file" type="file" accept=".vrm">
       </header>
       <div id="viewport" class="viewport"></div>
-      <div class="stage-caption"><span>ЕВА · ЦИФРОВОЙ ПЕРСОНАЖ</span><span id="stage-hint">Загрузите VRM-файл для начала</span></div>
+      <div class="stage-caption"><span>ЕВА · ЦИФРОВОЙ ПЕРСОНАЖ</span><span id="stage-hint">Загрузите Eva.vrm один раз — модель сохранится на этом устройстве</span></div>
       <div class="expression-dock">
         <button data-expression="relaxed" class="selected" title="Спокойствие">Спокойствие</button>
         <button data-expression="happy" title="Радость">Радость</button>
@@ -33,7 +33,7 @@
       <section id="settings" class="settings hidden">
         <label for="api-endpoint">Адрес API Евы</label>
         <input id="api-endpoint" type="url" placeholder="https://ваш-сервер/chat">
-        <p>Ожидается POST JSON: { "message": "...", "history": [] }. Ответ: reply, response или text. Адрес сохраняется только в этой вкладке.</p>
+        <p>Подключение к серверу Евы: POST JSON с полями message и history. Ответ должен содержать reply, response или text. Укажите точный адрес API, когда маршрут Worker будет подтверждён.</p>
       </section>
       <div class="chat-tools"><span>ДИАЛОГ</span><button id="clear-chat">Очистить</button></div>
       <div id="messages" class="messages" aria-live="polite">
