@@ -67,3 +67,5 @@
 - Uploads update only the standalone page and its bundled assets; unrelated Wix files are preserved.
 - CI run #146 completed its syntax, tests, main build, isolated Studio build, URL-wiring check and artifact upload successfully.
 - Wix upload succeeded. The URL and static files are published. Actual in-browser model decode/render and physical mobile acceptance remain unverified; verify network fetch of `/eva-master.glb`, VRM plugin parsing, portrait crop, touch scrolling and chat keyboard behavior before production sign-off.
+
+- Follow-up public-fetch check: `/eva-studio.html` is reachable and returns the expected page metadata. A direct external fetch of `/eva-master.glb` returned `target_unreachable`; therefore the browser's automatic model fetch is wired but the public asset delivery is not yet verified. Do not mark automatic character loading as accepted until a browser confirms HTTP success and successful VRM parsing.
