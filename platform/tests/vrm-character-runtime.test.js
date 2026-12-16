@@ -44,3 +44,50 @@ test("keeps one stable character identity and exposes lifecycle methods", () => 
   runtime.dispose();
   assert.equal(runtime.disposed, true);
 });
+
+
+test("loads one VRM into the shared scene and updates expressions, gaze and lifecycle", async () => {
+  const THREE = await import("three");
+  const scene = new THREE.Scene();
+  const values = new Map([["aa", 0], ["happy", 0], ["blink", 0]]);
+  let updateCount = 0;
+  const vrmScene = new THREE.Group();
+  const vrm = {
+    scene: vrmScene,
+    meta: { metaVersion: "1", name: "Test Eva" },
+    expressionManager: {
+      getValue(name) { return values.has(name) ? values.get(name) : null; },
+      setValue(name, value) { values.set(name, value); },
+      resetValues() { for (const name of values.keys()) values.set(name, 0); }
+    },
+    humanoid: { getNormalizedBoneNode() { return null; } },
+    lookAt: { target: null },
+    springBoneManager: {},
+    update() { updateCount += 1; }
+  };
+  const runtime = new EvaVrmRuntime({
+    THREE,
+    scene,
+    url: "/test/eva.vrm",
+    loader: { async loadAsync() { return { userData: { vrm }, animations: [] }; } }
+  });
+  await runtime.load();
+  assert.equal(scene.children.includes(vrmScene), true);
+  assert.equal(runtime.getDiagnostics().title, "Test Eva");
+  assert.equal(runtime.getDiagnostics().hasLookAt, true);
+  assert.equal(runtime.getDiagnostics().hasSpringBones, true);
+  runtime.setMotionFrame({
+    expressions: { happy: 0.9 },
+    channels: { jawOpen: 0.8 },
+    gaze: { x: 0.5, y: -0.25 }
+  });
+  runtime.update(1 / 30);
+  assert.ok(values.get("happy") > 0);
+  assert.ok(values.get("aa") > 0);
+  assert.ok(updateCount > 0);
+  assert.equal(vrm.lookAt.target, runtime.lookTarget);
+  assert.ok(runtime.lookTarget.position.x > 0);
+  runtime.dispose();
+  assert.equal(scene.children.length, 0);
+  assert.equal(runtime.disposed, true);
+});
