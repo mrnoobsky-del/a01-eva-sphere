@@ -1,49 +1,68 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#eef2ef">
-  <meta name="description" content="A-01 — концептуальная 3D-анимация преобразования двора по адресу Бийск, Советская, 201.">
-  <title>A-01 · Двор будущего · Советская, 201</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a20">
+<meta name="description" content="A-01 — цифровой двойник Сферы Евы: умный купол, пять уровней, 60 долек, инженерные и ресурсные системы.">
+<title>A-01 · Развёртывание инфраструктуры Сферы Евы</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1419;--panel:#111d24;--line:#ffffff20;--text:#edf4f1;--muted:#a4b5b2;--mint:#a8e5d4;--gold:#e7c88a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}body{height:100svh;overflow:hidden}.app{height:100%;display:grid;grid-template-rows:auto 1fr}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 20px;border-bottom:1px solid var(--line);background:#0c1419ed;z-index:5}.brand{display:flex;align-items:center;gap:11px}.mark{width:36px;height:36px;border:1px solid #a8e5d477;border-radius:50%;display:grid;place-items:center;color:var(--mint);font-weight:800}.brand b{display:block;letter-spacing:.16em;font-size:12px}.brand small,.eyebrow{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em}.status{border:1px solid #e7c88a66;border-radius:30px;padding:6px 10px;color:var(--gold);font-size:9px;letter-spacing:.12em}.layout{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;padding:12px}.stage{position:relative;min-width:0;min-height:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#091116}.model{width:100%;height:100%;border:0;background:#0c1419}.stage-label{position:absolute;top:14px;left:15px;z-index:2;pointer-events:none;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#0b151bd9;backdrop-filter:blur(12px)}.stage-label b{display:block;font-size:11px;letter-spacing:.12em}.stage-label span{font-size:10px;color:var(--muted)}.panel{min-height:0;overflow:auto;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#14232a,#0e171d);padding:19px}.panel h1{font-size:clamp(24px,2.4vw,34px);line-height:1.05;letter-spacing:-.045em;margin:9px 0 12px}.lead{color:var(--muted);font-size:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0}.metric{padding:10px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}.metric b{display:block;font-size:20px}.metric span{font-size:9px;color:var(--muted)}.steps{display:grid;gap:7px;margin:14px 0}.step{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;width:100%;text-align:left;padding:10px;border:1px solid var(--line);border-radius:12px;background:#ffffff05;color:var(--text);cursor:pointer}.step:hover,.step.active{border-color:#a8e5d488;background:#a8e5d411}.num{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#a8e5d41a;color:var(--mint);font-size:10px}.step b{display:block;font-size:11px}.step small{display:block;color:var(--muted);font-size:9px;margin-top:2px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.action{min-height:40px;border:1px solid var(--line);border-radius:11px;background:#ffffff08;color:var(--text);font:inherit;font-size:10px;cursor:pointer}.action.primary{background:var(--mint);border-color:var(--mint);color:#10201e;font-weight:750}.note{margin-top:15px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.note b{color:var(--text)}.footer{display:flex;justify-content:space-between;gap:10px;color:#81928f;font-size:9px;letter-spacing:.1em;margin-top:12px}
+@media(max-width:900px){body{height:auto;min-height:100svh;overflow:auto}.app{min-height:100svh;height:auto}.layout{grid-template-columns:1fr;grid-template-rows:minmax(58svh,1fr) auto}.stage{min-height:58svh}.panel{overflow:visible}.top{padding:10px 13px}.panel h1{font-size:27px}.footer{margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <main class="yard-app">
-    <header class="yard-top">
-      <a class="yard-brand" href="./index.html"><span class="yard-mark">A</span><span><b>A-01</b><small>URBAN LIFE SYSTEM</small></span></a>
-      <div class="yard-address"><b>Двор будущего</b><span>Бийск · Советская, 201</span></div>
-      <div class="yard-status"><i></i> КОНЦЕПТ · 3D DEMO</div>
-    </header>
-    <section class="yard-layout">
-      <div class="yard-stage" id="yard-viewport">
-        <div class="yard-hud"><span>СЦЕНАРИЙ 001</span><b id="phase-title">Существующий двор</b></div>
-        <div class="yard-caption">КОНЦЕПТУАЛЬНАЯ МОДЕЛЬ · НЕ ГЕОДЕЗИЧЕСКАЯ СЪЁМКА</div>
-        <div class="yard-toast" id="yard-toast">Перетащите для обзора · колесо или pinch для масштаба</div>
-        <div class="yard-loading" id="yard-loading">Загружаем 3D-сцену A-01…</div>
-      </div>
-      <aside class="yard-panel">
-        <div class="yard-panel-head"><span class="eyebrow">A-01 · URBAN TRANSFORMATION</span><span class="concept-tag">КОНЦЕПТ</span></div>
-        <h1>От обычного двора — к инфраструктуре жизни.</h1>
-        <p class="yard-lead">Покадровое преобразование типового двора: безопасные маршруты, еда рядом, чистая среда, энергия и доступное общественное пространство.</p>
-        <div class="yard-progress-label"><span id="progress-label">0% · Исходное состояние</span><span>0—100%</span></div>
-        <input id="yard-progress" class="yard-range" type="range" min="0" max="1000" value="0" aria-label="Ход преобразования двора">
-        <div class="yard-controls">
-          <button id="yard-play" class="primary" type="button">▶ Преобразовать двор</button>
-          <button id="yard-reset" type="button" aria-label="Сбросить анимацию">↺</button>
-        </div>
-        <div class="yard-modules">
-          <h2>Слои A-01</h2>
-          <button class="yard-module" data-module="safety"><span class="module-icon">01</span><span><b>Безопасность и доступность</b><small>Освещённые пути, безбарьерная среда</small></span><i>↗</i></button>
-          <button class="yard-module" data-module="food"><span class="module-icon">02</span><span><b>Еда и выращивание</b><small>Теплица, зелень, локальная выдача</small></span><i>↗</i></button>
-          <button class="yard-module" data-module="energy"><span class="module-icon">03</span><span><b>Энергия и мобильность</b><small>Солнечный навес, зарядка, велопарковка</small></span><i>↗</i></button>
-          <button class="yard-module" data-module="environment"><span class="module-icon">04</span><span><b>Качество среды</b><small>Датчики, деревья, дождевые сады</small></span><i>↗</i></button>
-          <button class="yard-module" data-module="community"><span class="module-icon">05</span><span><b>Пространство для людей</b><small>Тихие зоны, игра, отдых и сервисы</small></span><i>↗</i></button>
-        </div>
-        <div class="yard-note"><b>Принцип проекта</b><span>Технологии должны делать повседневную жизнь спокойнее, здоровее и доступнее. Все объекты и показатели на этой сцене — проектные предложения, не подтверждённые инженерные решения.</span></div>
-      </aside>
-    </section>
-    <footer class="yard-footer"><span>EVA SPHERE A-01 · URBAN YARD</span><span>THREE.JS R185 · SHARED A-01 RUNTIME</span></footer>
-  </main>
-  <script type="module" src="/demo/yard-sovetskaya-201.js"></script>
+<div class="app">
+<header class="top"><div class="brand"><span class="mark">A</span><span><b>A-01 · СФЕРА ЕВЫ</b><small>ЭНЕРГИЯ · ИНТЕЛЛЕКТ · ЖИЗНЬ</small></span></div><span class="status">ЦИФРОВОЙ ДВОЙНИК · КОНЦЕПТ</span></header>
+<main class="layout">
+<section class="stage" aria-label="Каноническая 3D-модель Сферы Евы A-01"><div class="stage-label"><b>КАНОНИЧЕСКАЯ МОДЕЛЬ A-01</b><span>Умный купол · 5 уровней · 60 долек</span></div><iframe class="model" id="a01-model" title="Интерактивная 3D-модель Сферы Евы A-01" src="../digital-twin/model.html?embed=1" allow="fullscreen"></iframe></section>
+<aside class="panel">
+<span class="eyebrow">A-01 · SOVETSKAYA 201 · BIYSK</span>
+<h1>Не обычный двор.<br>Инфраструктура жизни.</h1>
+<p class="lead">Двор Советская, 201 используется как сценарий размещения технологий A-01. Центральный объект — наш умный купол и его реальные проектные подсистемы из единого цифрового двойника, а не набор типовых элементов благоустройства.</p>
+<div class="metrics"><div class="metric"><b>05</b><span>УРОВНЕЙ</span></div><div class="metric"><b>60</b><span>ДОЛЕК</span></div><div class="metric"><b>144</b><span>КАССЕТЫ</span></div></div>
+<div class="eyebrow">СЦЕНАРИЙ ИЗУЧЕНИЯ</div>
+<div class="steps">
+<button class="step active" data-action="exterior"><span class="num">01</span><span><b>Умный купол A-01</b><small>Внешняя оболочка, кассеты и архитектура</small></span></button>
+<button class="step" data-action="sky"><span class="num">02</span><span><b>Внутреннее пространство</b><small>Атриум, уровни и адресуемое умное небо</small></span></button>
+<button class="step" data-action="shell"><span class="num">03</span><span><b>Дольки и оболочка</b><small>Сменные модули и сервисный цикл</small></span></button>
+<button class="step" data-action="energy"><span class="num">04</span><span><b>Энергия и ресурсные циклы</b><small>Тепло, накопление, вода и EVA Resource Loop</small></span></button>
+<button class="step" data-action="food"><span class="num">05</span><span><b>Питание и производство</b><small>Гидропоника, питание и локальные сервисы</small></span></button>
+<button class="step" data-action="waste"><span class="num">06</span><span><b>Сервисная инфраструктура</b><small>Сортировка, логистика и подземный техуровень</small></span></button>
+</div>
+<div class="actions"><button class="action primary" id="open-model">Открыть модель целиком ↗</button><button class="action" id="reset-view">Сбросить обзор</button></div>
+<div class="note"><b>Статус достоверности.</b> Встроена существующая каноническая модель A-01 v4.14.6. Дворовая привязка — сценарная иллюстрация, не точная геодезическая модель участка. Реальные мощности, телеметрия, урожайность и инженерная безопасность не подтверждены этой визуализацией.</div>
+<div class="footer"><span>A-01 · UNIFIED DIGITAL TWIN</span><span>ONE CORE · ONE SCENE</span></div>
+</aside>
+</main>
+</div>
+<script>
+const frame=document.getElementById('a01-model');
+const buttons=[...document.querySelectorAll('.step')];
+let ready=false;
+frame.addEventListener('load',()=>{ready=true;});
+function insideClick(id){
+ try{const doc=frame.contentDocument;const el=doc&&doc.getElementById(id);if(el){el.click();return true;}}catch(e){}
+ return false;
+}
+function run(action){
+ buttons.forEach(b=>b.classList.toggle('active',b.dataset.action===action));
+ if(!ready)return;
+ const actions={
+  exterior:()=>insideClick('exteriorBtn'),
+  sky:()=>insideClick('smartSkyToggle'),
+  shell:()=>insideClick('openShellPanel'),
+  energy:()=>insideClick('energyToggle'),
+  food:()=>insideClick('panelResources'),
+  waste:()=>insideClick('openWasteSystem')
+ };
+ actions[action]?.();
+}
+buttons.forEach(b=>b.addEventListener('click',()=>run(b.dataset.action)));
+document.getElementById('open-model').addEventListener('click',()=>window.open('../digital-twin/model.html','_blank','noopener'));
+document.getElementById('reset-view').addEventListener('click',()=>{frame.src='../digital-twin/model.html?embed=1';buttons.forEach((b,i)=>b.classList.toggle('active',i===0));});
+</script>
 </body>
 </html>

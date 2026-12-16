@@ -18,7 +18,7 @@
 | EMS и среда | [ems/](ems/), [документация ENV](docs/) |
 | Запахи и пространственные профили | [data/](data/), [schemas/](schemas/) |
 | Энергия, вода, питание, мобильность | [docs/](docs/), [lunar/](lunar/) |
-| Городской двор A-01 | [Советская, 201 — интерактивная 3D-сцена](platform/yard-sovetskaya-201.html), [спецификация](docs/A01-URBAN-YARD-SOVETSKAYA-201-v0.1_RU.md) |
+| Сценарий размещения A-01 | [Советская, 201 — интеграция канонического цифрового двойника](platform/yard-sovetskaya-201.html), [спецификация v0.2](docs/A01-URBAN-YARD-SOVETSKAYA-201-v0.1_RU.md) |
 | Открытые выпуски и исследования | [releases/](releases/), [labs/](labs/) |
 | Стандарты и бренд | [standards/](standards/), [brand/](brand/) |
 
