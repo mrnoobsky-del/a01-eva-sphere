@@ -149,3 +149,24 @@ VRMA рассматривать как дополнительный формат
 ---
 
 **Итоговое решение:** не заменять существующий A-01 runtime. Довести единый GLB master; подключить three-vrm как проверяемый compatibility adapter; изучить AIRI для поведения и синхронизации речи; все реакции, эмоции и жесты направлять через единый EVA FACE Motion Contract.
+
+
+## VRM compatibility spike · 16 декабря 2026
+
+Первый отдельный VRM runtime и браузерная лаборатория реализованы в экспериментальной ветке:
+
+- `platform/src/vrm-character-runtime.js` — `EvaVrmRuntime` и фабрика VRM-enabled GLTFLoader.
+- `platform/vrm-lab.html` — локальная browser lab для загрузки пользовательского VRM-файла.
+- `platform/tests/vrm-character-runtime.test.js` — проверки базового контракта и карты выражений.
+- Three.js `0.186.0` и `@pixiv/three-vrm` `3.6.1` закреплены только в этой ветке.
+
+GitHub Actions run #90 для commit `84fd70bdbf459ae874e4d817f21a16a1335dfd32` завершился успешно: syntax check, unit tests и Vite build. Это подтверждает автоматические проверки исходников и сборки, но не подтверждает визуальное качество на реальном VRM.
+
+Остаются обязательными ручные проверки:
+1. Загрузить технический VRM donor и финальный Eva VRM в браузерную лабораторию.
+2. Проверить корректность направления взгляда и моргания на реальной геометрии глаз.
+3. Проверить SpringBone hair movement и отсутствие пересечений.
+4. Проверить клипы тела и совместное управление с EVA FACE.
+5. Проверить desktop/mobile и frame-time.
+
+До этого момента VRM adapter остаётся экспериментальным. Основной GLB runtime и production branch не заменяются.
