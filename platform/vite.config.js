@@ -15,12 +15,14 @@ export default defineConfig({
         index: resolve(import.meta.dirname, "index.html"),
         builder: resolve(import.meta.dirname, "builder.html"),
         infrastructure: resolve(import.meta.dirname, "infrastructure.html"),
-        mobility: resolve(import.meta.dirname, "mobility.html")
+        mobility: resolve(import.meta.dirname, "mobility.html"),
+        vrmLab: resolve(import.meta.dirname, "vrm-lab.html")
       },
       output: {
         manualChunks: {
           "three-core": ["three"],
-          "three-controls": ["three/addons/controls/OrbitControls.js"]
+          "three-controls": ["three/addons/controls/OrbitControls.js"],
+          "three-vrm": ["@pixiv/three-vrm"]
         }
       }
     }

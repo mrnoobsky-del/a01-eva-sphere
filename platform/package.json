@@ -5,15 +5,17 @@
   "type": "module",
   "description": "Reusable runtime, visual scene builder and independent demo scenes for A-01 interactive 3D projects",
   "scripts": {
-    "check": "node --check src/platform.js && node --check src/interaction-registry.js && node --check src/scene-builder.js && node --check src/index.js && node --check src/character-runtime.js && node --check examples/minimal-scene.js && node --check demo/main.js && node --check demo/builder.js && node --check demo/infrastructure.js && node --check demo/mobility.js",
+    "check": "node --check src/platform.js && node --check src/interaction-registry.js && node --check src/scene-builder.js && node --check src/index.js && node --check src/character-runtime.js && node --check src/vrm-character-runtime.js && node --check examples/minimal-scene.js && node --check demo/main.js && node --check demo/builder.js && node --check demo/infrastructure.js && node --check demo/mobility.js && node --check demo/vrm-lab.js && node --check demo/eva-studio.js",
     "test": "node --test tests/*.test.js ../character/rig/*.test.mjs",
     "validate:eva": "node ../character/rig/validate_asset.mjs ../character/eva_master.glb",
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "build:eva": "vite build --config vite.eva.config.js"
   },
   "dependencies": {
-    "three": "0.185.0"
+    "@pixiv/three-vrm": "3.6.1",
+    "three": "0.186.0"
   },
   "devDependencies": {
     "vite": "^7.2.2"

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="EVA Studio — единая 3D-студия персонажа Евы, мимики, анимации и общения.">
+  <title>EVA Studio — Единый персонаж</title>
+  <link rel="stylesheet" href="./demo/eva-studio.css">
+</head>
+<body>
+  <main class="studio">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="A-01 Platform"><span class="brand-mark">E</span><span><b>EVA</b><small>CHARACTER STUDIO</small></span></a>
+      <div class="top-center"><span class="live-dot"></span><span id="model-status">МОДЕЛЬ НЕ ЗАГРУЖЕНА</span><span class="top-divider"></span><span id="runtime-status">RUNTIME READY</span></div>
+      <div class="top-actions">
+        <button class="ghost-button" id="export-profile" type="button">Экспорт профиля</button>
+        <label class="upload-button" for="vrm-file">Открыть Eva.vrm</label>
+        <input id="vrm-file" type="file" accept=".vrm">
+      </div>
+    </header>
+
+    <aside class="left-rail">
+      <div class="rail-heading">СТУДИЯ</div>
+      <button class="rail-item active" data-panel="character" type="button"><span class="rail-icon">◉</span><span>Персонаж</span></button>
+      <button class="rail-item" data-panel="face" type="button"><span class="rail-icon">⌁</span><span>Мимика</span></button>
+      <button class="rail-item" data-panel="motion" type="button"><span class="rail-icon">↗</span><span>Движение</span></button>
+      <button class="rail-item" data-panel="diagnostics" type="button"><span class="rail-icon">▤</span><span>Диагностика</span></button>
+      <div class="rail-bottom"><span class="rail-version">A-01 / EVA</span><span class="rail-build">STUDIO · EXPERIMENTAL</span></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="stage-head">
+        <div><span class="eyebrow">CANONICAL CHARACTER</span><h1>Ева <span id="character-subtitle">· ожидание модели</span></h1></div>
+        <div class="view-controls" aria-label="Ракурс камеры">
+          <button type="button" data-view="front" class="view-button active">Спереди</button>
+          <button type="button" data-view="three-quarter" class="view-button">¾</button>
+          <button type="button" data-view="side" class="view-button">Профиль</button>
+          <button type="button" data-view="reset" class="view-button" aria-label="Сбросить камеру">↺</button>
+        </div>
+      </div>
+      <div id="viewport" class="viewport">
+        <div class="viewport-empty" id="empty-state"><div class="empty-orbit"><span></span></div><b>ЕВА</b><p>Загрузите каноническую Eva.vrm<br>Модель сохранится на этом устройстве.</p><label for="vrm-file" class="empty-upload">Выбрать модель</label></div>
+      </div>
+      <div class="stage-footer">
+        <div class="stage-meta"><span>CHARACTER ID</span><b>eva-character-main</b></div>
+        <div class="stage-meta"><span>MODEL STATUS</span><b id="stage-hint">Ожидание загрузки</b></div>
+        <div class="stage-meta"><span>CAMERA</span><b>ORBIT · MANUAL</b></div>
+      </div>
+      <section class="editor-panel" id="editor-panel">
+        <div class="editor-head"><div><span class="eyebrow" id="editor-kicker">CHARACTER</span><h2 id="editor-title">Управление персонажем</h2></div><span class="editor-note" id="editor-note">Одна модель · один источник</span></div>
+
+        <div class="editor-view" data-editor="character">
+          <div class="quick-grid">
+            <button type="button" class="quick-card" data-view="front"><span>01</span><b>Фронтальный вид</b><small>Основной ракурс</small></button>
+            <button type="button" class="quick-card" data-view="three-quarter"><span>02</span><b>Три четверти</b><small>Объём и силуэт</small></button>
+            <button type="button" class="quick-card" data-view="side"><span>03</span><b>Профиль</b><small>Боковой ракурс</small></button>
+          </div>
+          <div class="editor-row"><div><b>Взгляд по горизонтали</b><small>Управление VRM LookAt</small></div><input id="gaze-x" type="range" min="-1" max="1" step=".01" value="0"></div>
+          <div class="editor-row"><div><b>Взгляд по вертикали</b><small>Управление VRM LookAt</small></div><input id="gaze-y" type="range" min="-1" max="1" step=".01" value="0"></div>
+          <p class="editor-footnote" id="gaze-support">Загрузите VRM с поддержкой LookAt, чтобы управлять направлением взгляда.</p>
+        </div>
+
+        <div class="editor-view hidden" data-editor="face">
+          <div class="section-label">ВЫРАЖЕНИЕ ЛИЦА</div>
+          <div class="emotion-grid">
+            <button type="button" data-expression="relaxed" class="emotion-button selected">Спокойствие</button>
+            <button type="button" data-expression="happy" class="emotion-button">Радость</button>
+            <button type="button" data-expression="sad" class="emotion-button">Грусть</button>
+            <button type="button" data-expression="angry" class="emotion-button">Серьёзность</button>
+            <button type="button" data-expression="surprised" class="emotion-button">Удивление</button>
+          </div>
+          <div class="editor-row"><div><b>Открытие рта</b><small>VRM expression · aa</small></div><input id="mouth-control" type="range" min="0" max="1" step=".01" value="0"></div>
+          <div class="editor-row"><div><b>Моргание</b><small>VRM blink</small></div><input id="blink-control" type="range" min="0" max="1" step=".01" value="0"></div>
+          <p class="editor-footnote">Доступность выражений определяется содержимым Eva.vrm. Полная карта 25 каналов EVA FACE подключается после проверки shape keys мастер-модели.</p>
+        </div>
+
+        <div class="editor-view hidden" data-editor="motion">
+          <div class="section-label">АНИМАЦИОННЫЕ КЛИПЫ МОДЕЛИ</div>
+          <div id="clip-list" class="clip-list"><div class="empty-module">Загрузите VRM, чтобы обнаружить доступные клипы.</div></div>
+          <div class="editor-row"><div><b>Состояние персонажа</b><small>Плавное переключение клипов</small></div><select id="motion-state"><option value="idle">Idle</option><option value="listening">Listening</option><option value="wave">Wave</option><option value="nod">Nod</option></select></div>
+          <p class="editor-footnote">Воспроизводятся только клипы, реально встроенные в модель. Отдельный редактор таймлайна и запись новых движений будут подключены к мастер-ригу.</p>
+        </div>
+
+        <div class="editor-view hidden" data-editor="diagnostics">
+          <div class="diagnostic-grid">
+            <div><span>HUMANOID BONES</span><b id="diag-bones">—</b></div>
+            <div><span>EXPRESSIONS</span><b id="diag-expressions">—</b></div>
+            <div><span>ANIMATION CLIPS</span><b id="diag-clips">—</b></div>
+            <div><span>LOOK AT</span><b id="diag-lookat">—</b></div>
+            <div><span>SPRING BONES</span><b id="diag-spring">—</b></div>
+            <div><span>FORMAT</span><b id="diag-format">VRM</b></div>
+          </div>
+          <div class="diagnostic-list"><span>CHARACTER</span><b id="diag-name">Не загружен</b><span>CHARACTER ID</span><b>eva-character-main</b><span>STORAGE</span><b>IndexedDB · local device</b></div>
+          <button id="remove-model" class="ghost-button danger-button" type="button">Удалить локальную модель</button>
+        </div>
+      </section>
+    </section>
+
+    <aside class="conversation">
+      <header class="chat-header"><div><span class="eyebrow">EVA · PERSONAL ASSISTANT</span><h2>Диалог</h2><p><span class="status-ring"></span><span id="connection-status">ГОСТ · WORKER</span></p></div><button id="settings-toggle" class="icon-button" aria-label="Настройки подключения">···</button></header>
+      <section id="settings" class="settings hidden">
+        <label for="api-endpoint">API endpoint</label><input id="api-endpoint" type="url" value="https://offvibe-bot.mrnoobsky.workers.dev/site">
+        <label for="api-user-id">User ID</label><input id="api-user-id" type="text" value="0" inputmode="numeric">
+        <p>Гостевой ID 0. Для постоянной памяти укажите личный ID VibeShorts. История хранится Worker в KV MEMORY.</p>
+      </section>
+      <div class="chat-tools"><span>СООБЩЕНИЯ</span><button id="clear-chat" type="button">Очистить диалог</button></div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message eva"><div class="avatar">E</div><div><small>ЕВА</small><p>Я на связи. Можешь написать мне или начать голосовой разговор. Загрузи мою 3D-модель, чтобы увидеть меня в студии.</p></div></div>
+      </div>
+      <div class="call-panel"><div class="call-copy"><b>Голосовой режим</b><span id="call-status">Нажмите, чтобы начать разговор</span></div><button id="call-button" class="call-button" type="button" aria-label="Начать голосовой разговор"><span>●</span></button></div>
+      <form id="composer" class="composer"><button type="button" id="mic-button" class="mic-button" aria-label="Голосовой ввод">⌁</button><input id="message-input" autocomplete="off" placeholder="Написать Еве…" aria-label="Сообщение"><button type="submit" class="send-button" aria-label="Отправить">↑</button></form>
+      <footer class="privacy-note">Модель хранится в этом браузере. Голосовые функции зависят от поддержки браузера и разрешения микрофона.</footer>
+    </aside>
+  </main>
+  <script type="module" src="./demo/eva-studio.js"></script>
+</body>
+</html>
