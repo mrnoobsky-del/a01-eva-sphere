@@ -22,7 +22,7 @@ test("clamps expression channel values", () => {
 test("requires the shared A-01 scene and a VRM-enabled loader", () => {
   assert.throws(() => new EvaVrmRuntime(), /shared THREE namespace/);
   assert.throws(() => new EvaVrmRuntime({ THREE: {} }), /shared Three.js scene/);
-  assert.throws(() => new EvaVrmRuntime({ THREE: {}, scene: { add() {} } }), /VRM-enabled GLTFLoader/);
+  assert.throws(() => new EvaVrmRuntime({ THREE: {}, scene: { add() {} }, loader: null }), /VRM-enabled GLTFLoader/);
   assert.throws(() => new EvaVrmRuntime({
     THREE: {}, scene: { add() {} }, loader: { loadAsync() {} }
   }), /VRM asset URL/);
