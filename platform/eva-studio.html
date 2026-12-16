@@ -32,8 +32,10 @@
       </header>
       <section id="settings" class="settings hidden">
         <label for="api-endpoint">Адрес API Евы</label>
-        <input id="api-endpoint" type="url" placeholder="https://ваш-сервер/chat">
-        <p>Подключение к серверу Евы: POST JSON с полями message и history. Ответ должен содержать reply, response или text. Укажите точный адрес API, когда маршрут Worker будет подтверждён.</p>
+        <input id="api-endpoint" type="url" value="https://offvibe-bot.mrnoobsky.workers.dev/site" autocomplete="url">
+        <label for="api-user-id">Идентификатор пользователя</label>
+        <input id="api-user-id" type="text" value="0" inputmode="numeric" autocomplete="off">
+        <p>Подключение к Worker Евы: POST JSON с полями userId и message. Ответ читается из поля answer. Гостевой ID 0 не сохраняет личную историю между диалогами.</p>
       </section>
       <div class="chat-tools"><span>ДИАЛОГ</span><button id="clear-chat">Очистить</button></div>
       <div id="messages" class="messages" aria-live="polite">
