@@ -8,17 +8,17 @@ const viewport = $("#viewport");
 const platform = new A01Platform({
   THREE, mount: viewport, Controls: OrbitControls,
   controlsOptions: { enableDamping: true, dampingFactor: .075, minDistance: .65, maxDistance: 9, maxPolarAngle: Math.PI * .88, target: new THREE.Vector3(0,1.15,0) },
-  background: 0xf4f6f5,
+  background: 0x000000,
   camera: { position: [0,1.35,3.35], fov: 34, near: .05, far: 80 },
   pixelRatioLimit: 1.6
 });
-platform.scene.add(new THREE.HemisphereLight(0xffffff,0xaab6b1,2));
+platform.scene.add(new THREE.HemisphereLight(0xffffff,0x000000,1.35));
 const key = new THREE.DirectionalLight(0xffffff,2.25); key.position.set(-3,6,4); platform.scene.add(key);
-const fill = new THREE.DirectionalLight(0xd8e8e2,1.15); fill.position.set(4,2,-3); platform.scene.add(fill);
-const floor = new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshStandardMaterial({color:0xe8eeeb,roughness:.95}));
+const fill = new THREE.DirectionalLight(0xffffff,.65); fill.position.set(4,2,-3); platform.scene.add(fill);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshBasicMaterial({color:0x000000}));
 floor.rotation.x=-Math.PI/2; floor.position.y=-.02; platform.scene.add(floor);
 let runtime=null, objectUrl=null, recognition=null, callActive=false, speaking=false, history=[];
-let apiEndpoint="";
+let apiEndpoint="";\nconst DB_NAME="eva-character-studio";\nconst DB_STORE="assets";\nfunction openModelDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}\nasync function saveCanonicalModel(file){const db=await openModelDb();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(file,"eva-character-main");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}\nasync function restoreCanonicalModel(){try{const db=await openModelDb();const file=await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readonly");const req=tx.objectStore(DB_STORE).get("eva-character-main");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();if(file)await loadModel(file);}catch(error){$("#model-status").textContent="Выберите Eva.vrm один раз — модель сохранится в этом браузере.";}}
 platform.setUpdate(dt=>runtime?.update(dt)); platform.start();
 
 function setFace(name="relaxed") {
@@ -27,11 +27,11 @@ function setFace(name="relaxed") {
   document.querySelectorAll("[data-expression]").forEach(b=>b.classList.toggle("selected",b.dataset.expression===name));
 }
 function setMouth(v){ runtime?.setExpression("aa",v); }
-async function loadModel(file){
+async function loadModel(file, persist=true){
   if(!file) return;
   runtime?.dispose(); runtime=null;
   if(objectUrl) URL.revokeObjectURL(objectUrl);
-  objectUrl=URL.createObjectURL(file);
+  objectUrl=URL.createObjectURL(file);\n  if(persist){try{await saveCanonicalModel(file);}catch(error){$("#stage-hint").textContent="Не удалось сохранить модель локально: "+error.message;}}
   $("#model-status").textContent="Загрузка модели…";
   $("#stage-hint").textContent=file.name;
   try{
@@ -49,7 +49,7 @@ async function loadModel(file){
     platform.controls.target.set(0,1.15,0); platform.camera.position.set(0,1.35,3.35); platform.controls.update();
   }catch(error){ runtime?.dispose(); runtime=null; $("#model-status").textContent="Не удалось загрузить"; $("#stage-hint").textContent=error.message; }
 }
-$("#vrm-file").addEventListener("change",e=>loadModel(e.target.files?.[0]));
+$("#vrm-file").addEventListener("change",e=>loadModel(e.target.files?.[0]));\nrestoreCanonicalModel();
 document.querySelectorAll("[data-expression]").forEach(b=>b.addEventListener("click",()=>setFace(b.dataset.expression)));
 
 function addMessage(role,text){
@@ -61,7 +61,7 @@ function addMessage(role,text){
 function setBusy(value){ $("#connection-status").textContent=value?"Ева отвечает…":runtime?"3D-персонаж подключён":"Ожидает модель"; }
 async function askEva(text){
   const endpoint=apiEndpoint.trim();
-  if(!endpoint) return "Я получила сообщение. Чтобы я могла отвечать как ИИ, подключи мой сервер в настройках (значок шестерёнки). Сейчас работает интерфейс, 3D-мимика и голосовой ввод/вывод.";
+  if(!endpoint) throw new Error("API Евы ещё не подключён. Адрес Worker известен, но его маршрут и формат запроса пока не подтверждены — не отправляю сообщения наугад.");
   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,history})});
   if(!response.ok) throw new Error("Сервер Евы ответил: "+response.status);
   const data=await response.json();
