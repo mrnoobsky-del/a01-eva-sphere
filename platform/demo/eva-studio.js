@@ -18,7 +18,12 @@ const fill = new THREE.DirectionalLight(0xffffff,.65); fill.position.set(4,2,-3)
 const floor = new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshBasicMaterial({color:0x000000}));
 floor.rotation.x=-Math.PI/2; floor.position.y=-.02; platform.scene.add(floor);
 let runtime=null, objectUrl=null, recognition=null, callActive=false, speaking=false, history=[];
-let apiEndpoint="";\nconst DB_NAME="eva-character-studio";\nconst DB_STORE="assets";\nfunction openModelDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}\nasync function saveCanonicalModel(file){const db=await openModelDb();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(file,"eva-character-main");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}\nasync function restoreCanonicalModel(){try{const db=await openModelDb();const file=await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readonly");const req=tx.objectStore(DB_STORE).get("eva-character-main");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();if(file)await loadModel(file);}catch(error){$("#model-status").textContent="Выберите Eva.vrm один раз — модель сохранится в этом браузере.";}}
+let apiEndpoint="";
+const DB_NAME="eva-character-studio";
+const DB_STORE="assets";
+function openModelDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function saveCanonicalModel(file){const db=await openModelDb();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(file,"eva-character-main");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
+async function restoreCanonicalModel(){try{const db=await openModelDb();const file=await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readonly");const req=tx.objectStore(DB_STORE).get("eva-character-main");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();if(file)await loadModel(file);}catch(error){$("#model-status").textContent="Модель не найдена. Выберите Eva.vrm один раз — она сохранится в этом браузере.";}}
 platform.setUpdate(dt=>runtime?.update(dt)); platform.start();
 
 function setFace(name="relaxed") {
@@ -31,11 +36,12 @@ async function loadModel(file, persist=true){
   if(!file) return;
   runtime?.dispose(); runtime=null;
   if(objectUrl) URL.revokeObjectURL(objectUrl);
-  objectUrl=URL.createObjectURL(file);\n  if(persist){try{await saveCanonicalModel(file);}catch(error){$("#stage-hint").textContent="Не удалось сохранить модель локально: "+error.message;}}
+  objectUrl=URL.createObjectURL(file);
+  if(persist){try{await saveCanonicalModel(file);}catch(error){$("#stage-hint").textContent="Не удалось сохранить модель локально: "+error.message;}}
   $("#model-status").textContent="Загрузка модели…";
-  $("#stage-hint").textContent=file.name;
+  $("#stage-hint").textContent="ЕДИНСТВЕННЫЙ ПЕРСОНАЖ · "+file.name;
   try{
-    if(!file.name.toLowerCase().endsWith(".vrm")) throw new Error("Для мимики, взгляда и физики волос загрузите именно VRM. GLB пока не поддерживается в этой студии.");
+    if(!file.name.toLowerCase().endsWith(".vrm")) throw new Error("Для единственного персонажа Евы используется формат VRM 1.0. Выберите Eva.vrm.");
     runtime=new EvaVrmRuntime({THREE,scene:platform.scene,loader:createEvaVrmLoader(),url:objectUrl,characterId:"eva-character-main",
       onLoad:data=>{
         $("#model-status").textContent="Ева загружена · VRM "+data.metaVersion;
@@ -49,7 +55,8 @@ async function loadModel(file, persist=true){
     platform.controls.target.set(0,1.15,0); platform.camera.position.set(0,1.35,3.35); platform.controls.update();
   }catch(error){ runtime?.dispose(); runtime=null; $("#model-status").textContent="Не удалось загрузить"; $("#stage-hint").textContent=error.message; }
 }
-$("#vrm-file").addEventListener("change",e=>loadModel(e.target.files?.[0]));\nrestoreCanonicalModel();
+$("#vrm-file").addEventListener("change",e=>loadModel(e.target.files?.[0]));
+restoreCanonicalModel();
 document.querySelectorAll("[data-expression]").forEach(b=>b.addEventListener("click",()=>setFace(b.dataset.expression)));
 
 function addMessage(role,text){
