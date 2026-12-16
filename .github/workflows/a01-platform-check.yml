@@ -30,3 +30,13 @@ jobs:
       - name: Build all web entry points
         working-directory: platform
         run: npm run build
+      - name: Build standalone EVA Studio for Wix
+        working-directory: platform
+        run: npm run build:eva
+      - name: Upload EVA Studio Wix bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: eva-studio-wix
+          path: platform/dist-eva/
+          if-no-files-found: error
+          retention-days: 7
