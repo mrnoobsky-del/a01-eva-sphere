@@ -10,7 +10,8 @@
     "validate:eva": "node ../character/rig/validate_asset.mjs ../character/eva_master.glb",
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "build:eva": "vite build --config vite.eva.config.js"
   },
   "dependencies": {
     "@pixiv/three-vrm": "3.6.1",
