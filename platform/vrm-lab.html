@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eef2f4">
+  <title>EVA VRM Lab · A-01</title>
+  <link rel="stylesheet" href="./demo/vrm-lab.css">
+</head>
+<body>
+  <main id="viewport" aria-label="3D preview of Eva VRM character"></main>
+  <header class="lab-header">
+    <a class="back-link" href="./index.html">A-01</a>
+    <div><strong>EVA VRM LAB</strong><span>Один персонаж · один runtime</span></div>
+    <label class="upload-button" for="vrm-file">Загрузить VRM</label>
+    <input id="vrm-file" type="file" accept=".vrm,model/gltf-binary">
+  </header>
+  <aside class="lab-panel">
+    <div class="panel-heading"><span>CHARACTER TEST</span><b id="status">Ожидает модель</b></div>
+    <p id="message">Выберите VRM-файл, чтобы проверить его в общей сцене A-01. Модель не отправляется на сервер.</p>
+    <div class="control-group">
+      <span>Выражения</span>
+      <div class="button-grid">
+        <button data-expression="happy">Радость</button>
+        <button data-expression="angry">Злость</button>
+        <button data-expression="sad">Грусть</button>
+        <button data-expression="surprised">Удивление</button>
+        <button data-expression="relaxed">Спокойствие</button>
+        <button data-expression="blink">Моргание</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <label for="mouth">Речь · рот <output id="mouth-value">0%</output></label>
+      <input id="mouth" type="range" min="0" max="100" value="0">
+      <label for="gaze-x">Взгляд · горизонталь <output id="gaze-x-value">0</output></label>
+      <input id="gaze-x" type="range" min="-100" max="100" value="0">
+      <label for="gaze-y">Взгляд · вертикаль <output id="gaze-y-value">0</output></label>
+      <input id="gaze-y" type="range" min="-100" max="100" value="0">
+    </div>
+    <div class="control-group">
+      <span>Анимации модели</span>
+      <div class="button-grid">
+        <button data-state="idle">Покой</button>
+        <button data-state="wave">Привет</button>
+        <button data-state="thinking">Думает</button>
+      </div>
+    </div>
+    <div class="diagnostics">
+      <span>VRM</span><strong id="meta-version">—</strong>
+      <span>Мимика</span><strong id="expressions">—</strong>
+      <span>Кости</span><strong id="bones">—</strong>
+      <span>Look-at</span><strong id="look-at">—</strong>
+      <span>SpringBone</span><strong id="spring-bone">—</strong>
+      <span>Клипы</span><strong id="clips">—</strong>
+    </div>
+    <button id="reset" class="reset-button">Сбросить выражения</button>
+  </aside>
+  <footer>Локальный просмотр · файл остаётся на устройстве · экспериментальная ветка</footer>
+  <script type="module" src="./demo/vrm-lab.js"></script>
+</body>
+</html>
