@@ -18,7 +18,9 @@ const fill = new THREE.DirectionalLight(0xffffff,.65); fill.position.set(4,2,-3)
 const floor = new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshBasicMaterial({color:0x000000}));
 floor.rotation.x=-Math.PI/2; floor.position.y=-.02; platform.scene.add(floor);
 let runtime=null, objectUrl=null, recognition=null, callActive=false, speaking=false, history=[];
-let apiEndpoint="";
+const DEFAULT_API_ENDPOINT="https://offvibe-bot.mrnoobsky.workers.dev/site";
+let apiEndpoint=localStorage.getItem("eva-studio-api-endpoint")||DEFAULT_API_ENDPOINT;
+let apiUserId=localStorage.getItem("eva-studio-user-id")||"0";
 const DB_NAME="eva-character-studio";
 const DB_STORE="assets";
 function openModelDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
@@ -68,11 +70,12 @@ function addMessage(role,text){
 function setBusy(value){ $("#connection-status").textContent=value?"Ева отвечает…":runtime?"3D-персонаж подключён":"Ожидает модель"; }
 async function askEva(text){
   const endpoint=apiEndpoint.trim();
-  if(!endpoint) throw new Error("API Евы ещё не подключён. Адрес Worker известен, но его маршрут и формат запроса пока не подтверждены — не отправляю сообщения наугад.");
-  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,history})});
+  if(!endpoint) throw new Error("Не указан адрес API Евы.");
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userId:apiUserId.trim()||"0",message:text})});
   if(!response.ok) throw new Error("Сервер Евы ответил: "+response.status);
   const data=await response.json();
-  return data.reply||data.response||data.text||"Сервер вернул пустой ответ.";
+  if(data.error) throw new Error(String(data.error));
+  return data.answer||"Сервер вернул пустой ответ.";
 }
 function speak(text){
   if(!("speechSynthesis" in window)) return Promise.resolve();
@@ -100,7 +103,11 @@ async function sendMessage(text,{voice=false}={}){
 $("#composer").addEventListener("submit",e=>{e.preventDefault();sendMessage($("#message-input").value);});
 $("#clear-chat").addEventListener("click",()=>{history=[];$("#messages").innerHTML="";addMessage("eva","Диалог очищен. Я слушаю.");});
 $("#settings-toggle").addEventListener("click",()=>$("#settings").classList.toggle("hidden"));
-$("#api-endpoint").addEventListener("change",e=>{apiEndpoint=e.target.value.trim();$("#connection-status").textContent=apiEndpoint?"Адрес API задан":"Ожидает подключения API";});
+$("#api-endpoint").value=apiEndpoint;
+$("#api-user-id").value=apiUserId;
+$("#api-endpoint").addEventListener("change",e=>{apiEndpoint=e.target.value.trim();localStorage.setItem("eva-studio-api-endpoint",apiEndpoint);$("#connection-status").textContent=apiEndpoint?"API Евы настроен":"Ожидает подключения API";});
+$("#api-user-id").addEventListener("change",e=>{apiUserId=e.target.value.trim()||"0";localStorage.setItem("eva-studio-user-id",apiUserId);});
+$("#connection-status").textContent="ГОСТ · WORKER ПОДКЛЮЧЁН";
 
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 function startListening(){
