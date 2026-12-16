@@ -40,11 +40,17 @@ function setFace(name="relaxed"){
 function setMouth(value){runtime?.setExpression("aa",Number(value)||0);}
 function setBlink(value){if(!runtime)return;const names=runtime.getDiagnostics().expressions;runtime.setExpression(names.includes("blink")?"blink":names.includes("blink_l")?"blink_l":"blink",Number(value)||0);}
 function setView(view){
-  const target=new THREE.Vector3(0,1.12,0), distance=3.2;
-  const positions={front:[0,1.25,distance],"three-quarter":[distance*.58,1.25,distance*.82],side:[distance,1.25,0],reset:[0,1.25,distance]};
+  const head=runtime?.vrm?.humanoid?.getNormalizedBoneNode("head");
+  if(head)runtime.vrm.scene.updateMatrixWorld(true);
+  const headPosition=head?head.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(0,1.58,0);
+  const target=new THREE.Vector3(0,Math.max(1.25,headPosition.y-.16),0);
+  const distance=1.08;
+  const positions={front:[0,target.y+.025,distance],"three-quarter":[distance*.22,target.y+.025,distance*.98],side:[distance,target.y+.025,0],reset:[0,target.y+.025,distance]};
   const position=positions[view]||positions.front;
-  platform.controls.target.copy(target);platform.camera.position.set(...position);platform.controls.update();
-  $$("[data-view]").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
+  platform.camera.fov=27;platform.camera.updateProjectionMatrix();
+  platform.controls.minDistance=.42;platform.controls.target.copy(target);
+  platform.camera.position.set(...position);platform.controls.update();
+  $("[data-view]").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
 }
 $$("[data-view]").forEach(button=>button.addEventListener("click",()=>setView(button.dataset.view)));
 function updateDiagnostics(data){
@@ -116,15 +122,36 @@ function addMessage(role,text){
   const body=document.createElement("div"),label=document.createElement("small"),paragraph=document.createElement("p");label.textContent=role==="eva"?"ЕВА":"ВЫ";paragraph.textContent=text;body.append(label,paragraph);item.append(avatar,body);$("#messages").append(item);$("#messages").scrollTop=$("#messages").scrollHeight;
 }
 function setBusy(value){setStatus(value?"ЕВА ОТВЕЧАЕТ…":runtime?"3D-ПЕРСОНАЖ ПОДКЛЮЧЁН":"ГОСТ · WORKER");}
-async function askEva(message){
-  const response=await fetch(apiEndpoint.trim(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userId:apiUserId.trim()||"0",message})});
+const LANGUAGE_MARKERS={
+  ru:/[А-Яа-яЁё]/,ar:/[\\u0600-\\u06FF]/,zh:/[\\u4e00-\\u9fff]/,ja:/[\\u3040-\\u30ff]/,ko:/[\\uac00-\\ud7af]/,
+  hi:/[\\u0900-\\u097f]/,th:/[\\u0e00-\\u0e7f]/,uk:/[ІіЇїЄєҐґ]/,el:/[\\u0370-\\u03ff]/,he:/[\\u0590-\\u05ff]/
+};
+const LANGUAGE_WORDS={
+  en:/\\b(the|and|you|your|what|how|hello|please|thanks|with|this|that)\\b/i,
+  es:/\\b(el|la|los|las|que|cómo|hola|gracias|por|para|está)\\b/i,
+  fr:/\\b(le|la|les|des|que|comment|bonjour|merci|avec|pour|est)\\b/i,
+  de:/\\b(der|die|das|und|wie|hallo|danke|bitte|nicht|ist)\\b/i,
+  pt:/\\b(o|a|os|as|que|como|olá|obrigado|obrigada|não|com)\\b/i,
+  it:/\\b(il|lo|la|gli|che|come|ciao|grazie|per|non|con)\\b/i
+};
+function detectLanguage(value){
+  const text=String(value||"").trim();
+  for(const [language,pattern] of Object.entries(LANGUAGE_MARKERS))if(pattern.test(text))return language;
+  for(const [language,pattern] of Object.entries(LANGUAGE_WORDS))if(pattern.test(text))return language;
+  const locale=(navigator.language||"en").toLowerCase().split("-")[0];
+  return locale||"en";
+}
+let activeLanguage=detectLanguage(navigator.language||"en");
+async function askEva(message,language){
+  const response=await fetch(apiEndpoint.trim(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userId:apiUserId.trim()||"0",message,language})});
   if(!response.ok)throw new Error("Сервер ответил: "+response.status);
   const data=await response.json();if(data.error)throw new Error(String(data.error));return data.answer||"Сервер вернул пустой ответ.";
 }
-function speak(text){
+function speak(text,language=activeLanguage){
   if(!("speechSynthesis"in window))return Promise.resolve();
   window.speechSynthesis.cancel();
-  return new Promise(resolve=>{const utterance=new SpeechSynthesisUtterance(text);utterance.lang="ru-RU";utterance.rate=1;utterance.pitch=1.04;const voice=window.speechSynthesis.getVoices().find(item=>item.lang.toLowerCase().startsWith("ru"));if(voice)utterance.voice=voice;
+  const localeMap={ru:"ru-RU",en:"en-US",es:"es-ES",fr:"fr-FR",de:"de-DE",pt:"pt-BR",it:"it-IT",uk:"uk-UA",ja:"ja-JP",zh:"zh-CN",ko:"ko-KR",ar:"ar-SA",hi:"hi-IN",th:"th-TH",el:"el-GR",he:"he-IL"};
+  return new Promise(resolve=>{const utterance=new SpeechSynthesisUtterance(text);utterance.lang=localeMap[language]||navigator.language||"en-US";utterance.rate=1;utterance.pitch=1.04;const voice=window.speechSynthesis.getVoices().find(item=>item.lang.toLowerCase().startsWith(language));if(voice)utterance.voice=voice;
     utterance.onstart=()=>{speaking=true;if(runtime?.getDiagnostics().expressions.includes("happy"))setFace("happy");};
     utterance.onend=()=>{speaking=false;setMouth(0);if(runtime)setFace("relaxed");resolve();};utterance.onerror=()=>{speaking=false;setMouth(0);resolve();};window.speechSynthesis.speak(utterance);
     const start=performance.now();const animate=()=>{if(!speaking)return;setMouth(.16+Math.abs(Math.sin((performance.now()-start)/95))*.56);requestAnimationFrame(animate);};requestAnimationFrame(animate);
@@ -132,8 +159,9 @@ function speak(text){
 }
 async function sendMessage(text,{voice=false}={}){
   const value=text.trim();if(!value)return;
+  activeLanguage=detectLanguage(value);
   addMessage("user",value);history.push({role:"user",content:value});$("#message-input").value="";setBusy(true);
-  try{const answer=await askEva(value);history.push({role:"assistant",content:answer});addMessage("eva",answer);if(runtime&&runtime.getDiagnostics().expressions.includes("happy"))setFace("happy");await speak(answer);}
+  try{const answer=await askEva(value,activeLanguage);history.push({role:"assistant",content:answer});addMessage("eva",answer);if(runtime&&runtime.getDiagnostics().expressions.includes("happy"))setFace("happy");await speak(answer,activeLanguage);}
   catch(error){addMessage("eva","Не удалось связаться с сервером: "+error.message);if(runtime&&runtime.getDiagnostics().expressions.includes("sad"))setFace("sad");}
   finally{setBusy(false);if(voice&&callActive)setTimeout(startListening,450);}
 }
@@ -149,7 +177,7 @@ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
 function startListening(){
   if(!SpeechRecognition){$("#call-status").textContent="Распознавание речи недоступно в этом браузере.";return;}
   if(!callActive)return;if(recognition){try{recognition.stop();}catch{}}
-  recognition=new SpeechRecognition();recognition.lang="ru-RU";recognition.interimResults=false;recognition.continuous=false;
+  recognition=new SpeechRecognition();const speechLocale={ru:"ru-RU",en:"en-US",es:"es-ES",fr:"fr-FR",de:"de-DE",pt:"pt-BR",it:"it-IT",uk:"uk-UA",ja:"ja-JP",zh:"zh-CN",ko:"ko-KR"};recognition.lang=speechLocale[activeLanguage]||navigator.language||"en-US";recognition.interimResults=false;recognition.continuous=false;
   recognition.onstart=()=>{$("#call-status").textContent="Слушаю…";$("#call-button").classList.add("listening");};
   recognition.onresult=event=>{const value=event.results?.[0]?.[0]?.transcript||"";if(value)sendMessage(value,{voice:true});};
   recognition.onerror=event=>{$("#call-status").textContent="Микрофон: "+event.error;if(callActive&&event.error!=="not-allowed")setTimeout(startListening,900);};
