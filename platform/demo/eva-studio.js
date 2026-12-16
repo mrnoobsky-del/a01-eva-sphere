@@ -123,7 +123,7 @@ function addMessage(role,text){
 }
 function setBusy(value){setStatus(value?"ЕВА ОТВЕЧАЕТ…":runtime?"3D-ПЕРСОНАЖ ПОДКЛЮЧЁН":"ГОСТ · WORKER");}
 const LANGUAGE_MARKERS={
-  uk:/[ІіЇїЄєҐґ]/,ru:/[А-Яа-яЁё]/,ar:/[\u0600-\u06FF]/,zh:/[\u4e00-\u9fff]/,ja:/[\u3040-\u30ff]/,ko:/[\uac00-\u d7af]/,
+  uk:/[ІіЇїЄєҐґ]/,ru:/[А-Яа-яЁё]/,ar:/[\u0600-\u06FF]/,zh:/[\u4e00-\u9fff]/,ja:/[\u3040-\u30ff]/,ko:/[\uac00-\ud7af]/,
   hi:/[\u0900-\u097f]/,th:/[\u0e00-\u0e7f]/,el:/[\u0370-\u03ff]/,he:/[\u0590-\u05ff]/
 };
 const LANGUAGE_WORDS={
