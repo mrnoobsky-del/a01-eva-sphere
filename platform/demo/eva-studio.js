@@ -123,16 +123,16 @@ function addMessage(role,text){
 }
 function setBusy(value){setStatus(value?"ЕВА ОТВЕЧАЕТ…":runtime?"3D-ПЕРСОНАЖ ПОДКЛЮЧЁН":"ГОСТ · WORKER");}
 const LANGUAGE_MARKERS={
-  ru:/[А-Яа-яЁё]/,ar:/[\\u0600-\\u06FF]/,zh:/[\\u4e00-\\u9fff]/,ja:/[\\u3040-\\u30ff]/,ko:/[\\uac00-\\ud7af]/,
-  hi:/[\\u0900-\\u097f]/,th:/[\\u0e00-\\u0e7f]/,uk:/[ІіЇїЄєҐґ]/,el:/[\\u0370-\\u03ff]/,he:/[\\u0590-\\u05ff]/
+  uk:/[ІіЇїЄєҐґ]/,ru:/[А-Яа-яЁё]/,ar:/[\u0600-\u06FF]/,zh:/[\u4e00-\u9fff]/,ja:/[\u3040-\u30ff]/,ko:/[\uac00-\u d7af]/,
+  hi:/[\u0900-\u097f]/,th:/[\u0e00-\u0e7f]/,el:/[\u0370-\u03ff]/,he:/[\u0590-\u05ff]/
 };
 const LANGUAGE_WORDS={
-  en:/\\b(the|and|you|your|what|how|hello|please|thanks|with|this|that)\\b/i,
-  es:/\\b(el|la|los|las|que|cómo|hola|gracias|por|para|está)\\b/i,
-  fr:/\\b(le|la|les|des|que|comment|bonjour|merci|avec|pour|est)\\b/i,
-  de:/\\b(der|die|das|und|wie|hallo|danke|bitte|nicht|ist)\\b/i,
-  pt:/\\b(o|a|os|as|que|como|olá|obrigado|obrigada|não|com)\\b/i,
-  it:/\\b(il|lo|la|gli|che|come|ciao|grazie|per|non|con)\\b/i
+  en:/\b(the|and|you|your|what|how|hello|please|thanks|with|this|that)\b/i,
+  es:/\b(el|la|los|las|que|cómo|hola|gracias|por|para|está)\b/i,
+  fr:/\b(le|la|les|des|que|comment|bonjour|merci|avec|pour|est)\b/i,
+  de:/\b(der|die|das|und|wie|hallo|danke|bitte|nicht|ist)\b/i,
+  pt:/\b(o|a|os|as|que|como|olá|obrigado|obrigada|não|com)\b/i,
+  it:/\b(il|lo|la|gli|che|come|ciao|grazie|per|non|con)\b/i
 };
 function detectLanguage(value){
   const text=String(value||"").trim();
