@@ -11,7 +11,7 @@
 </head>
 <body>
 <div class="app" id="app">
-<div class="hud"><div class="eyebrow">SOVETSKAYA 201 · BIYSK · BUILD 0.1</div><h1>Летний двор — цифровая реконструкция</h1><p>Предварительная пространственная модель по предоставленным фото, спутниковому виду, 2ГИС и панорамам. Камера начинается возле цветных шин. Геометрия приблизительная.</p></div>
+<div class="hud"><div class="eyebrow">SOVETSKAYA 201 · BIYSK · BUILD 0.1.2</div><h1>Летний двор — цифровая реконструкция</h1><p>Предварительная пространственная модель по фото, спутниковому виду, 2ГИС и панорамам. Стартовая точка — у цветных шин. Фасады и балконы условные; размеры приблизительные.</p></div>
 <div class="controls">
 <button class="btn primary" id="walk">Начать прогулку</button>
 <button class="btn" id="overview">Общий вид</button>
@@ -53,6 +53,14 @@ function apartment({x,z,w,d,floors=5,color=M.facade,orientation="front",entrance
  box(g,.78,1.02,.035,M.glass,px,py,frontZ+.055);
  box(g,.82,.07,.05,M.dark,px,py-.55,frontZ+.08);
  box(g,.07,1.12,.05,M.dark,px,py,frontZ+.08);
+ // Sparse projecting balconies, matching the panel-house references without claiming exact facade measurements.
+ if(f>0&&c%3===1){
+   box(g,1.35,.12,.82,M.concrete,px,py-.63,frontZ+.48);
+   box(g,1.35,.07,.07,M.metal,px,py-.16,frontZ+.86);
+   box(g,.07,.48,.07,M.metal,px-.64,py-.39,frontZ+.86);
+   box(g,.07,.48,.07,M.metal,px+.64,py-.39,frontZ+.86);
+   for(let r=0;r<5;r++)box(g,.035,.4,.035,M.metal,px-.48+r*.24,py-.39,frontZ+.86);
+ }
  }}
  for(let e=0;e<entrances;e++){const ex=-w/2+(e+1)*w/(entrances+1);box(g,1.45,2.25,.14,M.dark,ex,1.13,frontZ+.12);box(g,1.1,1.8,.04,M.glass,ex,1.13,frontZ+.21);box(g,1.9,.16,.5,M.concrete,ex,.08,frontZ+.42)}
  // end windows
