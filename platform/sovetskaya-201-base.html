@@ -12,14 +12,15 @@
 </head>
 <body>
 <div class="app" id="app">
-<div class="hud"><div class="eyebrow">SOVETSKAYA 201 · BIYSK · BLOCKOUT 0.1.5</div><h1>Летний двор — цифровая реконструкция</h1><p>Предварительная реконструкция-гипотеза по фото, спутниковому виду и 2ГИС. Стартовая точка — у цветных шин. Корпуса, проезды и расстояния пока не имеют геопривязки; фасады и балконы условные.</p></div>
+<div class="hud"><div class="eyebrow">SOVETSKAYA 201 · BIYSK · BLOCKOUT 0.1.6</div><h1>Летний двор — цифровая реконструкция</h1><p>Предварительная реконструкция-гипотеза по фото, спутниковому виду и 2ГИС. Стартовая точка — у цветных шин. Корпуса, проезды и расстояния пока не имеют геопривязки; фасады и балконы условные.</p></div>
 <div class="controls">
 <button class="btn primary" id="walk">Начать прогулку</button>
 <button class="btn" id="overview">Общий вид</button>
 <button class="btn" id="reset">К точке у шин</button>
-<button class="btn" id="gridToggle" aria-pressed="false">Сетка привязки</button>\n<button class="btn" id="surveyToggle" aria-pressed="false">Контрольные точки</button>
+<button class="btn" id="gridToggle" aria-pressed="false">Сетка привязки</button>
+<button class="btn" id="surveyToggle" aria-pressed="false">Контрольные точки</button>
 </div>
-<div class="footer">BLOCKOUT 0.1.5 · ЛЕТО · КОНТРОЛЬНЫЕ ТОЧКИ</div>
+<div class="footer">BLOCKOUT 0.1.6 · ЛЕТО · КОНТРОЛЬНЫЕ ТОЧКИ</div>
 <div class="surveyPanel" id="surveyPanel" aria-live="polite">
  <div class="surveyHead"><strong>Контрольные точки</strong><span id="surveyCount">0 точек</span></div>
  <p>Включите режим, затем нажимайте на поверхность сцены в режиме «Общий вид». Координаты X/Z относятся только к локальной модели.</p>
@@ -52,6 +53,16 @@ calibrationGrid.material.transparent=true;
 calibrationGrid.material.opacity=.28;
 calibrationGrid.visible=false;
 scene.add(calibrationGrid);
+// Local X/Z axes for orientation inside the blockout only.
+const calibrationAxes=new THREE.Group();
+const axisMaterialX=new THREE.LineBasicMaterial({color:0x9b665d,transparent:true,opacity:.8});
+const axisMaterialZ=new THREE.LineBasicMaterial({color:0x5e7f9b,transparent:true,opacity:.8});
+function addAxisLine(points,material){
+ const geometry=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));
+ calibrationAxes.add(new THREE.Line(geometry,material));
+}
+addAxisLine([[-14,.02,0],[14,.02,0]],axisMaterialX);
+addAxisLine([[0,.02,-14],[0,.02,14]],axisMaterialZ);
 const surveyPoints=[];
 const surveyGroup=new THREE.Group();scene.add(surveyGroup);
 const surveyRaycaster=new THREE.Raycaster();
@@ -61,7 +72,7 @@ let surveyMode=false;
 function refreshSurvey(){
  const list=document.querySelector("#surveyList");
  document.querySelector("#surveyCount").textContent=surveyPoints.length+" точек";
- list.textContent=surveyPoints.length?surveyPoints.map(p=>p.id+"   X "+p.x.toFixed(2)+" m   Z "+p.z.toFixed(2)+" m").join("\\n"):"Точки ещё не добавлены.";
+ list.textContent=surveyPoints.length?surveyPoints.map(p=>p.id+"   X "+p.x.toFixed(2)+" m   Z "+p.z.toFixed(2)+" m").join("\n"):"Точки ещё не добавлены.";
 }
 function addSurveyPoint(x,z){
  const id="CP-"+String(surveyPoints.length+1).padStart(2,"0");
@@ -181,7 +192,7 @@ document.querySelector("#surveyToggle").onclick=()=>{
 document.querySelector("#surveyClear").onclick=()=>{surveyPoints.length=0;surveyGroup.clear();refreshSurvey()};
 document.querySelector("#surveyExport").onclick=()=>{
  const rows=["id,x_m,z_m",...surveyPoints.map(p=>[p.id,p.x.toFixed(3),p.z.toFixed(3)].join(","))];
- const blob=new Blob([rows.join("\\n")],{type:"text/csv;charset=utf-8"});
+ const blob=new Blob([rows.join("\n")],{type:"text/csv;charset=utf-8"});
  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sovetskaya-201-control-points.csv";a.click();URL.revokeObjectURL(url);
 };
 pointer.addEventListener("lock",()=>{document.querySelector("#notice").style.display="block";setTimeout(()=>document.querySelector("#notice").style.display="none",2200)});
