@@ -11,14 +11,14 @@
 </head>
 <body>
 <div class="app" id="app">
-<div class="hud"><div class="eyebrow">SOVETSKAYA 201 · BIYSK · BUILD 0.1</div><h1>Летний двор — цифровая реконструкция</h1><p>Предварительная пространственная модель по предоставленным фото, спутниковому виду, 2ГИС и панорамам. Геометрия не является геодезической съёмкой.</p></div>
+<div class="hud"><div class="eyebrow">SOVETSKAYA 201 · BIYSK · BUILD 0.1</div><h1>Летний двор — цифровая реконструкция</h1><p>Предварительная пространственная модель по предоставленным фото, спутниковому виду, 2ГИС и панорамам. Камера начинается возле цветных шин. Геометрия приблизительная.</p></div>
 <div class="controls">
 <button class="btn primary" id="walk">Начать прогулку</button>
 <button class="btn" id="overview">Общий вид</button>
 <button class="btn" id="reset">К точке у шин</button>
 </div>
 <div class="footer">ПЕРВАЯ СЦЕНА · ЛЕТО · УРОВЕНЬ ГЛАЗ</div>
-<div class="hint">WASD — движение · мышь — обзор · Esc — выход из прогулки</div>
+<div class="hint">WASD — движение · мышь — обзор · Shift — быстрее · Esc — выход</div>
 <div class="mobilepad" id="pad"><button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div>
 <div class="notice" id="notice">Нажмите на сцену и перемещайтесь клавишами WASD</div>
 </div>
@@ -92,13 +92,13 @@ function bench(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rota
 bench(-10,7,.15);bench(12,-1,Math.PI/2);bench(-3,10,0);
 // Path to entrances
 sidewalk(-2,-20,35,1.2);sidewalk(-2,-3,1.2,31);sidewalk(23,-4,1.2,24);
-// Camera start near tire edging, eye-level looking toward apartment buildings
-const startPos=new THREE.Vector3(4,1.68,13.5),startTarget=new THREE.Vector3(-1,1.7,-14);
+// Camera start near the colored tire border, eye-level looking across the courtyard
+const startPos=new THREE.Vector3(3,1.68,10),startTarget=new THREE.Vector3(-2,1.7,-18);
 camera.position.copy(startPos);camera.lookAt(startTarget);
 const pointer=new PointerLockControls(camera,renderer.domElement);
 const orbit=new OrbitControls(camera,renderer.domElement);orbit.enabled=false;orbit.target.set(0,7,-18);orbit.enableDamping=true;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=8;orbit.maxDistance=135;
-let mode="walk";const keys={};let yaw=0,pitch=0;
-function setWalk(){mode="walk";orbit.enabled=false;camera.position.copy(startPos);camera.lookAt(startTarget);yaw=0;pitch=0;document.querySelector("#walk").classList.add("active");document.querySelector("#overview").classList.remove("active");}
+let mode="walk";const keys={};let yaw=.176,pitch=0;
+function setWalk(){mode="walk";orbit.enabled=false;camera.position.copy(startPos);camera.lookAt(startTarget);yaw=.176;pitch=0;document.querySelector("#walk").classList.add("active");document.querySelector("#overview").classList.remove("active");}
 function setOverview(){mode="overview";pointer.unlock();orbit.enabled=true;camera.position.set(60,53,65);orbit.target.set(0,7,-18);orbit.update();document.querySelector("#overview").classList.add("active");document.querySelector("#walk").classList.remove("active")}
 document.querySelector("#walk").onclick=()=>{if(mode!=="walk")setWalk();if(innerWidth>700)pointer.lock()};
 document.querySelector("#overview").onclick=setOverview;
@@ -113,10 +113,27 @@ renderer.domElement.addEventListener("touchmove",e=>{if(mode!=="walk"||touchX===
 renderer.domElement.addEventListener("touchend",()=>{touchX=touchY=null});
 pointer.addEventListener("change",()=>{});
 document.querySelectorAll(".mobilepad button").forEach(b=>{const k=b.dataset.key;const on=e=>{e.preventDefault();keys[k]=true},off=e=>{e.preventDefault();keys[k]=false};b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off)});
-const forward=new THREE.Vector3(),right=new THREE.Vector3();let last=performance.now();
+const forward=new THREE.Vector3(),right=new THREE.Vector3();
+const solidBounds=[
+ {minX:-25,maxX:19,minZ:-35,maxZ:-27},
+ {minX:-38,maxX:-30,minZ:-26.5,maxZ:18.5},
+ {minX:30,maxX:38,minZ:-28,maxZ:14},
+ {minX:-12.5,maxX:16.5,minZ:-61,maxZ:-53},
+ {minX:32.5,maxX:59.5,minZ:-47,maxZ:-39},
+ {minX:-59.5,maxX:-42.5,minZ:-56,maxZ:-48},
+ {minX:-32,maxX:-20,minZ:4,maxZ:12},
+ {minX:17,maxX:31,minZ:-17,maxZ:-9}
+];
+function blocked(x,z){return solidBounds.some(b=>x>b.minX-.45&&x<b.maxX+.45&&z>b.minZ-.45&&z<b.maxZ+.45)}
+let last=performance.now();
 function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;
  if(mode==="walk"){if(pointer.isLocked){yaw=camera.rotation.y;pitch=camera.rotation.x}else{camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch}
- const speed=keys.ShiftLeft?8:4.2;forward.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));if(keys.KeyW||keys.ArrowUp)camera.position.addScaledVector(forward,speed*dt);if(keys.KeyS||keys.ArrowDown)camera.position.addScaledVector(forward,-speed*dt);if(keys.KeyA||keys.ArrowLeft)camera.position.addScaledVector(right,-speed*dt);if(keys.KeyD||keys.ArrowRight)camera.position.addScaledVector(right,speed*dt);camera.position.y=1.68;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-43,43);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-61,23);
+ const speed=keys.ShiftLeft?8:4.2;forward.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));let dx=0,dz=0;if(keys.KeyW||keys.ArrowUp){dx+=forward.x;dz+=forward.z}if(keys.KeyS||keys.ArrowDown){dx-=forward.x;dz-=forward.z}if(keys.KeyA||keys.ArrowLeft){dx-=right.x;dz-=right.z}if(keys.KeyD||keys.ArrowRight){dx+=right.x;dz+=right.z}
+ const length=Math.hypot(dx,dz)||1;dx=dx/length*speed*dt;dz=dz/length*speed*dt;
+ const nextX=THREE.MathUtils.clamp(camera.position.x+dx,-43,43),nextZ=THREE.MathUtils.clamp(camera.position.z+dz,-61,23);
+ if(!blocked(nextX,camera.position.z))camera.position.x=nextX;
+ if(!blocked(camera.position.x,nextZ))camera.position.z=nextZ;
+ camera.position.y=1.68;
  }else orbit.update();
  renderer.render(scene,camera)}
 requestAnimationFrame(animate);
