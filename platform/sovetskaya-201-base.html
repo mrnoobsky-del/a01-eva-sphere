@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#edf2ed">
 <title>Советская, 201 · Летний двор · 3D-реконструкция</title>
 <style>
-:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17221d;background:#edf2ed}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}.app{height:100%;position:relative;background:#d9e8e8}.hud{position:absolute;z-index:3;left:18px;top:16px;max-width:min(460px,calc(100vw - 36px));padding:13px 16px;border:1px solid #ffffffb8;border-radius:16px;background:#f8fbf0d9;backdrop-filter:blur(16px);box-shadow:0 12px 40px #14261a14}.eyebrow{font-size:9px;letter-spacing:.17em;color:#64806e}.hud h1{font-size:17px;letter-spacing:-.03em;margin:4px 0}.hud p{font-size:10px;line-height:1.45;color:#63736a;margin:0}.controls{position:absolute;z-index:3;right:18px;top:16px;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:50vw}.btn{border:1px solid #ffffffb8;border-radius:12px;padding:10px 13px;background:#f8fbf0df;color:#1b2c23;font:600 10px Inter,system-ui;cursor:pointer;backdrop-filter:blur(14px);box-shadow:0 8px 24px #14261a10}.btn.primary{background:#203e32;color:#f5fff7;border-color:#203e32}.btn.active{outline:2px solid #6d9c7a;outline-offset:1px}.footer{position:absolute;z-index:3;left:18px;bottom:16px;padding:9px 12px;border-radius:11px;background:#f8fbf0d9;color:#607168;font-size:9px;backdrop-filter:blur(12px)}.hint{position:absolute;z-index:3;right:18px;bottom:16px;padding:9px 12px;border-radius:11px;background:#f8fbf0d9;color:#607168;font-size:9px;max-width:300px;text-align:right}.mobilepad{display:none;position:absolute;z-index:4;bottom:68px;right:18px;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:4px}.mobilepad button{border:1px solid #ffffffaa;border-radius:12px;background:#f8fbf0d9;color:#203e32;font-size:16px;touch-action:none}.mobilepad button[data-key=KeyW]{grid-column:2}.mobilepad button[data-key=KeyA]{grid-column:1;grid-row:2}.mobilepad button[data-key=KeyS]{grid-column:2;grid-row:2}.mobilepad button[data-key=KeyD]{grid-column:3;grid-row:2}.notice{position:absolute;inset:auto 50% 18px auto;transform:translateX(50%);z-index:5;padding:10px 14px;border-radius:12px;background:#203e32;color:#fff;font-size:10px;display:none}@media(max-width:700px){.hud{left:9px;top:9px;padding:10px 12px}.hud h1{font-size:14px}.hud p{max-width:245px}.controls{right:9px;top:auto;bottom:10px;max-width:calc(100vw - 18px);gap:5px}.btn{padding:9px 10px;font-size:9px}.footer{left:9px;bottom:62px;font-size:8px}.hint{display:none}.mobilepad{display:grid;right:9px;bottom:65px}.notice{bottom:10px}}
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17221d;background:#edf2ed}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}.app{height:100%;position:relative;background:#d9e8e8}.hud{position:absolute;z-index:3;left:18px;top:16px;max-width:min(460px,calc(100vw - 36px));padding:13px 16px;border:1px solid #ffffffb8;border-radius:16px;background:#f8fbf0d9;backdrop-filter:blur(16px);box-shadow:0 12px 40px #14261a14}.eyebrow{font-size:9px;letter-spacing:.17em;color:#64806e}.hud h1{font-size:17px;letter-spacing:-.03em;margin:4px 0}.hud p{font-size:10px;line-height:1.45;color:#63736a;margin:0}.controls{position:absolute;z-index:3;right:18px;top:16px;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:50vw}.btn{border:1px solid #ffffffb8;border-radius:12px;padding:10px 13px;background:#f8fbf0df;color:#1b2c23;font:600 10px Inter,system-ui;cursor:pointer;backdrop-filter:blur(14px);box-shadow:0 8px 24px #14261a10}.btn.primary{background:#203e32;color:#f5fff7;border-color:#203e32}.btn.active{outline:2px solid #6d9c7a;outline-offset:1px}.footer{position:absolute;z-index:3;left:18px;bottom:16px;padding:9px 12px;border-radius:11px;background:#f8fbf0d9;color:#607168;font-size:9px;backdrop-filter:blur(12px)}.hint{position:absolute;z-index:3;right:18px;bottom:16px;padding:9px 12px;border-radius:11px;background:#f8fbf0d9;color:#607168;font-size:9px;max-width:300px;text-align:right}.mobilepad{display:none;position:absolute;z-index:4;bottom:68px;right:18px;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:4px}.mobilepad button{border:1px solid #ffffffaa;border-radius:12px;background:#f8fbf0d9;color:#203e32;font-size:16px;touch-action:none}.mobilepad button[data-key=KeyW]{grid-column:2}.mobilepad button[data-key=KeyA]{grid-column:1;grid-row:2}.mobilepad button[data-key=KeyS]{grid-column:2;grid-row:2}.mobilepad button[data-key=KeyD]{grid-column:3;grid-row:2}.notice{position:absolute;inset:auto 50% 18px auto;transform:translateX(50%);z-index:5;padding:10px 14px;border-radius:12px;background:#203e32;color:#fff;font-size:10px;display:none}.surveyPanel{position:absolute;z-index:4;left:18px;top:150px;width:min(330px,calc(100vw - 36px));max-height:42vh;overflow:auto;padding:12px;border:1px solid #ffffffc4;border-radius:14px;background:#f8fbf0e8;backdrop-filter:blur(14px);box-shadow:0 10px 30px #14261a16;display:none}.surveyPanel.visible{display:block}.surveyHead{display:flex;justify-content:space-between;align-items:center;font-size:11px}.surveyHead span{color:#64806e;font-size:9px}.surveyPanel p{font-size:9px;line-height:1.4;color:#63736a;margin:7px 0}.surveyList{font:10px ui-monospace,monospace;color:#263b32;white-space:pre-wrap;line-height:1.55}.surveyActions{display:flex;gap:6px;margin-top:8px}.surveyActions .btn{padding:7px 9px}
+@media(max-width:700px){.surveyPanel{left:9px;top:126px;max-height:34vh}.hud{left:9px;top:9px;padding:10px 12px}.hud h1{font-size:14px}.hud p{max-width:245px}.controls{right:9px;top:auto;bottom:10px;max-width:calc(100vw - 18px);gap:5px}.btn{padding:9px 10px;font-size:9px}.footer{left:9px;bottom:62px;font-size:8px}.hint{display:none}.mobilepad{display:grid;right:9px;bottom:65px}.notice{bottom:10px}}
 </style>
 </head>
 <body>
@@ -16,9 +17,15 @@
 <button class="btn primary" id="walk">Начать прогулку</button>
 <button class="btn" id="overview">Общий вид</button>
 <button class="btn" id="reset">К точке у шин</button>
-<button class="btn" id="gridToggle" aria-pressed="false">Сетка привязки</button>
+<button class="btn" id="gridToggle" aria-pressed="false">Сетка привязки</button>\n<button class="btn" id="surveyToggle" aria-pressed="false">Контрольные точки</button>
 </div>
-<div class="footer">BLOCKOUT 0.1.4 · ЛЕТО · СЕТКА КАЛИБРОВКИ</div>
+<div class="footer">BLOCKOUT 0.1.5 · ЛЕТО · КОНТРОЛЬНЫЕ ТОЧКИ</div>
+<div class="surveyPanel" id="surveyPanel" aria-live="polite">
+ <div class="surveyHead"><strong>Контрольные точки</strong><span id="surveyCount">0 точек</span></div>
+ <p>Включите режим, затем нажимайте на поверхность сцены в режиме «Общий вид». Координаты X/Z относятся только к локальной модели.</p>
+ <div id="surveyList" class="surveyList">Точки ещё не добавлены.</div>
+ <div class="surveyActions"><button class="btn" id="surveyExport">Экспорт CSV</button><button class="btn" id="surveyClear">Очистить</button></div>
+</div>
 <div class="hint">WASD — движение · мышь — обзор · Shift — быстрее · Esc — выход<br>Сетка — локальный ориентир сцены, не север и не масштаб. Планировка не геопривязана; не использовать для измерений.</div>
 <div class="mobilepad" id="pad"><button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div>
 <div class="notice" id="notice">Нажмите на сцену и перемещайтесь клавишами WASD</div>
@@ -45,7 +52,26 @@ calibrationGrid.material.transparent=true;
 calibrationGrid.material.opacity=.28;
 calibrationGrid.visible=false;
 scene.add(calibrationGrid);
-const calibrationAxes=new THREE.AxesHelper(12);
+const surveyPoints=[];
+const surveyGroup=new THREE.Group();scene.add(surveyGroup);
+const surveyRaycaster=new THREE.Raycaster();
+const surveyPointer=new THREE.Vector2();
+const surveyGround=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+let surveyMode=false;
+function refreshSurvey(){
+ const list=document.querySelector("#surveyList");
+ document.querySelector("#surveyCount").textContent=surveyPoints.length+" точек";
+ list.textContent=surveyPoints.length?surveyPoints.map(p=>p.id+"   X "+p.x.toFixed(2)+" m   Z "+p.z.toFixed(2)+" m").join("\\n"):"Точки ещё не добавлены.";
+}
+function addSurveyPoint(x,z){
+ const id="CP-"+String(surveyPoints.length+1).padStart(2,"0");
+ const marker=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),new THREE.MeshStandardMaterial({color:0x2b8b68,emissive:0x123d2e}));
+ marker.position.set(x,.38,z);surveyGroup.add(marker);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.55,.055,8,24),new THREE.MeshBasicMaterial({color:0xf0d36a}));
+ ring.rotation.x=Math.PI/2;ring.position.set(x,.08,z);surveyGroup.add(ring);
+ surveyPoints.push({id,x,z});refreshSurvey();
+}
+
 calibrationAxes.position.set(-52,-.06,25);
 calibrationAxes.visible=false;
 scene.add(calibrationAxes);
@@ -132,7 +158,32 @@ document.querySelector("#gridToggle").onclick=()=>{
  button.classList.toggle("active",visible);
  button.setAttribute("aria-pressed",String(visible));
 };
-renderer.domElement.addEventListener("click",()=>{if(mode==="walk"&&innerWidth>700&&!pointer.isLocked)pointer.lock()});
+renderer.domElement.addEventListener("click",e=>{
+ if(surveyMode&&mode==="overview"){
+  const rect=renderer.domElement.getBoundingClientRect();
+  surveyPointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+  surveyPointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+  surveyRaycaster.setFromCamera(surveyPointer,camera);
+  const hit=new THREE.Vector3();
+  if(surveyRaycaster.ray.intersectPlane(surveyGround,hit))addSurveyPoint(hit.x,hit.z);
+  return;
+ }
+ if(mode==="walk"&&innerWidth>700&&!pointer.isLocked)pointer.lock();
+});
+document.querySelector("#surveyToggle").onclick=()=>{
+ surveyMode=!surveyMode;
+ const b=document.querySelector("#surveyToggle");
+ b.classList.toggle("active",surveyMode);
+ b.setAttribute("aria-pressed",String(surveyMode));
+ document.querySelector("#surveyPanel").classList.toggle("visible",surveyMode);
+ if(surveyMode&&mode!=="overview")setOverview();
+};
+document.querySelector("#surveyClear").onclick=()=>{surveyPoints.length=0;surveyGroup.clear();refreshSurvey()};
+document.querySelector("#surveyExport").onclick=()=>{
+ const rows=["id,x_m,z_m",...surveyPoints.map(p=>[p.id,p.x.toFixed(3),p.z.toFixed(3)].join(","))];
+ const blob=new Blob([rows.join("\\n")],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sovetskaya-201-control-points.csv";a.click();URL.revokeObjectURL(url);
+};
 pointer.addEventListener("lock",()=>{document.querySelector("#notice").style.display="block";setTimeout(()=>document.querySelector("#notice").style.display="none",2200)});
 window.addEventListener("keydown",e=>{keys[e.code]=true;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault()});
 window.addEventListener("keyup",e=>keys[e.code]=false);
