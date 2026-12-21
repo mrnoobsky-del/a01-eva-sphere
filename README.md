@@ -12,7 +12,7 @@
 - **GitHub branch:** https://github.com/mrnoobsky-del/a01-eva-sphere/tree/oblako-shelter
 
 ## Файлы
-- `index.html` — адаптивный RU/EN лендинг с автоопределением языка браузера и ручным переключателем.
+- `index.html` — адаптивный RU/EN лендинг с автоопределением языка браузера и ручным переключателем. Внутренние панели 3D-сцены пока остаются на русском.
 - `prototype.html` — точка входа на интерактивную 3D-сцену.
 - `docs/engineering-basis.md` — исходная инженерная концепция.
 - `docs/energy-study.md` — PVGIS и предварительная энергосистема.
