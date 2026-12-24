@@ -70,6 +70,7 @@ export class EvaVrmRuntime {
     this.disposed = false;
     this.animationTime = 0;
     this.poseBones = {};
+    this.armRest = {};
   }
 
   load() {
@@ -110,7 +111,7 @@ export class EvaVrmRuntime {
     const names = ["hips", "spine", "chest", "neck", "head", "leftUpperArm", "rightUpperArm", "leftLowerArm", "rightLowerArm", "leftHand", "rightHand"];
     for (const name of names) {
       const bone = humanoid.getNormalizedBoneNode(name);
-      if (bone) this.poseBones[name] = { bone, x: bone.rotation.x, y: bone.rotation.y, z: bone.rotation.z };
+      if (bone) this.poseBones[name] = { bone, x: bone.rotation.x, y: bone.rotation.y, z: bone.rotation.z, quaternion: bone.quaternion.clone() };
     }
     // Attentive service stance: arms lowered, elbows flexed, hands brought together behind the back.
     this._applyIdlePose(0);
@@ -130,12 +131,54 @@ export class EvaVrmRuntime {
     set("chest", breath * 0.012, 0, -wave * 0.008);
     set("neck", 0, wave * 0.012, 0);
     set("head", Math.sin(time * 0.43) * 0.008, Math.sin(time * 0.31) * 0.018, 0);
-    set("leftUpperArm", 0.12, 0, -0.72);
-    set("rightUpperArm", 0.12, 0, 0.72);
-    set("leftLowerArm", -0.18, 0, -1.08);
-    set("rightLowerArm", -0.18, 0, 1.08);
-    set("leftHand", 0.02, 0, -0.08);
-    set("rightHand", 0.02, 0, 0.08);
+    this._poseHandsBehindBack();
+  }
+
+  _rotateJointToward(joint, end, target) {
+    if (!joint || !end) return;
+    const THREE = this.THREE;
+    joint.updateWorldMatrix(true, true);
+    end.updateWorldMatrix(true, false);
+    const origin = new THREE.Vector3();
+    const current = new THREE.Vector3();
+    const desired = new THREE.Vector3();
+    joint.getWorldPosition(origin);
+    end.getWorldPosition(current);
+    current.sub(origin);
+    desired.copy(target).sub(origin);
+    if (current.lengthSq() < 1e-8 || desired.lengthSq() < 1e-8) return;
+    const delta = new THREE.Quaternion().setFromUnitVectors(current.normalize(), desired.normalize());
+    const worldQ = joint.getWorldQuaternion(new THREE.Quaternion());
+    worldQ.premultiply(delta);
+    if (joint.parent) {
+      const parentQ = joint.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+      joint.quaternion.copy(parentQ.multiply(worldQ));
+    } else joint.quaternion.copy(worldQ);
+    joint.updateWorldMatrix(true, true);
+  }
+
+  _poseHandsBehindBack() {
+    const b = this.poseBones;
+    const leftUpper = b.leftUpperArm?.bone, rightUpper = b.rightUpperArm?.bone;
+    const leftLower = b.leftLowerArm?.bone, rightLower = b.rightLowerArm?.bone;
+    const leftHand = b.leftHand?.bone, rightHand = b.rightHand?.bone;
+    for (const name of ["leftUpperArm", "rightUpperArm", "leftLowerArm", "rightLowerArm", "leftHand", "rightHand"]) {
+      const item = b[name];
+      if (item?.quaternion) item.bone.quaternion.copy(item.quaternion);
+    }
+    const hips = b.hips?.bone;
+    if (!hips || !leftUpper || !rightUpper || !leftLower || !rightLower || !leftHand || !rightHand) return;
+    hips.updateWorldMatrix(true, true);
+    const pelvis = hips.getWorldPosition(new this.THREE.Vector3());
+    const leftTarget = new this.THREE.Vector3(pelvis.x + 0.075, pelvis.y - 0.12, pelvis.z - 0.22);
+    const rightTarget = new this.THREE.Vector3(pelvis.x - 0.075, pelvis.y - 0.12, pelvis.z - 0.22);
+    // CCD inverse kinematics: each palm reaches across the lower back to the opposite wrist area.
+    for (let i = 0; i < 10; i++) {
+      this._rotateJointToward(leftLower, leftHand, leftTarget);
+      this._rotateJointToward(leftUpper, leftHand, leftTarget);
+      this._rotateJointToward(rightLower, rightHand, rightTarget);
+      this._rotateJointToward(rightUpper, rightHand, rightTarget);
+    }
   }
 
   setExpression(name, weight) {
