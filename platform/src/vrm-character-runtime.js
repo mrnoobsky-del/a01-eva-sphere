@@ -102,6 +102,24 @@ export class EvaVrmRuntime {
     return this.loadPromise;
   }
 
+  _applyRestPose() {
+    const humanoid = this.vrm?.humanoid;
+    if (!humanoid) return;
+    // Relax the default VRM T-pose into a natural standing position.
+    const leftUpperArm = humanoid.getNormalizedBoneNode("leftUpperArm");
+    const rightUpperArm = humanoid.getNormalizedBoneNode("rightUpperArm");
+    if (leftUpperArm) leftUpperArm.rotation.z = -1.05;
+    if (rightUpperArm) rightUpperArm.rotation.z = 1.05;
+    const leftLowerArm = humanoid.getNormalizedBoneNode("leftLowerArm");
+    const rightLowerArm = humanoid.getNormalizedBoneNode("rightLowerArm");
+    if (leftLowerArm) leftLowerArm.rotation.z = -0.10;
+    if (rightLowerArm) rightLowerArm.rotation.z = 0.10;
+    const leftHand = humanoid.getNormalizedBoneNode("leftHand");
+    const rightHand = humanoid.getNormalizedBoneNode("rightHand");
+    if (leftHand) leftHand.rotation.z = -0.04;
+    if (rightHand) rightHand.rotation.z = 0.04;
+  }
+
   setExpression(name, weight) {
     if (!name) return;
     const key = String(name).toLowerCase();
