@@ -51,7 +51,7 @@ function setView(view){
   platform.camera.fov=27;platform.camera.updateProjectionMatrix();
   platform.controls.minDistance=.42;platform.controls.target.copy(target);
   platform.camera.position.set(...position);platform.controls.update();
-  $("[data-view]").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
+  $$("[data-view]").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
 }
 $$("[data-view]").forEach(button=>button.addEventListener("click",()=>setView(button.dataset.view)));
 function updateDiagnostics(data){
