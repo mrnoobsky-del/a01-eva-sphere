@@ -71,6 +71,8 @@ export class EvaVrmRuntime {
     this.animationTime = 0;
     this.poseBones = {};
     this.armRest = {};
+    this.armPoseWeight = 1;
+    this.stateElapsed = 0;
   }
 
   load() {
@@ -131,7 +133,7 @@ export class EvaVrmRuntime {
     set("chest", breath * 0.012, 0, -wave * 0.008);
     set("neck", 0, wave * 0.012, 0);
     set("head", Math.sin(time * 0.43) * 0.008, Math.sin(time * 0.31) * 0.018, 0);
-    this._poseHandsBehindBack();
+
   }
 
   _rotateJointToward(joint, end, target) {
@@ -185,6 +187,51 @@ export class EvaVrmRuntime {
     // Subtle inward wrist angles suggest a gentle hold rather than two separated hands.
     leftHand.rotation.x += 0.08;
     rightHand.rotation.x -= 0.08;
+  }
+
+  _updateArmPose(dt) {
+    const state = this.currentState;
+    const handsBehind = ["idle", "rest", "listening", "stop"].includes(state);
+    const targetWeight = handsBehind ? 1 : 0;
+    const blend = 1 - Math.exp(-Math.max(1, 7) * dt);
+    this.armPoseWeight += (targetWeight - this.armPoseWeight) * blend;
+
+    const armNames = ["leftUpperArm", "rightUpperArm", "leftLowerArm", "rightLowerArm", "leftHand", "rightHand"];
+    if (this.armPoseWeight > 0.001) {
+      this._poseHandsBehindBack();
+      const target = new Map(armNames.map(name => [name, this.poseBones[name]?.bone.quaternion.clone()]));
+      for (const name of armNames) {
+        const item = this.poseBones[name];
+        const rest = item?.quaternion;
+        const posed = target.get(name);
+        if (!item || !rest || !posed) continue;
+        item.bone.quaternion.copy(rest).slerp(posed, this.armPoseWeight);
+      }
+    } else {
+      for (const name of armNames) {
+        const item = this.poseBones[name];
+        if (item?.quaternion) item.bone.quaternion.copy(item.quaternion);
+      }
+    }
+
+    if (["walk", "walking", "run", "running"].includes(state)) {
+      const swing = Math.sin(this.animationTime * (state.includes("run") ? 11 : 8)) * (state.includes("run") ? 0.32 : 0.2);
+      const left = this.poseBones.leftUpperArm?.bone;
+      const right = this.poseBones.rightUpperArm?.bone;
+      if (left) left.rotation.x += swing;
+      if (right) right.rotation.x -= swing;
+      const leftForearm = this.poseBones.leftLowerArm?.bone;
+      const rightForearm = this.poseBones.rightLowerArm?.bone;
+      if (leftForearm) leftForearm.rotation.x -= 0.12;
+      if (rightForearm) rightForearm.rotation.x -= 0.12;
+    } else if (state === "gesture" || state === "speaking") {
+      // A restrained conversational gesture; full gesture clips can override this procedural fallback.
+      const pulse = Math.sin(this.animationTime * 2.2) * 0.07;
+      const right = this.poseBones.rightUpperArm?.bone;
+      const rightForearm = this.poseBones.rightLowerArm?.bone;
+      if (right) right.rotation.x += pulse;
+      if (rightForearm) rightForearm.rotation.x -= Math.max(0, pulse) * 1.4;
+    }
   }
 
   setExpression(name, weight) {
