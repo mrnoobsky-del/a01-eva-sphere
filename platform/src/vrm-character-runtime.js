@@ -73,6 +73,8 @@ export class EvaVrmRuntime {
     this.armRest = {};
     this.armPoseWeight = 1;
     this.stateElapsed = 0;
+    this.motionTarget = null;
+    this.turnTarget = null;
   }
 
   load() {
@@ -110,7 +112,7 @@ export class EvaVrmRuntime {
   _applyRestPose() {
     const humanoid = this.vrm?.humanoid;
     if (!humanoid) return;
-    const names = ["hips", "spine", "chest", "neck", "head", "leftUpperArm", "rightUpperArm", "leftLowerArm", "rightLowerArm", "leftHand", "rightHand"];
+    const names = ["hips", "spine", "chest", "neck", "head", "leftUpperArm", "rightUpperArm", "leftLowerArm", "rightLowerArm", "leftHand", "rightHand", "leftUpperLeg", "rightUpperLeg", "leftLowerLeg", "rightLowerLeg", "leftFoot", "rightFoot"];
     for (const name of names) {
       const bone = humanoid.getNormalizedBoneNode(name);
       if (bone) this.poseBones[name] = { bone, x: bone.rotation.x, y: bone.rotation.y, z: bone.rotation.z, quaternion: bone.quaternion.clone() };
@@ -225,12 +227,56 @@ export class EvaVrmRuntime {
       if (leftForearm) leftForearm.rotation.x -= 0.12;
       if (rightForearm) rightForearm.rotation.x -= 0.12;
     } else if (state === "gesture" || state === "speaking") {
-      // A restrained conversational gesture; full gesture clips can override this procedural fallback.
       const pulse = Math.sin(this.animationTime * 2.2) * 0.07;
       const right = this.poseBones.rightUpperArm?.bone;
       const rightForearm = this.poseBones.rightLowerArm?.bone;
       if (right) right.rotation.x += pulse;
       if (rightForearm) rightForearm.rotation.x -= Math.max(0, pulse) * 1.4;
+    } else if (state === "wave") {
+      const upper = this.poseBones.rightUpperArm?.bone;
+      const forearm = this.poseBones.rightLowerArm?.bone;
+      const hand = this.poseBones.rightHand?.bone;
+      const baseUpper = this.poseBones.rightUpperArm?.quaternion;
+      const baseForearm = this.poseBones.rightLowerArm?.quaternion;
+      const baseHand = this.poseBones.rightHand?.quaternion;
+      const wave = Math.sin(this.animationTime * 7) * 0.24;
+      if (upper && baseUpper) upper.quaternion.copy(baseUpper).multiply(new this.THREE.Quaternion().setFromAxisAngle(new this.THREE.Vector3(0,0,1), -0.82));
+      if (forearm && baseForearm) forearm.quaternion.copy(baseForearm).multiply(new this.THREE.Quaternion().setFromAxisAngle(new this.THREE.Vector3(1,0,0), 0.82 + wave));
+      if (hand && baseHand) hand.quaternion.copy(baseHand).multiply(new this.THREE.Quaternion().setFromAxisAngle(new this.THREE.Vector3(0,0,1), wave * 0.8));
+    }
+    if (["walk", "walking", "run", "running"].includes(state)) {
+      const legSwing = Math.sin(this.animationTime * (state.includes("run") ? 11 : 8)) * 0.34;
+      const leftLeg = this.poseBones.leftUpperLeg?.bone, rightLeg = this.poseBones.rightUpperLeg?.bone;
+      const leftKnee = this.poseBones.leftLowerLeg?.bone, rightKnee = this.poseBones.rightLowerLeg?.bone;
+      if (leftLeg) leftLeg.rotation.x += legSwing;
+      if (rightLeg) rightLeg.rotation.x -= legSwing;
+      if (leftKnee) leftKnee.rotation.x += Math.max(0, -legSwing) * 0.65;
+      if (rightKnee) rightKnee.rotation.x += Math.max(0, legSwing) * 0.65;
+    }
+  }
+
+  _updateLocomotion(dt) {
+    const root = this.vrm?.scene;
+    if (!root) return;
+    if (this.motionTarget) {
+      const remaining = this.motionTarget.z - root.position.z;
+      const step = Math.sign(remaining) * Math.min(Math.abs(remaining), dt * 0.72);
+      root.position.z += step;
+      if (Math.abs(remaining) < 0.018) {
+        root.position.z = this.motionTarget.z;
+        this.motionTarget = null;
+        this.setState("stop", 0.3);
+      }
+    }
+    if (this.turnTarget !== null) {
+      const difference = this.turnTarget - root.rotation.y;
+      const step = Math.sign(difference) * Math.min(Math.abs(difference), dt * 1.8);
+      root.rotation.y += step;
+      if (Math.abs(difference) < 0.025) {
+        root.rotation.y = this.turnTarget;
+        this.turnTarget = null;
+        this.setState("idle", 0.35);
+      }
     }
   }
 
@@ -264,7 +310,24 @@ export class EvaVrmRuntime {
   }
 
   setState(state, fadeSeconds = 0.22) {
-    this.currentState = String(state || "idle").toLowerCase();
+    const requested = String(state || "idle").toLowerCase();
+    this.stateElapsed = 0;
+    if (requested === "walk_to" || requested === "approach" || requested === "come_here") {
+      this.motionTarget = { z: this.vrm.scene.position.z + 1.15 };
+      this.currentState = "walk";
+    } else if (requested === "turn_left" || requested === "turn_right") {
+      const direction = requested === "turn_left" ? 1 : -1;
+      this.turnTarget = this.vrm.scene.rotation.y + direction * Math.PI / 2;
+      this.currentState = "turn";
+    } else if (requested === "look" || requested === "look_at_me") {
+      this.gaze.x = 0; this.gaze.y = 0.08;
+      this.currentState = "listening";
+    } else if (requested === "stop") {
+      this.motionTarget = null; this.turnTarget = null;
+      this.currentState = "stop";
+    } else {
+      this.currentState = requested;
+    }
     if (this.vrm) this._playState(this.currentState, fadeSeconds);
   }
 
@@ -282,7 +345,10 @@ export class EvaVrmRuntime {
     const dt = Math.max(0, Math.min(Number(deltaSeconds) || 0, 0.1));
     this.mixer?.update(dt);
     this.animationTime += dt;
-    if (this.currentState === "idle" || this.currentState === "rest") this._applyIdlePose(this.animationTime);
+    this.stateElapsed += dt;
+    if (["idle", "rest", "listening", "stop"].includes(this.currentState)) this._applyIdlePose(this.animationTime);
+    this._updateLocomotion(dt);
+    this._updateArmPose(dt);
     const alpha = 1 - Math.exp(-this.expressionSmoothing * dt);
     const manager = this.vrm.expressionManager;
     for (const [name, target] of this.expressionTargets) {
