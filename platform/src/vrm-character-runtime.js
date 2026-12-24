@@ -84,6 +84,7 @@ export class EvaVrmRuntime {
       vrm.scene.scale.setScalar(this.scale);
       vrm.scene.position.set(...this.position);
       this.scene.add(vrm.scene);
+      this._applyRestPose();
       this.lookTarget = new this.THREE.Object3D();
       this.lookTarget.position.set(this.position[0], this.position[1] + 1.5, this.position[2] + 2);
       this.scene.add(this.lookTarget);
