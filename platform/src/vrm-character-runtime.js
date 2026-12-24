@@ -68,6 +68,8 @@ export class EvaVrmRuntime {
     this.gaze = { x: 0, y: 0 };
     this.lookTarget = null;
     this.disposed = false;
+    this.animationTime = 0;
+    this.poseBones = {};
   }
 
   load() {
@@ -105,19 +107,35 @@ export class EvaVrmRuntime {
   _applyRestPose() {
     const humanoid = this.vrm?.humanoid;
     if (!humanoid) return;
-    // Relax the default VRM T-pose into a natural standing position.
-    const leftUpperArm = humanoid.getNormalizedBoneNode("leftUpperArm");
-    const rightUpperArm = humanoid.getNormalizedBoneNode("rightUpperArm");
-    if (leftUpperArm) leftUpperArm.rotation.z = -1.05;
-    if (rightUpperArm) rightUpperArm.rotation.z = 1.05;
-    const leftLowerArm = humanoid.getNormalizedBoneNode("leftLowerArm");
-    const rightLowerArm = humanoid.getNormalizedBoneNode("rightLowerArm");
-    if (leftLowerArm) leftLowerArm.rotation.z = -0.10;
-    if (rightLowerArm) rightLowerArm.rotation.z = 0.10;
-    const leftHand = humanoid.getNormalizedBoneNode("leftHand");
-    const rightHand = humanoid.getNormalizedBoneNode("rightHand");
-    if (leftHand) leftHand.rotation.z = -0.04;
-    if (rightHand) rightHand.rotation.z = 0.04;
+    const names = ["hips", "spine", "chest", "neck", "head", "leftUpperArm", "rightUpperArm", "leftLowerArm", "rightLowerArm", "leftHand", "rightHand"];
+    for (const name of names) {
+      const bone = humanoid.getNormalizedBoneNode(name);
+      if (bone) this.poseBones[name] = { bone, x: bone.rotation.x, y: bone.rotation.y, z: bone.rotation.z };
+    }
+    // Attentive service stance: arms lowered, elbows flexed, hands brought together behind the back.
+    this._applyIdlePose(0);
+  }
+
+  _applyIdlePose(time = 0) {
+    const b = this.poseBones;
+    const wave = Math.sin(time * 0.72);
+    const breath = Math.sin(time * 1.15);
+    const set = (name, x, y, z) => {
+      const item = b[name];
+      if (!item) return;
+      item.bone.rotation.set(item.x + x, item.y + y, item.z + z);
+    };
+    set("hips", 0, 0, wave * 0.008);
+    set("spine", breath * 0.008, 0, wave * 0.012);
+    set("chest", breath * 0.012, 0, -wave * 0.008);
+    set("neck", 0, wave * 0.012, 0);
+    set("head", Math.sin(time * 0.43) * 0.008, Math.sin(time * 0.31) * 0.018, 0);
+    set("leftUpperArm", 0.12, 0, -0.72);
+    set("rightUpperArm", 0.12, 0, 0.72);
+    set("leftLowerArm", -0.18, 0, -1.08);
+    set("rightLowerArm", -0.18, 0, 1.08);
+    set("leftHand", 0.02, 0, -0.08);
+    set("rightHand", 0.02, 0, 0.08);
   }
 
   setExpression(name, weight) {
@@ -167,6 +185,8 @@ export class EvaVrmRuntime {
     if (!this.vrm || this.disposed) return;
     const dt = Math.max(0, Math.min(Number(deltaSeconds) || 0, 0.1));
     this.mixer?.update(dt);
+    this.animationTime += dt;
+    if (this.currentState === "idle" || this.currentState === "rest") this._applyIdlePose(this.animationTime);
     const alpha = 1 - Math.exp(-this.expressionSmoothing * dt);
     const manager = this.vrm.expressionManager;
     for (const [name, target] of this.expressionTargets) {
