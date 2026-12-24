@@ -48,8 +48,20 @@ joy.addEventListener('pointerdown',e=>{active=true;joy.setPointerCapture(e.point
 function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
 if(vrm&&root){const f=(pressed.w||pressed.arrowup?1:0)-(pressed.s||pressed.arrowdown?1:0)-stick.y,s=(pressed.d?1:0)-(pressed.a?1:0)+stick.x,turn=(pressed.arrowright?1:0)-(pressed.arrowleft?1:0);root.rotation.y+=turn*dt*1.8;const speed=pressed.shift?.75:1.4,moving=Math.abs(f)+Math.abs(s)>.08;
 if(moving){const dx=(Math.sin(root.rotation.y)*f+Math.cos(root.rotation.y)*s)*speed*dt,dz=(Math.cos(root.rotation.y)*f-Math.sin(root.rotation.y)*s)*speed*dt,nx=root.position.x+dx,nz=root.position.z+dz;if(!blocked(nx,nz)){root.position.x=nx;root.position.z=nz;meters+=Math.hypot(dx,dz);el('#distance').textContent=meters.toFixed(1)+' м'}else{hits++;el('#hits').textContent=hits}}
-el('#state').textContent=moving?'Ходьба':'Руки за спиной · ожидание';walk+=dt*(moving?9:2);const swing=moving?Math.sin(walk)*.4:Math.sin(t)*.015;if(leftLeg)leftLeg.rotation.x=swing;if(rightLeg)rightLeg.rotation.x=-swing;if(leftArm){leftArm.rotation.z=-1.05;leftArm.rotation.x=-swing*.45}if(rightArm){rightArm.rotation.z=1.05;rightArm.rotation.x=swing*.45}if(head)head.rotation.y=Math.sin(t*.5)*.04;
-blinkClock+=dt;if(blinkClock>3.5){blink=1;blinkClock=0}blink=Math.max(0,blink-dt*7);vrm.expressionManager?.setValue('blink',blink);vrm.update(dt)}
+el('#state').textContent=moving?'Ходьба':'Руки за спиной · ожидание';walk+=dt*(moving?9:2);animationTime+=dt;const swing=moving?Math.sin(walk)*.38:Math.sin(t*.8)*.012;if(leftLeg)leftLeg.rotation.x=swing;if(rightLeg)rightLeg.rotation.x=-swing;
+const breath=Math.sin(animationTime*1.15),sway=Math.sin(animationTime*.72);
+if(spine)spine.rotation.x=breath*.008;
+if(chest){chest.rotation.x=breath*.014;chest.rotation.z=-sway*.008}
+if(hips)hips.rotation.z=sway*.008;
+// Attentive waiter-like stance: hands gently clasped behind the lower back.
+if(leftArm)leftArm.rotation.set(.12,0,-.72);
+if(rightArm)rightArm.rotation.set(.12,0,.72);
+if(leftForearm)leftForearm.rotation.set(-.18,0,-1.08);
+if(rightForearm)rightForearm.rotation.set(-.18,0,1.08);
+if(leftHand)leftHand.rotation.set(.02,0,-.08);
+if(rightHand)rightHand.rotation.set(.02,0,.08);
+if(head){head.rotation.x=Math.sin(t*.43)*.008;head.rotation.y=Math.sin(t*.31)*.018}
+blinkClock+=dt;if(blinkClock>nextBlink){blink=1;blinkClock=0;nextBlink=2.8+Math.random()*2.4}blink=Math.max(0,blink-dt*9);vrm.expressionManager?.setValue('blink',blink);vrm.update(dt)}
 const target=root?new THREE.Vector3(root.position.x,1.1,root.position.z):new THREE.Vector3(0,1,0);camera.position.lerp(new THREE.Vector3(target.x,2.8,target.z+6.5),1-Math.pow(.001,dt));camera.lookAt(target);renderer.render(scene,camera)}
 restoreSavedModel();frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>
