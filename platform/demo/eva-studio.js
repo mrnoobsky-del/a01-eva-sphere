@@ -169,7 +169,7 @@ function speak(text,language=activeLanguage){
   const localeMap={ru:"ru-RU",en:"en-US",es:"es-ES",fr:"fr-FR",de:"de-DE",pt:"pt-BR",it:"it-IT",uk:"uk-UA",ja:"ja-JP",zh:"zh-CN",ko:"ko-KR",ar:"ar-SA",hi:"hi-IN",th:"th-TH",el:"el-GR",he:"he-IL"};
   return new Promise(resolve=>{const utterance=new SpeechSynthesisUtterance(text);utterance.lang=localeMap[language]||navigator.language||"en-US";utterance.rate=1;utterance.pitch=1.04;const voice=window.speechSynthesis.getVoices().find(item=>item.lang.toLowerCase().startsWith(language));if(voice)utterance.voice=voice;
     utterance.onstart=()=>{speaking=true;if(runtime?.getDiagnostics().expressions.includes("happy"))setFace("happy");};
-    utterance.onend=()=>{speaking=false;setMouth(0);if(runtime)setFace("relaxed");resolve();};utterance.onerror=()=>{speaking=false;setMouth(0);resolve();};window.speechSynthesis.speak(utterance);
+    utterance.onend=()=>{speaking=false;setMouth(0);if(runtime){setFace("relaxed");if(["gesture","speaking","wave","nod"].includes(runtime.currentState))runtime.setState("idle",.35);}resolve();};utterance.onerror=()=>{speaking=false;setMouth(0);if(runtime&&["gesture","speaking","wave","nod"].includes(runtime.currentState))runtime.setState("idle",.35);resolve();};window.speechSynthesis.speak(utterance);
     const start=performance.now();const animate=()=>{if(!speaking)return;setMouth(.16+Math.abs(Math.sin((performance.now()-start)/95))*.56);requestAnimationFrame(animate);};requestAnimationFrame(animate);
   });
 }
