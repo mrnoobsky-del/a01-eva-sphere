@@ -173,11 +173,35 @@ function speak(text,language=activeLanguage){
     const start=performance.now();const animate=()=>{if(!speaking)return;setMouth(.16+Math.abs(Math.sin((performance.now()-start)/95))*.56);requestAnimationFrame(animate);};requestAnimationFrame(animate);
   });
 }
+function matchCharacterCommand(text) {
+  const value = String(text || "").toLowerCase().trim();
+  const rules = [
+    { state: "walk_to", pattern: /(?:^|\\b)(?:подойди|иди ко мне|приблизься|come here|walk to me|approach)(?:$|\\b)/i, reply: "Подхожу." },
+    { state: "stop", pattern: /(?:^|\\b)(?:остановись|стой|стоп|stop|halt)(?:$|\\b)/i, reply: "Останавливаюсь." },
+    { state: "turn_left", pattern: /(?:повернись налево|налево|turn left|face left)/i, reply: "Поворачиваюсь налево." },
+    { state: "turn_right", pattern: /(?:повернись направо|направо|turn right|face right)/i, reply: "Поворачиваюсь направо." },
+    { state: "look", pattern: /(?:посмотри на меня|смотри на меня|взгляни на меня|look at me|look here)/i, reply: "Смотрю на тебя." },
+    { state: "wave", pattern: /(?:помаши рукой|помаши|поприветствуй рукой|wave hello|wave to me)/i, reply: "Привет!" },
+    { state: "nod", pattern: /(?:кивни|кивок|nod)/i, reply: "Хорошо." }
+  ];
+  return rules.find(rule => rule.pattern.test(value)) || null;
+}
+
 async function sendMessage(text,{voice=false}={}){
   const value=text.trim();if(!value)return;
   activeLanguage=detectLanguage(value);
   addMessage("user",value);history.push({role:"user",content:value});$("#message-input").value="";setBusy(true);
-  try{const answer=await askEva(value,activeLanguage);history.push({role:"assistant",content:answer});addMessage("eva",answer);if(runtime&&runtime.getDiagnostics().expressions.includes("happy"))setFace("happy");await speak(answer,activeLanguage);}
+  const command = matchCharacterCommand(value);
+  if(command && runtime){
+    runtime.setState(command.state,.32);
+    history.push({role:"assistant",content:command.reply});
+    addMessage("eva",command.reply);
+    await speak(command.reply,activeLanguage);
+    setBusy(false);
+    if(voice&&callActive)setTimeout(startListening,450);
+    return;
+  }
+  try{const answer=await askEva(value,activeLanguage);history.push({role:"assistant",content:answer});addMessage("eva",answer);if(runtime){runtime.setState("gesture",.3);if(runtime.getDiagnostics().expressions.includes("happy"))setFace("happy");}await speak(answer,activeLanguage);}
   catch(error){addMessage("eva","Не удалось связаться с сервером: "+error.message);if(runtime&&runtime.getDiagnostics().expressions.includes("sad"))setFace("sad");}
   finally{setBusy(false);if(voice&&callActive)setTimeout(startListening,450);}
 }
