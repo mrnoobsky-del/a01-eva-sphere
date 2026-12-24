@@ -169,16 +169,22 @@ export class EvaVrmRuntime {
     const hips = b.hips?.bone;
     if (!hips || !leftUpper || !rightUpper || !leftLower || !rightLower || !leftHand || !rightHand) return;
     hips.updateWorldMatrix(true, true);
-    const pelvis = hips.getWorldPosition(new this.THREE.Vector3());
-    const leftTarget = new this.THREE.Vector3(pelvis.x + 0.075, pelvis.y - 0.12, pelvis.z - 0.22);
-    const rightTarget = new this.THREE.Vector3(pelvis.x - 0.075, pelvis.y - 0.12, pelvis.z - 0.22);
-    // CCD inverse kinematics: each palm reaches across the lower back to the opposite wrist area.
-    for (let i = 0; i < 10; i++) {
-      this._rotateJointToward(leftLower, leftHand, leftTarget);
-      this._rotateJointToward(leftUpper, leftHand, leftTarget);
-      this._rotateJointToward(rightLower, rightHand, rightTarget);
-      this._rotateJointToward(rightUpper, rightHand, rightTarget);
+    // Targets are expressed in the hips' local frame so the pose follows the character.
+    // The right hand rests at the small of the back; the left hand reaches across to hold its wrist.
+    const rightWristTarget = new this.THREE.Vector3(-0.045, -0.13, -0.17);
+    const leftPalmTarget = new this.THREE.Vector3(-0.015, -0.115, -0.18);
+    hips.localToWorld(rightWristTarget);
+    hips.localToWorld(leftPalmTarget);
+    // CCD solve: first place the resting wrist, then bring the opposite palm onto it.
+    for (let i = 0; i < 14; i++) {
+      this._rotateJointToward(rightLower, rightHand, rightWristTarget);
+      this._rotateJointToward(rightUpper, rightHand, rightWristTarget);
+      this._rotateJointToward(leftLower, leftHand, leftPalmTarget);
+      this._rotateJointToward(leftUpper, leftHand, leftPalmTarget);
     }
+    // Subtle inward wrist angles suggest a gentle hold rather than two separated hands.
+    leftHand.rotation.x += 0.08;
+    rightHand.rotation.x -= 0.08;
   }
 
   setExpression(name, weight) {
