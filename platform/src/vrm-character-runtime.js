@@ -249,6 +249,14 @@ export class EvaVrmRuntime {
       const item = this.poseBones[name];
       if (item?.quaternion) item.bone.quaternion.copy(item.quaternion);
     }
+    if (state === "nod") {
+      const head = this.poseBones.head?.bone;
+      const baseHead = this.poseBones.head?.quaternion;
+      if (head && baseHead) {
+        const nod = Math.sin(Math.min(this.stateElapsed, 1.1) * Math.PI * 2.2) * 0.12;
+        head.quaternion.copy(baseHead).multiply(new this.THREE.Quaternion().setFromAxisAngle(new this.THREE.Vector3(1,0,0), nod));
+      }
+    }
     if (["walk", "walking", "run", "running"].includes(state)) {
       const legSwing = Math.sin(this.animationTime * (state.includes("run") ? 11 : 8)) * 0.34;
       const leftLeg = this.poseBones.leftUpperLeg?.bone, rightLeg = this.poseBones.rightUpperLeg?.bone;
